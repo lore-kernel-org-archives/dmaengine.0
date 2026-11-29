@@ -1,100 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795932923;
-	b=cOTNckuXmhPtZNxJDf0/ulEF0ppLO1pak3scWRHNlAmgA1mMVc5yI8qeVtFLpjZchlxe
-	 kX2ATKtSH7khfMtCPXrMJpQlmOSnzw+mbDLXVrYMwp54Uj9lCe6zetN6m76hm/jSQ0Yzo
-	 SUTqnv2a+b1hSiemGQTuqRs941M3tr8R3MIZ+vX1MDka87V089Ed5dUIKjfTglTWiuCx5
-	 x96rNxEBuSelUsRSnrWC2TPoAZrTlcuRu0TYZ/lx8D2g0UhChEF/TobWXoBuwk1qilcLK
-	 WW7DJdMdKFj8i1bdK/AIVD+oIDNg2Sw6JktjSDGYzzny9Ee64LjQJ/wws+7xyMbr9Jg==
+	t=1795945667;
+	b=1vgQ7dlxvIqxOPltEuDRy6bDo+w8p/c+Wv5fJomk6HEeit9vZCk5zvnkeJ8z1Aj4wk7N
+	 veFil5CRAzTLBD61v9zeGymHVqafkMzh2K66PTE/OAY4D99WUwdtX2VcJZrDj7NbW3bk5
+	 WSeSPWV9ydXARufRXofVZTGGbB5U1D0nefXdgpA6tYSW0ELlRd1vJ78gBYrPP6f1VPC/k
+	 XxX2WhSLGtCo88dRRhJ60qtmoJTodwgSnm2chMNYfooWHwFNkMhZAXu5XVay3DUpfVZpH
+	 YMfPQHviCOj2+ju3ER8KzmLteyQDFpq0swLRJ1tG84+o5ip8INUmEJGyfpjksSqFUBQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795932923;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=jpn3f5bbDnAPLTEa+VaxCV2dcEWXJm9UYuR+mngwnRs=;
-	b=d03ArtkhudYRIJA2NkRPVWv8iJ+mUIB381HWzeuquYBFiEPFvGHRYMZROsGrI5230Nij
-	 vuEM2b+pZ6rVmiRsbI2ZL9rpUsvo4v80tHPN6BEsnv+PbietNOVXaK7phTK9r7/IcCvBF
-	 crlFMmhTgv/NpAI47akO85ADDsSMefb1DoyKG0fNV2WDeMkxClwYH5P2hdjFtsl4K8rVi
-	 Ezqc3UQ9HsKGiXYgkmLG52DF+W1NQsRX/ouyEOBNH1KU2XLIppuuOlVHc3RMkNf+U3Nzb
-	 pc/Vpo5WEtgH3e2f0qjNOoNP3IQtirQvXRGlCFsRsQEJKtk6Y//oQ2LsryCfBSAPNow==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795945667;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=/7Pdjnc/IUz/5qJKa5ZELhl7BD9znH434XKAS1YshPM=;
+	b=AaGabkGp3XaXao81dSVA/XT6flpGIe7HwitOQ5nQntcZmG7xzU8xpAqcvFxmNwsmko9b
+	 C6yiRjkV2C2Sswm+Yse7veydsKU9TEL8aIpEWhIPxtazc1WProfHnr0jtXAkGFD/JHzyu
+	 QKiWQYtTH2Z3oqgM8WDdKtE6fUr2bm0ePSUdXGo0i/zli5pVERLIoNBXhRl2Nx5kij2Zn
+	 KmTE8DUM3V4DcvIXck8lBLtSFbRdWqG664Lr8zBPWCCPfVDeaQen6ixsClm2KgIRv32VF
+	 YfuQNgsEdHB3zHpucP5A+K2G5Vh6gYWzVPIyeHM+vNo74fa/zEUebW3+MeVT/lOu5Gg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="Jx/YRcta";
-	arc=none smtp.remote-ip=209.85.208.46
-Received: from mail-ed1-f46.google.com (mail-ed1-f46.google.com [209.85.208.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=mail.sdu.edu.cn;
+	spf=pass smtp.mailfrom=mail.sdu.edu.cn;
+	dkim=pass header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=FoAE4WTc;
+	arc=none smtp.remote-ip=45.254.49.198
+Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31DEB606A324
-	for <dmaengine@vger.kernel.org>; Sun, 29 Nov 2026 06:15:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 31DEB606A324
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8000606A325
+	for <dmaengine@vger.kernel.org>; Sun, 29 Nov 2026 09:47:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D8000606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=mail.sdu.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.sdu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Jx/YRcta
-Received: by mail-ed1-f46.google.com with SMTP id 4fb4d7f45d1cf-6b894a5ce3dso4077138a12.2
-        for <dmaengine@vger.kernel.org>; Sat, 28 Nov 2026 22:15:22 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795932921; x=1796537721; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=jpn3f5bbDnAPLTEa+VaxCV2dcEWXJm9UYuR+mngwnRs=;
-        b=Jx/YRctarI3xUvi0Z/epZcw8gshRgGQfCoVeVpf9B0dL8Rj9IybgJDPFvPYi/TyACu
-         A0szf9VRKiuT5ywXPF8Izegjw73zlVG1JcMSRCGmvsxGANc37ILrexv/c05sx934Lg3c
-         ykHeoWFtSB2+ehlkLRa6PYWyAEsFuT/hMusz/j8ubiFmW15a1GqZBWbRZu1hG8YoPDBQ
-         jM8WYrtzWrx99dQYpLg980IPQFGuIKGAWgWizp8VZNDOeKWr+OfnBse5txfl31VZNLYK
-         anHmiY61miezswskug93K/D5e5rRmFUc8h9PzHi2pQAu5NuDNY6dFpxbLX4kWvikMVop
-         R5lg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795932921; x=1796537721;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=jpn3f5bbDnAPLTEa+VaxCV2dcEWXJm9UYuR+mngwnRs=;
-        b=pUXncWri4DHsP1q9MQPQ35QOlAbv32IzM+0lO0aUpHXLFfYucfdVqKSmrd08d+TMQQ
-         uFb1XA4fYFwek+4FIfZtXKEV/muvavJt6AGGIQ6e5fu6WVwTNBDKzqcWQ+2NjBrTBL0b
-         gRLyRP91zTygpiW8xqvPgxteN+z5zC9REtk7tysMDvfcV28exwtdoqphiM9nYJBVX2ji
-         JQiUOYHruixxufO+npNqVHTZElWO0TKK4g8svninnjWZZakkZv4Iv0XIJGao/JYoJIrq
-         t2mh9WI9ZvsKpWnh/t5GyZGfzWFPeH8h6ubHTdpVbmfzd0Vtd19Me0ssFWqk+Baqxc/E
-         wQGA==
-X-Forwarded-Encrypted: i=1; AL+hErGAnQf5yFZ56h/hTsbZRZpPfb68SpfDs/m4xvTod5Y6nf0rDyCcwR93azMzLYxG+d7170VixCWUh1o=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/jk+fECd+jqwlMiezYRgyjLl7aFWhyWmfgbiyIGsy92sTA6Vyk
-	qF6kT1+3rQFALjTYt8dg5QdQOLDxbn84HNnUBTpzNeiiI2kP8SNc6ry8
-X-Gm-Gg: AZFdTZcVI+r43lpJxYeAjUiPhZuLX6KTdaOiNGMEpZogcIUvTQqKOe4CrkfVNn9cY76
-	TECQublCyqZY6iPdxTUeUYfZxirrzL0MREf/QS7RgRXnNxKC9U+ASDaXycBHgVwnHm37PzaWabW
-	jXlWH61dJCsx2fRWFzCBEpLVIgMJ2OOEjDFwlT8+cCXb053YYLo89yUc5eRfTal7flqdsAflUOw
-	i16s3qUCpyDwBqgtFI4v8F1zmMMAmGfQBVYfLwrWxAZR14G3BAOZabf2IxufB5CzBoSWtB0XUK9
-	1LCgLyWXZu3PKG6fmMXNZt81RqbA8olmF+Y3FeJKu09wV6LeIG9lMsCLSCK+tmTwY8Q76fwN54b
-	uuhoIEjYTJZtupkltJm3/7LtUybFcsxLbv2KfgzYNwW/OXfFP9zbib6a1ojH1vf/aALgRzT4/MZ
-	ykNnnqqrh/6UwdAIX812MiLLCRB9YPUolA3+aNeHffESrMjIYDIbxvauxcvWICrkYNDSeMuIfeE
-	gt50NAyIKSO9liG+NGsJkVGDsWB8J9nIYXxJrDzZaiupuN/J8cL49hBV1GN988SpmOh2xISola5
-	+d+c5fUGG8c9fOuOGbvNBHllohrL3+FwMBVYI1wrHiUrb5kRzq5PT9H3I4rNiQbQxFF6rxW3olu
-	yP4rChe+YO4ZjrtvpPrhRiA==
-X-Received: by 2002:a05:6402:210d:b0:6ac:c1fc:8a98 with SMTP id 4fb4d7f45d1cf-6ba37ec77e3mr23335254a12.42.1795932921234;
-        Sat, 28 Nov 2026 22:15:21 -0800 (PST)
-Received: from nixos-macbook (20-144-89-188.ftth.glasoperator.nl. [188.89.144.20])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6ba370fa8basm13323361a12.20.2026.11.28.22.15.19
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 28 Nov 2026 22:15:20 -0800 (PST)
-Date: Sun, 29 Nov 2026 07:15:16 +0100
-From: Jacob Procee <sn125164@gmail.com>
-To: Vinod Koul <vkoul@kernel.org>
-Cc: Frank Li <Frank.Li@kernel.org>, Sasha Finkelstein <k@chaosmail.tech>,
- Sven Peter <sven@kernel.org>, Janne Grunau <j@jannau.net>, Neal Gompa
- <neal@gompa.dev>, Martin =?UTF-8?B?UG92acWhZXI=?= <povik+lin@cutebit.org>,
- asahi@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
- dmaengine@vger.kernel.org, linux-kernel@vger.kernel.org, Frank Li
- <Frank.Li@nxp.com>
-Subject: Re: [PATCH v2] dmaengine: apple-admac: Fix position one period
- ahead at period boundary
-Message-ID: <20261129071516.0a3c7bc2@nixos-macbook>
-In-Reply-To: <20261030073909.21966-1-sn125164@gmail.com>
-References: <20261030073909.21966-1-sn125164@gmail.com>
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; aarch64-unknown-linux-gnu)
+	dkim=pass (1024-bit key) header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=FoAE4WTc
+Received: from user.localdomain (unknown [223.80.110.101])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 566121f98;
+	Sun, 29 Nov 2026 17:47:43 +0800 (GMT+08:00)
+From: Tian Xuechen <202300460064@mail.sdu.edu.cn>
+To: vireshk@kernel.org,
+	vkoul@kernel.org,
+	miquel.raynal@bootlin.com,
+	ilpo.jarvinen@linux.intel.com,
+	andriy.shevchenko@linux.intel.com
+Cc: Frank.Li@kernel.org,
+	dmaengine@vger.kernel.org,
+	liguangshuo@mail.sdu.edu.cn
+Subject: [PATCH] dmaengine: dw: dmamux: Unregister the RZ/N1 DMA router on removal
+Date: Sun, 29 Nov 2026 17:47:43 +0800
+Message-Id: <20261129094743.1691766-1-202300460064@mail.sdu.edu.cn>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: dmaengine@vger.kernel.org
 List-Id: <dmaengine.vger.kernel.org>
 List-Post: <mailto:dmaengine@vger.kernel.org>
@@ -104,22 +58,58 @@ List-Unsubscribe: <mailto:dmaengine+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:dmaengine+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa226b40c4703a2kunmcab2314c3ff276
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaHktKVhhOTx4eTkwZS00eHlYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlJSUhVQ0tVSkpLVUpLSllXWRYaDxIVHRRZQVlPS0hVSktJQk
+	NDTFVKS0tVS1kG
+DKIM-Signature: a=rsa-sha256;
+	b=FoAE4WTcSTxuTNDmrhs1ff2IvcHe/TntSMWUDGwlcRNxtTZjiNsPz9Sc6ptWHdOsjtitYI03534y8P5101SNuYvLwGmyiv9w2IoWJqBlf7L+sXJ5nDP9EYgooYQ7WbN4+lHhp+7xMgqTX3OO9SKWZaxyi5gCR+rymVcLS5lS2Eo=; s=default; c=relaxed/relaxed; d=mail.sdu.edu.cn; v=1;
+	bh=/7Pdjnc/IUz/5qJKa5ZELhl7BD9znH434XKAS1YshPM=;
+	h=date:mime-version:subject:message-id:from;
 
-Hi Vinod,
+From: Tian Xuechen <202300460064@mail.sdu.edu.cn>
 
-On Fri, 30 Oct 2026 08:39:09 +0100
-Jacob Procee <sn125164@gmail.com> wrote:
-> Speaker playback on a MacBook Pro 14" (M1 Pro, J314s) underruns at
-> irregular intervals, audible as a tick: 8 times in 3.7 hours of
-> playback. Where an underrun was caught (4 of 8), the ALSA hw_ptr had
-> jumped by one buffer size while about 70 ms of audio was still queued,
-> and a kernel trace showed the DMA position stepping back by exactly
-> one period at each of the 6 underruns it covered.
+The RZ/N1 driver leaves its router in the OF DMA registry when the
+device is unbound. Unregister the router before devres releases the
+router data.
 
-v2 carries Frank's Reviewed-by and Martin's Acked-by from v1. Can this
-patch go through fixes in 7.4 and is anything else needed from me?
+This issue was found by our static analysis tool under development.
 
-Cheers,
-Jacob
+Fixes: 134d9c52fca2 ("dmaengine: dw: dmamux: Introduce RZN1 DMA router support")
+Signed-off-by: Tian Xuechen <202300460064@mail.sdu.edu.cn>
+---
+ drivers/dma/dw/rzn1-dmamux.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/drivers/dma/dw/rzn1-dmamux.c b/drivers/dma/dw/rzn1-dmamux.c
+index ddcd111d57ee..a2b106eb27d5 100644
+--- a/drivers/dma/dw/rzn1-dmamux.c
++++ b/drivers/dma/dw/rzn1-dmamux.c
+@@ -149,6 +149,11 @@ static int rzn1_dmamux_probe(struct platform_device *pdev)
+ 				      &dmamux->dmarouter);
+ }
+ 
++static void rzn1_dmamux_remove(struct platform_device *pdev)
++{
++	of_dma_router_free(pdev->dev.of_node);
++}
++
+ static const struct of_device_id rzn1_dmamux_match[] = {
+ 	{ .compatible = "renesas,rzn1-dmamux" },
+ 	{}
+@@ -161,6 +166,7 @@ static struct platform_driver rzn1_dmamux_driver = {
+ 		.of_match_table = rzn1_dmamux_match,
+ 	},
+ 	.probe	= rzn1_dmamux_probe,
++	.remove	= rzn1_dmamux_remove,
+ };
+ module_platform_driver(rzn1_dmamux_driver);
+ 
+
+base-commit: 4dce97c6c265544342e716e62fd24bbb232590c5
+-- 
+2.43.0
+
