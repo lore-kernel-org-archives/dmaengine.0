@@ -1,92 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795981160;
-	b=SkUq0CDodilPbcXbRbFw3g6IWDXm5mYcu3OG7ioQL3NUVk/eZHlTpUaR1Dpf4JI251iW
-	 cDAIILiXyR8Ac35Np3IStYQbjONqgP56wVKdW4r9lWSY3+i0Ima80uI7AE6HNSGHAWFEL
-	 q3eN+QPBuE9faHL9JMLYj9Y5QLbJ1IdPNgl7x6H2Xod/h+l31y7txbg8lYQNqFAYjLv6l
-	 LO0uKcPBo1LMo60CJHfulA7IllbT5l5hQgY7n0VsAhhCywqYVFmfgvacsKMiLsRcM3/n/
-	 p4IBre6cgy8CwA5K0h/oCgS2V6t0QjMfJX6KREMxAkGy4UcFzo18S9lpe7hw8GZ84+Q==
+	t=1795981437;
+	b=Gux0HdU5+WRnvIWtVpnt/5vThH8sPrVuF70fuxHgv6ZsLgYzKrOj59/Md7RCOY0MM/B9
+	 8cfw8IOPRAew+9+SamgENkn87KevCPY8/UUOyTPv6dcGyaPOR7GS2uZJ5yTeJLSVCJIsj
+	 z/oBh+fzqk5YIVTUMjfR9/WhjzyE3budFDjQ0oILnT1CzrRpjVF4eCUlnbipK64e1XcD/
+	 C7ci3Hsy6Dnx6uhRqpHOYTVTaYf016JDuvqqBq0oHaopy5jluA4V1Mfy2tYzz/wlUnRIT
+	 HhJ1tL/IhUGp6Nh8be5s44GbVv6GcEk5ieUtO4TrJe4NnDsK0Uwh0SweCxAI5TL4+uQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795981160;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=DiyXfaebQ5RUyfALRnYMEWqEJlliA0178f9kO9IieBM=;
-	b=jrGwurfzRLLw7zi/InGBHHE0S9Xas/DK/GYyHy3ZpTmZtu2EEcErZqHJlKQlFM9E31kq
-	 LTCcHCpsKCSSs7hYlDTTf6XDlR7l0IQeaoAdCwoDdbTP3pVY4SSflXsjSyzc+T52nAv3a
-	 9RglgwOjoMYjs2BGLpmZkzGhpvn6FbyUGoB5WdXsZT72oiRdtFvgnmNAuzu0m+lk3AMDy
-	 OTtatcNrxYYKH0eujn7TIio+cviov5ACLFIBQPC1ypCZXBe9OphpO/JZ1hJYYSDqwLxis
-	 SBp8J8x/UcFBbFWgjD0uehQC4+0e5NF4YzdIS7+iRIEQG6s2JtI6i2+5F01DUzMN3JQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795981437;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=1KDvzRs6L7cAySIdAfknvBI0sfPkPUVj9xPQyE3Ls4E=;
+	b=jTrmMNhbKVpeZbQNgvq0eySj4EZyPE6D3pbEt9Oi1as3BVV1FSfsVyrlkMaAl729kkQR
+	 GMC/uaD6yJrfvZPhhRSgAgFcgZGCiEOFTDqwVk7Yzqz17alZfoxauvF7NwlpFWR0bNJat
+	 URYAlkMwOdnXsJBFtAwGcw0DaaheZBFZg64fiGPdFp/PBWSU+9djJf+CbwhOzoKWNpgCQ
+	 JIagH7uAMUgVI+K7RH5l7LM8P49oZm1UoRmb6Qn/EdN4QBG/WxCQ4rQMCH89T03ye+347
+	 DJlGl/21KdSA4vTQxqnCNiIRhPdOns+i2fWXuayqLnXMffzFZ9Lpk+pGKxT5Nz4GO7w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=e+Q6bXPD;
-	arc=none smtp.remote-ip=209.85.208.174
-Received: from mail-lj1-f174.google.com (mail-lj1-f174.google.com [209.85.208.174])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TENCo3cK;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30F94606A327
-	for <dmaengine@vger.kernel.org>; Sun, 29 Nov 2026 19:39:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 30F94606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23E4B606A323
+	for <dmaengine@vger.kernel.org>; Sun, 29 Nov 2026 19:43:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=e+Q6bXPD
-Received: by mail-lj1-f174.google.com with SMTP id 38308e7fff4ca-3ae2fb3fe2fso90633691fa.2
-        for <dmaengine@vger.kernel.org>; Sun, 29 Nov 2026 11:39:20 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795981158; x=1796585958; darn=vger.kernel.org;
-        h=mime-version:content-transfer-encoding:content-type:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=DiyXfaebQ5RUyfALRnYMEWqEJlliA0178f9kO9IieBM=;
-        b=e+Q6bXPDV7k2Rl0seuTe6Ry5IoRYvFJlpxXEWxB50f2vVJIKnl5Ou5kXz+NfEvr1Q7
-         XsRCEZJj3zIcmC/RJ4Gs8krvwe/6d5GNAaARuNscZ93pfTGNqYjAAVCeImiD+DRGHm0M
-         /vEjF9BOsedKY61PMfwqQoKxUhWdOyIFaBqgXjfiBeNzboLd1k1v0cB8Z28T7tit/3h6
-         HWShBMgqs0XnN7nDFPFc1pxzijJIBAsoP0NMsjhGwv0Y3bzmFfms3eOVZ39Q2XQi9jti
-         THKRv1r0xaL/zESrFd/jIobAiqp4z5b/wZQTAXa/38XEcLGPAcYO+23EpV2z//XlbYjX
-         qNJw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795981158; x=1796585958;
-        h=mime-version:content-transfer-encoding:content-type:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=DiyXfaebQ5RUyfALRnYMEWqEJlliA0178f9kO9IieBM=;
-        b=wtTBTAkJ+F6H00TXEcXt4SRfCJ41syOIz9236r5BsYn5la5eXKX+l++Fwc4LsJ6fGn
-         X1pISivW67vsL34L4ytOSDZYr9mxc4cFGNWghUHZakX+WnHURd7x8hxlFOk7/nC3qkit
-         46jICktCYjODDNxsZUk5RHtjX913PD5cReDxwCIFh8Oy+Nz3DpEtGKFl40kKRU5eJUBC
-         On88QQDGG1hewbtz3Ih95QoIWXS6Ml4jB5bxHB/KuVrvIsEcv5JBYy0mz3+tZpR8U368
-         +Wk1m1JRYKyisbGcXELlYRb0qBWfI+SKrBMh1HT2USGLP4/zw24ajjmC8s+gt9R+CB95
-         oi2Q==
-X-Forwarded-Encrypted: i=1; AL+hErHUABuAGmgjIjEZmIUg/BajSOrQHqwUQQqJn/LGacmBnbp5gMIa96z/GjwTBFk41We8vqUNQUNFDrw=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9efu4crGucqJwViz4TH7A+Twh1nGc8Imfyl5VoDBlKifYI72jD
-	Zve37DtLOAg2N7O/DQCPQcg3gPQVeARyfAIr26110BKR0S7/y4HYWA2X
-X-Gm-Gg: AZFdTZd8fgWpA4fJBkWmV3JPIrBKOvRWuX9h6b+rcSxtPI4T3w6OnZznZWkp6UWX6lj
-	sWG5ltzztMNqb8VKTBHp+8bolJ+fvpIDoxOHoQGhFZQ1kXF8jVfQ6srIusu0ATWjzBAcGzeU0V3
-	O2nRrR+MJUWcb9X6ldvmJLPJY9a2hAbLKeFmUsW4cNdljZ33j1QawyJqN51EA5spaorLUnXJ0zq
-	UW+Ox4qj2mIO3fIrOfouLcfmx1Te0QH0tH1s7ydCpRVIEiNpZ/ILv4xgMEnGQzMeE9f2nwuX6rZ
-	jKjidwvEa0DQxYbZDGycpUdULU3rQL8/MkEtary/RfR+OM1WMRqHA10oaBsI5P/16i+5iP9Knou
-	2hNUYylP7OodFYyispHYKZYgSi0wgWfCIVvysGyN1q/FiDpRpJZJmyclGxbSqrJmSHBASSCfBba
-	qw4bIoo1lKmvgZyF8wMWPtlbo1zKx844irZsp5LBwVEqba325eveV9wpCIAwLNIZUqAjNvn3FNu
-	S+nHOSsJubq9060HNYHpkuubP8XRYfjJ5NOfnnNR/lgky8UmDzHzvfyaf+QkRYdvp0HkU0GG98w
-	fgtMGyMTmRgsrOBRRy3V0SJJx/TlebJmpE1ImUSk+XE0/S6uWRg=
-X-Received: by 2002:a05:6512:39d1:b0:5bf:b22f:19af with SMTP id 2adb3069b0e04-5c1bc7c4514mr10707585e87.18.1795981158299;
-        Sun, 29 Nov 2026 11:39:18 -0800 (PST)
-Received: from [127.0.1.1] ([5.195.0.150])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c1bd043420sm7561895e87.57.2026.11.29.11.39.16
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 11:39:17 -0800 (PST)
-From: Jiawen Liu <liu1298662399@gmail.com>
-To: Vinod Koul <vkoul@kernel.org>
-Cc: Frank Li <Frank.Li@kernel.org>, linux-arm-msm@vger.kernel.org,
- dmaengine@vger.kernel.org
-Subject: [PATCH] dmaengine: qcom: adm: Propagate reset errors from probe
-Date: Sun, 29 Nov 2026 19:25:33 +0000
-Message-ID: <179598034305.2.8178651388048278541.pattern-ext-136.24@gmail.com>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TENCo3cK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C603B1F0089F;
+	Sun, 29 Nov 2026 19:43:56 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1795981437;
+	bh=1KDvzRs6L7cAySIdAfknvBI0sfPkPUVj9xPQyE3Ls4E=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=TENCo3cKXG/bNETOWSuh3ELl2TlVp4s7Yx5aInOHNQrdE4PCzEjo4prUBEzZNPYHO
+	 aVinF3O/vxe16mwMJgZT7crJzCE6j3Q8UiWJl1XdUkhT9++el1jDZEE1TVspaCCptu
+	 zegP1qMB+gSriJGdS0Up/9tRvVCXbfyF1zn/x/ldHYGHuKP0DvjG9ai0a8m6cd1znV
+	 PIyv9B5uKWeB7cV5cHX2SKafYw8NjFhqZtYlfb7GyJ4caGL8bQnk9pzgJtuC4fc8jG
+	 e3Cm6v6oA4KuS6jZcNYTx36x664aRVXL+KbCui0B+ImhTus9zWwWred+Xg/Dd6hTDu
+	 Y/sdr5yVSZO6A==
+Message-ID: <sashiko-outbox-239981@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] dmaengine: qcom: adm: Propagate reset errors from probe
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Jiawen Liu" <liu1298662399@gmail.com>
+Cc: dmaengine@vger.kernel.org, vkoul@kernel.org, Frank.Li@kernel.org
+In-Reply-To: <179598034305.2.8178651388048278541.pattern-ext-136.24@gmail.com>
+References: <179598034305.2.8178651388048278541.pattern-ext-136.24@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Sun, 29 Nov 2026 19:43:56 +0000
 X-Mailing-List: dmaengine@vger.kernel.org
 List-Id: <dmaengine.vger.kernel.org>
 List-Post: <mailto:dmaengine@vger.kernel.org>
@@ -95,76 +58,47 @@ List-Subscribe: <mailto:dmaengine+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:dmaengine+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:dmaengine+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
 
-With fw_devlink=off on IPQ8064, GCC can unbind while ADM is probing.
-If GCC unregisters its reset controller after ADM asserts reset, the
-reset core invalidates the held handles. Deassertion then returns
--ENODEV. ADM ignores the error and can program its registers and
-register a DMA provider while the block is still in reset. A NAND
-client can then time out waiting for DMA completion.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] dmaengine: qcom: adm: inaccurate Fixes trailer in commit message
+--
 
-Check each reset assertion and deassertion and return the first error
-through the existing clock cleanup path, before programming ADM
-registers, requesting the IRQ or registering the DMA provider.
-Keep the reset order and the 2 us delay.
+commit 9bca7345605b3adf090ac246e6f33dd343ab2adb
+Author: Jiawen Liu <liu1298662399@gmail.com>
 
-Verification included a source trace of the reset and clock unwind
-paths, a 32-bit ARM qcom_adm.o build with QCOM_ADM, IPQ_GCC_806X and
-RESET_CONTROLLER enabled, git diff --check and checkpatch.
-Runtime and hardware reproduction were not performed.
+> dmaengine: qcom: adm: Propagate reset errors from probe
+>
+> With fw_devlink=3Doff on IPQ8064, GCC can unbind while ADM is probing.
+> If GCC unregisters its reset controller after ADM asserts reset, the
+> reset core invalidates the held handles. Deassertion then returns
+> -ENODEV. ADM ignores the error and can program its registers and
+> register a DMA provider while the block is still in reset. A NAND
+> client can then time out waiting for DMA completion.
+>
+> Check each reset assertion and deassertion and return the first error
+> through the existing clock cleanup path, before programming ADM
+> registers, requesting the IRQ or registering the DMA provider.
+> Keep the reset order and the 2 us delay.
+>
+> Verification included a source trace of the reset and clock unwind
+> paths, a 32-bit ARM qcom_adm.o build with QCOM_ADM, IPQ_GCC_806X and
+> RESET_CONTROLLER enabled, git diff --check and checkpatch.
+> Runtime and hardware reproduction were not performed.
+>
+> Fixes: 78ebbff6d1a0 ("reset: handle removing supplier before consumers")
+> Signed-off-by: Jiawen Liu <liu1298662399@gmail.com>
 
-Fixes: 78ebbff6d1a0 ("reset: handle removing supplier before consumers")
-Signed-off-by: Jiawen Liu <liu1298662399@gmail.com>
----
- drivers/dma/qcom/qcom_adm.c | 32 ++++++++++++++++++++++++--------
- 1 file changed, 24 insertions(+), 8 deletions(-)
+[Severity: Low]
+Commit 78ebbff6d1a0 ("reset: handle removing supplier before consumers") on=
+ly
+updated the reset core to return -ENODEV when a reset provider is removed.
+The unchecked reset_control_assert() and reset_control_deassert() calls in
+adm_dma_probe() were introduced when the driver was added.  Should the Fixes
+tag point to that commit instead?
 
-diff --git a/drivers/dma/qcom/qcom_adm.c b/drivers/dma/qcom/qcom_adm.c
-index b38ee75a96378..2c6896b71a780 100644
---- a/drivers/dma/qcom/qcom_adm.c
-+++ b/drivers/dma/qcom/qcom_adm.c
-@@ -812,17 +812,33 @@ static int adm_dma_probe(struct platform_device *pdev)
- 		goto err_disable_core_clk;
- 	}
- 
--	reset_control_assert(adev->clk_reset);
--	reset_control_assert(adev->c0_reset);
--	reset_control_assert(adev->c1_reset);
--	reset_control_assert(adev->c2_reset);
-+	ret = reset_control_assert(adev->clk_reset);
-+	if (ret)
-+		goto err_disable_clks;
-+	ret = reset_control_assert(adev->c0_reset);
-+	if (ret)
-+		goto err_disable_clks;
-+	ret = reset_control_assert(adev->c1_reset);
-+	if (ret)
-+		goto err_disable_clks;
-+	ret = reset_control_assert(adev->c2_reset);
-+	if (ret)
-+		goto err_disable_clks;
- 
- 	udelay(2);
- 
--	reset_control_deassert(adev->clk_reset);
--	reset_control_deassert(adev->c0_reset);
--	reset_control_deassert(adev->c1_reset);
--	reset_control_deassert(adev->c2_reset);
-+	ret = reset_control_deassert(adev->clk_reset);
-+	if (ret)
-+		goto err_disable_clks;
-+	ret = reset_control_deassert(adev->c0_reset);
-+	if (ret)
-+		goto err_disable_clks;
-+	ret = reset_control_deassert(adev->c1_reset);
-+	if (ret)
-+		goto err_disable_clks;
-+	ret = reset_control_deassert(adev->c2_reset);
-+	if (ret)
-+		goto err_disable_clks;
- 
- 	adev->channels = devm_kzalloc_objs(adev->dev, *adev->channels,
- 					   ADM_MAX_CHANNELS);
--- 
-2.34.1
+  Fixes: 5c9f8c2dbdbe ("dmaengine: qcom: Add ADM driver")
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/179598034305.2.8178=
+651388048278541.pattern-ext-136.24@gmail.com?part=3D1
