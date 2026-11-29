@@ -1,53 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795945667;
-	b=1vgQ7dlxvIqxOPltEuDRy6bDo+w8p/c+Wv5fJomk6HEeit9vZCk5zvnkeJ8z1Aj4wk7N
-	 veFil5CRAzTLBD61v9zeGymHVqafkMzh2K66PTE/OAY4D99WUwdtX2VcJZrDj7NbW3bk5
-	 WSeSPWV9ydXARufRXofVZTGGbB5U1D0nefXdgpA6tYSW0ELlRd1vJ78gBYrPP6f1VPC/k
-	 XxX2WhSLGtCo88dRRhJ60qtmoJTodwgSnm2chMNYfooWHwFNkMhZAXu5XVay3DUpfVZpH
-	 YMfPQHviCOj2+ju3ER8KzmLteyQDFpq0swLRJ1tG84+o5ip8INUmEJGyfpjksSqFUBQ==
+	t=1795945671;
+	b=e+uuJ6FdbwL+TIFyV5K4SCW8kkPfoWIxpjMfFuB+GrZmsLY4Bav7BQeNvm2BsdN+bIR6
+	 IMr5JuFkNGu6hSYLFfw4/C71gjNzW1C3Uw1hHit/A2esGooJd2lJWfUT1AptWwQuSX3QR
+	 XLprPm6OkWKQ9HofywG3h0ETNP1ga2K8CR17+9LUEiD2+1Zk2XG9ClROSdYNMSC/NT4z8
+	 5LtaGp8rjmtItpJOU8fOMuZuPTy7FWPq+Rflr87H/gESpp9mDN3X2UmLi/wTF4FsExxUa
+	 Lq+MDGxvsUYJIqQ4b+8a67avkIpp8RoztSYmWKG9QL4BixhuLf0zsA7g5qUpWaNEMgA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795945667;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795945671;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
 	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
 	 X-HM-Spam-Status:DKIM-Signature;
-	bh=/7Pdjnc/IUz/5qJKa5ZELhl7BD9znH434XKAS1YshPM=;
-	b=AaGabkGp3XaXao81dSVA/XT6flpGIe7HwitOQ5nQntcZmG7xzU8xpAqcvFxmNwsmko9b
-	 C6yiRjkV2C2Sswm+Yse7veydsKU9TEL8aIpEWhIPxtazc1WProfHnr0jtXAkGFD/JHzyu
-	 QKiWQYtTH2Z3oqgM8WDdKtE6fUr2bm0ePSUdXGo0i/zli5pVERLIoNBXhRl2Nx5kij2Zn
-	 KmTE8DUM3V4DcvIXck8lBLtSFbRdWqG664Lr8zBPWCCPfVDeaQen6ixsClm2KgIRv32VF
-	 YfuQNgsEdHB3zHpucP5A+K2G5Vh6gYWzVPIyeHM+vNo74fa/zEUebW3+MeVT/lOu5Gg==
+	bh=tds4tD9n4tzZ5rQsPtOzhgMCHCMUv0r4XuA3s9QiuLQ=;
+	b=G17pfFZdHTSCuwakWmxkMaYR+HXUuzlO4/D97WQuvl6yjdxR3moCCgNLy5JHLgXeFUss
+	 quHHEaFcuQvnyj/G64JkmLHy4+pQSJ8G0+sxvqpb7//21XspOwO9xrMYh8QnKhVxTnuvM
+	 g52VAk3jywthmIzUzE7UrZDlthvTYgrb62GmKoZGW7qo7i9FrJ5e2wRaPI9Am/3Nb7jQ8
+	 NrmL70YsnCh42VYSoPwvG1CECCj3xilRlUKDlICYGGOHJLESstN2sKDWV4HE9oF72qFp0
+	 r1+6JtqlwXZacYfOP+JEoObIodEV37fLfDZNK9DsABFUM/cIQpDHgkCsbaR5fEUDOJw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=mail.sdu.edu.cn;
 	spf=pass smtp.mailfrom=mail.sdu.edu.cn;
-	dkim=pass header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=FoAE4WTc;
-	arc=none smtp.remote-ip=45.254.49.198
-Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
+	dkim=pass header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=FIdJkbVL;
+	arc=none smtp.remote-ip=101.71.155.101
+Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8000606A325
-	for <dmaengine@vger.kernel.org>; Sun, 29 Nov 2026 09:47:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D8000606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F38CE606A335
+	for <dmaengine@vger.kernel.org>; Sun, 29 Nov 2026 09:47:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F38CE606A335
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=mail.sdu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.sdu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=FoAE4WTc
+	dkim=pass (1024-bit key) header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=FIdJkbVL
 Received: from user.localdomain (unknown [223.80.110.101])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 566121f98;
-	Sun, 29 Nov 2026 17:47:43 +0800 (GMT+08:00)
+	by smtp.qiye.163.com (Hmail) with ESMTP id 566121f96;
+	Sun, 29 Nov 2026 17:47:42 +0800 (GMT+08:00)
 From: Tian Xuechen <202300460064@mail.sdu.edu.cn>
-To: vireshk@kernel.org,
-	vkoul@kernel.org,
-	miquel.raynal@bootlin.com,
-	ilpo.jarvinen@linux.intel.com,
-	andriy.shevchenko@linux.intel.com
+To: vkoul@kernel.org,
+	mallikarjunax.reddy@linux.intel.com
 Cc: Frank.Li@kernel.org,
 	dmaengine@vger.kernel.org,
 	liguangshuo@mail.sdu.edu.cn
-Subject: [PATCH] dmaengine: dw: dmamux: Unregister the RZ/N1 DMA router on removal
-Date: Sun, 29 Nov 2026 17:47:43 +0800
-Message-Id: <20261129094743.1691766-1-202300460064@mail.sdu.edu.cn>
+Subject: [PATCH] dmaengine: lgm: Withdraw the DMA providers on removal
+Date: Sun, 29 Nov 2026 17:47:41 +0800
+Message-Id: <20261129094741.1691754-1-202300460064@mail.sdu.edu.cn>
 X-Mailer: git-send-email 2.34.1
 X-Mailing-List: dmaengine@vger.kernel.org
 List-Id: <dmaengine.vger.kernel.org>
@@ -59,54 +56,53 @@ List-Owner: <mailto:dmaengine+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa226b40c4703a2kunmcab2314c3ff276
+X-HM-Tid: 0aa226b406e403a2kunmfb963ee23ff274
 X-HM-MType: 10
 X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaHktKVhhOTx4eTkwZS00eHlYeHw
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDHh0ZVh5LHRlIGhoYSU9NTFYeHw
 	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlJSUhVQ0tVSkpLVUpLSllXWRYaDxIVHRRZQVlPS0hVSktJQk
 	NDTFVKS0tVS1kG
 DKIM-Signature: a=rsa-sha256;
-	b=FoAE4WTcSTxuTNDmrhs1ff2IvcHe/TntSMWUDGwlcRNxtTZjiNsPz9Sc6ptWHdOsjtitYI03534y8P5101SNuYvLwGmyiv9w2IoWJqBlf7L+sXJ5nDP9EYgooYQ7WbN4+lHhp+7xMgqTX3OO9SKWZaxyi5gCR+rymVcLS5lS2Eo=; s=default; c=relaxed/relaxed; d=mail.sdu.edu.cn; v=1;
-	bh=/7Pdjnc/IUz/5qJKa5ZELhl7BD9znH434XKAS1YshPM=;
+	b=FIdJkbVLjLBNpy60P63dcuQI/6mpAARiKs0d0o2IHLqaCmVqAL7dfbxpkKb+D2nGe6ynvuGMS35JduGP5KdzzF4gLBhsoc5iLaG5Re7V9m/LZ4+zXhyDQ91iQBxlwvYMjvrrMReJF8HJs375hap8sIurESMGINMbxuWJZ6ovO7w=; s=default; c=relaxed/relaxed; d=mail.sdu.edu.cn; v=1;
+	bh=tds4tD9n4tzZ5rQsPtOzhgMCHCMUv0r4XuA3s9QiuLQ=;
 	h=date:mime-version:subject:message-id:from;
 
 From: Tian Xuechen <202300460064@mail.sdu.edu.cn>
 
-The RZ/N1 driver leaves its router in the OF DMA registry when the
-device is unbound. Unregister the router before devres releases the
-router data.
+The OF controller and DMA engine retain the device's channel data
+after unbind. Use managed registrations so the controller and then
+the DMA engine are removed before devres frees that data.
 
 This issue was found by our static analysis tool under development.
 
-Fixes: 134d9c52fca2 ("dmaengine: dw: dmamux: Introduce RZN1 DMA router support")
+Fixes: 32d31c79a1a4 ("dmaengine: Add Intel LGM SoC DMA support.")
 Signed-off-by: Tian Xuechen <202300460064@mail.sdu.edu.cn>
 ---
- drivers/dma/dw/rzn1-dmamux.c | 6 ++++++
- 1 file changed, 6 insertions(+)
+ drivers/dma/lgm/lgm-dma.c | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/dma/dw/rzn1-dmamux.c b/drivers/dma/dw/rzn1-dmamux.c
-index ddcd111d57ee..a2b106eb27d5 100644
---- a/drivers/dma/dw/rzn1-dmamux.c
-+++ b/drivers/dma/dw/rzn1-dmamux.c
-@@ -149,6 +149,11 @@ static int rzn1_dmamux_probe(struct platform_device *pdev)
- 				      &dmamux->dmarouter);
- }
+diff --git a/drivers/dma/lgm/lgm-dma.c b/drivers/dma/lgm/lgm-dma.c
+index fb024946c8cf..5a35ae820761 100644
+--- a/drivers/dma/lgm/lgm-dma.c
++++ b/drivers/dma/lgm/lgm-dma.c
+@@ -1694,16 +1694,15 @@ static int intel_ldma_probe(struct platform_device *pdev)
  
-+static void rzn1_dmamux_remove(struct platform_device *pdev)
-+{
-+	of_dma_router_free(pdev->dev.of_node);
-+}
-+
- static const struct of_device_id rzn1_dmamux_match[] = {
- 	{ .compatible = "renesas,rzn1-dmamux" },
- 	{}
-@@ -161,6 +166,7 @@ static struct platform_driver rzn1_dmamux_driver = {
- 		.of_match_table = rzn1_dmamux_match,
- 	},
- 	.probe	= rzn1_dmamux_probe,
-+	.remove	= rzn1_dmamux_remove,
- };
- module_platform_driver(rzn1_dmamux_driver);
+ 	ldma_dev_init(d);
+ 
+-	ret = dma_async_device_register(dma_dev);
++	ret = dmaenginem_async_device_register(dma_dev);
+ 	if (ret) {
+ 		dev_err(dev, "Failed to register slave DMA engine device\n");
+ 		return ret;
+ 	}
+ 
+-	ret = of_dma_controller_register(pdev->dev.of_node, ldma_xlate, d);
++	ret = devm_of_dma_controller_register(dev, dev->of_node, ldma_xlate, d);
+ 	if (ret) {
+ 		dev_err(dev, "Failed to register of DMA controller\n");
+-		dma_async_device_unregister(dma_dev);
+ 		return ret;
+ 	}
  
 
 base-commit: 4dce97c6c265544342e716e62fd24bbb232590c5
