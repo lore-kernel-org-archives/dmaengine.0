@@ -1,111 +1,112 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795956044;
-	b=Y5LfgymK28hRpi1Y/Z73wj+NOG91Z6CtVAa1pSuzsIF8PhjeLsvx1LCjopQb2hzOhwJA
-	 pHXdN1oyXCKlo58AaDiCjfGDrv3AMt6t0AS51dMMYHb2weCVguMIqjkZjunkPBUPIXvNf
-	 mA60TDkjVCyjdqgk34xSeYVpWAy18dtxCDQwNvi6zj66KslPSz+TyE1fdREuturidi7xp
-	 MRmviVszgmAnhAqbDgExpE6JXbA7Xa6X7REed0IVhoTNH/FCsnoGcGmm763HLCzv/f9Z9
-	 +fPsdm3NvoGq4W/3q4DdNqCdkeuJKvq4lwsAvUYpf/L7izwkP0rtmVdVKSCkuhKK+DA==
+	t=1795956049;
+	b=ZyT4I7bAr7CEEl0FP9eHTvM3crz0wRSW0yRHL7v/HQQFp3Au5BSg2+td5QdNhnBmVc61
+	 ggKMJoq3xngdVyQBzuzeJWoX7LTVlceyJQjlzcZFSedQrSwUKuWHVx2XfKgFNcN+eBe35
+	 afaKIofc4g+aixdY2hA4HUsQFPHbQZefAIfSA/vFyuwfiH0UtIEpRapsAVRL/GUsm8Lf0
+	 cBRPfnAjVxlplgB28zU/NE/TYlCPDCXEZteSaggcpOzFVqvCkEEMJrnd/rUpPeHwYbTbK
+	 FGbj0dRXsqQ2RCkE/fJ6RPnKmAr/gKFmjTpD6xRZLek1q3n8d7+nBV83B+FjkkMiSDg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795956044;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795956049;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:
-	 Subject:Date:Message-Id:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
+	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-Spam-Info:
 	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
 	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
 	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=VS1qLdDlF87GCZCcrKTDg/Pt/iz+SnzF5pTCmmY/fPA=;
-	b=tkBd2D7hV9rjulILbHRGArYSBx31MmfKUOca6wRWSTwDIPuKp12ykZyBjIqqajLg4DpE
-	 Ai0rqbUBuWLqwPCEzCB3iK9h/LboyDlWwAsM2ROY9oAXRsFcebNVG7rVAdUWSe5Pn38OX
-	 XptprBobDMgoy4M8xmIUCRNGDAdxZ75vTHOelqljC1J4nPa9Q6pDxTRaWQKwwqT1yYYnP
-	 y4R1+FZcjDJxINUN9yO1KiFDL2qyfqPe+uIIqAoXEjewRd51IG81gL7YW4qHFQVWbdx+R
-	 M5tpEytvHRhy8DM51he94G2AlNneIhoz8zgtDInTIYk9DQKOqd3Vynv649NvBWUePzg==
+	bh=IeNc+r8aui6H5krsyliKMEELCEdT17nJUzrWQOHrcM8=;
+	b=gjIZtGMdf5ACwGwLhvDIgQpMkkUSiDVJQc7/Tw87il95ofrXrvaVYpiFdVItjobwJZ82
+	 OdYCNjWInqN5eLTlF13ojQ+n+hzkdBDwur1hZLnzAl0cz5ZMUiTS/rrZ6A8iAxcdmNa16
+	 TtOlAiGhwge6LUikEp+5ggro/PgVlgBo5QrzWQaN2hviCJy+2B0DGtBmuCouK/K96SZxc
+	 WbGGFqymeGP36a04fTPIkAa71/uZHX4yUFInBLZnOZ9pms8qfTEOmzn949ZQwFU9gBzhw
+	 94ucxdoaX+HgiRmKL2RoQVxQ1bfkMz6HVxAqSRsRYgDB/2lQYYau3u2GtHGHtaTP9Fg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=NYDR9qh6;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=C7S7fslP;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=SbH6AvY5;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=IznOwY+G;
 	arc=none smtp.remote-ip=205.220.180.131
 Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62BDA606A31C
-	for <dmaengine@vger.kernel.org>; Sun, 29 Nov 2026 12:40:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 62BDA606A31C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40E32606A31C
+	for <dmaengine@vger.kernel.org>; Sun, 29 Nov 2026 12:40:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 40E32606A31C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=NYDR9qh6;
-	dkim=pass (2048-bit key, unprotected) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=C7S7fslP
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=SbH6AvY5;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=IznOwY+G
 Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6ATAMRTf126510
-	for <dmaengine@vger.kernel.org>; Sun, 29 Nov 2026 12:40:42 GMT
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6ATAME60126306
+	for <dmaengine@vger.kernel.org>; Sun, 29 Nov 2026 12:40:48 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:message-id
-	:mime-version:subject:to; s=qcppdkim1; bh=VS1qLdDlF87GCZCcrKTDg/
-	Pt/iz+SnzF5pTCmmY/fPA=; b=NYDR9qh6Dui1yf0r9qV7/fHhIQtC8SWVvGmATq
-	UwEZbAUuysqZ60yKAYV5lOGi2ofIE98K8SkK/xC91d92JCps1agI7apeL3LHhHhA
-	TUKC8pWtEV7G1K/5MPbrYtJ/3oVRFiiWilevHcq9zqlNwQ2tIKRxqp3k2qw1WpfO
-	z6r/zTHb+DkPn45d1bLzzhsQX4h+kIewe8Gv8t3cnoqMP8thNKx+eCy+QAxHiXEH
-	DC2YAShVUdhktqE6vuFvE0uoE89wiITEbGHUviU/TU3ClwyTB7tD1Q7tTmyh/scQ
-	Cmj8y6Coyois7YIZfuJYb21RhCROHV23SJiPR1//uo3RG77g==
-Received: from mail-yw1-f199.google.com (mail-yw1-f199.google.com [209.85.128.199])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j7ny6b1mm-1
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	IeNc+r8aui6H5krsyliKMEELCEdT17nJUzrWQOHrcM8=; b=SbH6AvY54EozG32E
+	q8+kD+hU6RC6URuKkbvDCPrm6MFF9eLLofb15rbopUuP0tXYI8cpi1Bef3EYRhNM
+	MAcMXo/f1yqLBSIKZuAqrD2Z+VRZ9VPrVqQzdzecu1kbo+psT2/a39UQkdfahJEY
+	fBu3xK6szp+Bwyp260Ew36oh/cTjd9Qi7D83LfpBqqGorHEe75LqBmG3Nsges2nV
+	pV2osqu0ZOmRhvC45i68vcvVKCAj92ap+JOIlqHbGQg1J7R7AMjBLUL4iQCBk2OF
+	WNYZbOUDSZ9AwscsjkelQrSnG0p+o+FkrAurhVxZGwp4/1+8qEAJFkRuXaO60wx3
+	FrFRHg==
+Received: from mail-yw1-f198.google.com (mail-yw1-f198.google.com [209.85.128.198])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4j7ny6b1mu-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <dmaengine@vger.kernel.org>; Sun, 29 Nov 2026 12:40:42 +0000 (GMT)
-Received: by mail-yw1-f199.google.com with SMTP id 00721157ae682-8b4d1e90b9eso75864787b3.3
-        for <dmaengine@vger.kernel.org>; Sun, 29 Nov 2026 04:40:42 -0800 (PST)
+	for <dmaengine@vger.kernel.org>; Sun, 29 Nov 2026 12:40:47 +0000 (GMT)
+Received: by mail-yw1-f198.google.com with SMTP id 00721157ae682-8b4d9d2e261so140388967b3.0
+        for <dmaengine@vger.kernel.org>; Sun, 29 Nov 2026 04:40:47 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1795956042; x=1796560842; darn=vger.kernel.org;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=VS1qLdDlF87GCZCcrKTDg/Pt/iz+SnzF5pTCmmY/fPA=;
-        b=C7S7fslPGpi5cp3Meb9/3f2xWwIZ9s1RxUE+Yqc/fselL7jfac+5hdwUs/kTO5DJ+w
-         skAWin1voI+qzlz1rq/4OLdsE+bjjxui9tl/70JxdAyMe+5+iH10mUG3lWocoFZmAVmQ
-         e8SI8D1LOAbGVrj+bSVAR0Auh8LimtNbZ3SPP3ePT7OQDLd6+8Spzfkg3GSIRDnm11MS
-         eBrDwf1uiMDpufzh49YaADZaF4g9kfJ09i/kNoIiQkqym4oZb1jIJcqnUEc3J2gHRwfg
-         LlvBjSpagxg90jWKnzyxdFyDc67vkQYFyNlJ6jcbDz98EZntRs1yNzMK9118rmOT9HkB
-         f2kw==
+        d=oss.qualcomm.com; s=google; t=1795956047; x=1796560847; darn=vger.kernel.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=IeNc+r8aui6H5krsyliKMEELCEdT17nJUzrWQOHrcM8=;
+        b=IznOwY+GcTQ5g4qphPTvAuVfUvqbQMkYeKWJ9ktti/5ANPF/QPRMw5SEe4+AHniTUq
+         g9dUN+x5L2waF03AjFEIbjk9CJdNnAZt3uVgiCHwPad3c24zPwIS97VybNVikJZYARFB
+         2RZBEjwLgq48YxWSjF6k7YRKfj7pkJhmSC4eh6IQxSu8Y6o0GWfSzBxGyrS9rmyCd3bV
+         4TFUDiOvaK6cTzz6cDpfoSJz2TirbxHh7SHXfneXT4zqWJGKmFRWJZlc9KTz02gtcTMH
+         WGeY8yRPxQkySrUbR58OEj5IJI8lq9mdoyvqfMHPBglAPK97JkZTxOOPhg1FLkDdNMVO
+         zsDA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795956042; x=1796560842;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=VS1qLdDlF87GCZCcrKTDg/Pt/iz+SnzF5pTCmmY/fPA=;
-        b=AF6b+Htp9WzIlkUrgWyAUwkwvbsFMeqhx/BY0rRct+Z0Bp4HzJ/BGVBOAuU2/YbezU
-         gstaM57gcVj2A4O7GTXkEgQnd1OJJS6eV9rSM3NldTisee41IhWkg/F8monn0GDwqCij
-         SHjpdo/5t3Gh1N5pLa3KxbHmnvR4vdfrWZnmzb+O1YA/sSgVGBh9zPX4GOVc6Un/6WZQ
-         MbN5ebNxpjbOHc9+KNYHOYDMhJlKctAi4CkeCHc1jJK2USb3qhcgqQpeH8/F3/eIEAzd
-         6OgNlVfozuiYmsnS3nzCnEeUetRCvckiNrmg3JQdyLIaId5mZTIWiMD2q/5m5VvFoqZG
-         +p4A==
-X-Forwarded-Encrypted: i=1; AL+hErFXwD+kKz8ei4dSSFxT9ttHZjxNRNX8k224QRAwBqdOEc8hYI8oauXJiVYFfo1Yj7RqlxZmS3602fg=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8oqPUYHLdCoXLd68orGIS+Ru+PoFi0r/nSEnE7r7Dt1tVaAwbn
-	+ophedo3/F7wE5BXPGbqVhO6qGGdRkoR96Drq9H/ryfPlmJBnyQ7lXg+yPPDRtm0JFE/p8o6liE
-	8NPP9+5BUaznPsmM3coM9sIGRxGI/ZWswkUsX81XYzbCP+LpuT4XN81NCwjcYCFk=
-X-Gm-Gg: AZFdTZdOZCcorV+XhSxJeReTrzZa1Qh0pjRUlOCqjsELBrKjIT3TY5a+ZLZudqRGQC3
-	Chq5PpCagInJfK2yUw5ZsxP6yaKjIeUFEGV90ddyT92GpQY27X13MQV3XtbQrN9+Nw9lFXCq9Yv
-	DQBlXIxgN9WNlI3LKj25yA/tz2S3NF1L5WH0EkJKksxNDvXC9nb3HesUTbL4eMtg6XScpQ8q3wO
-	hYnEmbuzywqS7qAZr23zrmNDr7wBN9YuSsY1rCDzJy0VmPrZgo5NVrUXfMn+qinsWogdiAcy3RI
-	UMzkSVgXG2j3pU3Z9f6IcouIwyFBtE6I3zSRzXu7iW3ldhLCSvO9de4L2+pvpYHBcPyRFb3DwRs
-	7uxxUE26s3/vnlvqTYQZEb7JAbR29NkkdiuMZoXR4Kg2WykzDlWeZBWMFw0jzlNcGorjct0zdzb
-	kTJyNRlGBy0A==
-X-Received: by 2002:a05:690c:370a:b0:8b3:5969:f27a with SMTP id 00721157ae682-8b52031c650mr109146637b3.6.1795956041201;
-        Sun, 29 Nov 2026 04:40:41 -0800 (PST)
-X-Received: by 2002:a05:690c:370a:b0:8b3:5969:f27a with SMTP id 00721157ae682-8b52031c650mr109146607b3.6.1795956040489;
-        Sun, 29 Nov 2026 04:40:40 -0800 (PST)
+        d=1e100.net; s=20260707; t=1795956047; x=1796560847;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=IeNc+r8aui6H5krsyliKMEELCEdT17nJUzrWQOHrcM8=;
+        b=h6aU+8h8Pez5Rx8Ff1VXYjE2HYGBSfAF1WBNY8RseAjCubRXxNRLHfzGBGOJPNEnyD
+         5dsRkEePfHudY7NzQz6Zhk/ONNc1jmGh51qGq0FSBMLlHpnxTBhNuk+2pGQl/tI81IAq
+         DkSUSMqXCw0UpvywjNDIc/R8wmpndC9zuf2SwauwBOc/emwc0+unTuLnWp+UQPmP7347
+         WRCAUZQ5uaT0tFg7QlYgx34Gd7HNdaZA/EfFjE6c7tDYa7tBnSR0mBxlkRY2b/KIzjUA
+         1YWErbEcqpXSPSSJEiyXFo6a6+6IqGNWCfI5SUL91awFAb0yjh9HuuUAV/hhz4Kzhe3X
+         NZqg==
+X-Forwarded-Encrypted: i=1; AL+hErHxdydKz4tanlGfRET2YaBnZe0xR3JjaNFFbFICcdbmkPVWuoIiLKibkoiSNtY045zFzscpuyWijIU=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+xHD6hMIH7hwz2zilyZOlAa8IKqZpvSlHeSpGeWhm2w8zDLyBg
+	LUnlZ1sTtU2NSXNn7IAnXz0y8ZhunTqLOmk/EWyw6L6xc0O7wz/7NXdVceE/dNflta64HddXgKg
+	WvO6pgcJaz7OA6sAEt8yKlblEaVwGvrFRVVbrLip/cfzRnKI9ZssxVuYNG8Cy7F8=
+X-Gm-Gg: AZFdTZd+1nC4qNVMttAlw/CzToh1aqDMr2HBsWy3OMnvtzbv5Na/9LdUSQRqV34vVcV
+	iv4EtPsoerSXo/VO7KXEdaYkGsms3PlNOvOX25QA79SKmpzWARMaHgCNHsbaFSRne9s2tQIIzDu
+	+NMoX+CuxsN9+9mYHW/Hh8x4xiCYqIINtn9w0hO62i1qDdw7/LGlO7HByb3EXGylqeiO+Z+P8s8
+	0Jny7CjFxv729S9OgDzYPdLLINdAD/vhxLUEP7RfEcMoH5Sddo1C6uQPj1UnYa/f1+qMtCItB7P
+	no7YIfUpORSl5zqbA0y0KzVlNOtG4YB559jZ+zCuJVtAg4GymA1hgHi3QCIoZqfALJdXqJgg26u
+	BsJdlkcHfFhy7CQlBEEr9Oeyvb3o1fv6QgsQVOK9Iy2i3EAwLdjlbtD2RKscMHe+5pHzngCrMzE
+	y1a3Zjv8IA3Q==
+X-Received: by 2002:a05:690c:9a8f:b0:8b5:942b:135d with SMTP id 00721157ae682-8b5942b15cemr30410347b3.58.1795956047328;
+        Sun, 29 Nov 2026 04:40:47 -0800 (PST)
+X-Received: by 2002:a05:690c:9a8f:b0:8b5:942b:135d with SMTP id 00721157ae682-8b5942b15cemr30410207b3.58.1795956046680;
+        Sun, 29 Nov 2026 04:40:46 -0800 (PST)
 Received: from localhost ([120.244.9.31])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b520309d3esm116867747b3.30.2026.11.29.04.40.38
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b5202fb0a2sm114127717b3.27.2026.11.29.04.40.45
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 29 Nov 2026 04:40:39 -0800 (PST)
+        Sun, 29 Nov 2026 04:40:46 -0800 (PST)
 From: Guodong Xu <guodong.xu@oss.qualcomm.com>
-Subject: [PATCH 0/8] riscv: defconfig: refresh with savedefconfig
-Date: Sun, 29 Nov 2026 07:40:17 -0500
-Message-Id: <20261129-riscv-defconfig-cleanup-v1-0-a1499084d8bc@oss.qualcomm.com>
+Date: Sun, 29 Nov 2026 07:40:18 -0500
+Subject: [PATCH 1/8] riscv: defconfig: drop unused legacy netfilter options
 X-Mailing-List: dmaengine@vger.kernel.org
 List-Id: <dmaengine.vger.kernel.org>
 List-Post: <mailto:dmaengine@vger.kernel.org>
@@ -117,10 +118,9 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIADEdDGsC/yXMQQrCMBBG4auUWTtgQqvoVcRFOvlTRyQtGVuE0
- rs36vJbvLeSoSiMrs1KBYuajrnCHRqSR8gDWGM1+aM/OecvXNRk4YgkY046sLwQ8jxx6yT1wDl
- 0saNaTwVJP7/z7f63zf0T8v7uaNt2UpiV83sAAAA=
-X-Change-ID: 20261129-riscv-defconfig-cleanup-41cfbee7a5d5
+Message-Id: <20261129-riscv-defconfig-cleanup-v1-1-a1499084d8bc@oss.qualcomm.com>
+References: <20261129-riscv-defconfig-cleanup-v1-0-a1499084d8bc@oss.qualcomm.com>
+In-Reply-To: <20261129-riscv-defconfig-cleanup-v1-0-a1499084d8bc@oss.qualcomm.com>
 To: Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>,
         Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
         Yixun Lan <dlan@kernel.org>, Vinod Koul <vkoul@kernel.org>,
@@ -130,34 +130,34 @@ Cc: "Vincent Mailhol (Arm)" <mailhol@kernel.org>,
         linux-riscv@lists.infradead.org, dmaengine@vger.kernel.org,
         Guodong Xu <guodong.xu@linux.dev>
 X-Mailer: b4 0.15.1
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3389;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2378;
  i=guodong.xu@oss.qualcomm.com; s=default; h=from:subject:message-id;
- bh=IxNdxORagCd9Y/c/XIcSWFJPuuEtGtCHE53/A9mdjR4=;
- b=owGbwMvMwCXWtEl1Z3CGpCDjabUkhmweWctSy3fyTsq8vk/D5xtevlaWvKBX7cLK0PTCprAbe
- /WT+290lLIwiHExyIopshw+2pK99ZVPtO9zzh8wc1iZQIYwcHEKwETufmFkaNr88qaD5ebDy35v
- W7R4n7p7uf/8q7yO28KsP/rul5d8OIPhf9Cu1oOVsyz2qAS+vv6XtWBy4aXtB69l+ChVTXUXi1o
- 3lxUA
+ bh=8zwsl1ZCRZHRrYuVqW2cLvKnIhUxpsAlNuUnl0esc4w=;
+ b=owGbwMvMwCXWtEl1Z3CGpCDjabUkhmweWVtj9vfVRQGpV6xEdt5N8GTVyM1bON86/PuSB3dTV
+ m3jvH2xo5SFQYyLQVZMkeXw0Zbsra98on2fc/6AmcPKBDKEgYtTACaS+Y6R4ULf3TP1y701GO/u
+ kr9T9GvD97QPMhfuJwmGZU9TnrnZNo7hf1rEUenLv75EXujQ3XApo+XF5Z776rds/jktEvv3MrT
+ NhA0A
 X-Developer-Key: i=guodong.xu@oss.qualcomm.com; a=openpgp;
  fpr=90B1DC3DF0BD10FD1227BD6344F254AF42F143EE
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMTI5MDA1MCBTYWx0ZWRfX6jQG15bBVIt4
- NZpKJREBE/xELScqK3akz6cjfyJKLvTsK3hd+HGgomDxZ5Jt0QZ1csFtU4WXD0nm3nkuPfQ4Z6Z
- fC8bYL7ZzlSTxQAvldDx7cWk1C22UKk=
-X-Proofpoint-ORIG-GUID: QSKmbsfjp4N0goC6W7zti4QdNDjuF6xP
-X-Authority-Analysis: v=2.4 cv=TMfQ2Fla c=1 sm=1 tr=0 ts=6b0c1d4a cx=c_pps
- a=72HoHk1woDtn7btP4rdmlg==:117 a=r1R2P697X4eI0gH+iewh9A==:17
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMTI5MDA1MCBTYWx0ZWRfXzU/msPSYM7Cd
+ htJ92dY+6kvRBEnzfBM4ZAxU++VbJfWnrIVTvHpl9JVWH1lYy95jzsXLNoHwihlezPGXGB6xghE
+ ZaFjgKR8tWlVrGijBgpHzsV+CT9vlT4=
+X-Proofpoint-ORIG-GUID: PcqKkf7V_Pt5NLaeVz9NFywkAri_ENU3
+X-Authority-Analysis: v=2.4 cv=TMfQ2Fla c=1 sm=1 tr=0 ts=6b0c1d4f cx=c_pps
+ a=g1v0Z557R90hA0UpD/5Yag==:117 a=r1R2P697X4eI0gH+iewh9A==:17
  a=IkcTkHD0fZMA:10 a=zJRp6_cAMcgA:10 a=s4-Qcg_JpJYA:10
  a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_glEPmIy2e8OvE2BGh3C:22
- a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=pGLkceISAAAA:8 a=N4DSjfo2bsS7PdwG104A:9
- a=QEXdDO2ut3YA:10 a=kA6IBgd4cpdPkAWqgNAz:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTI5MDA1MCBTYWx0ZWRfX/jT7tWbDtkYO
- dDS5Ob1fb7A34oKv62Li2Dr6rwhP8xK1fN2Ef8JYb8Qe4vWgi8lB4NpFwRxj59etTWYT5Es4t72
- QsS5oLg48N4MToeYG6X8LjeOcORI8G8QK6g+bfmjpcH2TwRy/WlBUO3+xYZSSDEcYMRlupQcLxl
- WoFd/7lpMucBpuv6fli/69m+jTCVMfjY+brFSEvT6MXGGYBxIRtgO2nClEgz39zN0TQQzR9lD/e
- dhliiew+XwhLH0b0da7gN68sjhHNiviGIq45LrEGkS5Vg4/5IBq36ktn40zyT6tn9ijZKsDnoz3
- 38MuO54V3DUDi5ZEdQRlzOxkR7MB7ljUsCQv1anr6SY01HqVmdxQC9MEdPVNKyfiilh4C6zwcI4
- V56Ys8OqkjlnIhGt3e7/KMLD668Ots5fNc7sP3zTLPv9LrPOIMmdAQx/xyv10G9U9KjHJRVgOX0
- ylxyfLQi0xvNyXE2+XQ==
-X-Proofpoint-GUID: QSKmbsfjp4N0goC6W7zti4QdNDjuF6xP
+ a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=hlIhYTXZGPzYgrTIzlcA:9 a=QEXdDO2ut3YA:10
+ a=MFSWADHSvvjO3QEy5MdX:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMTI5MDA1MCBTYWx0ZWRfX12S0ESqzox33
+ qF8H/owYW+++whCD56Rh++PyPfq1r3Jwq2NDAoBYTtf7FAzLTtTXLfXs856ojKGNMtI833fcoS1
+ PxYBvk1a20wHQ3iCTFlZXP5XxXxQIGkzEzQ1MH/Cf+qzEjgk325ASENgqQkeJTE1KbpY7kYn09G
+ NrgTsz+v4NrZ3dqT+JVyLEtizNoL+E7NEHG0wSA4eVFMSdJ4AXonXBrj92xb8kO0Y00nIAIiGwg
+ zXTHYmpGAdk5ikAGQXBs01k9xQ/JeE93jtAxlgm9bvWIQbLxWAjfEcFZczxDoDu2+Jn4Cl6bS6c
+ mBHsL+KCe3+ZPy4/xxgyEHbaVdr8jPLrOvsgxw4PwmrMl+QH/zyOL6X95Kyt7qbnGfCuGlGQ9PA
+ VZr0Mm/QavDUQ24iIf76reaMr2MSptA4dDmb67phRXz/bX0pJWvVBbF0jgqnVWxolxJSTR7wM7L
+ BEgX4VzhSR/bcLjBUBw==
+X-Proofpoint-GUID: PcqKkf7V_Pt5NLaeVz9NFywkAri_ENU3
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-11-29_03,2026-11-27_03,2025-10-01_01
@@ -168,74 +168,64 @@ X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
  route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
  definitions=main-2611290050
 
-While bringing the RISC-V defconfig back in line with what
-'make savedefconfig' writes, I found several entries that need more
-than a move. This series is for that work. It is grouped by them:
+Since commit 9fce66583f06 ("netfilter: Exclude LEGACY TABLES on
+PREEMPT_RT.") these options depend on IP_NF_IPTABLES_LEGACY or
+IP6_NF_IPTABLES_LEGACY. The defconfig enables neither, so the entries
+have no effect. arm64 dropped the same entries in commit a54929fb60ed
+("arm64: defconfig: Drop unused legacy netfilter options").
 
-1) Patches 1 and 2: entries without effect, the legacy netfilter
-   options and NFS_V4_1. Vincent Mailhol posted both removals in March
-   as part of a treewide cleanup [1], and Paul Walmsley acked them for
-   arch/riscv. Krzysztof Kozlowski asked for the series to be split per
-   architecture [2]; it was not posted again, and Vincent has since
-   said that anyone may pick up or rework its patches [3]. arm64 has
-   dropped both since: the netfilter entries through Krzysztof's
-   series [4], NFS_V4_1 through a patch in the soc tree, branch
-   soc/defconfig [5]. These two patches are the RISC-V part, each the
-   arch/riscv hunk Paul acked, with his Acked-by carried over. They
-   also carry Vincent's Co-developed-by and Signed-off-by from the
-   originals, under a new commit message. Vincent, please say so if
-   you would rather not have your tags on them.
+Vincent Mailhol posted this removal for all architectures in March
+2026 [1].
 
-2) Patches 3 and 4: MMP_PDMA. It is enabled only through an imply in
-   the Kconfig entry of the SpacemiT SPI driver, although I2S uses the
-   DMA controller too. Patch 3 (drivers/dma) gives it a default of its
-   own, and patch 4 drops the defconfig entry.
+The resulting .config does not change.
 
-3) Patches 5 to 8: the rest of what a savedefconfig run changes, one
-   kind of change per patch.
-
-Patch 3 is for the dmaengine tree. The defconfig patches do not depend
-on it for the result.
-
-No patch changes the resulting .config. After patch 8 the file is what
-savedefconfig writes, except for the THEAD_C900_ACLINT_SSWI entry, which
-is not touched here.
-
-Replacing that entry with the current name, ACLINT_SSWI, switches the
-irqchip driver on, and on a SpacemiT K3 board I saw errors from that
-driver at boot. Guo Ren posted a series for the same driver on
-2026-11-29 [6]. I will touch the entry in a separate series after more
-analysis.
-
-Based on riscv/for-next.
-
-[1] https://lore.kernel.org/r/20260317-arm_defconf_cleanup-v1-0-8eecb7fdd24d@kernel.org
-[2] https://lore.kernel.org/r/febd0f7e-59f3-4ba4-8706-53c7353e3fe5@kernel.org
-[3] https://lore.kernel.org/r/9d0bb966-91ab-49c2-ac45-204b1bf0e666@kernel.org
-[4] https://lore.kernel.org/r/20260429-defconfig-v2-0-e4ed4186028b@oss.qualcomm.com
-[5] https://lore.kernel.org/r/20261111220718.2586239-1-takano32@gmail.com
-[6] https://lore.kernel.org/r/20261129-sswi-v1-0-003d9b8b9588@kernel.org
-
+Link: https://lore.kernel.org/r/20260317-arm_defconf_cleanup-v1-2-8eecb7fdd24d@kernel.org [1]
+Co-developed-by: Vincent Mailhol (Arm) <mailhol@kernel.org>
+Signed-off-by: Vincent Mailhol (Arm) <mailhol@kernel.org>
+Acked-by: Paul Walmsley <pjw@kernel.org> # arch/riscv
 Signed-off-by: Guodong Xu <guodong.xu@oss.qualcomm.com>
 ---
-Guodong Xu (8):
-      riscv: defconfig: drop unused legacy netfilter options
-      riscv: defconfig: drop the removed NFS_V4_1 option
-      dmaengine: mmp_pdma: enable by default for ARCH_SPACEMIT
-      riscv: defconfig: drop the MMP_PDMA entry
-      riscv: defconfig: drop IP_NF_TARGET_REDIRECT
-      riscv: defconfig: drop default or selected options
-      riscv: defconfig: list two crypto options as modules
-      riscv: defconfig: move entries to match savedefconfig
+Paul Walmsley acked the arch/riscv part of [1] in [2]. Krzysztof
+Kozlowski asked for the series to be split per architecture [3]; it was
+not posted again, and Vincent has since said that anyone may pick up or
+rework its patches [4]. arm64 dropped its entries through Krzysztof's
+arm64 defconfig series [5] (the commit named above).
 
- arch/riscv/configs/defconfig | 21 ++++-----------------
- drivers/dma/Kconfig          |  1 +
- 2 files changed, 5 insertions(+), 17 deletions(-)
+This is the RISC-V part: the arch/riscv hunk of [1], with Vincent's
+Signed-off-by and Paul's Acked-by carried over.
+
+[2] https://lore.kernel.org/r/576cec38-a5e4-5391-2a57-b164e84a813f@kernel.org
+[3] https://lore.kernel.org/r/febd0f7e-59f3-4ba4-8706-53c7353e3fe5@kernel.org
+[4] https://lore.kernel.org/r/9d0bb966-91ab-49c2-ac45-204b1bf0e666@kernel.org
+[5] https://lore.kernel.org/r/20260429-defconfig-v2-0-e4ed4186028b@oss.qualcomm.com
 ---
-base-commit: 2359fc3f3501b9de725c1f5699344c3ad11ac607
-change-id: 20261129-riscv-defconfig-cleanup-41cfbee7a5d5
+ arch/riscv/configs/defconfig | 8 --------
+ 1 file changed, 8 deletions(-)
 
-Best regards,
---  
-Guodong Xu <guodong.xu@oss.qualcomm.com>
+diff --git a/arch/riscv/configs/defconfig b/arch/riscv/configs/defconfig
+index 383fdd07a99f8..c233c1e865b87 100644
+--- a/arch/riscv/configs/defconfig
++++ b/arch/riscv/configs/defconfig
+@@ -81,18 +81,10 @@ CONFIG_IP_VS_NFCT=y
+ CONFIG_NF_LOG_ARP=m
+ CONFIG_NF_LOG_IPV4=m
+ CONFIG_IP_NF_IPTABLES=m
+-CONFIG_IP_NF_FILTER=m
+-CONFIG_IP_NF_TARGET_REJECT=m
+-CONFIG_IP_NF_NAT=m
+-CONFIG_IP_NF_TARGET_MASQUERADE=m
+ CONFIG_IP_NF_TARGET_REDIRECT=m
+-CONFIG_IP_NF_MANGLE=m
+ CONFIG_NF_LOG_IPV6=m
+ CONFIG_IP6_NF_IPTABLES=m
+ CONFIG_IP6_NF_MATCH_IPV6HEADER=m
+-CONFIG_IP6_NF_FILTER=m
+-CONFIG_IP6_NF_TARGET_REJECT=m
+-CONFIG_IP6_NF_MANGLE=m
+ CONFIG_BRIDGE=m
+ CONFIG_BRIDGE_VLAN_FILTERING=y
+ CONFIG_VLAN_8021Q=m
+
+-- 
+2.43.0
 
