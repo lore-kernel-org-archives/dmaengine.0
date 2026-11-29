@@ -1,142 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.133
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795907536;
-	b=hFl6TeZPtTYDt+oFqzEDxw96N3A7tscdu6fneYJZ99gaWiAnR6Y6fcxBPV4xR1VRQPTV
-	 xQnH2iVgVsFLmP6B0WrHMhvf2eZJcUdiEn0OwVU7/keI4h5E4K6lHMpzVUt98rUWUJJWS
-	 yiHMDVmWoUJlo3j/mqxPpue0T31opFucBliJP1aw0973292I5UfQ2xQZ2X+2SPkSj5ax5
-	 lhooOG4ntF0el8e3PKsB3wtanxEb0koXX/GEmEyyuqiMN7nXww42xfG5pThLkerzjl/ct
-	 HfpawjlHU5nmoYRmWWzr9IZJRwbd43a5rmlC2Urdoo4g1reJvmTlaYsJ1aWVT/Ti91g==
+	t=1795932923;
+	b=cOTNckuXmhPtZNxJDf0/ulEF0ppLO1pak3scWRHNlAmgA1mMVc5yI8qeVtFLpjZchlxe
+	 kX2ATKtSH7khfMtCPXrMJpQlmOSnzw+mbDLXVrYMwp54Uj9lCe6zetN6m76hm/jSQ0Yzo
+	 SUTqnv2a+b1hSiemGQTuqRs941M3tr8R3MIZ+vX1MDka87V089Ed5dUIKjfTglTWiuCx5
+	 x96rNxEBuSelUsRSnrWC2TPoAZrTlcuRu0TYZ/lx8D2g0UhChEF/TobWXoBuwk1qilcLK
+	 WW7DJdMdKFj8i1bdK/AIVD+oIDNg2Sw6JktjSDGYzzny9Ee64LjQJ/wws+7xyMbr9Jg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795907536;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795932923;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 Content-Type:MIME-Version:Content-Transfer-Encoding;
-	bh=3Jgps05KPkGQ8yMY/mhPwuL8LbqaN36k4vIwKbBPyco=;
-	b=smEEZ+a35KNU1nuzUNFB3EmmwdNpuzFM60h7xRXnRRdmnIa+mKFaVm4KwPWHsLx0Nly9
-	 CRBTiNbCMexUe8++yYgt1ZboBQbIfbK4QgB0oUlCLwq/BxtUPmaFtOW+WAr6Ic+oX/k8A
-	 yQuXQxClLBXCXGGZbnrKpjlbuajweN5lCHd+KV3AQd8zspTu97qEAawDa6+MvrmD+cqY6
-	 OTe0yKBVkIiyQ5lXXZF44vJXHi2tHiabDy5CrpSSW147vCXTHDEJ7enMMuUkUFyJIcpK3
-	 jnwEZuy+eGwMfvELF/KWE9xmHFSTwlIcTK0cyp63pNisUemv4BJU8W8UwxRcGmj3ksQ==
+	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=jpn3f5bbDnAPLTEa+VaxCV2dcEWXJm9UYuR+mngwnRs=;
+	b=d03ArtkhudYRIJA2NkRPVWv8iJ+mUIB381HWzeuquYBFiEPFvGHRYMZROsGrI5230Nij
+	 vuEM2b+pZ6rVmiRsbI2ZL9rpUsvo4v80tHPN6BEsnv+PbietNOVXaK7phTK9r7/IcCvBF
+	 crlFMmhTgv/NpAI47akO85ADDsSMefb1DoyKG0fNV2WDeMkxClwYH5P2hdjFtsl4K8rVi
+	 Ezqc3UQ9HsKGiXYgkmLG52DF+W1NQsRX/ouyEOBNH1KU2XLIppuuOlVHc3RMkNf+U3Nzb
+	 pc/Vpo5WEtgH3e2f0qjNOoNP3IQtirQvXRGlCFsRsQEJKtk6Y//oQ2LsryCfBSAPNow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=svtgDLNy;
-	arc=none smtp.remote-ip=74.125.224.133
-Received: from mail-yx2-f5.google.com (mail-yx2-f5.google.com [74.125.224.133])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="Jx/YRcta";
+	arc=none smtp.remote-ip=209.85.208.46
+Received: from mail-ed1-f46.google.com (mail-ed1-f46.google.com [209.85.208.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF066606A321
-	for <dmaengine@vger.kernel.org>; Sat, 28 Nov 2026 23:12:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BF066606A321
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31DEB606A324
+	for <dmaengine@vger.kernel.org>; Sun, 29 Nov 2026 06:15:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 31DEB606A324
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=svtgDLNy
-Received: by mail-yx2-f5.google.com with SMTP id 956f58d0204a3-679b4ca950fso3598152d50.1
-        for <dmaengine@vger.kernel.org>; Sat, 28 Nov 2026 15:12:15 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Jx/YRcta
+Received: by mail-ed1-f46.google.com with SMTP id 4fb4d7f45d1cf-6b894a5ce3dso4077138a12.2
+        for <dmaengine@vger.kernel.org>; Sat, 28 Nov 2026 22:15:22 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1795907535; x=1796512335; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:content-type:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+        d=gmail.com; s=20260707; t=1795932921; x=1796537721; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=3Jgps05KPkGQ8yMY/mhPwuL8LbqaN36k4vIwKbBPyco=;
-        b=svtgDLNy0T24Z5KTNinxGLmKpo/757HvJi66LVxlehTCjgDbAtAsqXvAP/OsELunpG
-         Z1rX+yd7zc2YlpWBisULtNuGJ+K3jYr8YrAd0cHz7C2JUyOwGPzdc1lemYJdyhZZJJWz
-         8obyp+zsYbMBpeh1wKYyQ9Vw9GVwlt+sx10D8m7cIXfc7/1fEj/cXdqHuybigycO9EWu
-         HmTNh+eQhLlw6ZzoNOedisNfUCCQUEOJScQzekkIeoQT3PSsE9fclb8J6fYb+rnTHFQf
-         FrEym96o6srEo+YU/HRzsFrgFr4RU/mEF0DXzgycVE1kKmkzv/qCYuW5vAXMJFtUiyXR
-         tgKg==
+        bh=jpn3f5bbDnAPLTEa+VaxCV2dcEWXJm9UYuR+mngwnRs=;
+        b=Jx/YRctarI3xUvi0Z/epZcw8gshRgGQfCoVeVpf9B0dL8Rj9IybgJDPFvPYi/TyACu
+         A0szf9VRKiuT5ywXPF8Izegjw73zlVG1JcMSRCGmvsxGANc37ILrexv/c05sx934Lg3c
+         ykHeoWFtSB2+ehlkLRa6PYWyAEsFuT/hMusz/j8ubiFmW15a1GqZBWbRZu1hG8YoPDBQ
+         jM8WYrtzWrx99dQYpLg980IPQFGuIKGAWgWizp8VZNDOeKWr+OfnBse5txfl31VZNLYK
+         anHmiY61miezswskug93K/D5e5rRmFUc8h9PzHi2pQAu5NuDNY6dFpxbLX4kWvikMVop
+         R5lg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1795907535; x=1796512335;
-        h=content-transfer-encoding:mime-version:content-type:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+        d=1e100.net; s=20260707; t=1795932921; x=1796537721;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=3Jgps05KPkGQ8yMY/mhPwuL8LbqaN36k4vIwKbBPyco=;
-        b=XPzGFFu68Pl2IZwDQA0jmah8nWfovSF78jdfE7qZLYDvy60b/8ct2aLwsEG2HbmnjH
-         VCdz0WS0in6F9t80HJE4xRhHD3gVRm9RSq/whdmiKiW0Hcci0HykK1eQ1/TU6hVpji95
-         611/3j5VJJlJx+doCcHamTDPRciFJ/Ax5SuIS6+49LFhWgGU/ELn+M8RYKNSqt1ah33u
-         7Yz+zIrCL7vS0o31P8oKio9qGMXnqNfcfq+LJrG01+0QZvaoH8dbXtYUTdSVbywwBiQU
-         fM5LQshbolRREzf2Sl3QbfdicifOaX0gqT/fCgRG468byvVYD8lOIi9K3w5bXpfDZMao
-         4jiA==
-X-Forwarded-Encrypted: i=1; AL+hErECg51Tod4Q6TLMBqMSfLEX2lshdAOztz86Pxp67BixBRSii3g94mLI0J7eeGN7Pk2Tk80ZFyqaCvo=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+Mwbx03Tlgnp3RxAsq05/ts/OCW4LXQmAgmwSN/z8EsqEgBoXg
-	NTbPAGpndfcvpObESaRkkOUkRwj4bVTW96AtkW2Of77E9ZIdy5VrGRg=
-X-Gm-Gg: AZFdTZfBJanY4V5moklqNX/sJ8REcmCqnONz0w3D2Zq239R6TihCh2l2nxf8KBe7It7
-	67B4CMkDIUKGGzcmbpQMR0j62UNe0sSeJgMvKAhSgEWdBSN/XNA3VHEltX1k6QVsl1+JmC3PMNH
-	ppPVLISvy43G5H2NEaAz6T09feD41LeKIwqzLI+YPLfPKLP75LLr0WPrBrvN89sOq2iU1OgG5ef
-	w7SALI2f7ojFJlEuQHyYekFt1s5z1uj3f3Hbuldfjtu2FYzW5MEvKPhkKyC0lGSgmjmklbdgqCE
-	KyKM6B6DwBfyDn6V/QdpN+bqOHlC+ChktnYHlPyOgNMSa0J1fgy8EWuCCCeu4NfIjyTfA8kaUal
-	OcfrhnEusGlFmUjMniAYIV1PAK9DlBb5M5c7gEnA4y1tUGjbvBv7YPjQbC1gHjKh59UMEqo9JDe
-	1IkTk28o82T52BFjwPtpzTNMIyFZ5o+hAi7Y6W9o2v5wR8qc0aFafjHLgxvm/LK1XC3vfSd9cs8
-	I3zmCgenjxZehByhaAcs6VDapq5gDkQmIVWRhdoZHtxYnnjZhf8Hg27r1ITsar4gDQFY8bMWdN+
-	eIueZGxtpv5mfvBPKpLZ4+wxXNrDzBZ6bl936O2oyc7t7+IsdezOQoiCpak5y3wpXsda
-X-Received: by 2002:a05:690e:4393:b0:67d:a3f0:7dac with SMTP id 956f58d0204a3-67df42cdbafmr6844617d50.14.1795907534852;
-        Sat, 28 Nov 2026 15:12:14 -0800 (PST)
-Received: from localhost.localdomain ([2600:1700:4577:1050:930:7703:322a:a2])
-        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-67df3354fe3sm13069192d50.10.2026.11.28.15.12.10
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Sat, 28 Nov 2026 15:12:13 -0800 (PST)
-From: Ravi Jonnalagadda <ravis.opensrc@gmail.com>
-To: Shivank Garg <shivankg@amd.com>
-Cc: Andrew Morton <akpm@linux-foundation.org>,
-	David Hildenbrand <david@kernel.org>,
-	Zi Yan <ziy@nvidia.com>,
-	Matthew Brost <matthew.brost@intel.com>,
-	Joshua Hahn <joshua.hahnjy@gmail.com>,
-	Rakie Kim <rakie.kim@sk.com>,
-	Byungchul Park <byungchul@sk.com>,
-	Gregory Price <gourry@gourry.net>,
-	Ying Huang <ying.huang@linux.alibaba.com>,
-	Alistair Popple <apopple@nvidia.com>,
-	Lorenzo Stoakes <ljs@kernel.org>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Vlastimil Babka <vbabka@kernel.org>,
-	Mike Rapoport <rppt@kernel.org>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Michal Hocko <mhocko@suse.com>,
-	Karim Manaouil <kmanaouil.dev@gmail.com>,
-	Frank van der Linden <fvdl@google.com>,
-	Teja Vojjala <tejavojjala@google.com>,
-	Pravin Tamkhane <pravintamkhane@google.com>,
-	Kinsey Ho <kinseyho@google.com>,
-	Wei Xu <weixugc@google.com>,
-	Matthew Wilcox <willy@infradead.org>,
-	Davidlohr Bueso <dave@stgolabs.net>,
-	Vinod Koul <vkoul@kernel.org>,
-	Bharata B Rao <bharata@amd.com>,
-	SeongJae Park <sj@kernel.org>,
-	David Rientjes <rientjes@google.com>,
-	Xuezheng Chu <xuezhengchu@huawei.com>,
-	Yiannis Nikolakopoulos <yiannis@zptcorp.com>,
-	Dave Hansen <dave.hansen@intel.com>,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	John Hubbard <jhubbard@nvidia.com>,
-	Peter Xu <peterx@redhat.com>,
-	Rik van Riel <riel@surriel.com>,
-	Shakeel Butt <shakeel.butt@linux.dev>,
-	Tejun Heo <tj@kernel.org>,
-	Fan Ni <nifan.cxl@gmail.com>,
-	Jonathan Cameron <jic23@kernel.org>,
-	"Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
-	Nathan Lynch <nathan.lynch@amd.com>,
-	Frank Li <Frank.li@nxp.com>,
-	Dan Williams <djbw@kernel.org>,
-	linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org,
-	Mike Day <michael.day@amd.com>,
-	dmaengine@vger.kernel.org,
-	Vinicius Costa Gomes <vinicius.gomes@intel.com>,
-	Frank Li <Frank.Li@kernel.org>
-Subject: Re: [PATCH RFC v6 4/5] drivers/migrate_offload: add DMA batch copy driver (dcbm)
-Date: Sat, 28 Nov 2026 15:12:09 -0800
-Message-ID: <20261128231209.66487-1-ravis.opensrc@gmail.com>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261128225943.66318-1-ravis.opensrc@gmail.com>
-References: <20260630-shivank-batch-migrate-offload-v6-0-da95d7e8b8a2@amd.com> <20260630-shivank-batch-migrate-offload-v6-4-da95d7e8b8a2@amd.com> <20261128225943.66318-1-ravis.opensrc@gmail.com>
-Content-Type: text/plain; charset="us-ascii"
+        bh=jpn3f5bbDnAPLTEa+VaxCV2dcEWXJm9UYuR+mngwnRs=;
+        b=pUXncWri4DHsP1q9MQPQ35QOlAbv32IzM+0lO0aUpHXLFfYucfdVqKSmrd08d+TMQQ
+         uFb1XA4fYFwek+4FIfZtXKEV/muvavJt6AGGIQ6e5fu6WVwTNBDKzqcWQ+2NjBrTBL0b
+         gRLyRP91zTygpiW8xqvPgxteN+z5zC9REtk7tysMDvfcV28exwtdoqphiM9nYJBVX2ji
+         JQiUOYHruixxufO+npNqVHTZElWO0TKK4g8svninnjWZZakkZv4Iv0XIJGao/JYoJIrq
+         t2mh9WI9ZvsKpWnh/t5GyZGfzWFPeH8h6ubHTdpVbmfzd0Vtd19Me0ssFWqk+Baqxc/E
+         wQGA==
+X-Forwarded-Encrypted: i=1; AL+hErGAnQf5yFZ56h/hTsbZRZpPfb68SpfDs/m4xvTod5Y6nf0rDyCcwR93azMzLYxG+d7170VixCWUh1o=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/jk+fECd+jqwlMiezYRgyjLl7aFWhyWmfgbiyIGsy92sTA6Vyk
+	qF6kT1+3rQFALjTYt8dg5QdQOLDxbn84HNnUBTpzNeiiI2kP8SNc6ry8
+X-Gm-Gg: AZFdTZcVI+r43lpJxYeAjUiPhZuLX6KTdaOiNGMEpZogcIUvTQqKOe4CrkfVNn9cY76
+	TECQublCyqZY6iPdxTUeUYfZxirrzL0MREf/QS7RgRXnNxKC9U+ASDaXycBHgVwnHm37PzaWabW
+	jXlWH61dJCsx2fRWFzCBEpLVIgMJ2OOEjDFwlT8+cCXb053YYLo89yUc5eRfTal7flqdsAflUOw
+	i16s3qUCpyDwBqgtFI4v8F1zmMMAmGfQBVYfLwrWxAZR14G3BAOZabf2IxufB5CzBoSWtB0XUK9
+	1LCgLyWXZu3PKG6fmMXNZt81RqbA8olmF+Y3FeJKu09wV6LeIG9lMsCLSCK+tmTwY8Q76fwN54b
+	uuhoIEjYTJZtupkltJm3/7LtUybFcsxLbv2KfgzYNwW/OXfFP9zbib6a1ojH1vf/aALgRzT4/MZ
+	ykNnnqqrh/6UwdAIX812MiLLCRB9YPUolA3+aNeHffESrMjIYDIbxvauxcvWICrkYNDSeMuIfeE
+	gt50NAyIKSO9liG+NGsJkVGDsWB8J9nIYXxJrDzZaiupuN/J8cL49hBV1GN988SpmOh2xISola5
+	+d+c5fUGG8c9fOuOGbvNBHllohrL3+FwMBVYI1wrHiUrb5kRzq5PT9H3I4rNiQbQxFF6rxW3olu
+	yP4rChe+YO4ZjrtvpPrhRiA==
+X-Received: by 2002:a05:6402:210d:b0:6ac:c1fc:8a98 with SMTP id 4fb4d7f45d1cf-6ba37ec77e3mr23335254a12.42.1795932921234;
+        Sat, 28 Nov 2026 22:15:21 -0800 (PST)
+Received: from nixos-macbook (20-144-89-188.ftth.glasoperator.nl. [188.89.144.20])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6ba370fa8basm13323361a12.20.2026.11.28.22.15.19
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sat, 28 Nov 2026 22:15:20 -0800 (PST)
+Date: Sun, 29 Nov 2026 07:15:16 +0100
+From: Jacob Procee <sn125164@gmail.com>
+To: Vinod Koul <vkoul@kernel.org>
+Cc: Frank Li <Frank.Li@kernel.org>, Sasha Finkelstein <k@chaosmail.tech>,
+ Sven Peter <sven@kernel.org>, Janne Grunau <j@jannau.net>, Neal Gompa
+ <neal@gompa.dev>, Martin =?UTF-8?B?UG92acWhZXI=?= <povik+lin@cutebit.org>,
+ asahi@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
+ dmaengine@vger.kernel.org, linux-kernel@vger.kernel.org, Frank Li
+ <Frank.Li@nxp.com>
+Subject: Re: [PATCH v2] dmaengine: apple-admac: Fix position one period
+ ahead at period boundary
+Message-ID: <20261129071516.0a3c7bc2@nixos-macbook>
+In-Reply-To: <20261030073909.21966-1-sn125164@gmail.com>
+References: <20261030073909.21966-1-sn125164@gmail.com>
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; aarch64-unknown-linux-gnu)
 X-Mailing-List: dmaengine@vger.kernel.org
 List-Id: <dmaengine.vger.kernel.org>
 List-Post: <mailto:dmaengine@vger.kernel.org>
@@ -146,45 +104,22 @@ List-Unsubscribe: <mailto:dmaengine+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:dmaengine+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-The diff in section 1 of my reply above lost its indentation on the
-way out. Here it is again, with its indentation restored:
+Hi Vinod,
 
-  @@ -173,14 +173,19 @@ static int submit_dma_transfers(struct dma_work *work)
-        struct dma_async_tx_descriptor *tx;
-        unsigned long flags = DMA_CTRL_ACK;
-        dma_cookie_t cookie;
-  +     bool no_order, last;
-        int i;
-   
-  +     /* Last-descriptor callback covers earlier ones only on ordered channels. */
-  +     no_order = dma_has_cap(DMA_COMPLETION_NO_ORDER,
-  +                            work->chan->device->cap_mask);
-        atomic_set(&work->pending, 1);
-   
-        sg_src = work->src_sgt->sgl;
-        sg_dst = work->dst_sgt->sgl;
-        for_each_sgtable_dma_sg(work->src_sgt, sg_src, i) {
-  -             if (i == work->src_sgt->nents - 1)
-  +             last = i == work->src_sgt->nents - 1;
-  +             if (last || no_order)
-                        flags |= DMA_PREP_INTERRUPT;
-   
-                tx = dmaengine_prep_dma_memcpy(work->chan,
-  @@ -192,7 +197,9 @@ static int submit_dma_transfers(struct dma_work *work)
-                        return -EIO;
-                }
-   
-  -             if (i == work->src_sgt->nents - 1) {
-  +             if (last || no_order) {
-  +                     if (!last)
-  +                             atomic_inc(&work->pending);
-                        tx->callback = dma_completion_callback;
-                        tx->callback_param = work;
-                }
+On Fri, 30 Oct 2026 08:39:09 +0100
+Jacob Procee <sn125164@gmail.com> wrote:
+> Speaker playback on a MacBook Pro 14" (M1 Pro, J314s) underruns at
+> irregular intervals, audible as a tick: 8 times in 3.7 hours of
+> playback. Where an underrun was caught (4 of 8), the ALSA hw_ptr had
+> jumped by one buffer size while about 70 ms of audio was still queued,
+> and a kernel trace showed the DMA position stepping back by exactly
+> one period at each of the 6 underruns it covered.
 
-Sorry for the noise.
+v2 carries Frank's Reviewed-by and Martin's Acked-by from v1. Can this
+patch go through fixes in 7.4 and is anything else needed from me?
 
-Thanks,
-Ravi
+Cheers,
+Jacob
