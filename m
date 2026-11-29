@@ -1,55 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=34.2.82.16
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795981437;
-	b=Gux0HdU5+WRnvIWtVpnt/5vThH8sPrVuF70fuxHgv6ZsLgYzKrOj59/Md7RCOY0MM/B9
-	 8cfw8IOPRAew+9+SamgENkn87KevCPY8/UUOyTPv6dcGyaPOR7GS2uZJ5yTeJLSVCJIsj
-	 z/oBh+fzqk5YIVTUMjfR9/WhjzyE3budFDjQ0oILnT1CzrRpjVF4eCUlnbipK64e1XcD/
-	 C7ci3Hsy6Dnx6uhRqpHOYTVTaYf016JDuvqqBq0oHaopy5jluA4V1Mfy2tYzz/wlUnRIT
-	 HhJ1tL/IhUGp6Nh8be5s44GbVv6GcEk5ieUtO4TrJe4NnDsK0Uwh0SweCxAI5TL4+uQ==
+	t=1795982503;
+	b=Xe3sCt9TiITjbM1OKP+nDOTLi/tR50Lt39EjvGUWxinT/manFaYNX4bzrJezX6UtUuWH
+	 2m99/79B5E1s+yG7k9uqxJX64WJk09KHrWwwNya9L1fSidfPa0O1+hX/vRK0p5nL5dU9L
+	 Tc7dFWqniTbHJepvOT5BK80zUjoLJ/gOMVY8tj8v+pyQvaCp75JR5rI79ASW823GMHdoh
+	 kqvf2WgzxgEqU2QpgscewsNkoZDz6C9Isg5zJq/yHWK5iK2L+wdFYtVMin/TTJ6fKBa+I
+	 6g4Pkmlj/KQCUDNvsqqFoNfklYGGMCz8gjV19kuLPhiFZ+pRolw0QqB8hITVaSiT70Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795981437;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=1KDvzRs6L7cAySIdAfknvBI0sfPkPUVj9xPQyE3Ls4E=;
-	b=jTrmMNhbKVpeZbQNgvq0eySj4EZyPE6D3pbEt9Oi1as3BVV1FSfsVyrlkMaAl729kkQR
-	 GMC/uaD6yJrfvZPhhRSgAgFcgZGCiEOFTDqwVk7Yzqz17alZfoxauvF7NwlpFWR0bNJat
-	 URYAlkMwOdnXsJBFtAwGcw0DaaheZBFZg64fiGPdFp/PBWSU+9djJf+CbwhOzoKWNpgCQ
-	 JIagH7uAMUgVI+K7RH5l7LM8P49oZm1UoRmb6Qn/EdN4QBG/WxCQ4rQMCH89T03ye+347
-	 DJlGl/21KdSA4vTQxqnCNiIRhPdOns+i2fWXuayqLnXMffzFZ9Lpk+pGKxT5Nz4GO7w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1795982503;
+	h=DMARC-Filter:DKIM-Signature:X-SONIC-DKIM-SIGN:X-YMail-OSG:X-Sonic-MF:
+	 X-Sonic-ID:Received:Received:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Type:X-Change-ID:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:Content-Transfer-Encoding:
+	 References;
+	bh=yLcJ/VtYTzlWcWfuA4NIi8yC4/2heI3mdAfyTZmuI2E=;
+	b=u69Ie1D4/pikP+mWyIMA7DJRxKnQB5zz7NCxfBqAeXNCwPGuLXWYCiDZVd2Dj2JvW9HB
+	 T5TGLPzFL9ou6JS56IIhqbcqsrKpgIkBfQXdn5UcicAwME8MRNnWqWoNuP/iRjuOm1qEM
+	 k0EIQ5l3GZEyjZGFegqjcDgoOiLQ4x4UagXYL17VqBsK2SNkCCE1pOSCzV+O4uzEV3UxF
+	 V/cOAuFBO6qhEgYqgeKpxoDeKBB2VjxrnhaSHa8XePWZ+Z7OK0qMnLQdx+cnQ4FYwzoKk
+	 M2jUptKh183hRDU1qB+PBQJEZyqpwHhdnJxp2s7PEM4FfDvbod4QlXf31bu/ZHp/91w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TENCo3cK;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=yahoo.pl;
+	spf=pass smtp.mailfrom=yahoo.pl;
+	dkim=pass header.d=yahoo.pl header.i=@yahoo.pl header.a=rsa-sha256 header.s=s2048 header.b=qPlTyqhm;
+	arc=none smtp.remote-ip=34.2.82.16
+Received: from sonic.asd.mail.yahoo.com (sonic-euwe1-0017.asd.mail.yahoo.com [34.2.82.16])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23E4B606A323
-	for <dmaengine@vger.kernel.org>; Sun, 29 Nov 2026 19:43:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7202606A31C
+	for <dmaengine@vger.kernel.org>; Sun, 29 Nov 2026 20:01:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B7202606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=yahoo.pl
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yahoo.pl
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TENCo3cK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C603B1F0089F;
-	Sun, 29 Nov 2026 19:43:56 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795981437;
-	bh=1KDvzRs6L7cAySIdAfknvBI0sfPkPUVj9xPQyE3Ls4E=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=TENCo3cKXG/bNETOWSuh3ELl2TlVp4s7Yx5aInOHNQrdE4PCzEjo4prUBEzZNPYHO
-	 aVinF3O/vxe16mwMJgZT7crJzCE6j3Q8UiWJl1XdUkhT9++el1jDZEE1TVspaCCptu
-	 zegP1qMB+gSriJGdS0Up/9tRvVCXbfyF1zn/x/ldHYGHuKP0DvjG9ai0a8m6cd1znV
-	 PIyv9B5uKWeB7cV5cHX2SKafYw8NjFhqZtYlfb7GyJ4caGL8bQnk9pzgJtuC4fc8jG
-	 e3Cm6v6oA4KuS6jZcNYTx36x664aRVXL+KbCui0B+ImhTus9zWwWred+Xg/Dd6hTDu
-	 Y/sdr5yVSZO6A==
-Message-ID: <sashiko-outbox-239981@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] dmaengine: qcom: adm: Propagate reset errors from probe
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Jiawen Liu" <liu1298662399@gmail.com>
-Cc: dmaengine@vger.kernel.org, vkoul@kernel.org, Frank.Li@kernel.org
-In-Reply-To: <179598034305.2.8178651388048278541.pattern-ext-136.24@gmail.com>
-References: <179598034305.2.8178651388048278541.pattern-ext-136.24@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Sun, 29 Nov 2026 19:43:56 +0000
+	dkim=pass (2048-bit key, unprotected) header.d=yahoo.pl header.i=@yahoo.pl header.a=rsa-sha256 header.s=s2048 header.b=qPlTyqhm
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.pl; s=s2048; t=1795982500; bh=yLcJ/VtYTzlWcWfuA4NIi8yC4/2heI3mdAfyTZmuI2E=; h=From:To:Cc:Subject:Date:Content-Type:References:From:Subject:Reply-To:Content-Type; b=qPlTyqhmFZfhMN26NL1tMK7CGd7o/n7tucJi/NBHRyLEr+Xk1jGGStfeSLeDTeyBC0k0gqT2WZnqcgQDcH2uNut6KdAlZRFdRD//SjS17kJqq0+BRikEL+XuyzYc1IUJv9J+nWcexbc6Jbh37uC7uRUy7H6DaGbuAl6SGPbtN46o5NKyWJ4+QtqU5uaNjroUIOTwYbA9NB5oXzF4d43eDyS/83y1TEj/mGAE6VwIv91WmpMDuaiEQFpGZFvmTMISx4lOntLI48ODpeYbEMppKgjhxVL88Iqp7G2By7snK0oFuZ22/DzYvdPoKqbtkBJL3dGH4VWfC+CJUk489U/6Sw==
+X-SONIC-DKIM-SIGN: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048; t=1795982500; bh=WWxlnZ+cFbl6cdYamTeJxyqXZL2bNLPeRc3BpwFWsbK=; h=X-Sonic-MF:From:To:Subject:Date:From:Subject; b=dVk1D/avqutCcwvUqO0BJpYavWgvJBSJnU7ksmpS5bMUNgxZG8jYMAC+LocWjfMVPd196YnBeVLrsTNKCS+6q6uw9GNiuuNZxi87ZSLo1XRCwCafp8ZwzZmsyTcWoYUhFsDYm9xkCG4R++9DVqnLMZVZhxrDeSz9RKy9VElYX8nzvnmcr9n6cUBhWYEVQ4qOBeSrCoihVU5o7htaUD2pLNkYKlNYuMp/0Pc/UFhTK6/nb/JRXhRrhrg0ShZ9z8MLaaB14LXHR9AuvOf3VaMXC/pebQeb2iiv4Q5r89ixetNLQQjU0Ha0BD1UKUUb8/Cd8UgEussIjfzg7AIB8YO86w==
+X-YMail-OSG: RUDhfU8VM1lCCkADFisOYrY5p6zLv5s_ok6miTTAV6W50Z5CebUND7IUfyToGml
+ EqPXlqdeHD6ZxNhkyCx36e.zmVIsImGxeFX5awUoJ7EqbURK47GZPesQyVGX5ZRbRhfS5wR3G1gC
+ MhDI_5kqJPUrqaifHCfd.gBMplJ3NXwDEtnXGgKuabDeoIULre.So5y4rC68UL58E37PKNdAbGmR
+ HtcPY5aT2RUsfmxNMOxgBpBOLLErSQr3m83qjiLm1S0y_osOGE88_QNyMC..mOHM..SV4.ZoPnQG
+ BBNCy4oEJkE3HEz_iWKt3KzYksdyTRX0q9iP.4WO90q2fiyQz9fDCINlS9x2slrv2RrN1Me.RqU.
+ 4wAkevvbDul7BXWqhpIUYAKADkDFZQIfHYpHgjgLurfPcsse7Q8KVJCo8bVrjC2.cApXUofi.Vq5
+ HOcSdye3VdKwo2gRdk1.VsmAx5IibfijAkiNTcsNCoyW6XMJB33_mHCU3M9CLch9ZOPdQyS.Cxk5
+ fnt_5LlUKY3g0rcrYgvPNU9oPr.QQ2QOKTIne7hKaB20frWs7a4MyDhearVHCkCWsyHWop2UPWxQ
+ 8Hj0Mkgl17i2iiqbpryhlpq6u7YIvD9EBFbd4m7nsNUxjCg2T5xUzf6iWCj7zLsB8.ft8ChQ6IW8
+ VhD8oqlESQQTiPLlYRYJ3hAEJlnCGQmmqakwibaJPKkYUYck40_Qk_cXoupjDcFgwzessQdC_jQv
+ qzVus6F3AvN5uKPlU6vxsvq6e9cIe_Y546yvLGb6ACgRKVQQfvi4xKhewEdi.XXMql9QXPmIV7hf
+ 14shwFI.JQJHae3pemlZu1FCmbB0eCkQzjUHK2S_yUHNi0ZpTgpHiLlEL38K00i1S9Rw5jwEcgcG
+ xFx6YE1nmZWXvTs4nHcH9R5ooAa6VsQIgRtjJwMW.pFq4zQ.IACVlPkJExHt202Gdqxdq4L_qy53
+ tYS5LMvUSFdcyMnJDpxVSEho0d19JNpsj_j3MxtzmdaiUdGGU8nKP.M22WTix.zWQh7n3Fae422C
+ _Y8UvHYLftw3lU.W5hbUS65scZ7Fd.RboQTVF.fzlv.ifhu.xPMUqltIcKLl39QLd5ethoSN9LVh
+ iCHldFrN6_INxP224t75kVFdhfeLSRpFCrszER76fKEsCRvHD76x2Vi6JHLAiXtfoW.aqaVa5lYV
+ jgs18izW1VTPv0_Q2FlVpmtQMm4wNElWNr7aPgBAdQC0PbG4GTEn2BEZqhS6aV.GTnygKKsBYYtr
+ wCfFb806lVZ9aZSHlSCFfbrs4x4eIHnABpHmwd6gIENIX5dXYCSKqqZefvRYJlwDxDzQAaKf4.ZB
+ A8Ou0cT3njuga4e_F6ZKh2yRiLCsjDOVL_FK.UAli3YK9sdr2IQoYdm4PIvQVZfXgW97rtT5oqFQ
+ O0oKjE9cyTp4cd__9eOfF4rc_A_tO6M2zOdEgUNVZYORBqc9fCyGc_NpjLaQzbK1QpYxvbVegVWE
+ fukME06QE_nzf0LAzxrf9KNpkallbrqrbCGfUXrQ_qYUBKEPc5ccC8qbuKWRT9jSfgeEFo588qvD
+ fsJN0jyRhWiM7NyY3evsov_x64bx3jCDhqDrX6Ic0C781bjKO8v77WIBoZvGl_eDM_stoYsDIqZ6
+ EWAOUl3STzS09vKmExCbxSNONh420jeIWDI3qeR1dukVFdIpZuEr5WdAv4__5XHkfxNjfWdgfvfe
+ Y66dGy4fRTGHNM_Y2KySCzU24iEOYXvkQB0gFb6wJzhqEKPjhwXZek.WjOTrun_SV8j2AoI69WxV
+ bJcfFvvejO6gngoG0xbV_zbpPdZ4NAz_5f7c4Ir4qm.N30T8z1zX57bS6C7mClqmJLOGrKkuv.uo
+ J0fkJj3hP.ZrmGmaM4IPEx3ExoZ7C_J1UZp6TFDDJb3clC2k08JzoWpylr0iWQlz.gHfVlVseH2F
+ .Uh1FIvtz3bV6s.Vyvfb3O2laV8rC_bBC8Yp8Bp18S7haht62CVXLFiorVJ9qMxrT5fljszeX9hY
+ oHBojpBB.SVc1ZGm84sIwTmMb
+X-Sonic-MF: <tomasz.unger@yahoo.pl>
+X-Sonic-ID: f025eba1-d768-48c9-944e-32963ef72ad9
+Received: from sonic.gate.mail.ne1.yahoo.com by mail-asdoutdeli-p-cin-euwe1-prod-sonicconsumer-svc-104 with HTTP; Sun, 29 Nov 2026 20:01:40 +0000
+Received: from dip104.lsn.ir2.yahoo.com ([87.248.99.113])
+          by hello (SMTP) with SMTP ID 92e09f55373eb3575b7719518ac34135;
+          Sun, 29 Nov 2026 20:01:37 +0000 (UTC)
+From: tomasz.unger@yahoo.pl
+To: Vinod Koul <vkoul@kernel.org>,
+	Florian Fainelli <florian.fainelli@broadcom.com>
+Cc: Tomasz Unger <tomasz.unger@yahoo.pl>,
+	Frank Li <Frank.Li@kernel.org>,
+	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>,
+	Ray Jui <rjui@broadcom.com>,
+	Scott Branden <sbranden@broadcom.com>,
+	dmaengine@vger.kernel.org,
+	linux-rpi-kernel@lists.infradead.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH v3 0/2] dmaengine: bcm2835-dma: Fix OF DMA controller lifetime
+Date: Sun, 29 Nov 2026 21:01:33 +0100
+Message-ID: <20261129-bcm2835-dma-of-dma-free-v3-0-cdb1c9a32b55@yahoo.pl>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: dmaengine@vger.kernel.org
 List-Id: <dmaengine.vger.kernel.org>
 List-Post: <mailto:dmaengine@vger.kernel.org>
@@ -58,47 +96,64 @@ List-Subscribe: <mailto:dmaengine+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:dmaengine+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:dmaengine+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+X-Change-ID: 20261115-bcm2835-dma-of-dma-free-ef85776c0914
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1795982479; l=2067; i=tomasz.unger@yahoo.pl; s=20260311; h=from:subject:message-id; bh=e3XG/clSFC00m7oQbB4aS7KZItx+HL56T4n3RZI9HgY=; b=Gx63EzAWGOc1N66nqAsQEcZ8E/wKYqufoLF0YazjLm7P9FS2ejEwwJK6QYgdY+JSCGZmo/wQt THIhfhDPu0XB8cYiPUdmZ27NMW6vg8ihaUkfFV1I7uhC9A00/fwZxPq
+X-Developer-Key: i=tomasz.unger@yahoo.pl; a=ed25519; pk=EPPsO91uz/0J2cTQ6ol+dgxYaieEc9dKSXWUb51n46c=
+Content-Transfer-Encoding: 8bit
+References: <20261129-bcm2835-dma-of-dma-free-v3-0-cdb1c9a32b55.ref@yahoo.pl>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] dmaengine: qcom: adm: inaccurate Fixes trailer in commit message
---
+From: Tomasz Unger <tomasz.unger@yahoo.pl>
 
-commit 9bca7345605b3adf090ac246e6f33dd343ab2adb
-Author: Jiawen Liu <liu1298662399@gmail.com>
+Patch 1 is the minimal fix from v1: free the OF DMA controller in
+remove and on the probe error path. It is unchanged and meant for
+stable.
 
-> dmaengine: qcom: adm: Propagate reset errors from probe
->
-> With fw_devlink=3Doff on IPQ8064, GCC can unbind while ADM is probing.
-> If GCC unregisters its reset controller after ADM asserts reset, the
-> reset core invalidates the held handles. Deassertion then returns
-> -ENODEV. ADM ignores the error and can program its registers and
-> register a DMA provider while the block is still in reset. A NAND
-> client can then time out waiting for DMA completion.
->
-> Check each reset assertion and deassertion and return the first error
-> through the existing clock cleanup path, before programming ADM
-> registers, requesting the IRQ or registering the DMA provider.
-> Keep the reset order and the 2 us delay.
->
-> Verification included a source trace of the reset and clock unwind
-> paths, a 32-bit ARM qcom_adm.o build with QCOM_ADM, IPQ_GCC_806X and
-> RESET_CONTROLLER enabled, git diff --check and checkpatch.
-> Runtime and hardware reproduction were not performed.
->
-> Fixes: 78ebbff6d1a0 ("reset: handle removing supplier before consumers")
-> Signed-off-by: Jiawen Liu <liu1298662399@gmail.com>
+Patch 2 converts the driver to devres as suggested by Frank Li in the
+v1 review. The OF controller is now registered last, after the DMA
+device, and freed first, which also closes the window in probe where
+a channel could be requested from a device that was not registered
+yet. It uses devm_of_dma_controller_register(), so it is not meant
+for stable.
 
-[Severity: Low]
-Commit 78ebbff6d1a0 ("reset: handle removing supplier before consumers") on=
-ly
-updated the reset core to return -ENODEV when a reset provider is removed.
-The unchecked reset_control_assert() and reset_control_deassert() calls in
-adm_dma_probe() were introduced when the driver was added.  Should the Fixes
-tag point to that commit instead?
+Verified on a Raspberry Pi 4 Model B: unbinding vc4 and the DMA
+controller and binding vc4 again oopses without the series. With
+patch 1 alone and with the whole series, binding vc4 is deferred while
+the controller is unbound, and HDMI audio gets its DMA channels back
+once it is bound again. The remove path and a forced probe failure
+were also run under KASAN in QEMU raspi4b, again with patch 1 alone
+and with the whole series: slab-use-after-free in find_candidate()
+without the series, no report with it.
 
-  Fixes: 5c9f8c2dbdbe ("dmaengine: qcom: Add ADM driver")
+An AI coding assistant (Claude) helped find the bug and draft the fixes.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/179598034305.2.8178=
-651388048278541.pattern-ext-136.24@gmail.com?part=3D1
+Signed-off-by: Tomasz Unger <tomasz.unger@yahoo.pl>
+---
+Changes in v3:
+- Drop the Assisted-by tags (Frank Li)
+- Patch 2: shorten the commit message and use dev_err_probe() (Frank Li)
+- Patch 1 code unchanged
+- Link to v2: https://patch.msgid.link/20261119-bcm2835-dma-of-dma-free-v2-0-ebde4846d206@yahoo.pl
+
+Changes in v2:
+- Add patch 2: devres conversion (Frank Li)
+- Patch 1 unchanged
+- Link to v1: https://patch.msgid.link/20261115-bcm2835-dma-of-dma-free-v1-1-d539234bfec5@yahoo.pl
+
+---
+Tomasz Unger (2):
+      dmaengine: bcm2835-dma: Add missing of_dma_controller_free()
+      dmaengine: bcm2835-dma: Convert to managed resources
+
+ drivers/dma/bcm2835-dma.c | 77 ++++++++++++++++++++++-------------------------
+ 1 file changed, 36 insertions(+), 41 deletions(-)
+---
+base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
+change-id: 20261115-bcm2835-dma-of-dma-free-ef85776c0914
+
+Best regards,
+--  
+Tomasz Unger <tomasz.unger@yahoo.pl>
+
