@@ -1,75 +1,75 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=34.2.82.16
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795982506;
-	b=MEf8qaTmR/r2CU9QXvoyVn7zdChPh3ck4j6V9y0bARO4tFesY5fsOFxYx+h3E00K00W9
-	 ZKT6T00ksM4DG7UatQjTyp7vOMmXo/glVk6eVAgrglfNJFq+pV/o8aPaEa53B5Q0cdPQ6
-	 CYpAG3gVHyrbsOznjikiwxyYecLe6DROEYYcvK9bGb8Zj/WyqV27Q8u672Ho3EmvFFq/S
-	 yangL+CxQPgQxzx5Pu7wiPNadJkoEY2rahNXM0XM6whIWVZMLfBnmXc8ih2Oiz21m6USr
-	 aMv2gSB6S71vHYXPfLDNlCofjeubMhICv5oKRngjpLUF0BaX7eZzRRunBxFoi4ruk1w==
+	t=1795982516;
+	b=iaBdAMCbX8FwVKjjFu0KU5t4VQ4dVE898IwimSpX2locRYhZZF7NPkwQWgZ8gI/oSwhH
+	 n8O7mUudqeIYt78QZkADcs2KJtzfEhQKKNY49CBcE9NgJfDHyT6c0DW7VXuptY5sM4+e8
+	 1CO/yWGY+46v0pfnjn3rBY6DOIGsXkA5quK1tAb6opEXqlhZefouFWF1hCjZxNZX/M9tY
+	 E03XOcEp5AfsykwOJIHqwdMZyUVAsq3zzI6W7hLsOTLehHMRDUX535Hf0RJOmy/JWZ/ZU
+	 cMis0y7JHy/7GmM92LoG8EH6YjSqzc41XCialmbgKBr7RGKvnpEy0aV+ILAyNXOgWiA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795982506;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795982516;
 	h=DMARC-Filter:DKIM-Signature:X-SONIC-DKIM-SIGN:X-YMail-OSG:X-Sonic-MF:
 	 X-Sonic-ID:Received:Received:From:To:Cc:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:Content-Transfer-Encoding;
-	bh=sT2ti6/rOIYC3lZWbW3W0ZWcOOb6CATQY6as4VVrAVA=;
-	b=jpDSWIfahXDTa6zLgZOnFu5IGhAKvVuGSzrY14hDh1KoNNc0qlCLU1WOuw3WP0etOX6n
-	 6zNQ2ZtVuZHI97LC0mOGpxqHQao9D0GLQkbZCVqu+xjQ7nj8Q90MqqfXcBBZa0mWMTod+
-	 4lPAhhbIPcSZHmlcNc8zsta4IUkuZwxj+SwuFszCV3yR71EKAQrJI18wX776XZ0AHERBD
-	 DOXUQClpAVGOnG2nSY+KLhQ3Y8K098eyFwXoR8e8V9OhN5iJrw+fKNqdZXH+PFrNQ35ir
-	 jxtR0hPKM7KJmIg8Cp6xvtg/uZFOP60usa6li1Nxnga0OUSzvsOoDDgl3oKsOPoibGA==
+	bh=00N670P2vky2YhvgaotKd12B6fd2od54UnZabCuagtk=;
+	b=LUzS/XBqbhSxZSWKbz7mTOp81qSAwfstmTF8qoooPvOlkKn9tHpfFgsjs2ogA+sEefCI
+	 A8N2djM/z+Xt7gZFMJQOipg5IuhoyfV5ZesEaUqTsPFhwSRTtSopfmBSq/2z3Kng/97M+
+	 llSPi8jXAcSAslOxErfVrs+weChD9cL7fyjb5VZXM3fD2fx1wXV3m/FrQ5saF7p82nCrY
+	 0iBjC/x94swVHXyor10vxlM40/1G7Vp0d/Y37oAC0OfLEZsIM6CvSRvv7LdoYK/ED6ezN
+	 MV4RaY54uyvUQa4hDl42j/+AeNLiDDBzQFIGcKVgb3NAdgID6QsLIZF5Xr3MRWYzv3g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=yahoo.pl;
 	spf=pass smtp.mailfrom=yahoo.pl;
-	dkim=pass header.d=yahoo.pl header.i=@yahoo.pl header.a=rsa-sha256 header.s=s2048 header.b=bypsFwMt;
+	dkim=pass header.d=yahoo.pl header.i=@yahoo.pl header.a=rsa-sha256 header.s=s2048 header.b=X5oWZ7vx;
 	arc=none smtp.remote-ip=34.2.82.16
 Received: from sonic.asd.mail.yahoo.com (sonic-euwe1-0017.asd.mail.yahoo.com [34.2.82.16])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86DF5606A335
-	for <dmaengine@vger.kernel.org>; Sun, 29 Nov 2026 20:01:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 86DF5606A335
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9EEA1606A327
+	for <dmaengine@vger.kernel.org>; Sun, 29 Nov 2026 20:01:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9EEA1606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=yahoo.pl
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yahoo.pl
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=yahoo.pl header.i=@yahoo.pl header.a=rsa-sha256 header.s=s2048 header.b=bypsFwMt
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.pl; s=s2048; t=1795982503; bh=sT2ti6/rOIYC3lZWbW3W0ZWcOOb6CATQY6as4VVrAVA=; h=From:To:Cc:Subject:Date:In-Reply-To:References:Content-Type:From:Subject:Reply-To:Content-Type; b=bypsFwMtoozltnprx7ckmNbNFWWCNhPgQBQokQLQvVAQwuVnIMfsDp2rgwEZ9kK/U+6/FcmgqaY6jqAECyLAc78wZglB5e8mXUu9dbUAJ5/wxfZJORllafUSieaq3qMizWTdV0T01yONE8362naEeh0jT3DBHAKK8IhLagoZFekwL8kcmPUqmiBbaOGNIvmsjhAdyEi3yFusRsW+Gose/OjiUm8SRSEff+Kyw6Fe/kYHwjXMIvaEGIXEXDIzInGOUG8h7y9M+DyGDUYf4wYv0vCg7qnEzGWXSWIru8kREM+RL8GppnouPu0sqIrnx/30Ltdd6WT9pgSyFPjp4tXeYg==
-X-SONIC-DKIM-SIGN: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048; t=1795982503; bh=AW+170qbIvfrVu9eJs7XmJeh3Ft1jpGbhutddIvx9uO=; h=X-Sonic-MF:From:To:Subject:Date:From:Subject; b=jSwS5xii6axZCCOjmvV2SYSPCkBEAnKqs5Eb/4bb69V5HXNnGdnXjeF7Q6elFIUAHQ8xGy+Miu/5W8r5CwuLH7OGohq1i9kqnpjSLKkjEGg8D8PUily+2mOHZmg7zeRjdRccE08SXBWakqLgnPJklVmIOsmDMXg1v6kNtEyX2wG6+Zc4f4QnSGELiZj9DFcR7W4zRDUFr8oEedAF/KQu1S+iw5+KJbx2W2RyXiF0t7sJEohi8LXc4dadgEZc5+CA0wZfyXfF5/Cv38LxPpJ1HL+5oLd6qCQsf6QYnKZ0CcbSCs6ni5/XgYUouOQpzcG+GCTLSRg4ynyV9/FlhUDnuQ==
-X-YMail-OSG: spWlwCEVM1lTCZ5GNEkK.Hj2abhLRMm9mYJvn5eWPXGVpNlcZnQimNdeWlCZHBf
- QRJCxqbi347HFsuXec0YWrhMogEXnXWth.I9xgbGAbjZQ36zLs46vQMG7JiL9IXKfLB6Lt19Hgw3
- RGh3QxV_V2WI_F_ntNmknJSYRGC3yApNtWH6oNOxsLCZW5yCm3J7OS0H5yuPjfSV4.94eHdNX3Ly
- AewL_zzM1738rviikFiK8aR25fsinJ780RRRAOSmqxkSeL7mozm.U1QbELL.umTQilMX5pf7M9v2
- PXjRrUgSE6wU8JX824kdMtAobWMud0ZVIQEO3hMMyh2m1b2qEIDtdr2OkOttUschCPtMlqgrJiD7
- OSysq3rwrYruRJdr4etnJd_9Z8VvpJ3JCKFeOHFCBOBakxmyBrY71UhyCOMmwZo7z3uIP5rh865u
- 4v8GfdSeluRRjeUeU7BwLM4eXbG3eA_xFDJrdc6iFaYBSOfKByzXz5VJVq1NZqmahrgB08Ppqnqg
- 0pqmh9ALxj4S5l0DBp_f5AqoKGJ7cmz5gEZ1n7cukI3Po3H3dQijRXWrFCp00lINWMewoKo0f49u
- K49OuvRscJPVxE0.Zn4TqCy7_LNaTseiyPlTS9E4f.QNs973MNwkTvNHQ3Z8QmQzbQy1ZXgWoe2B
- 8tV3wXID0N8R8t2KqnSzBhFF1llwJ4YnhH3qJfJpZlXdOxbx_JPTg.YWAB5868Ep_Pz4GM7Z3cMg
- cW9D6t_YCc5zslTMbS9uBkkGnRLq.BR8IDcFYCp3gzjKKVVyw1iz5KM6AS68qNrendwoP6AWlDi6
- 1_x_cQwPUFSCZbXOOl4NBT3sQgPHr1SUqokLkDI2mXljskQ87VImv0JsjSZQ9XORyadxr4JdOeIE
- tel0zsNK.0v5Zm3U21GCjiXckEVs3qEBPAnqnHGPoCUzMpWjm1QdCf2Ir0ukUllhpEV0eQaIa6vC
- _xtpcVff3CqIxkcm2ECF8qCmadZDITjPVpTbrXVmJedaQhLzDzUqzbjhMyKw4nBVvEy71ESbkpWR
- BUoR1WZofkuTiqDmV3LYckWTXdZnatuBxZH0Csf2SFOwZxbkSCwuvNfyUiBD8kG5UFcg2lbdK0ry
- gIt5EWu1q7d3yqTL873BCjZfwSyW6pROosiFAX7WO7TI9NYOfrJNF4kSWRgR2c3AtP3ZjbJEZ7R0
- XJ3XB.7OK6hDpOuJQHjsgQDNXf5dus9SB4svpFQ9Pot_6kyAPWIETsP7CNFGD.._lPtzhxAiSIbX
- FBtVq2uxm.hE20Z3HBUCRJnmVnyCxZmb_hr.Jz3tnYPQ1hKFzZgiSIQ._8ippvzuZJjtdHzsdz2S
- S8X4nPdLPHh.bz478mDx9f0xMzRQ0pWVSOH7SDWuJ_1MDrLUGk2Cjm7Oz4f.hfeLnKDkp.e8ZTdV
- qrfOT8SShDzzzFFChy33.6k_sAA3LiKC1bQxoUHCkVkZrnra08Fm1c2lx8qXJ1mNHs578dWaZW.M
- hbD2b_WdaaKzpMeHW.Z.Va.I0aep6AWPi8l9KLxZTgjhqFoggI4DDjpw0vUVwn8LRDnqyqI_g8aH
- a3U1fioQm9Y_T2QjHDLhvIdIRQJ8vT_Uc6RzlbvXSeES5sau.xoW7DcdzJlqPvtYgxVlH5eHcFlK
- nLszLFgr9QsVJGmHmasuWcVkiZO_OA4iD_S6nBpZzNugY5F5Y2rJEAht8xTvKDmAUNcoexYicKf8
- Nbs1FY9byqBVlJXmS3GENXOC_IFCKJK17VJgVpdTLcEdJXzb_QtkiA4NiQ2yr4qd.CXUq94MUCOQ
- OdZJbEBRZhk_XM7CwTFD7UYYEl3ruKoJ5l__34ESB_xZdAwW1UvXQdH.uDoOzZ.mBHv1h5OwXTOB
- k3LRX..BW9fks73u.z_rPLeSDdqYwarSKgu9b9auqiP4v7TzoDcl0sdBeA19HIaLsUklJctRoP_f
- N5n9czRUG4ycAnYuLxC4cUFBRG6t0f96K1YlsiKRGRntAxGUEbEujz4u2bBzG7sS_6Ubk6MFehlK
- oQAex_XQKyyxe2STkXSHzfit3pEomgw9BUf_RW1luGZd73A--
+	dkim=pass (2048-bit key, unprotected) header.d=yahoo.pl header.i=@yahoo.pl header.a=rsa-sha256 header.s=s2048 header.b=X5oWZ7vx
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.pl; s=s2048; t=1795982513; bh=00N670P2vky2YhvgaotKd12B6fd2od54UnZabCuagtk=; h=From:To:Cc:Subject:Date:In-Reply-To:References:Content-Type:From:Subject:Reply-To:Content-Type; b=X5oWZ7vxR5xhpHta/e/bX9pO3YGohMk0ey8ZQ4KC8BttS1phGa8NJ1KsvCDiNj5mz8i+eKQgHToaHhEyooVCWPYJG5Z0zebc3B3VXN/XzdkpUysmwswI/FdTqtwXT/zKsBcmLtzCL8y8DD3hqibcGgVvk/m75pr4K7EBVXFa/UbBc2GzZm5hEDfqA6Jwg9nq8yItLmqOyBXAcnXey3RrbEpnmq3PRTRgkyDPXAU2z5LGwZTKm7k9pN+1c1MX6wy6W+ohaw1hzr34igVfJSOsKf5WYLUHTpKua4s3FO9x1BP+0R99ds30rs2QGeA2h2TjylDr8DZXMkvTat9eYuawQQ==
+X-SONIC-DKIM-SIGN: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048; t=1795982513; bh=Fd8eOSJ4HegZBHsxr2u/9nb4dHdpuYKwuGLAc8PFhAf=; h=X-Sonic-MF:From:To:Subject:Date:From:Subject; b=eXKq/BKznr8Dom6miTiBno4HpRjSzsxBHTCBeJm2Uxz9expPd8rDFSzMtC5TpsrW+aatd07zkePn8AwQZGHAcZxjuUcC5Hc4FoYupaIGNRk7zKNJhiGUJX+Rtv+BnB1mR1vwcjJZ+jvBX4DmKOLwEFRSA5ebsXN9GNLZutXZ/M7Mg0p3RPE23PxBey3S0lVNoSjbzB1jWlOJfu2gxGitqja2y98UV6XgJP20klCqpcTEJQ9etakxWrVw+daK+bSfZ8p2JZZMEKBAMqEg6grmqrl0oXPA9nvhPuMpaVK7jIyaGVzqPPIy50BoMUBj7e69sAPb8UmyLVW+5fXh/5mUVA==
+X-YMail-OSG: 83lUU8AVM1mVAc_gkq5TjwOEQLzZv3_fSF9vLCu8fBZdS3U5GjoZ.lXe8SkNzce
+ E3wCQqrPFZzyBIAiEXB8jX3wZA82_Noz4C7uucsaPoz9.J6C68vwa6bTwbdj5R2hLr3VK9JPx_6N
+ mBDV20fOqPm1z4eKXojEdQZGuy8WCLcNEcWEPeIpVHbijaMUncJ2jCdyoEf8Y1fpEQ2ONrt.bxpb
+ 7SOoq8xtv3lgDzqCoNlp7dZ2Zohz_vh0TF_7T2SVOGQUCV3OE0tZxf_wdu2O6mPA4zf2LNVX75La
+ GZm5zadjCWIZ8MOmdENLxvtsZ69bFunFjL0GUUJJRVbQjlvoGivgTfv5XP286HKOkLJHmmokfw5d
+ Dp_SwjqyxF4Sdn89fb3E4Jw8shXnaYBNHkn0vGxbtn8eSWgN8oNYL68UV_JVJvGwlsdcBUff6k5w
+ 8w6TgaNqliEW2mkXmUiFFUjxcPw.CeOeUMdiVY9xzPoNz1WLOl1BhVJnmnu84n_B4XYTzbSQYVlU
+ FZh3CmL4k0Lfn1iEVdCS66ZUpdhWlQYp1TtaZf1dWCCybL.F5CweZnjYfN76c4IYSJK8ytR.cyhe
+ CBXdT7tPxqtq5OPc5p8FRIUmgfPTvCkpHUG4XXqn36KmNXlvWaZSFnI6quJfUfvIKJObDhmCoZzT
+ UmC3riInpVVTgiBY9eWbRhLT7Ljz2uE0Ma4HmIsw4lYbCqyVYPcHZM0dYGsdaPaBY1uA00rEmRMZ
+ PwjkYmDd25jhrxNcTbxLIDO7QiRpPHEVtjeXap.ZC6fFNne3Bg_MUNioBo57dDegQK5GTH2LN8xX
+ 7EwPIjVnu3qk1qXU0VC3dbzgrcFwJ5lrIeMSMB39Jbi8fKhJgjBnUE1hB76GuRS0JmEs.x1pmAG.
+ M5kJJ2KWrRaKTBoPJbiPTeACNTKs1x1nO1kGEhriRdaf3_J2F2MQy9MjCKAIRrM2RtQzZh9EY4dQ
+ x.nJgeesm.1n827Ps_STkz8faMSd_okZxPpxQdPLu55x5jwt9HZSyJn5QLUkF8iZMXJ99W0oY76d
+ HLaSrSFlZOVq_hL2d2H2PatWaHOZ52Y0KoBm8vLzhcgceeyPZwpr0b9pftDHvNRGe6k7dk.jmc_j
+ EksqGAeAd992ZwBEtfPONIkaQTnDSmBJ_Vbh3Yptz26GY3cxyA75YDcIcePQVl9UJMev8JBWA5rL
+ uHQ9Qil5PsyFx4DEUs4kmod7QJ5LGWORu2hR2BYMLkO6N66ncz.w5Vv5c0Hx2Ly6Zj67EGaRkbx1
+ KOxDGbOfdcBjKgbZz1HEopvVcxX3OlA9_x73V0q5NvUJQvMkNXTblRXmL9Ny2oEOfoQPjNzNqPOP
+ Fdb6nbhiJPbW_VtyWm77zuFZKqYsNJAZIyW2Zyplh8d3wqTtfhPJCGxkgo9YkweHVUrHBbdgBso_
+ fd47fWImovN3SxuAlyWQvt_ruXVzKZ19ShHABsnorf_aPn8wXbu1eXvLFPn53Pbybc9M.M1r36eV
+ EW0av36OgkBWO9vJT6A9PGSdJHO_jcbkR82hqc9J22TvOXJfOMvOmBRUqb2m26dOWBJ8uGKaGQ9a
+ OMJ_nL20KQbBO4.5DovhLQaAvV9KDBAzSyAGQTXUgRfa0yWphUInLrH.puykq3kzAg8EyVOqL3Mw
+ B.7MJ6dDwQTDxmWkVZcT1BY2fenMorCbuR7SI014s.IQtdZKS2cC0SYLxujKC5tnplX_i1ebI7wr
+ aOl3so0krhdj5IavaYCw7vQ.hLLtcLR0vGF.OwIN0O5hFGQBWkHCgvsLNjCY4LR0aFiS.lBRYSyH
+ sMra7Znr6JBePSk.79kn6jwojUcAoWKosbTe6MdJ7xHfDB7CwBLAZJV31lBZv39nMFbaQj_8tnnb
+ As2l1GZvo2GhZ0xz5GsrihbDpRymPSArC6iW1L5c5Y_LEDAlJsTukkCeQjOOSPVFlNsASuaphgiK
+ uNw6Rm3mkBUo4f92P2z4x.I8WAHLf7ySf2yPyift8UOrb081l1VzJwGuW.zbNQKORjKMwmiD0gcs
+ 6Kst1KFYZzq2xnC1u_2JjvXXsZ15Wqv7hULw8R8iLY2PhgbGsVQ--
 X-Sonic-MF: <tomasz.unger@yahoo.pl>
-X-Sonic-ID: 76fd2c4c-f3b0-4163-96a7-c3b8fef1be77
-Received: from sonic.gate.mail.ne1.yahoo.com by mail-asdoutdeli-p-cin-euwe1-prod-sonicconsumer-svc-105 with HTTP; Sun, 29 Nov 2026 20:01:43 +0000
+X-Sonic-ID: 67ba017f-04e5-46fb-9211-bc17dda954ab
+Received: from sonic.gate.mail.ne1.yahoo.com by mail-asdoutdeli-p-cin-euwe1-prod-sonicconsumer-svc-101 with HTTP; Sun, 29 Nov 2026 20:01:53 +0000
 Received: from dip37.lsn.ir2.yahoo.com ([87.248.99.46])
-          by hello (SMTP) with SMTP ID d120bdd147bdc346f49ed47f1a497ef4;
-          Sun, 29 Nov 2026 20:01:42 +0000 (UTC)
+          by hello (SMTP) with SMTP ID 0861a6a73c32b5205d423989d557642c;
+          Sun, 29 Nov 2026 20:01:48 +0000 (UTC)
 From: tomasz.unger@yahoo.pl
 To: Vinod Koul <vkoul@kernel.org>,
 	Florian Fainelli <florian.fainelli@broadcom.com>
@@ -81,11 +81,10 @@ Cc: Tomasz Unger <tomasz.unger@yahoo.pl>,
 	dmaengine@vger.kernel.org,
 	linux-rpi-kernel@lists.infradead.org,
 	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH v3 1/2] dmaengine: bcm2835-dma: Add missing of_dma_controller_free()
-Date: Sun, 29 Nov 2026 21:01:40 +0100
-Message-ID: <20261129-bcm2835-dma-of-dma-free-v3-1-cdb1c9a32b55@yahoo.pl>
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v3 2/2] dmaengine: bcm2835-dma: Convert to managed resources
+Date: Sun, 29 Nov 2026 21:01:45 +0100
+Message-ID: <20261129-bcm2835-dma-of-dma-free-v3-2-cdb1c9a32b55@yahoo.pl>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261129-bcm2835-dma-of-dma-free-v3-0-cdb1c9a32b55@yahoo.pl>
 References: <20261129-bcm2835-dma-of-dma-free-v3-0-cdb1c9a32b55@yahoo.pl>
@@ -100,80 +99,164 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1795982479; l=2510; i=tomasz.unger@yahoo.pl; s=20260311; h=from:subject:message-id; bh=J1+P0kZjneB/QtwP2XTA1XwbFADFxKH+iGEHEqVunO4=; b=6/YDUv8/e+Pu3U+UyoNnSMATtnT9Fe65kUwgGAAtpw+wim3oQAKGAYJwsFEUgCDm5B8BEd6Z0 j9LtI8CYudaAA86ZLCvkXg4bsd70kaoNbjS7FNCsiT8KY+a7fj+VAQX
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1795982479; l=4990; i=tomasz.unger@yahoo.pl; s=20260311; h=from:subject:message-id; bh=fLOqGQPo8XN5x5b8EEF/ke+jSWdCui1cg9HsZ2O0KEY=; b=E7wLDR1isMALOj27sRQlHVNBmMofVAXJmTJJ4LgwfiS/cvi4N1ejS6EyovzqoduehqFKigsA/ rCE9fM/mpAzC+So0cTQaR1/4oPPAN+t54/g5/fYSCg9ROjD/O7ovVxU
 X-Developer-Key: i=tomasz.unger@yahoo.pl; a=ed25519; pk=EPPsO91uz/0J2cTQ6ol+dgxYaieEc9dKSXWUb51n46c=
 Content-Transfer-Encoding: 8bit
 
 From: Tomasz Unger <tomasz.unger@yahoo.pl>
 
-bcm2835_dma_probe() registers the controller with
-of_dma_controller_register(), but of_dma_controller_free() is never
-called, neither when dma_async_device_register() fails nor in
-bcm2835_dma_remove().
+bcm2835_dma_probe() registers the OF DMA controller before the DMA
+device, so a client can request a channel from a device that is not
+registered yet.
 
-The entry stays on the global of_dma_list and keeps a pointer to the
-driver data, which is devm-allocated and freed when the device is
-unbound. The next DMA channel request for this node is passed to
-bcm2835_dma_xlate() with the freed structure and, depending on what
-that memory holds by then, either fails or crashes. As the stale entry
-is found first, this still happens after the controller has been bound
-again.
+Convert the driver to managed resources and register the OF controller
+last, so that devres frees it first. This removes bcm2835_dma_remove()
+and the error labels. Use dev_err_probe() for the error messages in
+probe.
 
-On a Raspberry Pi 4 Model B, unbinding vc4 and the DMA controller and
-then binding vc4 again results in:
-
-  Unable to handle kernel NULL pointer dereference at virtual address
-  0000000000000018
-  Call trace:
-   find_candidate+0x64/0x210 (P)
-   dma_get_any_slave_channel+0x64/0xd0
-   bcm2835_dma_xlate+0x24/0x48
-   of_dma_request_slave_channel+0x178/0x2a8
-   dma_request_chan+0x20c/0x380
-   snd_dmaengine_pcm_register+0xa4/0x2a0 [snd_soc_core]
-   devm_snd_dmaengine_pcm_register+0x60/0xc0 [snd_soc_core]
-   vc4_hdmi_bind+0x4d4/0x8e8 [vc4]
-
-Free the controller on the probe error path and in remove. In remove,
-do it before unregistering the DMA device, so that no channel can be
-requested through the node while the device is going away.
-
-Fixes: 96286b576690 ("dmaengine: Add support for BCM2835")
-Cc: stable@vger.kernel.org
+Suggested-by: Frank Li <Frank.Li@kernel.org>
 Signed-off-by: Tomasz Unger <tomasz.unger@yahoo.pl>
 ---
- drivers/dma/bcm2835-dma.c | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ drivers/dma/bcm2835-dma.c | 80 +++++++++++++++++++++--------------------------
+ 1 file changed, 36 insertions(+), 44 deletions(-)
 
 diff --git a/drivers/dma/bcm2835-dma.c b/drivers/dma/bcm2835-dma.c
-index 06d830d36882..cf29d897450e 100644
+index cf29d897450e..b3870c444a14 100644
 --- a/drivers/dma/bcm2835-dma.c
 +++ b/drivers/dma/bcm2835-dma.c
-@@ -1011,13 +1011,15 @@ static int bcm2835_dma_probe(struct platform_device *pdev)
- 	if (rc) {
- 		dev_err(&pdev->dev,
- 			"Failed to register slave DMA engine device: %d\n", rc);
--		goto err_no_dma;
-+		goto err_of_dma;
+@@ -822,8 +822,9 @@ static int bcm2835_dma_chan_init(struct bcm2835_dmadev *d, int chan_id,
+ 	return 0;
+ }
+ 
+-static void bcm2835_dma_free(struct bcm2835_dmadev *od)
++static void bcm2835_dma_free(void *data)
+ {
++	struct bcm2835_dmadev *od = data;
+ 	struct bcm2835_chan *c, *next;
+ 
+ 	list_for_each_entry_safe(c, next, &od->ddev.channels,
+@@ -831,6 +832,11 @@ static void bcm2835_dma_free(struct bcm2835_dmadev *od)
+ 		list_del(&c->vc.chan.device_node);
+ 		tasklet_kill(&c->vc.task);
  	}
++}
++
++static void bcm2835_dma_unmap_zero_page(void *data)
++{
++	struct bcm2835_dmadev *od = data;
+ 
+ 	dma_unmap_page_attrs(od->ddev.dev, od->zero_page, PAGE_SIZE,
+ 			     DMA_TO_DEVICE, DMA_ATTR_SKIP_CPU_SYNC);
+@@ -894,10 +900,9 @@ static int bcm2835_dma_probe(struct platform_device *pdev)
+ 		pdev->dev.dma_mask = &pdev->dev.coherent_dma_mask;
+ 
+ 	rc = dma_set_mask_and_coherent(&pdev->dev, DMA_BIT_MASK(32));
+-	if (rc) {
+-		dev_err(&pdev->dev, "Unable to set DMA mask\n");
+-		return rc;
+-	}
++	if (rc)
++		return dev_err_probe(&pdev->dev, rc,
++				     "Unable to set DMA mask\n");
+ 
+ 	od = devm_kzalloc(&pdev->dev, sizeof(*od), GFP_KERNEL);
+ 	if (!od)
+@@ -939,19 +944,21 @@ static int bcm2835_dma_probe(struct platform_device *pdev)
+ 	od->zero_page = dma_map_page_attrs(od->ddev.dev, ZERO_PAGE(0), 0,
+ 					   PAGE_SIZE, DMA_TO_DEVICE,
+ 					   DMA_ATTR_SKIP_CPU_SYNC);
+-	if (dma_mapping_error(od->ddev.dev, od->zero_page)) {
+-		dev_err(&pdev->dev, "Failed to map zero page\n");
+-		return -ENOMEM;
+-	}
++	if (dma_mapping_error(od->ddev.dev, od->zero_page))
++		return dev_err_probe(&pdev->dev, -ENOMEM,
++				     "Failed to map zero page\n");
++
++	rc = devm_add_action_or_reset(&pdev->dev, bcm2835_dma_unmap_zero_page,
++				      od);
++	if (rc)
++		return rc;
+ 
+ 	/* Request DMA channel mask from device tree */
+ 	if (of_property_read_u32(pdev->dev.of_node,
+ 			"brcm,dma-channel-mask",
+-			&chans_available)) {
+-		dev_err(&pdev->dev, "Failed to get channel mask\n");
+-		rc = -EINVAL;
+-		goto err_no_dma;
+-	}
++			&chans_available))
++		return dev_err_probe(&pdev->dev, -EINVAL,
++				     "Failed to get channel mask\n");
+ 
+ 	/* get irqs for each channel that we support */
+ 	for (i = 0; i <= BCM2835_DMA_MAX_DMA_CHAN_SUPPORTED; i++) {
+@@ -994,49 +1001,34 @@ static int bcm2835_dma_probe(struct platform_device *pdev)
+ 		/* initialize the channel */
+ 		rc = bcm2835_dma_chan_init(od, i, irq[i], irq_flags);
+ 		if (rc)
+-			goto err_no_dma;
++			return rc;
+ 	}
+ 
+ 	dev_dbg(&pdev->dev, "Initialized %i DMA channels\n", i);
+ 
+-	/* Device-tree DMA controller registration */
+-	rc = of_dma_controller_register(pdev->dev.of_node,
+-			bcm2835_dma_xlate, od);
+-	if (rc) {
+-		dev_err(&pdev->dev, "Failed to register DMA controller\n");
+-		goto err_no_dma;
+-	}
++	rc = devm_add_action_or_reset(&pdev->dev, bcm2835_dma_free, od);
++	if (rc)
++		return rc;
+ 
+-	rc = dma_async_device_register(&od->ddev);
+-	if (rc) {
+-		dev_err(&pdev->dev,
+-			"Failed to register slave DMA engine device: %d\n", rc);
+-		goto err_of_dma;
+-	}
++	rc = dmaenginem_async_device_register(&od->ddev);
++	if (rc)
++		return dev_err_probe(&pdev->dev, rc,
++				     "Failed to register slave DMA engine device\n");
++
++	/* Device-tree DMA controller registration */
++	rc = devm_of_dma_controller_register(&pdev->dev, pdev->dev.of_node,
++					     bcm2835_dma_xlate, od);
++	if (rc)
++		return dev_err_probe(&pdev->dev, rc,
++				     "Failed to register DMA controller\n");
  
  	dev_dbg(&pdev->dev, "Load BCM2835 DMA engine driver\n");
  
  	return 0;
- 
-+err_of_dma:
-+	of_dma_controller_free(pdev->dev.of_node);
- err_no_dma:
- 	bcm2835_dma_free(od);
- 	return rc;
-@@ -1027,6 +1029,7 @@ static void bcm2835_dma_remove(struct platform_device *pdev)
- {
- 	struct bcm2835_dmadev *od = platform_get_drvdata(pdev);
- 
-+	of_dma_controller_free(pdev->dev.of_node);
- 	dma_async_device_unregister(&od->ddev);
- 	bcm2835_dma_free(od);
+-
+-err_of_dma:
+-	of_dma_controller_free(pdev->dev.of_node);
+-err_no_dma:
+-	bcm2835_dma_free(od);
+-	return rc;
+-}
+-
+-static void bcm2835_dma_remove(struct platform_device *pdev)
+-{
+-	struct bcm2835_dmadev *od = platform_get_drvdata(pdev);
+-
+-	of_dma_controller_free(pdev->dev.of_node);
+-	dma_async_device_unregister(&od->ddev);
+-	bcm2835_dma_free(od);
  }
+ 
+ static struct platform_driver bcm2835_dma_driver = {
+ 	.probe	= bcm2835_dma_probe,
+-	.remove = bcm2835_dma_remove,
+ 	.driver = {
+ 		.name = "bcm2835-dma",
+ 		.of_match_table = of_match_ptr(bcm2835_dma_of_match),
 
 -- 
 2.56.1
