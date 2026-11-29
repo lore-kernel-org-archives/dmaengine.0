@@ -1,70 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.62.57.64
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.62.57.210
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1795961501;
-	b=0nx3JS/EZk+9C/GlXrSaOHcIrzupOewCHJGsWp1dJrs85Ia2VU8UxTuM7xfgoJZUZkh6
-	 dqysvtDDOSP5QMaUE4eNp4s02ViPdoY2ucsBChCcEg4W2aikpIs4fKkTf2Gyul9+RRykA
-	 P28rMEWCH6AiXd2RrCoO1KJ8r1juqAmQuVar9s6mMp5UjjQsjAFIxfCPcZk/Pz4XRgkG/
-	 cLFX53W++hNYMlRVS/EQycYohSd4sYrADDOobQ3HwhPNqMCr/P2ymPtNpZD4sFPIypn2l
-	 HgVFmA76p6wsd5wIRz1VbrNZJpTg/SQlw7O6hff2olvbXGuuRDD+Xli5/JHRdDyW8ag==
+	t=1795962178;
+	b=0G0Swej8FAKn6m4No5lUSvE2zj1XYPAKNte6z1Z0f0ytwrJLEfShQO8F2DF4AW80eGwB
+	 R6rMJ0uhHKW6CpZlxVczgK0RMRZkL83D1Mk2Zd7UxmbEhXkHqMaA9woOTPmV+jA0VZFaD
+	 Ore9V6MmkWvqMEXsI2381iiUhjlY8DIFHpNlLUhvnojYYi7HsKQ8gQC+FnjMgGJsG+MMj
+	 CA2kpB3mxw9E2BZpdCYCALczARml089P7HOjM88yQhqwCts7ZloSR3YlVfn1QMJDjNFFW
+	 tZ8kDXCEw0U8KJUjWtOuENOxJkWFLEiEPPWWLWyFbdLzhT3ovp8g0B2TtXbblmFYHpA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1795961501;
+	a=rsa-sha256; c=relaxed/relaxed; t=1795962178;
 	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
 	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:Date:Subject:To:Cc:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:X-OQ-MSGID;
-	bh=FSSaPd1F1ycuS9phOTrFcEs1EgYny1FG+QhI+g+5WoQ=;
-	b=s9uz8/1e96TmhMQcVtrqHRLhW7vjysVAzXAnBR57MhJdb75M484q5BGXZDrlBd/u24XE
-	 oMaPkR9NaojnLG4s1QaDBIerVrmjZAAPWuzyTQFjm4ZTAGsH++2gxBYMjG804GCpt0vVB
-	 scO7rmWbQZr898ZsUm6gA5In1KBg2/z9sQuFQAth+s2ELfIz2Zhoxyq8A93viWWvRB1fG
-	 sU+k3qSMmHjh2F0AYi4s1SFOGkV6kiIRhDa3MrrCFuSIXWAaVmYsDOWggnr1mJHuZa4wN
-	 pgovqvKWsZoLpZ9RGwERLS4u9a1MEcKgTvomUbuyfEkKo5OL0vPvk2PGgnzwhYEI3Jg==
+	bh=KhdppdwW1rSkAKVfo0YwOKAQ7eWQT5y9tbdpC+CeMko=;
+	b=n/ww+LuujW4R5gu1JzIeD4DzDWHWOdUxJfJtl1YTbUyB69xRfFXGfbZdHSogKW6nllSB
+	 26gOT/AWSnUdWMgfEch9MCVW8LG7KP8ACG7ovALMa+k8zhK3lH8uLpOsxqjh48UidFsFA
+	 DRyrlk6CqLyH4DDeIRavpLCzAONw3H03WnqUhFGROlH8JrFVExxQYonivCEsmFjP+d21U
+	 14ot5lwSdE5o0cVPMMAxZvq3r4Vaq4uOc6gLXx54Z8ptk1w/oEv/1jdkeBXLr2eY6hEWs
+	 gXwPrL6IL7/j0dNQr0bSGiuH7bOwf/evknGUOyVynvqcIqaGgkKTlCTG9P2bwdXcwMg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=qq.com;
 	spf=pass smtp.mailfrom=qq.com;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=X6h2EjIs;
-	arc=none smtp.remote-ip=162.62.57.64
-Received: from out162-62-57-64.mail.qq.com (out162-62-57-64.mail.qq.com [162.62.57.64])
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b="HClDD/6m";
+	arc=none smtp.remote-ip=162.62.57.210
+Received: from out162-62-57-210.mail.qq.com (out162-62-57-210.mail.qq.com [162.62.57.210])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B44F606A330;
-	Sun, 29 Nov 2026 14:11:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5B44F606A330
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F58D606A31C;
+	Sun, 29 Nov 2026 14:22:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3F58D606A31C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=X6h2EjIs
+	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=HClDD/6m
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1795961495; bh=FSSaPd1F1ycuS9phOTrFcEs1EgYny1FG+QhI+g+5WoQ=;
+	t=1795962172; bh=KhdppdwW1rSkAKVfo0YwOKAQ7eWQT5y9tbdpC+CeMko=;
 	h=From:Date:Subject:To:Cc;
-	b=X6h2EjIsy0OXWbjR3nV8zWvjsPCK+b0TdNoxiVCCQxlO/7Z+jzm5ygHk9W5anXNz9
-	 JXU/3a5kEQvI9WFAvP3GNBCEl9EDhGHi2qejyFSTJXpH9LpqVL6Dyvf3EAOxHMFMk3
-	 gHj2RjaGsiehoDr0bfNHA+vxZZ0vqjJHugaYpN0M=
+	b=HClDD/6mzVDehBdTGG6KpXAymuY65RFySPN9LnkDRe+NP3NrWtPz9fMIEyROXz3RG
+	 v2xHtOL9SWE9Vx9ky1Aola+4keOw1obOSBWuv3TjwcNxrW/z+CMgbUSNzQ3cTy5Yl3
+	 VFOoxrSDogETKHgTLYJDhO3CLKexFSTQ1LJ330ME=
 Received: from [127.0.1.1] ([5.195.0.150])
 	by newxmesmtplogicsvrsza53-0.qq.com (NewEsmtp) with SMTP
 	id 25D96625; Sun, 29 Nov 2026 22:09:29 +0800
-X-QQ-mid: xmsmtpt1795961432tb00og2in
-Message-ID: <tencent_24E5EB338AE8217D74299CA400017E9D2A09@qq.com>
-X-QQ-XMAILINFO: OVFdYp27KdlJ2Rmj7y37I5Z9WL4FrjQBRdCFY1mGJ029T1WG8YhCBT9dm296Fl
-	 LPPA1cM2DiLgbsroqsfJ4wkPwk/Qqu6xBT/TFnnZSBZShMQ3n7Q7M0GiSeW664m5SWQZmGQZNzxF
-	 gGCR1jzqDNOTFXhsowZ3sJc+39CfVxRHSiRWdjE9XO/JNJnVH7FOJ4T5pw8jR+a0diWJ2Skur/P/
-	 zOl1c4sYGjffqh2pRdz+LRXLz/ou2kVJ/v4rugdJASWbK1cchAf9WynsvGl8UscWI6PIC4A+EtFP
-	 pVTeyJeKmJ0LYGEwYUdCg2XtyhmKZAu9CoIN3xUMhuCpE0ntc7LVWe3kcdnLNgfCHTyjTQ2QU/po
-	 32wtp09Mt98CKKw9m5L4JmqssWSBMrcirDcXAkT/OUcB7aCULCrA2cB2hfa8hu2kTLDoYM0kpf4T
-	 tmJZbXkVGgcoVnUP4YZIYifIqDUjmoe2R6lpGrzkVUwEUUhgG1sXm9GfIElp/A1mhGXqhNh9RA1G
-	 zW2hOzCgCh1DNizlJiZlBabCWpb49YMOkZMgeiBVOR0PczaW/3Gi6R/HILHO//OIGsU924uvxUvY
-	 DrNCCXpv96FKWPvsIE0Zjxzk/ftRcncjMLsScTp6bK6eVbuHS23U2yZ1QHykICmOejLQnjIQVCN0
-	 uctY7fIP5IBCAIjS+NeQdqg+iIZMV27m4SJsI9yKUEJenvpWEIYAIqxxwIypTHt68jJT168/Vc7K
-	 9lAOmxzeftS9DxYdqz5HuHnwTj4gWTksXF4GYy2rxwBrWSSlAfckJy2NgFHyXv06fH1e0OhZHFFn
-	 p+7ZqpZxOtNNhv1BE/Bo4huSGi8Zj6WH277Mz8IGru+ZSjMFPlhb1bEiC5oUGKjVvVZ08Wu9Z2z+
-	 pozmyIQC++B5UlQKbRgKdBM3yVtSdNnV/8cMY/nRYw0AOG+/NbVHRtbylvE1hl5Qs5aeBJxmumRF
-	 JBlm2WdM+qCX6vfG72KomCpItZENaGhapZmXmuh87NqfmIaJbsaGdUxNXhXKJbr4v0w7U5sHNb/0
-	 lCVUluhxa2Gjretfui+JLkHPoDbvgrgNzK4IpqSRaGgtrHZFA3STso4Zdekqb3eN3OiCkcYA==
-X-QQ-XMRINFO: Nq+8W0+stu50tPAe92KXseR0ZZmBTk3gLg==
+X-QQ-mid: xmsmtpt1795962110tkibjbx0u
+Message-ID: <tencent_FA750B9CEA00B77EDF2A0FEA5F8BBE20B509@qq.com>
+X-QQ-XMAILINFO: NCmjBvJFq6XNK5hPUJmMYQnhw//bNoVaNuTIoyTuOPUN3UAP5qR9qBZ+UoDkRd
+	 7DWvVBviROXfBalBvUF6WSApZ1Obn7BFXGm6yqTlB2hiKfBsgbhog7CM+95xpb8+hrwBxtsdpr7A
+	 NIGYtKMJchs/8Xsw9JJjmVCzffM0+zOilqumFJ8ebUqpgXyqTF/X3VSOZ049tr+47METa/EVjbaE
+	 WTzYgl+OAUoEc9KAQH9GOFYvkf1/1MMmtauFGCj15ZsezuMdu1UzJAFA7C4YdO4QKdlnwNXjT8aa
+	 UYLBt5FBwv9aVAyK7z0xHHREg7KIj4BxG+eHvAua7RrZ8uVJPK2nGlr4Zq8Chu5J2TQNYJM4cx5T
+	 f8WCPstjEj6t6lYJZHReGqoWHaQaKKQQcmjM3sN3H1mV4NQvnz9XXSqU22kqVhx4SgFlwMDPKKqS
+	 7O9f1ydip/qI9BulpUfYF8Voozbw9P6yx68FWZsG+M5QTeAk2+N+ncSOnQxRQQemZOTPxiwU791N
+	 ZoPD16UPK8bzsnVuoqWvN1fwyTjgekluxcb7Ni0nga0Pilgu64VxELShrv2oe5Ebt/zQFLquxscg
+	 8PbmAdn3EwxpQc7NE4eHL/AGD/zhJcwCc/DtfEwZA1VGzfEOdHiE7DHuuTWGyKKtqBgnVLnzeo4q
+	 xSDWefCgQkqVovMSFzzNXPXzEqASmitXbT4FyEApoVT7eNYVOmkpN/ZcAQuM8g5gg0satIIk5sWu
+	 Sl1fRpthTo7zOcGoJBSexSzlRJUglCLWWjB5DFRFBPIZSlowLbLZz+jSKItej0ft7adjl5VYqKF3
+	 OS7PnomA+jobadNBzZhVzgUZTPk7QXKl7Bmg8X2qVz9xc0rZK1YfPsqnGEd8HuUTiM1JJWHua8w6
+	 v9HzzRNg2+YnhRbVsQXV0HLjZMFz0jySG6tLxP503/3aGj/j1/NpQeyULgAryDaoVcL8WyQZZMTn
+	 xeSIJ07bVa/7+I5hhRzqX7Z+ZR3V2on64jMnQT23/Tfoalq7T/9vHNDtpysMUMP0Geo86g4HE1ws
+	 /zsH1Ye7hD3nODym9WSsnZTELutMo6Bei1GHqbwVRYy+HHDPQ3RNo4LowjhMci5nTk7mxO7g==
+X-QQ-XMRINFO: NS+P29fieYNwqS3WCnRCOn9D1NpZuCnCRA==
 From: Jiawen Liu <1298662399@qq.com>
-Date: Sun, 29 Nov 2026 16:27:15 +0400
-Subject: [PATCH] dmaengine: fsl-edma: avoid double-disable of channel clocks
-To: Frank Li <Frank.Li@nxp.com>, Vinod Koul <vkoul@kernel.org>
-Cc:
- imx@lists.linux.dev, dmaengine@vger.kernel.org, linux-kernel@vger.kernel.org
+Date: Sun, 29 Nov 2026 16:53:25 +0400
+Subject: [PATCH] dmaengine: jz4780: handle clock enable failures
+To: Paul Cercueil <paul@crapouillou.net>, Vinod Koul <vkoul@kernel.org>
+Cc: Frank Li <Frank.Li@kernel.org>, linux-mips@vger.kernel.org,
+ dmaengine@vger.kernel.org, linux-kernel@vger.kernel.org
 X-Mailing-List: dmaengine@vger.kernel.org
 List-Id: <dmaengine.vger.kernel.org>
 List-Post: <mailto:dmaengine@vger.kernel.org>
@@ -76,45 +76,37 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-X-OQ-MSGID: <00d921267423c8f9157f.1.20261129141032940714@1298662399.qq.com>
+X-OQ-MSGID: <df6806c347198b6261d6.1.20261129142150075443@1298662399.qq.com>
 
-devm_clk_get_enabled() registers automatic clock cleanup for each
-i.MX8ULP eDMA channel. The probe also manually disables the clock after
-channel initialization, so devres teardown executes disable and
-unprepare for the same enable a second time.
+jz4780_dma_probe() ignores the result of clk_prepare_enable() and
+continues to configure controller registers, request resources, and
+register the DMA controller. A parent-clock failure can therefore publish
+a controller without a successful clock activation. Later probe cleanup
+can also attempt to disable a clock that was never enabled.
 
-Obtain the clock with devm_clk_get(), enable it explicitly for channel
-initialization, and retain the existing manual disable. Propagate an
-enable failure before touching the channel registers.
+Propagate the activation error before touching the controller.
 
-Fixes: d8d4355861d8 ("dmaengine: fsl-edma: add i.MX8ULP edma support")
+Fixes: d894fc6046fe ("dmaengine: jz4780: add driver for the Ingenic JZ4780 DMA controller")
 Signed-off-by: Jiawen Liu <1298662399@qq.com>
 ---
- drivers/dma/fsl-edma-main.c | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ drivers/dma/dma-jz4780.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/dma/fsl-edma-main.c b/drivers/dma/fsl-edma-main.c
-index da51399114884..ecbd5b597d8d9 100644
---- a/drivers/dma/fsl-edma-main.c
-+++ b/drivers/dma/fsl-edma-main.c
-@@ -815,11 +815,15 @@ static int fsl_edma_probe(struct platform_device *pdev)
+diff --git a/drivers/dma/dma-jz4780.c b/drivers/dma/dma-jz4780.c
+index e610aba094188..c1438bf3336b0 100644
+--- a/drivers/dma/dma-jz4780.c
++++ b/drivers/dma/dma-jz4780.c
+@@ -902,7 +902,9 @@ static int jz4780_dma_probe(struct platform_device *pdev)
+ 		return ret;
+ 	}
  
- 		if (drvdata->flags & FSL_EDMA_DRV_HAS_CHCLK) {
- 			snprintf(clk_name, sizeof(clk_name), "ch%02d", i);
--			fsl_chan->clk = devm_clk_get_enabled(&pdev->dev,
--							     (const char *)clk_name);
-+			fsl_chan->clk = devm_clk_get(&pdev->dev, clk_name);
+-	clk_prepare_enable(jzdma->clk);
++	ret = clk_prepare_enable(jzdma->clk);
++	if (ret)
++		return dev_err_probe(dev, ret, "failed to enable clock\n");
  
- 			if (IS_ERR(fsl_chan->clk))
- 				return PTR_ERR(fsl_chan->clk);
-+
-+			ret = clk_prepare_enable(fsl_chan->clk);
-+			if (ret)
-+				return dev_err_probe(&pdev->dev, ret,
-+						     "Failed to enable channel clock\n");
- 		}
- 		fsl_chan->pdev = pdev;
- 		vchan_init(&fsl_chan->vchan, &fsl_edma->dma_dev);
+ 	/* Property is optional, if it doesn't exist the value will remain 0. */
+ 	of_property_read_u32_index(dev->of_node, "ingenic,reserved-channels",
 -- 
 2.34.1
 
