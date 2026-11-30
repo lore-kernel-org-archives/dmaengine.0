@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.162.55
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.84.1
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796073193;
-	b=IspaKIU8YQ5cmti+rfPL9eUcIyr5iB3/LYkoY14lbEHFIM3IIDSy7+J8DimJV8b/b1LT
-	 /jMCfc+lETWXJkEw85LV1k6Tex+eQiDDNJlEDyrT2/IIFN4JcqmoT2ndo+2DzNjgZaxX/
-	 DEKWWh9zzkJhhqvrcG0Oy/M/e1QFhHMbD1TZalUVBIzc5biWmFpwRIR5BQaDqQZz/iF+8
-	 vRLspuxUv2YjmMAbHVt0T2RFlqdBjH+qwpL7gOCM8zDDcijxmE4gwwc32JLuPU6EzF5Yu
-	 QXEgsYLUHufbIK0DDvtXSEDo3vvtKP2lGQn5up5vs7bqzpxTLynINjdhQ4RVT0aTXnA==
+	t=1796074222;
+	b=NU3K+yTSWwwQQdnSmvWIPKXGaglJ5uk7R5khCOx5KK+5gld72U4I6JjBw5PwmzvEBHue
+	 V5+yivHa6CeL/auo/oonjWrTZOYenJo17InzW7Ja0WlH1DD0Ir76NUXQHoZYoiUb+QtQI
+	 yQJIQNdz9n1DVYRHVvUg8SOFwcDEhkHh4Drw/UCZOGyvnQUr0hKFjiCx2OKO/XhhP6zO9
+	 1/eXrKu24l3TfJ3RqkbRaLsWJ9nVq8nlDImG1gBuyObe7z3NmKtOeNQOzxpWhNyEapbug
+	 RG95basI153ICvUF4tP1lyDHX8kqdkn4hlZ1Qb29/eAqeNqEcpqo2cij37N3UDAPxUA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796073193;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796074222;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
 	 Subject:Message-ID:References:Content-Type:Content-Disposition:
 	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
@@ -24,55 +24,55 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
 	 X-MS-Exchange-CrossTenant-UserPrincipalName:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=YuKBkcb7S+4QoYUkyl7TmEsxeV8NX4AGq0IzzxM8QmM=;
-	b=WDDP4ZMlWs5FfaxG+0FpSV9uQUOZUu2Kac31Z92xquhwt/HW28tZpulisN/Olg/+Htm6
-	 ++feHL1IZutzGxTxCoGYLWSMZ3W5GhcxAkIGsEVEAii1VPpa1XcLBJEdf9x4uiMp8tKUM
-	 7XgFnUML440PskhFnjQ/aHyP5CFjh/mRMcPOH5iS7LnC4WeNnTNHPHcg9MY6PuTxkIFWT
-	 jsrTPjsixlOP4WedjmaXHHCdRRuZM1RTuMrKhjmCbV5cuZsUpxgKkbxqo/S9bNKj2F14l
-	 zWOFSVM3qYeJHNnAVagudA9sme9XmI1ew4ap/umFvSF+z+/CVB0gvBW+ixYEkMtgXlg==
+	bh=4dxHLKGbDY6IJe7Xw+9Tj91A8h8tHDxn/dkEuXk4q3g=;
+	b=cuKwMA/mnLNyD0FSH65r7wIvCMnaTolV9DrX/6LrKlrAWgULnytijKByD6NfHUNkQWtz
+	 VgpDKc5ZhVWSZeJqinU0Qaki4JO1vdlX+8fS/Ueuq7buDagSaq5XHLNDa9w4fEp58hHgf
+	 Ojli6MIeixhkrI69dJCdWOXcyQGDdazKzTizGs2tKRVE05auq8Tt9MD2myPGo4owCeakV
+	 4u3lEWF4VaNHD5NPonrz73/3yLqV6hr7ZMNHAereZB6Oox5i9ef5V0Tt1uRUiqCILJM5g
+	 hd8DYqvqW/wGRThWBfFduz13BQ8EBUsMtYYqiI1+KbDTlseknJzqbBPQFcQ4vS75l/w==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.nxp.com;
 	spf=pass smtp.mailfrom=oss.nxp.com;
-	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=NqKqzzyN;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.162.55
-Received: from PA4PR04CU001.outbound.protection.outlook.com (mail-francecentralazon11013055.outbound.protection.outlook.com [40.107.162.55])
+	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=mFHkLnRP;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.84.1
+Received: from DB3PR0202CU003.outbound.protection.outlook.com (mail-northeuropeazon11010001.outbound.protection.outlook.com [52.101.84.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFF49606A32D;
-	Mon, 30 Nov 2026 21:13:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BFF49606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FBF7606A333;
+	Mon, 30 Nov 2026 21:30:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1FBF7606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=NqKqzzyN
+	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=mFHkLnRP
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=NurgnRwiy3u+/JT/PWtmUXVVobjkc2qvxTxg4IlxRNnrSmNyzSHAVAZBKSukgOKYa/mxiOK1RAZNlQrT3JtcOuWEAkWq5pX1EvCGvV3VV9t97Z1mZN+S90az4huGMibqV002fIpAloQvxDlwXkq1bQeTt2rK+AvOAUI3AwUJC/uUs0WZZ5mxVu6XCbWfMqPs0GCT7VCvtisvyZkGQaIbp05zagJAgqDGZtrRT6f7oI91gLdMaICPW5nQlW3W5Ir814GP1/lvjvzzj9WK/DWHuYNdIFU/XG9W4ei02wU8IIEcZ+1HK5pKAsxNl7fao8hS5A/IZ8iT6xwttLWJugUvAA==
+ b=KddwSezWNXyEhkcz4y1JOtoZ/RNohRcWuZOzSt5dXTaXIjrLtjEiukPX48SUiAPx73rY6nUU+OPXVollvBRzYrItMPhigKXA/GOVCgH+VBb24LCPwUu3RxAQD9eEhQitsPi/BdS+gR4X21wrKTTAaGAkti8YWizTsedPsc7wlwBQ3ORRPbBgvC/ZVNkHyf5XgZU5NTc5WpuEgqhHTUvbfvDngtswc4CBa8NA85xe6MC85VlTFJFSD4W9Q1EzsYhnSzIqDGs8WAevitsxYPLpcbmOCFu48PpMjGzfMdgBZS+gLUsZNAFnrzSU/uDqPpzNAhmAzpHGmoL8DiOOgDbScw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=YuKBkcb7S+4QoYUkyl7TmEsxeV8NX4AGq0IzzxM8QmM=;
- b=Eyew1LN5KWSQLxu24ZKJZX7vhBmkONNMpq1VERSaZu3f5ZMhirerAlMQ8U33wSEksA6dtHkbg8pd/oW4PVAmRrSNPWo2BDlzZQwTZ0qAPOwuaIzxyOR8LJfXIqo9foGYay4wohI9tQ5wTD2jGtsxsg91kMHwJlRQZRCZMbnAGzPB1Dy57k/bEk/eLkVKrC7vXLxwuZ/qO1Yx5q32G/YN/Lmu41c9ub9voP6vhJMDYySB3naGMATN0iQFCvdBYG0sHkNa4L0jIeYrFu/wOw0pVX4nRsjbBwneuTd2y5lK9dw/jrISO5V68o2CLDxx9qz9I+2ILMJ5qivE0qaSJ8QTGQ==
+ bh=4dxHLKGbDY6IJe7Xw+9Tj91A8h8tHDxn/dkEuXk4q3g=;
+ b=yeM+5lWzShv5iV/YTl0Br92tCOZPKOIdJBBdGRPBrklaGKDaJwSJ6FoRfgWLHEe5wv9z+SalplhECi4g5bCL6yz5/zQKG/BgEuU4hKlg5Yhn6YjIFVsNuEtkDwlkIDTuhRzypd9LcfiMNSoMe+3Yl4YousdQhxW6DcZl71G+lYGvvtHfkXmyKP1dYuCUkUb3HKCtg/v8Pwktc3WWDRYUqrJfjxbqat65KqQykNs6WvorrWXp5YNT+Kt2htR+dIp4ECEpisz9bmeQkcnpQb2Ry/TQq7/I3u+p/Eg7H94w0gzxLgYysfXPfH3FRv9BAY6MoeCzQlbKtrZ6LMCKLdirdg==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
  dkim=pass header.d=oss.nxp.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
  s=selector1-NXP1-onmicrosoft-com;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=YuKBkcb7S+4QoYUkyl7TmEsxeV8NX4AGq0IzzxM8QmM=;
- b=NqKqzzyNzORp0EylzZnbPLSLLeTmyh5tFoiaa2tUdzSApNteQDY0GdcZaLfbWHfSGyjznOYiSvN6upYCoB56BJOt7ai/j58VuFtT34aX8WjEU8CHMu+imf7ffZt+2eqRMax7A/RyPiX6mFEGGzIQUiXS9+o/+KxXDLbxY8mfUE+irP/VIwkVao7onrdpz9K+CUDp4Ih3qHIC78RH/oFt1OCUAYCObbq+FAHPfTuwFO0mCU1c8hTLP+nmIj2fCDjMsCu5J1RsL+gYzkoiNWlYgHkfRi/tZlhYLBAC/DHIoyZsKZh4gfZIhKKY/pFM9PuMYVqMXN60XY18XRqL2kx19w==
+ bh=4dxHLKGbDY6IJe7Xw+9Tj91A8h8tHDxn/dkEuXk4q3g=;
+ b=mFHkLnRPtYOYDbQaH6fmT14jtIIWLkrd7ercB2cNdFdOstXg8B9H2wTcQKDT4TnnJmy976DWSNqO9iUwRyXfcX4KWuejU+jag52Yq+QOeJ82P865KQjM36VfRwHqwOhc38XZOwKKzOCXK/C62T0CVI6st50CQBkGhLdz/DCX7CXOTp+FHSCimdZHyoKi+124yH6DB//ETID3JTU5kOZbnYTbbaYCuUePM7Um5poQhLm5JmXOnX9v2N6N1F946xssmgaoLmQ8Tg59cyrH6n/kZ6sJiRXSV4kg27LpAO5H83oUzGMQAPf4MQQ9jhiLShvMLH4j24cuK00HdYWxJJQeTA==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=oss.nxp.com;
 Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
- by VI0PR04MB11000.eurprd04.prod.outlook.com (2603:10a6:800:268::18) with
+ by AMBPR04MB830534.eurprd04.prod.outlook.com (2603:10a6:20b:798::14) with
  Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Mon, 30 Nov
- 2026 21:13:09 +0000
+ 2026 21:30:19 +0000
 Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
  ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
  ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0662.012; Mon, 30 Nov 2026
- 21:13:09 +0000
-Date: Mon, 30 Nov 2026 15:13:00 -0600
+ 21:30:19 +0000
+Date: Mon, 30 Nov 2026 15:30:12 -0600
 From: Frank Li <Frank.li@oss.nxp.com>
 To: Daniel Byrne <daniel1.byrne@intel.com>
 Cc: Vinod Koul <vkoul@kernel.org>, dmaengine@vger.kernel.org,
@@ -80,18 +80,18 @@ Cc: Vinod Koul <vkoul@kernel.org>, dmaengine@vger.kernel.org,
 	Dave Jiang <dave.jiang@intel.com>, Frank Li <Frank.Li@kernel.org>,
 	Dan Williams <djbw@kernel.org>, Ruoyu Wang <ruoyuw560@gmail.com>,
 	Zhejun Huang <zhejun_huang@linux.alibaba.com>,
-	Changyul Lee <lcy8047@gmail.com>, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 1/4] dmaengine: put a channel device whose
- registration failed
-Message-ID: <aw3m3BW9j6giB025@SMW015318>
+	Changyul Lee <lcy8047@gmail.com>, linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH v2 2/4] dmaengine: idxd: list a new channel only once it
+ is complete
+Message-ID: <aw3q5MfjV60Y6WHg@SMW015318>
 References: <20261130195203.1901143-1-daniel1.byrne@intel.com>
- <20261130195203.1901143-2-daniel1.byrne@intel.com>
+ <20261130195203.1901143-3-daniel1.byrne@intel.com>
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261130195203.1901143-2-daniel1.byrne@intel.com>
-X-ClientProxiedBy: PH8P220CA0001.NAMP220.PROD.OUTLOOK.COM
- (2603:10b6:510:345::9) To MI3PR04MB12438.eurprd04.prod.outlook.com
- (2603:10a6:290:76::14)
+In-Reply-To: <20261130195203.1901143-3-daniel1.byrne@intel.com>
+X-ClientProxiedBy: CPBP307CA0020.DNKP307.PROD.OUTLOOK.COM (2603:10a6:380:2::6)
+ To MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
 X-Mailing-List: dmaengine@vger.kernel.org
 List-Id: <dmaengine.vger.kernel.org>
 List-Post: <mailto:dmaengine@vger.kernel.org>
@@ -102,117 +102,161 @@ List-Owner: <mailto:dmaengine+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|VI0PR04MB11000:EE_
-X-MS-Office365-Filtering-Correlation-Id: 93b525cb-2a22-4d2f-6633-08df4f26bc2d
+X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|AMBPR04MB830534:EE_
+X-MS-Office365-Filtering-Correlation-Id: bfd60d82-1297-4511-dd31-08df4f29220e
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|366016|23010399003|1800799024|19092799006|7416014|376014|10067099003|56012099006|261028144727099003|261026121527099003|261102123227099003|261026140227099003|261021121427099003|261022105027099003|261021123027099003|261009223027099003|22082099003|18002099003|4143699003|11063799006;
+	BCL:0;ARA:13230040|1800799024|366016|23010399003|19092799006|376014|7416014|10067099003|56012099006|261022075727099003|261022113327099003|261022105027099003|261021121427099003|261022115727099003|261026130827099003|261026140227099003|261026121527099003|261021130227099003|261021135927099003|261021123027099003|261102123227099003|261102130727099003|261028144727099003|261009223027099003|18002099003|22082099003|11063799006|5023799004|4143699003|6133799003;
 X-Microsoft-Antispam-Message-Info:
-	TPVRv/GR4l58YXGgy7Al32iLp+x1rt9+O3wsl+V613LW1MfChEvKPrC+8szvZs6B/ibuQg2USfu2A8bViRYsawFz+vHrLEXy0Ko/JylHzjOSAnM1tTXhmUd0JOL6EBjTBXsFvcjYEC0pOaw9hUvSCSqVrSU/+pEMTs5FnrZlql/X+aD/9sbpHjG6GFk+S/8VocBJsAfDj3GIWiJbmsANlW7bqxbMCAkcHX9pOdxuWeVcBwiV9TkyUhdvjaEE8NBnzjdrIjHMF52tufhsWCvySuZjAiB1M544x7PbYitvtxo9fTUS1CCrp1CiZZibxt238JxOKJDqqDXFJvmGKtMQacBc5zb0kPM/W2uIk/IY9Vd8/8O4TSXRiAtyFbXPJe6diaJZeJPc9vx7+biS1HSBhGxUGRPlLEnWteuqEOpBHyP+nPIzMivpUn8bZx+KCaf8fi43g9dDH8I8vYZshgFZ5F//oLrpqGyFTovk9UGN5dW3mV+7ptfwebzvDWn8bfsri9q//p3OxbQ1TgRgAcuArNpFYJ8ta+/+AQrGJBb69i3fwF4j8tOZE0Yxkg8axAYFdXTkznfJ9VjizJTU4KVhf5fyzfa7lV7VjuqKm17bRA4Kv2SvR1dsmoQCAXgbgYXo
+	XoHcQOcbMdSh+eTtQSv2x4/j3A/RvyiC0QOZvv72G/goE8prVebPhjHlrXR0xwpiBFNKLGY7BF0HF8P4PP7RfiGixMdeNUt7G8Dqfg7CX4EaNIESkZS3GbdHevi9awAd95/UxVh0oLGhPf9QDnWX31D5QfF/96dyUUc2FPplE76r9ooc75TOwffnM3PoU52GVONzBxE0gd+2ep536CU3hZqKtYU6ualSql9mCV8aosTOTHxp8VAUKUCixFVlCfkDDoXu1bEQqpS1N8R/ixbhNqyZVIHgyqumR0lYt/gusdqTaTStNzLsqXxqW/TgNJC0FexPfvjdP7h2pxyQjV2DWNJ552HsWP6rrHRRUjixQkcEbuaQdnpN2gjWriAHPF5wRHgH3ZKvV/Vi32D2vXBK/DiDfGDqDcP9VtCGS21ZtLKLk4uwvkQU6HRLV8p0oj0e2BuvdWn398tt3dLYHiYoVkhoeIeuazTdW9DW1/j7NCYc8KSOrzMniw7RXjKfdeUGhXWq8iOJn6YNtRZ28aq7XnbcAH8cU+O+bq/Z5s7YIqiBxSo5PtH6ekl91Yu5xd6j+7iqJVmdDUGavgVra6Z0bjpVnkq5aYXLDTdzHBfmAqPnS9MXG6H8h6RjxPTCVruR
 X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:MI3PR04MB12438.eurprd04.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(19092799006)(7416014)(376014)(10067099003)(56012099006)(261028144727099003)(261026121527099003)(261102123227099003)(261026140227099003)(261021121427099003)(261022105027099003)(261021123027099003)(261009223027099003)(22082099003)(18002099003)(4143699003)(11063799006);DIR:OUT;SFP:1101;
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:MI3PR04MB12438.eurprd04.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(23010399003)(19092799006)(376014)(7416014)(10067099003)(56012099006)(261022075727099003)(261022113327099003)(261022105027099003)(261021121427099003)(261022115727099003)(261026130827099003)(261026140227099003)(261026121527099003)(261021130227099003)(261021135927099003)(261021123027099003)(261102123227099003)(261102130727099003)(261028144727099003)(261009223027099003)(18002099003)(22082099003)(11063799006)(5023799004)(4143699003)(6133799003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?iDKAS2WnlUaK1ZPW31bG4zYdch8jLrfTllzmfGkcMM9EF95B2M+E2tqXDxE3?=
- =?us-ascii?Q?CGj+s8rImdLCSxXjl3llf9sqAMG9hkGsfFIBTo/UccOZ7tztvVwcVm2JiTg6?=
- =?us-ascii?Q?kN+QiRf6jHxs+t3K0XJJPyl0KsuCnHX/OWzZtylylB9WfpbH3pUDxVM1EemE?=
- =?us-ascii?Q?nc93o24Su1AKq9KyQFB7LxXmNozMonJuUbQtAjLAdlrwktmQy1nB1kMWKqSp?=
- =?us-ascii?Q?J2GJLf6Jt5osb6JH2kdOEijhmS8xa4szdsCXzNUoos6rqX3GFXXj8wst7TBw?=
- =?us-ascii?Q?abD+w1TAoeXVHfruFMkvTUNhIMuL3QPYUQ5CRJzG7HhwuvSJDlFiNUvHEte5?=
- =?us-ascii?Q?+ibiJPeGYxv2MJs7t+eYu1SyrmShp9BjUqVWTvPC6GmFFPdcqEW0323Q5Fi4?=
- =?us-ascii?Q?VffUbAyADIJX8l/vTcre1CefKP7BM+siK0Rh274BLXqspz8Q+D5uohIiTExc?=
- =?us-ascii?Q?aWdIHl7j0NI+1wvbiNUe+lZ9U8IyxrNQUt+U0ZzQiss4nGNMvTsLrjDTRr8+?=
- =?us-ascii?Q?d8/fIpqAm3KAQ9xzSZlfrJCIZjxr4W4fT48UT7ZOC9ctP2UfqHd+pEAjG9KP?=
- =?us-ascii?Q?pU7BMcHNkx4vDQ9RyN0nqO20PTN1REsZQgQAf27O0E6xU6gRyK4PId3pIST3?=
- =?us-ascii?Q?wvCmp/oBWeiBmA/aggyn0KeUCvg4puWVqUqABHaJcwObigHFMtJToIzxdVT6?=
- =?us-ascii?Q?M8SScrAqCw4sRupftX4dYu31WASkR2+2q2rs1MUDMi3KK9WvW7axrMoAKPrQ?=
- =?us-ascii?Q?5wH3rbiYqfNff/k1rpn6b25yvmSjVAW7k8Z8J5+AIHEd1spessA02HHR+4bS?=
- =?us-ascii?Q?LSaMoRTgeeEIe9Ad2liEg/fbGNpTYPMpSP/zGlHbSx4SllVy4zZcRb5mke6Q?=
- =?us-ascii?Q?MoIWTiFS0DZogUu38s+9/ftXx7rEAm6ffyjdAKE0daXi/psvCOySuTvC/uNk?=
- =?us-ascii?Q?iNCvoPaUToUNsjY8IrAoZCWg32rjM+HXT3XsNZ5DyfjA0p345XftPVvCWn6h?=
- =?us-ascii?Q?IC2Pp8s8wvyv9kuVWWVVr58AStsdjGIBuWV4wrghO4J3AQ+AEk5oBeluW86M?=
- =?us-ascii?Q?raeDCxBnnEtcpTrkPcagaE2f8TmxUf/Kry8K+OVZ8/rw92/5iSoX15mnYocq?=
- =?us-ascii?Q?DeAG9sin0SVtb5uuS8rAWWpPgeHRHu9aLzkRqIStessSofGaGViM13llkf+g?=
- =?us-ascii?Q?IRKBapHtlbmQSuTEcO+kB+Q/XTt5k7hZATZyFa1lIDer2h6Tc/7vnSc9/JwY?=
- =?us-ascii?Q?/44Ii/sQYZzhY9LRNUQ+3mEgYZtBmwBcW5AtBMAe7PVn+lfcZpPYjT7b6RoM?=
- =?us-ascii?Q?ZuB+t8ye4xBIawJltqo5+vtxBZwbgEL5vlQD4eKyI8syI4lzv0x+wqVN3yFk?=
- =?us-ascii?Q?AkE4u9ucW8iUW0miqrSuoo2esoNNPgxfwjPw/06DaLG/QrxtQSRicpkRHOm4?=
- =?us-ascii?Q?3Ot6c/NsYGEjT+1tCkb3bzqEZxHRvvDQVddeoJe4qUV/BwUV677m14IN6Vip?=
- =?us-ascii?Q?bLbLoL/cVwTz0nuaOg+3Mwi8xZoT2BBvTFQH9CT2lfHm97yiIQbJk27KNfzm?=
- =?us-ascii?Q?w4b5ahK8/y689UahtUCACE1LmXg+V7EBKJc+cgjNgUyjwjeIXskIQapnLJrv?=
- =?us-ascii?Q?+bRuFz6RCFfaQfWZj8TiAaSLNENEx/ay5Mh4uJcjGHb6ZsmVTV/1ML0dDFci?=
- =?us-ascii?Q?5Oa2SHM0Gm5pnGBMEpyIxIW4GDGpeFgpDageDVEH8jHBTLGX7SnF5ZkMEyvK?=
- =?us-ascii?Q?R2QdIM0l6ld1bFhA5/ziUc4szWNBOv7VJbsHUkJyLzUPOwOHyI9x?=
+	=?us-ascii?Q?qQOGwli1CGVEAVYXyYDK7lCyPCOmU7s2qI0nhT8dANBzB47MiSHQocr+z/hv?=
+ =?us-ascii?Q?gIgtF0fVrCtSNwUTMjbBeTY5IxUk11qdtRmvfU905bZlnLhZH7dq3G31PEPL?=
+ =?us-ascii?Q?gUPcEtx2GAJDSIZSQ7C1NsDYXNbwjxetJda2HAsRtQ6PLsEdKQjTNTlXjkdQ?=
+ =?us-ascii?Q?gv3JaAryPKSDIBdiHH3nJOfsGDII/t1sJdzbZRGDNLn6NItlonpNhJ8Q2dVp?=
+ =?us-ascii?Q?IRZHph6SNS8YK7j/eXekLblwdRCuIjFeK9L+rcqPulhnwSZ6JqltjHuEfAQ4?=
+ =?us-ascii?Q?Z7VkZDV6YvNmiQzJ8+jliWRAJ2INbWX3bcgw7EsJAtVBp4zvSQtoAi/r6CgI?=
+ =?us-ascii?Q?0ZLVee/24IOfp5Z9wKTux2MbuNF1vS3vNEqDrw3qhp5ChpP1z1NrnuxRrbUk?=
+ =?us-ascii?Q?/ikLCbYaP1OnuCULwEMVhHQVzcH6Hb+JkQ3NtcaiREL4misgfVecq/ELXfoh?=
+ =?us-ascii?Q?wJ36emavQ5te0sEAxQcP9/5A7cJ6KQYSwAOwl0ObHCS1FIoFJwWLT1IAZI5k?=
+ =?us-ascii?Q?kErEtJbygTAAZmXt5oxI9YoNDnfBgMJn03lTq0ubVtf/An83kRDNQPPrsHDv?=
+ =?us-ascii?Q?LSf24tfPyMPvcBBZ4SlugHK3+VDnDtBI8Zdzc0WZAFQApNEF6zT213xkMM0G?=
+ =?us-ascii?Q?uQ75ShC9MlLije/FW4osai+jGyPJwYRW1NokN8HbSCakNt9HnOb2HzhBmfd+?=
+ =?us-ascii?Q?JcBllLNuCo/hdVRrlnWOrNjI3KFLvBXchGoa4L9WEq5tnNzvKXL5UkyFcYYh?=
+ =?us-ascii?Q?L75PMMs1MVoQOqpuZtlqp550iTLOZcfOhKXEMX14JOmDAdHWIBi5MnSFUsew?=
+ =?us-ascii?Q?Alw7huEBeAMnx0CM0Q7lLgVtNcM98Ytj4i2XTUKSmr64mk6rbK7w1QWqT9Ww?=
+ =?us-ascii?Q?Uo40ynMU/Cp6Ac1fzLgSnWYKEkKY5OI1AG3Zeym7ZN0Y5NbKjP5k1iIUX/7X?=
+ =?us-ascii?Q?VPbwewSbbfG3ksYIt0iEZG/YITUD5RZ8smdZv6G7QuU294s656YHbAWfP1FV?=
+ =?us-ascii?Q?WElrXlZUrq+wSasI2+mrXHKbnCWarpjyxhQM6/n+h5aCaopcVlx+AQ6vCfbk?=
+ =?us-ascii?Q?aGzouM1kPpdUMYo/VMeCipwu7m5nBKN/hxN+tzGun6L2k3KG1CM5+J4w/rvO?=
+ =?us-ascii?Q?wzmLzVgmCd2SZANxhqZzVSCBTy4rZfeZ/BEIoKBZPk2u7tO3PWrtOFv5qsXR?=
+ =?us-ascii?Q?XkFwqMciwMm666UkeE0bVeU98Z085Z8Krl94Rhm7/5RSru8/VqBMXZQg5lNR?=
+ =?us-ascii?Q?43Pv9Xm3y+GVpqewZHKb/PNMeWghf9viZ/GZVcudqIuPigHRf1Yw/Pvb7WJt?=
+ =?us-ascii?Q?w9CEjcRTTQVQa2AmZJ7C9m8kOSch+kmdTgUxR5SKDLq5kRtX9p6NE96oyL6B?=
+ =?us-ascii?Q?BavfkBZKVmEyTHeAYNTwQLOaLCOGaAtuQsQ027o1eeP1qlKd9pQMHQm05+l/?=
+ =?us-ascii?Q?F9BS6Q5t2V4RyGjin0syE2FBLrn4D964jZw5WJt+Z/VTbeX2+/kmPG3x4cTB?=
+ =?us-ascii?Q?BbPTgb8i53lXDNU5V/c/puCnWI9b1PXUgjPYltqRk10SjnkbDOvL7QJACM99?=
+ =?us-ascii?Q?C28TqaXMkKHz3IUBuUcwKpADLZxaQvOsi/dhA+WqAFS0eQByO0DJlO8p2DQz?=
+ =?us-ascii?Q?rvxz6SlLHdUIVBaKbLrSxNI5U4SFA3sTrolMQKHC+WoAU856jEtJorw/ZZoP?=
+ =?us-ascii?Q?Yi1yLa/Mj1N2yNb6uyVYEaHyhxbdxzOlaqKLc8AtBZOdO83XnlLJRQGO4ABI?=
+ =?us-ascii?Q?bmmo/xElazcQbgWyp/j+KRBzHxl7RiCksNxt98KTyYbs3U66qWqW?=
 X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 93b525cb-2a22-4d2f-6633-08df4f26bc2d
+X-MS-Exchange-CrossTenant-Network-Message-Id: bfd60d82-1297-4511-dd31-08df4f29220e
 X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 21:13:09.6367
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 30 Nov 2026 21:30:19.5592
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: qRe4jw6kQQ6m1bkmQGXgI3PjfVE5Ghtk2gTzJiFyzmFHEAMmpQxFKchY28b2h7kvRXW+Q5XQg2OataWKsdYp7yuOiydpYW72R8vYl3KZm57WNP+FPHJK6j+vM3hY8/up
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: VI0PR04MB11000
+X-MS-Exchange-CrossTenant-UserPrincipalName: mm16BmG2FeyKSjqYgA4ygMRklmOScA+i9wu0lwaA+FecTSG8kfmLQBLc5zEcWnDgvlFbCsQ6uk0mP38OoTXQlHqvuYSiEui3Npv/2gpID0kJ2lXVHnzP1IOQ+Kxc43vN
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: AMBPR04MB830534
 
-On Mon, Nov 30, 2026 at 11:52:00AM -0800, Daniel Byrne wrote:
-> __dma_async_device_channel_register() frees a channel's device with
-> kfree() when device_register() fails. device_register() has initialized
-> the device by then, so its reference has to be dropped with
-> put_device(), and the name set by dev_set_name() leaks otherwise.
+On Mon, Nov 30, 2026 at 11:52:01AM -0800, Daniel Byrne wrote:
+> idxd_register_dma_channel() links a new channel into the dma_device's
+> channel list before it registers the channel, and sets the channel's
+> work queue only after that. The dma_device is registered when the device
+> is enabled, before any of its work queues, and a channel request walks
+> the channel list of every registered device under dma_list_mutex and may
+> hand out any listed channel without a client. A request that runs while
+> a work queue is being enabled can therefore take the half-built channel,
+> and the allocation callback dereferences its NULL work queue with
+> dma_list_mutex held. After that every channel request and release hangs.
+> The link runs without that mutex as well, so it races the walkers.
 >
-> Drop the reference, and let the release free the device together with
-> its name. The channel's id is freed first, since the release does not
-> free it, and the ida label that no longer has a user goes away.
+> When the registration fails, the channel is unlinked again before it is
+> freed, since "dmaengine: idxd: Remove channel from list on registration
+> failure" [1]. Until then it is on the list like any other, where a
+> request can take the channel that is about to be freed, and the unlink
+> runs without the mutex as the link does.
 >
-> The registration of a channel failed with -EEXIST when the channel was
-> handed an id whose sysfs device still existed, which "dmaengine: Free
-> channel ID after device_unregister()" [1] fixes. The registration can
-> still fail for want of memory.
+> Add dma_async_device_channel_add(), which registers a channel and only
+> then links it into its device's list, under dma_list_mutex, and use it.
+> The driver sets the channel's work queue and initializes its descriptors
+> before the call, so a request finds the channel complete or not at all,
+> and a channel that failed to register is never listed. An enable whose
+> registration fails still fails, and has nothing to unlink, so drop the
+> list_del() that [1] added on the error path.
 >
-> Fixes: 257b17ca0303 ("dmaengine: fail device registration if channel registration fails")
+> This is a new helper rather than a change to
+> dma_async_device_channel_register(), whose contract requires the caller
+> to have linked the channel into the device's list already. virt-dma's
+> vchan_init() does that for stm32-dma3, the only other caller. That
+> driver has the same window between the link and the registration and is
+> left for a follow-up.
+>
+> The helper serves DMA_PRIVATE devices such as idxd's only. The channel
+> list of a public device is also walked under RCU alone, and its channels
+> hold references for the dmaengine_get() users, which the helper does not
+> take. The unbind still unlinks the channel without the mutex, which
+> needs a core helper that unlinks under it.
+>
+> The hang is reachable since the dma_device registration moved to the
+> device enable in v5.13, so this is for stable too.
+>
+> Fixes: 8f47d1a5e545 ("dmaengine: idxd: connect idxd to dmaengine subsystem")
+> Fixes: 397862855619 ("dmaengine: idxd: fix dma device lifetime")
+> Cc: stable@vger.kernel.org # 5.13+
 > Signed-off-by: Daniel Byrne <daniel1.byrne@intel.com>
-> Link: https://lore.kernel.org/r/20261110101607.13784-1-zhejun_huang@linux.alibaba.com [1]
+> Link: https://lore.kernel.org/r/20260709062303.4167624-1-ruoyuw560@gmail.com [1]
 > ---
-
-Reviewed-by: Frank Li <Frank.Li@nxp.com>
-
-> New in v2.
+> v2: dma_async_device_channel_add() is declared in
+> drivers/dma/dmaengine.h, next to dma_async_device_channel_register() on
+> the new base, instead of include/linux/dmaengine.h; the helper itself is
+> unchanged. idxd_register_dma_channel() drops the list_del() that
+> "dmaengine: idxd: Remove channel from list on registration failure"
+> added to its error path, since a channel that failed to register is
+> never listed. The message describes the failed registration as it is
+> after that patch, with a Link to it, and no longer describes the -EEXIST
+> id reuse; of the unbind's unlink without the mutex it now says that this
+> needs a core helper, where v1 pointed at a later rework of the unbind.
 >
->  drivers/dma/dmaengine.c | 14 ++++++++++----
->  1 file changed, 10 insertions(+), 4 deletions(-)
+>  drivers/dma/dmaengine.c | 41 +++++++++++++++++++++++++++++++++++++++++
+>  drivers/dma/dmaengine.h |  2 ++
+
+Use sperate patch to add APIs
+
+>  drivers/dma/idxd/dma.c  | 13 +++++++++----
+>  3 files changed, 52 insertions(+), 4 deletions(-)
 >
 > diff --git a/drivers/dma/dmaengine.c b/drivers/dma/dmaengine.c
-> index 2642abf105d7..b1cb466f376f 100644
+> index b1cb466f376f..1d8d2949a810 100644
 > --- a/drivers/dma/dmaengine.c
 > +++ b/drivers/dma/dmaengine.c
-> @@ -1126,15 +1126,21 @@ static int __dma_async_device_channel_register(struct dma_device *device,
->  	else
->  		dev_set_name(dmaengine_chan_dev(chan), "%s", name);
->  	rc = device_register(dmaengine_chan_dev(chan));
-> -	if (rc)
-> -		goto err_out_ida;
-> +	if (rc) {
-> +		/*
-> +		 * device_register() initialized the device. Its release
-> +		 * frees it, together with the name set above.
-> +		 */
-> +		ida_free(&device->chan_ida, chan->chan_id);
-> +		put_device(dmaengine_chan_dev(chan));
-> +		chan->chan_dev = NULL;
-> +		goto err_free_local;
-> +	}
->  	chan->client_count = 0;
->  	device->chancnt++;
+> @@ -1164,6 +1164,47 @@ int dma_async_device_channel_register(struct dma_device *device,
+>  }
+>  EXPORT_SYMBOL_GPL(dma_async_device_channel_register);
 >
->  	return 0;
->
-> - err_out_ida:
-> -	ida_free(&device->chan_ida, chan->chan_id);
->   err_free_dev:
->  	kfree(chan->chan_dev);
->   err_free_local:
-> --
-> 2.43.0
->
+> +/**
+> + * dma_async_device_channel_add - register a channel and make it available
+> + * @device: the dmaengine device, DMA_PRIVATE and registered already
+> + * @chan: the channel, not on @device's channel list
+> + * @name: the channel's name, or NULL for the default one
+> + *
+> + * Channel requests walk the channel list of every registered device under
+> + * dma_list_mutex and may hand out any listed channel that has no client.
+> + * A channel added to a registered device is therefore linked to the list
+> + * only once it is registered, and under that mutex, so that a request
+> + * never finds it half initialized. The driver's own state behind the
+> + * channel must be complete before the call. A channel that fails to
+> + * register is not linked.
+> + *
+> + * Only a DMA_PRIVATE device may add channels this way. The channel list
+> + * of a public device is also walked under RCU alone, and its channels
+> + * hold references for the dmaengine_get() users, which this function
+> + * does not take.
+> + *
+> + * Return: 0 on success or a negative errno.
+> + */
+> +int dma_async_device_channel_add(struct dma_device *device,
+> +				 struct dma_chan *chan, const char *name)
+> +{
+
+New API should use prefix dmaengine_
+
+Frank
+
