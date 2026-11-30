@@ -1,83 +1,83 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796063387;
-	b=Q/Ve1aQlbIE2MjWDktP0djBe8QhLSQmRUdIGEETacUO7Ka2zbJ2ypo6u39G1APpDVLCN
-	 EwjFRPAwGyQI2HpSwgUJI88iuD6qgkUWyaWkdMYfgeW2DYf+DzxRwGWg4H+vfr1qzwemf
-	 s2w/gEDljqnyBk11O3YYEV829eYJ9ePnB2QdQSmq8JiDqj49fKqRr8rROKZKxD/VhWZWV
-	 CAOT7ymx0Sc5qYjuzh9Flc08T2RpNIqAo5kGfVRLmzkoB5pWj308lRZxRsz5aXqZhu73C
-	 sbUcRrvEnQXPqP7FykM1iYBr2RwzjUZszkKO13nwVJm6nW/TacVGFC5qOWHlEFkS5nQ==
+	t=1796064415;
+	b=PxJFp7D/pwqW6Td8yRfDQYeQzF3gynYzBCE9MuJTz40OZ+8wFKFCKCKw5K85XPnlivB5
+	 eJ46Uwy4n4DED3LrQTLGbvgCnYvfqaiswYXHYVDPPkv37o2oxi1CBmtd1GlCRq7EP+1L6
+	 c24l8aCxkdOME595MdGGTM5uq9LwYnTghyh9cNccFFe2jxF7DvYf4WClRWm4bcFizSZcX
+	 J/JeU1e8E5Q+PBoNG+mKFs0RwPZWcCITC5M0PUM8bCGeJ2SEN/Ah/WL8EzWPTHSHdZogu
+	 PI7ignazkjeBbXKc8oPkekG0SzZawFjqXOt7+fEIOImzAIjuyHSF770onuDIPPj4mFw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796063387;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796064415;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=hCc+dlMwO0GmuJzHJonCu0tU8IaKfcnn+D1skVoMNUs=;
-	b=hI/75MZt8LNfwMJcapBMuFwuRMFJS3FbaK5bV8LgaqmHpgJZHMM4v168rr4+GPNzPlce
-	 hEmZk10hC6HAr1jtxooXW119N1AdgougM978jJ9+kyiyxJusuT9lrXkBny17RSBsDXqT3
-	 pLirmoe/BQQENgy6XPR+7fBLnkrJRrJuaJfl4ToIlwdO2Z8VWhL0Dq5JZlnFyS1tq0IOk
-	 4E0nssp2wEPlmE9qvEKOu839BpAoHk2Yj8eCVCRoDv/z8dBZ6Xzht4f6vCP+SWo/wW55V
-	 VVbteTGgzsSfGdeNIsrSwf5hjAJKjIEebBa2lp+gc22JaTd96+6QS5VKpqShWChm6Hg==
+	bh=GAV0QPqZNO7B7T8xJAE2bYUlh8vl25bcN6jLifU/u1o=;
+	b=ZawKx7e892Yx2I4/r9qDHuuPq+vLcUhrLtwLfEesvkF3ktrQtkOqKuv+jSrvKvUJuVmU
+	 SIbxDUJjyuegBoc/r1NO1fuV5/AtDvNk83cqLgKRiF9kjeo6wfjXt8HKSza1+OtgVjYpc
+	 SHYLv9OAHLO4qqBjk4IDyfvsNqiFm9R9zGm9kIBmlyI3WMo8cpH1+BrA32zcYjHUNhCP4
+	 D2lwocYZYcrlkO4lksBVitrPQm0H/3X7f4lmg2HCtpgnW7RyRcjSBiteHDCnqnrUJ2Fct
+	 mEoDNAiPkgBb9T9JjnF+z6uwhV2TW2EtRT3vudmZVFdSW0QzMfOvWpy60HuN1JKrNjw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NzoQbetn;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VPt3nu8m;
 	arc=none smtp.remote-ip=74.125.224.131
 Received: from mail-yx2-f3.google.com (mail-yx2-f3.google.com [74.125.224.131])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6F53606A325
-	for <dmaengine@vger.kernel.org>; Mon, 30 Nov 2026 18:29:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E6F53606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42A74606A31C
+	for <dmaengine@vger.kernel.org>; Mon, 30 Nov 2026 18:46:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 42A74606A31C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NzoQbetn
-Received: by mail-yx2-f3.google.com with SMTP id 00721157ae682-8b4f02b34f5so15860277b3.1
-        for <dmaengine@vger.kernel.org>; Mon, 30 Nov 2026 10:29:46 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=VPt3nu8m
+Received: by mail-yx2-f3.google.com with SMTP id 00721157ae682-8a72cead747so21947737b3.0
+        for <dmaengine@vger.kernel.org>; Mon, 30 Nov 2026 10:46:55 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796063386; x=1796668186; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796064414; x=1796669214; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=hCc+dlMwO0GmuJzHJonCu0tU8IaKfcnn+D1skVoMNUs=;
-        b=NzoQbetnXK7hjDXA6IABsive8USt3AmzOe85c7YWddS0WfbPU2Qttm0Fp4X/r8xoZW
-         QJIh3nKweDXGiubLW4mHa7BjLvoW/ucuszTHndSosczY2y8ZMi+COI7QacdnJPifuZco
-         eTNEVIa+p3olfH+N99uRm15BS52b0Hdh9ZTLs6jfRyoA1t1iV4mhs73KGlTHv3jX6NSQ
-         esFUgMUU/qWRGDKe6s7MgPgGzeL7ickPoQNEmHE4qMJ+0fb7iOZvJG2tE5YAPBmfpzos
-         /xQXZuGGtRQulVbGvjO5OQfu3Q2YLgc+NYiQorb1hfQzSH62dJdY6t1uOz2RlQDUqNU/
-         jUmA==
+        bh=GAV0QPqZNO7B7T8xJAE2bYUlh8vl25bcN6jLifU/u1o=;
+        b=VPt3nu8mqi4/7XTCa5SEWeDyWQXFq8Js9fADN2sRtBYpMXncy7yKhSM5r0eTdsHZCY
+         Hs0bVAu69vg6jX3R/tGo2b6aNR59nPav2zTjMwjXKjjQZV628QmpsqkYvtzG7dAtlqIm
+         3dTZ4QAHt+K/78KhGnk5Yq3II4WbouSQ99xlv94uR07pL1NPhNIJmysoaCZf2Tt68MMo
+         +7v4H+Bkzx0CTlgCoqMQnyhnK4by/Nzjz0IlH+aDEuiMHlprY3+Ol3Z6zhE+f5Ehm/Wi
+         OLQt9PAlESlSkkOf8/8I+8u9TQ4QLBS9zx7JVq1cBHbPonYLX8f2bmaWW+WaKW2yUt8Y
+         nBRQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796063386; x=1796668186;
+        d=1e100.net; s=20260707; t=1796064414; x=1796669214;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=hCc+dlMwO0GmuJzHJonCu0tU8IaKfcnn+D1skVoMNUs=;
-        b=XK/zlQs80DWTxUcWK600p6RZrMwoiQbRSqkw+wRKFbZpr+2fI3C/LxSDG2N7tofRIn
-         zYQtHWuHtJlI0XsQzvHSQErm9DFowtnPVtzEdo3p5sI6fsCIs5UUDJjoaCO0UCAa/yh9
-         medPfOQezfAeG8p16l3K0TNx8KhlUPBrIibltpDbnkxHaTFMtQ26EaCx3GWprYYE93oR
-         aeUZC70lBVSoBhbl5Gn9lasjTypoHm0s0zSPACXgSLSIvwGNMwtiDMmGMx/UZl9f0yyL
-         UDShP2QvWRt3jMpVpGBfRXc5d4kNBCJzPN16HU1tudurOyM0YVK3L/4C8iKcWQV8Kqae
-         dCpw==
-X-Forwarded-Encrypted: i=1; AL+hErHyOeZDk1wzuKKIAvtuaWnRJlNsR1I1nV3zq7aoRXIgvwnYoHJsliLpD8ivM5uumfgnzgtGFN2tDL8=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/gZlr/FIDGr5BRxgNQk17t776vU73t1RCED/35TFx7izlN2HR5
-	XMFP0N0CYmtAyY7gyjvg6l2vuKr/7CPlMv9qFhUkiDZZ11d+reNAtrs=
-X-Gm-Gg: AZFdTZcvWd7vNdPgdmmBSPYyoqqcYqt6K1RJs7d1Xlm389v5qdd7cew/zSuRMIYczTp
-	nCUSV+HM3T+5z7dt7veYbLpsBOXin6RLq/A1N1jOtVtZMD/+y79x6p7gkhh9qIqazbZAjVRshob
-	rmXOKjGa7zVbupnqz8xDeTx6WUVzm/Frz7Jn4UgdTWMUoHQayhntTtFVV/uYi+4xjx7iJxDcL8G
-	mffYFJ7u9DK/eXHgWL2mipQQMjzIKLG9GM/A5aPtRredkHYQQdzNTclFOV6B4xfXCccG/dXPzOd
-	ZjdGDXU/ZWh1WmRzHi1LWsBihnaNzOvclRL34EFKnmQmNSj5Btz2kgbpiWP6+ScC9IRQAHtXK/5
-	xQ2LL4CWKdGfFSqvSrAINHWGCBWhtoPqQsOyn9E+G0QRRj5wLwucnKNLpfE10EK9DhS+DoHJZxI
-	d14FKE3cWrN4hGVmrjJe/8yBQoPsdu9jfKZopKDudiXk7ACMLebgE24sfPsMYUgQkSzO7fc/Anl
-	cwclZtxoXp2zE5iUeuMowlKkumeI7Q6h/HQBfXmI8plsjkA5kPTCJr+nQRNFU/awrQCp5ocO+nD
-	9sUmLUp5zZVrjRgFVnWaWfPTntRR4Lp95EctavyJXHancEUuj2a/MPjeDHEc54juKPo41dw=
-X-Received: by 2002:a05:690c:c4e1:b0:8b4:dc54:1d1a with SMTP id 00721157ae682-8b52049f264mr151712317b3.31.1796063385684;
-        Mon, 30 Nov 2026 10:29:45 -0800 (PST)
+        bh=GAV0QPqZNO7B7T8xJAE2bYUlh8vl25bcN6jLifU/u1o=;
+        b=iX8ZsIre0Xbz4gGdAbw+iLLiMk83ySfdrVp/MpYT11m0AU81pe/AUet8ORkqAo1IMH
+         mR1wWQnNMRjfcO23Nrn8acMoKN7bklXIiTlQS5SVxEAPaRqBomf5D0kexzYEWT7eB06D
+         A0s/2nQrtJSguJEC9iURnQxPqJMEcsPYECpEnoX7FXeitmij9xdtOOs5yHkkjmXPernx
+         6wrl3pgEpgHgsYqjwO4UNZ2gSrkp7+8HYHa7QLn49QCsNFEWZtGTgX2ZOz4jFh9kyfDF
+         p8WKzLIVhDJtPTABNNx69yj5f5D7L6CyMBpEkv3oSmzf+uGir6opz/yCsqeGGtclZNP5
+         2VGw==
+X-Forwarded-Encrypted: i=1; AL+hErGCcngV97C0Dq27ifCjtCmU6GTd5j0DUt3sBNWEXZO2vRSIw3F6+rNk3I/rMnK8jAQKGrfdwDx3d4g=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8ZF2xGAFlksNinNvswsyYvMVIGNyXm9yhMYKs7/jQxplNYpeDe
+	wmVmjFbNxWKshMaCaApkWd6zd53r6NaXxTxQ+u5DzoJ5G8BJ5LdbKfw=
+X-Gm-Gg: AZFdTZfNv+0VyCgsxuEiS78CSlub/d9fjwqGEPT4zto16toAP1wZwOJfRVsJaiXcSaF
+	FuYQXzhodQu3GNIpMFodbzgBiXphx90/WCWo6XLs1iq4TDRyu4u/5Gt5oRZ6j5s1gknyooPTXAg
+	yNfwd7i5mJ6v32ySnM/Ef/TPquY8nY/ZikTEv8d+Jubm7fKLscWv7we8r/Z2Soe1meuAKgb50Pu
+	Gnul3QMf9IVglhC2iuOk4/4n6k3snU8SmKeY2MHOpnn28Ex9X2npNXksbHmbk5u3cb/LFxkEC/g
+	LBAFBH3S0yNLaXEqtv7x8LD91uWnWaEHWY85ZVnj8odKPrTwqTjW+LN9jtWcrp+q9gOvEw3Ak/H
+	5iGmo3UdFr7MRuizqaycCU69ln4iRDQIndRfqdCN2niX1k6tTfHJatYeHYPfPuLS9A95Af4AYnm
+	+3iOp9WZ25ycqJ/Z2RRndTUjskqycvawOUmKRKg9Lttf4JCx2qD2CDwuIKkziA5qtDv1Vnnds9a
+	pOPNaSF+Xv3adSyd2dPWzdRmrWb5ssB822IqXChRyzZwe4dNWd9ZJlXmOYZEjftEbHldQAVnxce
+	1FLyTMiW4RotJfUDuFOIDn1unkG7MDWsGjWyaUwUvAHmJYtLqIQvboZ5mNQL9ft/pt0irMk=
+X-Received: by 2002:a05:690c:442:b0:8b5:9429:f0cb with SMTP id 00721157ae682-8b59429f35cmr48839587b3.11.1796064414099;
+        Mon, 30 Nov 2026 10:46:54 -0800 (PST)
 Received: from localhost.localdomain ([2600:1700:4577:1050:df8:9709:d11b:8e64])
-        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-67df330acc4sm15532261d50.4.2026.11.30.10.29.43
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b5202c089dsm131627437b3.22.2026.11.30.10.46.52
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Mon, 30 Nov 2026 10:29:45 -0800 (PST)
+        Mon, 30 Nov 2026 10:46:53 -0800 (PST)
 From: Ravi Jonnalagadda <ravis.opensrc@gmail.com>
 To: Nathan Lynch <nathan.lynch@amd.com>
 Cc: Vinod Koul <vkoul@kernel.org>,
@@ -97,12 +97,12 @@ Cc: Vinod Koul <vkoul@kernel.org>,
 	dmaengine@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	linux-pci@vger.kernel.org
-Subject: Re: [PATCH v4 00/25] dmaengine: Smart Data Accelerator Interface (SDXI) basic support
-Date: Mon, 30 Nov 2026 10:29:42 -0800
-Message-ID: <20261130182942.82006-1-ravis.opensrc@gmail.com>
+Subject: Re: [PATCH v4 25/25] dmaengine: sdxi: Add DMA engine provider
+Date: Mon, 30 Nov 2026 10:46:51 -0800
+Message-ID: <20261130184651.82196-1-ravis.opensrc@gmail.com>
 X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261103-sdxi-base-v4-0-3668ccc7aab8@amd.com>
-References: <20261103-sdxi-base-v4-0-3668ccc7aab8@amd.com>
+In-Reply-To: <20261103-sdxi-base-v4-25-3668ccc7aab8@amd.com>
+References: <20261103-sdxi-base-v4-0-3668ccc7aab8@amd.com> <20261103-sdxi-base-v4-25-3668ccc7aab8@amd.com>
 X-Mailing-List: dmaengine@vger.kernel.org
 List-Id: <dmaengine.vger.kernel.org>
 List-Post: <mailto:dmaengine@vger.kernel.org>
@@ -114,75 +114,76 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On Tue, 03 Nov 2026 20:49:41 -0600, Nathan Lynch wrote:
-> This submission adds a driver with support for PCIe-hosted SDXI 1.0
-> implementations and includes a DMA engine provider with memcpy
-> capability.
+On Tue, 03 Nov 2026 20:50:06 -0600, Nathan Lynch wrote:
+> [...] The wait is uninterruptible and bounded
+> to ten seconds. On timeout, suppress remaining callbacks [...]
 
 Hi Nathan,
 
-I am evaluating SDXI as the copy engine for page migration between
-DRAM and CXL memory, for tiering with our DAMON perf-event RFC v4 [1].
-The migration results are in my replies to Shivank's offload series
-[2][3]. This reply covers the driver on its own.
+Following my Tested-by on the cover [1], this is what a faulting copy
+does to the provider on the same system. In short, one bad descriptor
+costs more than the one copy:
+1. The faulting channel stays dead, and releasing it takes 10 s.
+2. Under load, a fault can stop the whole function, and every channel
+   then waits 10 s before it fails.
+In both cases the error log sees the fault at once, but the dmaengine
+channels do not act on it.
 
-I tested v4 alone on mm-new (7.4-rc1), as the host driver of an AMD
-EPYC system with two SDXI functions and a CXL Type 3 memory expander.
-All correctness tests passed. The throughput numbers below include
-copies to and from CXL memory.
+1. A faulting copy on one channel
+---------------------------------
+What I saw, with a 2 MiB copy to (or from) an unmapped IOVA:
+- tx_status reports DMA_ERROR within 0.2 ms, but the callback never
+  runs.
+- The channel stays dead: a valid copy issued after
+  dmaengine_terminate_sync() has still not completed 5 s later.
+- Releasing the channel takes 10 s ("timed out waiting for DMA
+  channel 0 to drain"). A new channel works at once.
+- With a half-mapped destination, nearly all of the mapped half is
+  written; with a bad source, nothing is.
 
-How I tested
-------------
-Three tests, memcpy on both functions:
-- dmatest: DRAM to DRAM, verify on, 4 KiB / 64 KiB / 2 MiB on 1, 4
-  and 16 channels, 100000 iterations per thread, 3 runs per case.
-- A placement test: a small module that copies between 2 MiB-aligned
-  buffers on chosen nodes (DRAM to DRAM, DRAM to CXL, CXL to DRAM).
-  Same sizes and channel counts, 3 runs per case, in two modes:
-  * comparing every copy, for correctness (100000 copies per run);
-  * streaming copies back to back and comparing only the first and
-    last copy of each burst, for throughput.
-- A stream test: 64 KiB copies DRAM to DRAM on one channel for 60 s,
-  twice, to check longer runs for DMA errors (the runs above are cut
-  into chunks of at most 10 s). It does not compare the data.
+Where it comes from:
+- The context stops at the faulting descriptor, so the fenced
+  interrupt descriptor that ends the batch never runs, and nothing
+  completes the transactions behind the fault.
+- Synchronize then polls for an idle channel until its ten seconds
+  are up. sashiko predicted this from the code on this patch
+  ("context stop-on-error prevents IRQ reaping and stalls sync").
+- The error log does see the fault. Wei's series [3] adds userspace
+  control on top of v4, and with its first 13 patches applied (09/44
+  handles the hardware error log), each fault logs a descriptor
+  buffer error about 0.1 ms after it. The channel still behaves as
+  above, since 13/44 kills only user contexts on fatal errors.
 
-What I saw
-----------
-- Both functions probe with max_buffer 11, max_cxt 63, 140 MSI-X
-  entries and 64 vectors allocated.
-- dmatest: 37.8 M tests, 0 failures.
-- Placement test: 16.2 M copies, 0 errors, 0 mismatches.
-- Stream test: 6.8 M and 7.0 M copies, no DMA error.
-- Placement test throughput, streaming, on the first function: GB/s
-  = total bytes / wall time from the first submit to the last
-  completion over all channels, median of 3 runs:
+Question: could the provider complete the pending transactions with
+DMA_TRANS_ABORTED once the context has stopped, from the error log
+or from the context status, so that synchronize returns at once?
 
-  size   | channels | DRAM->DRAM | DRAM->CXL | CXL->DRAM
-  -------+----------+------------+-----------+----------
-  4 KiB  | 1        |        0.6 |       0.6 |       0.6
-  4 KiB  | 4        |        2.1 |       2.3 |       2.3
-  4 KiB  | 16       |        5.8 |       5.9 |       5.8
-  64 KiB | 1        |        7.5 |       8.7 |       8.4
-  64 KiB | 4        |       16.0 |      23.2 |      22.8
-  64 KiB | 16       |       23.0 |      41.9 |      36.8
-  2 MiB  | 1        |       23.0 |      40.6 |      40.9
-  2 MiB  | 4        |       24.1 |      47.7 |      47.9
-  2 MiB  | 16       |       24.4 |      47.7 |      46.5
+2. A fault that stops the whole function under load
+---------------------------------------------------
+What I saw, with four processes migrating THPs between DRAM and CXL
+through dcbm from Shivank's offload series [2], 16 channels, and one
+copy per run sent to an unmapped IOVA:
+- Usually only the faulting context stops, as in 1.
+- Sometimes the whole function goes to GSV_ERROR: the admin context
+  and all client contexts stop, while software has only rung
+  doorbells.
+- After that no descriptor completes. Every synchronize waits 10 s,
+  every channel release WARNs and fails, and new channels fail to
+  start. Unbind and rebind of the function recovers it.
+- With one copy in flight per channel, only the faulting context
+  stops.
+- With Wei's 1-13 [3] applied, the error log reports the function error
+  within 2 ms of the fault, and 13/44 prints "function stopped after
+  hardware error". The DMA channels still wait out 10 s each.
 
-  * At 2 MiB, from 4 channels on, both CXL directions reach about
-    48 GB/s and DRAM to DRAM about 24 GB/s. More channels share that
-    rate evenly.
-- The second function measured within 0.7 GB/s of the first at
-  2 MiB, in the runs that compare every copy.
-
-Tested-by: Ravi Jonnalagadda <ravis.opensrc@gmail.com>
-
-What a faulting descriptor does with this provider is in a separate
-reply on 25/25.
+Question: is a bad address in one descriptor expected to stop the
+whole function? Either way, could the provider act on the function
+failure that 13/44 detects, so that clients get an error at once
+instead of after 10 s per channel?
 
 Thanks,
 Ravi
 
-[1] https://lore.kernel.org/linux-mm/20261005-damon-perf-rfc-v3-send-2026-10-03-v4-0-b03452e137f3@gmail.com/
+[1] https://lore.kernel.org/all/20261130182942.82006-1-ravis.opensrc@gmail.com/
 [2] https://lore.kernel.org/all/20261128224616.66122-1-ravis.opensrc@gmail.com/
-[3] https://lore.kernel.org/all/20261128225943.66318-1-ravis.opensrc@gmail.com/
+[3] https://lore.kernel.org/all/20261119202321.1734355-1-wei.huang2@amd.com/
