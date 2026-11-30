@@ -1,40 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.20
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796055868;
-	b=032g9IKwOQylsyOmK+t/1OrVwe2WoN5CPm/9GpkselLxa5RXd5HQ7J8sK71RPAdkcEt6
-	 zlrHTz3fnfLcKelbUNXJS2PzGtKM7a973GS1c9pVXmE1/JQd+UBd2rJP7TQGl2i0LU8Cf
-	 aFwB57VNoozg36wL8M56A525AohonnnuPLWI4EAWicxGD3S+QmJ20IWTWOh8ZzulhVIu/
-	 JxPj4y7P4iJof7EYOy/JdWjMDIjX9IiHy/0dTiLoaPz8CAdIerYLdgREaSuZJ8JcVwQhI
-	 Gru08Wtsa1PAKK89S0XuDO4Xc16fH3u54C39YotSous4z4uPCMkw8ZbYbbwD4lZh1SQ==
+	t=1796056226;
+	b=g0+unj4PngmW89Cwwq2X/siVYf5ViDYqsPYVJRrl3ObEnkJHAbbsns2+0rbT1rnVqQfx
+	 fQYgmNM8MzdWHry6G4Y97ZmFk4yjFZOIIwsWL8P+JmS48506kWR+fnLgXLoa1CUupOap1
+	 VEYdWc7OzufN849ecBNLczbvkz99cXnKbVGz7nyXYJF+g0HrXJnnYXRfDcTEArc+l8qk8
+	 3tdY4NM65qRWHwVCG4VFfpEXjMW6cSLnVrPMfeMqzupifA4hURA6GD1ed5XwgmW3InaHt
+	 mrvo9Fz6yhC/j187DPDIFQf/5pABhts7Llf7P3aBeUgjZ+7QWgWH5bN8Fqo9kCq2s1w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796055868;
-	h=Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=2NM9I2N/InAe3ycQH8G8bMMin78asf26kL5ZsQUQkLw=;
-	b=u4WQJbZ//LpTzz/xbb6UfBRGfoQrP6HBxhXInyumIUg53NJT3mZBnfkqSJb60ifTIfDy
-	 nAVl+Kz48lgWFOBr7VFkVi32aCcR4b/MpAvj7+cER2s+Bi6pZiwe//+3IA5h44kmDJygR
-	 XgMjQ9AwWY5U6l2xXiP16dfozJgRH3QvakO3d17bSFVF6jAyQrV6pgdDb23gZxYKi9e7E
-	 lu4VzP8+uQLQo0Pg9J8oZF4VgxuPOfAP7fhXkiLttcNaQ0mcDOH2tcD+wYTM4jJio1h1n
-	 eQDO/EKokKBPitPTudC9QmKuWijJgswTJFzc1YLP82noSrsZZKd8wmfZ/nBk3z467dQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796056226;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=OzkVfPtNNZkDJfvwneVtpzJ4+KpX7lHOfpaAbhyEkBs=;
+	b=4s9yy8WDrv+HMQUpcnUFixThzvD3vtP8cDM4SNC8BGnaHsDIxz0knzHC9EgxLOBPUar8
+	 pxrzqM92lk22iP7awbTesME6SukrKBj4YwEdu07i/PLyNo0fK83YAhbS7vroAqxWI7nYQ
+	 7zzAO5BsM+HAXIbGj7temz9jU0ZOfklbV+cISxKybM5j1+zXfuGOf87707hneFap33Wo/
+	 RfjPmRy/ei9S5QNolP7fEOpYfFqmzqhwpoVC9kmFoYxXzHaQznZsz46TSxm8/0xo+oZIm
+	 BzPjLGswW17ILQ9vH5Jf81BUm+RFrM85XcQO/5k83VPqPYDsXilVKiWUk+LddbezR7w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ISs7znRr;
+	arc=none smtp.remote-ip=198.175.65.20
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.20])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B768606A329
-	for <dmaengine@vger.kernel.org>; Mon, 30 Nov 2026 16:24:28 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A656D1F00897;
-	Mon, 30 Nov 2026 16:24:27 +0000 (UTC)
-From: Dave Jiang <dave.jiang@intel.com>
-To: dmaengine@vger.kernel.org
-Cc: Frank.Li@kernel.org,
-	vkoul@kernel.org,
-	syzbot+79a6b3f7a8df01f58774@syzkaller.appspotmail.com
-Subject: [PATCH] dmaengine: ioat: reject a non-memory BAR 0 in probe
-Date: Mon, 30 Nov 2026 09:24:25 -0700
-Message-ID: <20261130162425.4155575-1-dave.jiang@intel.com>
-X-Mailer: git-send-email 2.54.0
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8DEA606A31C;
+	Mon, 30 Nov 2026 16:30:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C8DEA606A31C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ISs7znRr
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796056226; x=1827592226;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=OzkVfPtNNZkDJfvwneVtpzJ4+KpX7lHOfpaAbhyEkBs=;
+  b=ISs7znRrQYoNGeZAIplGxmXtIfo3Te07SdsgPCj/zaOdPqbU9wuL6Kkr
+   Cll3910stQAoa/V4d+Oi7mjWAILG0GkkbT+4+n+RF53qjuM7el8VZ1Cud
+   wwbfZ3maanuujmvgLZxJ1Hb7tbq+6pQKPwqwJJWW0GO7t2ZPV2TwH7OdG
+   qqYs6UtXEbNUNGm4U7qXLsIcPvm3EQLMkZLqbfzIP2bFyFkCMQ1mH9dNp
+   Ad44010FM2ywbMb+OFiZ9u7uX3gkL9VCgQ+pUrIarklOaaFkFxJRpti9+
+   /7sHGSy/DM8By/E9An/deqEc4gPn44Hb0PODky2A/ku3k0O6k4gyin53S
+   Q==;
+X-CSE-ConnectionGUID: F0Qe+58cRz63bPCLMnZzNA==
+X-CSE-MsgGUID: bUrH1K77R9a2rgG97ZNRbA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4943002"
+X-IronPort-AV: E=Sophos;i="6.27,243,1787036400"; 
+   d="scan'208";a="4943002"
+Received: from fmviesa003.fm.intel.com ([10.60.135.143])
+  by orvoesa112.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 08:30:26 -0800
+X-CSE-ConnectionGUID: JPxGA4N2TsaXKKGfUYAzvQ==
+X-CSE-MsgGUID: 2TODzg8pQwCuMi25OU6RDg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,243,1787036400"; 
+   d="scan'208";a="13212193"
+Received: from abityuts-desk1.ger.corp.intel.com (HELO localhost) ([10.245.244.117])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 08:30:23 -0800
+Date: Mon, 30 Nov 2026 18:30:21 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: Fei Yu <fei.yu@intel.com>
+Cc: Vinod Koul <vkoul@kernel.org>, dmaengine@vger.kernel.org,
+	Vinicius Costa Gomes <vinicius.gomes@intel.com>,
+	Dave Jiang <dave.jiang@intel.com>, Frank Li <Frank.Li@kernel.org>,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 1/2] dmaengine: idxd: Keep wqs dedicated without shared
+ wq support
+Message-ID: <aw2knQ777kl3lsnN@ashevche-desk.local>
+References: <20261130071338.3120264-1-fei.yu@intel.com>
+ <20261130071338.3120264-2-fei.yu@intel.com>
 X-Mailing-List: dmaengine@vger.kernel.org
 List-Id: <dmaengine.vger.kernel.org>
 List-Post: <mailto:dmaengine@vger.kernel.org>
@@ -44,43 +82,52 @@ List-Unsubscribe: <mailto:dmaengine+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:dmaengine+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261130071338.3120264-2-fei.yu@intel.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-ioat_pci_probe() reads the version register from BAR 0 with readb().
-If the device's BAR 0 is an I/O port BAR, pci_iomap() returns a port
-cookie rather than an MMIO address, and readb() faults on it.
+On Mon, Nov 30, 2026 at 03:13:37PM +0800, Fei Yu wrote:
+> A wq is shared unless WQ_FLAG_DEDICATED is set, and wq->flags starts
+> out as 0, so every wq is shared by default. That is also the case on
+> devices without shared wq support (no ENQCMD, or PASID not enabled),
+> where a shared wq is not a valid configuration.
+> 
+> Since commit 0f225705cf65 ("dmaengine: idxd: fix wq settings post wq
+> disable"), disabling a wq keeps its size and group, because they can
+> only change while the device is disabled, but idxd_wq_disable_cleanup()
+> still clears wq->flags. The wq thus turns into a shared wq that is
+> still part of the device configuration. On a device without shared wq
+> support, the next device configuration, e.g. the restore after an FLR,
+> is rejected by idxd_wqs_setup() and the device halts. On the Nova Lake
+> IAA, after iaa_crypto releases its wq:
+> 
+>   idxd 0000:00:0c.0: No shared wq support but configured.
+>   idxd 0000:00:0c.0: HALT: iax0 config fails
+> 
+> On such devices, make dedicated the mode of a wq when it is set up and
+> after it is disabled: it is the only mode the wq can have there. The
+> check is device wide, as the wq type, which tells whether kernel or
+> user PASID applies, is not known at these points. Devices with shared
+> wq support keep the current behavior.
 
-Normal ID matching never binds such a device, but driver_override
-can. Return -ENODEV if BAR 0 is not a memory BAR.
+...
 
-Reported-by: syzbot+79a6b3f7a8df01f58774@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=79a6b3f7a8df01f58774
-Signed-off-by: Dave Jiang <dave.jiang@intel.com>
+> +	/*
+> +	 * The wq keeps its size and group (see idxd_wq_device_reset_cleanup()),
+> +	 * so it stays part of the device configuration. Without shared wq
+> +	 * support, keep it dedicated: a shared wq would make the configuration
+> +	 * invalid, and the device would fail to be configured again, e.g. after
+> +	 * an FLR.
+> +	 */
+> +	if (!device_shared_wq_supported(idxd))
+> +		set_bit(WQ_FLAG_DEDICATED, &wq->flags);
 
----
+it's the same code that's used below. Can it be in a helper function?
 
-It's a defensive measure more than anything. Reproduced by forcing the
-ioatdma driver onto a different PCI device. Will not add a Fixes tag.
----
- drivers/dma/ioat/init.c | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/drivers/dma/ioat/init.c b/drivers/dma/ioat/init.c
-index a57024c4b066..48b855d5deff 100644
---- a/drivers/dma/ioat/init.c
-+++ b/drivers/dma/ioat/init.c
-@@ -1355,6 +1355,9 @@ static int ioat_pci_probe(struct pci_dev *pdev, const struct pci_device_id *id)
- 	if (err)
- 		return err;
- 
-+	if (!(pci_resource_flags(pdev, IOAT_MMIO_BAR) & IORESOURCE_MEM))
-+		return -ENODEV;
-+
- 	err = pcim_iomap_regions(pdev, 1 << IOAT_MMIO_BAR, DRV_NAME);
- 	if (err)
- 		return err;
-
-base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
 -- 
-2.54.0
+With Best Regards,
+Andy Shevchenko
+
 
