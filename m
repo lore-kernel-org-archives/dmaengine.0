@@ -1,87 +1,85 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796069336;
-	b=EU7nllTHq8WnKxxHhxLTtPwjENw+ZNlIGhHSa2TLhTsUA/65eeIh6ELSCJUyvS5YDbZX
-	 e9is85iOpgPpigjPMYxSo6F4TReNw9E3Y5foqVbvnxe4OK0+arr1hobcJ2LiTuetNMLBs
-	 sBuyN3XXsJBsyvhxFqzsmRvoOhoR1y/XV6W77b0fgfJrAffrVNnLEGh6uPdZSMb90b/xn
-	 71No3lHRuVwn2v4SrS0dVAgk6NhRBIwacKJygOJhYouwBb7A/TZYEr3fhqnBGiLIcZyqQ
-	 cWbT7MtEP2wtMgc+Uis429vJOC9qPyzYqSSLnFVf2yxs3k72uM7iTDYc+PQ4tMkKs1g==
+	t=1796069342;
+	b=L2KG6j5Om0HwhPhzNICHGc1K4luMBxJClI5API85VKWYg3y/w1hd5SYOHY1h2IhsKto0
+	 yhUQfHfZPNYn99EW1DumsqihfGaha86ZjPFhQoxNcCBeMhJTGIt1yOb2ca0KcOUF2xE9m
+	 10L9cAqAkfKXhX3q7Fpv24w+rU2g+p53NBc9DuxBUbxSorkOT7PKqx24XJWFzXS724ACR
+	 AtgfLuCjVWQxdPsGgyMK5Yh4G8b4N8rI9oLj+kaNNNEo2GJPmWFWGaJVUXXTRVxQ1l99S
+	 WmRU64RdY80iUNSSPfGJBMICgsC+DfcNr83nWyqowMCv4FAS1gHMYMhJGrkJnOX827g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796069336;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796069342;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=IHT7YnEg4+FWpzrT7NRLZ2ruzS3nxDaUBkbf0v1rf8w=;
-	b=elV1ORm1+ch6Y+CMw+2scF4h4SD4PyQYSF1bf1H8NPpgeqUGtKbeBXUlaV0uQ8xbAnTJ
-	 aXUm5B7jfaXX65bsUrpusk4BmKW/XBlIgJ68mE5MOEmpoeyUONltwWwNwVwKsLGfFuzR4
-	 1q9XQHHji3Le91CRUgxUN8PQFmL8ExeoSXJp8L7rrQ1xnYNyVNSZ6Bf7xkg9zk51u2NRS
-	 OCfl1NBIHGolcdUGmxro9ecMDbSaNi1wUJL4h2d7X2hclhKJlq23Bsa++FDjuIz8aq17h
-	 /jWI0ToUpWuKNi7NCdLUaJIXr3BtnIgfGFGOBTNuCcruoOkpVFFLVjo9Pr8iCmYrmhg==
+	bh=vRjiaKAaA4g7FLm0e1y+q35dxdrZDs2rtc6OgFPAvJo=;
+	b=BB/Ao3DER2Je0qQeJIQH+lnY16NL4i4Dfowf0CNwbp6DpuvWashGMfe1UpY2CGxblCII
+	 3aAFqOIhhmkoTsj3Ytp3yfiC0Q7VKq3JaIqXqJpYRdqNqZ4G8NpjRc4UUZWy4an3IduxG
+	 nia8AYeNAc9YNmMvEDGxZn70+5BN1exr58u3s+XnvZkJlSyCx1X4qrGtjvdF9lgAeiEX3
+	 KoFoxGwv4CFlw1xnNaMFqxLm/bl1HHJRIug1dd0vFopTTUiGAqjClf+AVg4Biew8rA29p
+	 Iy+vqEvZyjkBTVUy2QPmLyLwpYGadUMKd5Qa1nr0+BE0HKJ8EpCftwtxsYGEMb112VA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=V251Dy8g;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=LFKHiCr7;
 	arc=none smtp.remote-ip=198.175.65.12
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.12])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58B79606A31A;
-	Mon, 30 Nov 2026 20:08:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 58B79606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47FFD606A32A;
+	Mon, 30 Nov 2026 20:09:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 47FFD606A32A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=V251Dy8g
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=LFKHiCr7
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796069336; x=1827605336;
+  t=1796069342; x=1827605342;
   h=from:to:cc:subject:date:message-id:in-reply-to:
    references:mime-version:content-transfer-encoding;
-  bh=IHT7YnEg4+FWpzrT7NRLZ2ruzS3nxDaUBkbf0v1rf8w=;
-  b=V251Dy8gmmlhk7uZjCgd02v0JLOqOS896PkzV9QJFt/Y1ZzFmEizZI3G
-   f+fgEfDDYRbsnHxn7ApeMQdraWKBltlhB5PPZKCBGf4kjLZKgcWCkHQPb
-   84t+L4zZSW9QoxmPUneoPuvJfXTifuruDUl6nKAODy6oNsUEyu62Istl4
-   o6hwj2gF8HpnQ+KsdLp19moD0QEQ5z0zIoOCkWdgLSsCrRYN5WoPZeX2o
-   RWmGiMatXm50z6qFLzqUJUIG2f/QEyRQuXq+zD9jkab4BnmJPlwRlt8vu
-   bdBs+uSitrtYfGT9z3MWgg4XU5vHz1el8bOpSjcVQmpr9+3yhFcP8Aicp
+  bh=vRjiaKAaA4g7FLm0e1y+q35dxdrZDs2rtc6OgFPAvJo=;
+  b=LFKHiCr7nItzbBX6dZZWnNOLDQsz4z0Ni+AOiqxb84L93+oDtBaav0ns
+   9zDIeV1bm5dfl5mL5GS29xjhMkXJkEr9W8Au07SPgZuaHM6+G6UT3Xyk7
+   MVZPtzPlhUGQqjGBQxHzyLepLHoCL9eWrivjDMNEu13aep/SYcXGkhV3B
+   kfyL7ajJ1qlInBy9RIGeyjAr9qjUqwvx4OOJV3oMKK0M1oX3KsDhjK5lV
+   zkEuum5tOmTNUDPTFHQMaeT2O5BGmwLs7jH5pjH+pud196E7NuxedRcOb
+   mE1E6WPeZnTUgHiMJ9gRZQfqHGv+kjy9KvvVbKr+vMqKu5VIZl+YbqTO9
    A==;
-X-CSE-ConnectionGUID: /YKWRf0CTCm3zJUzM05yAg==
-X-CSE-MsgGUID: JzeZF02yTlGBBXxfw9JUEQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4824793"
+X-CSE-ConnectionGUID: ipNMyMS+Sb+5ovT+gz0g+g==
+X-CSE-MsgGUID: Ofa8ddGNQbKPy7NZWA3mJw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4824824"
 X-IronPort-AV: E=Sophos;i="6.27,243,1787036400"; 
-   d="scan'208";a="4824793"
+   d="scan'208";a="4824824"
 Received: from fmviesa001.fm.intel.com ([10.60.135.141])
-  by orvoesa104.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 12:08:55 -0800
-X-CSE-ConnectionGUID: NTESMBP1QH6XFcixYcxA4A==
-X-CSE-MsgGUID: ufN3R2BkSb2wlmYdys9qZA==
+  by orvoesa104.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 12:09:02 -0800
+X-CSE-ConnectionGUID: Yx2cdsWOTOKfBszYPXsehQ==
+X-CSE-MsgGUID: EWAKUUvoRkG0VNs8YVZVjw==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.27,243,1787036400"; 
-   d="scan'208";a="13517774"
+   d="scan'208";a="13517824"
 Received: from jf5300-15a101203tc.jf.intel.com (HELO meta-crater2c.jf.intel.com) ([10.54.113.49])
-  by fmviesa001.fm.intel.com with ESMTP; 30 Nov 2026 12:08:55 -0800
+  by fmviesa001.fm.intel.com with ESMTP; 30 Nov 2026 12:09:01 -0800
 From: Daniel Byrne <daniel1.byrne@intel.com>
 To: Frank Li <Frank.li@oss.nxp.com>
 Cc: Daniel Byrne <daniel1.byrne@intel.com>,
 	Vinod Koul <vkoul@kernel.org>,
 	Dave Jiang <dave.jiang@intel.com>,
 	Fenghua Yu <fenghua.yu@intel.com>,
-	Dan Williams <djbw@kernel.org>,
 	Vinicius Costa Gomes <vinicius.gomes@intel.com>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	Tom Zanussi <tom.zanussi@linux.intel.com>,
-	Kristen Accardi <kristen.c.accardi@intel.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Ludovic Desroches <ludovic.desroches@microchip.com>,
 	dmaengine@vger.kernel.org,
-	linux-crypto@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH 00/17] [PATCH 00/17] dmaengine: idxd: fixes found by an in-kernel polling client
-Date: Mon, 30 Nov 2026 12:02:39 -0800
-Message-ID: <20261130200239.1903301-1-daniel1.byrne@intel.com>
+	linux-doc@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 3/3] dmaengine: drop DMA_COMPLETION_NO_ORDER and DMA_OUT_OF_ORDER
+Date: Mon, 30 Nov 2026 12:02:46 -0800
+Message-ID: <20261130200246.1903375-1-daniel1.byrne@intel.com>
 X-Mailer: git-send-email 2.43.0
-In-Reply-To: <atZq_eCNCmdlrEU8@SMW015318>
-References: <20261019150630.4026341-1-daniel1.byrne@intel.com> <atZq_eCNCmdlrEU8@SMW015318>
+In-Reply-To: <atZpLBovBBsSGHPq@SMW015318>
+References: <20261019150632.4026424-4-daniel1.byrne@intel.com> <atZpLBovBBsSGHPq@SMW015318>
 X-Mailing-List: dmaengine@vger.kernel.org
 List-Id: <dmaengine.vger.kernel.org>
 List-Post: <mailto:dmaengine@vger.kernel.org>
@@ -93,24 +91,18 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-On Mon, 19 Oct 2026 19:09:49 +0000, Frank Li wrote:
-> where the link, I can't find at
->
-> https://lore.kernel.org/all/?q=io_uring%3A+DMA-engine+copy+offload+for+buffered+file+I%2FO
+On Mon, 19 Oct 2026 19:02:04 +0000, Frank Li wrote:
+> Thank you for such cleanup. But I have not understood what means. Does
+> DMA_OUT_OF_ORDER will never happen now?
 >
 > Frank
 
-Hi Frank,
-
-I haven't posted it quite yet. But it will apply on top of this series
-and the polled-status series, so I sent those out first. v2 of this
-series is split into three. The first two are posted:
-
-https://lore.kernel.org/r/20261130194721.1900266-1-daniel1.byrne@intel.com
-https://lore.kernel.org/r/20261130195203.1901143-1-daniel1.byrne@intel.com
-
-The third follows. For the offload engine, I'll link back here when it
-is posted.
+Yes, it can no longer happen. idxd was the only driver that set
+DMA_COMPLETION_NO_ORDER and the only one whose device_tx_status()
+returned DMA_OUT_OF_ORDER. Patch 2 makes it answer from the
+descriptor's own completion record instead, so after that no provider
+sets the capability and none returns the status, and the two values
+have no user left. v2's message will reiterate this.
 
 Thanks,
 Daniel
