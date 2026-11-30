@@ -1,84 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.12
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796069343;
-	b=ZbIJ7Q3jAyDP2t9CngFUelfGATNIyE5WCoUvrEjcji3Eqwt15k/iVZhOC8G8eXMEYQ0C
-	 tLVp0jDvm5ZEFE4EtEQ/+tdkNcX03qzEun1MZ3MIS/VV8DDRX+IUVkSp+8nr8wMeMosLt
-	 1sj8DNpgk6DGIaHr2kqco39xNIBEVhaf8XmlyND9BZ9c6kaGnEB+3G+XKupFEnX/qMnIc
-	 qF1keEPCj8CMHXqvfz6kaJBSxKB8VTYxun5579pztZgc7+y4cait5OHzjwo/9Nf5xYflE
-	 cezFDtW/YBdbcsquvFD7tndfatVgg0QALuH8v5HzIR7wLQDAZEnv8JJlDMZ6qtlXNRQ==
+	t=1796069371;
+	b=gEAMKHlJfXx0AtGSAcf/oOQCP9aHLGfiQ2pZM64djsEwnf76MpP8umUfoaRzUMppdnzC
+	 tpug3qFhRMgxIc2voXasHAnmChKawAJe7hRfNYAr3RrhAHTRf8ioE4EDdGD25s42KayN3
+	 a0ngS+LcSmvS0RddnarGS/5VzbikEF4uXltHSY4A74YPWVHlBThOSYw043vjHNLuyQSxo
+	 ge//P5cvarjfY4oJkazJXiRRkQs8Vg5LerQDi5IHP3fj4ue256+4+8sFwUQHWcNmxbQQG
+	 K14PIKwV6ptF0kLDyFTXgn5OJApCZLLoFoNX5/kYm/T01rRo1P0U4bo/5DrTBp2vnJQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796069343;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=l/+aYUmYk3Q1W9u+aFdHVWHhyKh/l+YpnvDb4V487bo=;
-	b=eo27R0Vv/ht+fONeBJJ/zFUwLGcR5QUsVQiOFRQRvoeJrXooPzqu5eEBPkjvtj0MYm9H
-	 6cr6l9uwojDqnPnwrZg8M2p5jYhovoypU9xyH28npnRClB1Kz8z9fbBGw1R7bLK/j2lwS
-	 ydidDzIwd3Bi1ioprUAwcWEe5E2A0+rw63BNFwy+eWmdpL3QG0PaNlBvSdX3wgOGjw/d3
-	 CGnxGYWns8REqDHWGNVJEA458HPnfFxU6A9/rGYjI17gBxYU+iHvZWqi6+z4gARR0Uxvy
-	 bYiFA7M9/N6pRO2HHfwVKO1EpVFrGw2qLm0Okbyrp5XLNNY5nElgY7wthvIbt4kf+4w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796069371;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=ykLYZMCgjVfKr/znoK3gjHoefwaZojf4rWILOI7PYGg=;
+	b=0XRF//lK7OnrRsQjF4Bxtw858yiVqUjj9hGaHKMy/Ur9qNeqx9/GebHsWwpKb2m98/mc
+	 WFDA21QOP0pGsWCPagjNImh/L7+U1qBBwqokw+fVoqvLdwjUYY6ax9VrdawVC6Hcvu6E1
+	 NI7Yv7r/vZmdT7INktjPR7QeO4fbMu/XveHuktOrymaPcjpbeCUrjwCWcJsJiIFs+D6d1
+	 rwtzJyAG2GDdjhHC6iKSJUs0yA0kj21KyPvKPPBUL6ocuNzZq7mpeN/oUVY6ku9NMtC5x
+	 bg6dCAc2blAX55SGiBjyjMHPby7FS0YfBPySBc8kXaMA/6MMX5kVz0dfHHmrbJw290Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=NU+8Fqx+;
-	arc=none smtp.remote-ip=198.175.65.12
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.12])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eWlEmFq7;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 115C7606A325;
-	Mon, 30 Nov 2026 20:09:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 115C7606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46E25606A320
+	for <dmaengine@vger.kernel.org>; Mon, 30 Nov 2026 20:09:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=NU+8Fqx+
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796069343; x=1827605343;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=l/+aYUmYk3Q1W9u+aFdHVWHhyKh/l+YpnvDb4V487bo=;
-  b=NU+8Fqx+64PprMSy4W9fXUEiWZ7PzVcTTTLzrJVX517fabf2RT9nSPRu
-   eV/anulMaQT56n5X0+dSwKXnF3QD9M6+qCe/A20dlDry8ZpfEf6bazTEn
-   pqDhbHhGwjogdbOkt7yYtY+hzbnC4Idjr216CXvlquaNeMMvvlEcCgjQO
-   8pp0Fe1hTJBljoD2+egUyAXTu3dJhijrfeaTqAwKCeOD8Gxwix5hRvdw0
-   IG79pNM1SYgg5aN2Xn+6ZDx509oSkUEgXD+V3djQYwnzUk0QExPhsEvWB
-   VohAyLUvwlAannWjibz2oBydWvQD/Kah3i6JRNvXea+g6xNsoihrst9RU
-   A==;
-X-CSE-ConnectionGUID: D4qO5VneQqe6vmxaM0PqVg==
-X-CSE-MsgGUID: vNJYpfAIR8mrinyUwCaZMw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11982"; a="4824831"
-X-IronPort-AV: E=Sophos;i="6.27,243,1787036400"; 
-   d="scan'208";a="4824831"
-Received: from orviesa009.jf.intel.com ([10.64.159.149])
-  by orvoesa104.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 30 Nov 2026 12:09:02 -0800
-X-CSE-ConnectionGUID: 7d3Cy1JPS5OuVbZoqD3k8A==
-X-CSE-MsgGUID: lZQ54LaJTu2F85gb6NxqlQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,243,1787036400"; 
-   d="scan'208";a="13402889"
-Received: from jf5300-15a101203tc.jf.intel.com (HELO meta-crater2c.jf.intel.com) ([10.54.113.49])
-  by orviesa009.jf.intel.com with ESMTP; 30 Nov 2026 12:09:03 -0800
-From: Daniel Byrne <daniel1.byrne@intel.com>
-To: Dave Jiang <dave.jiang@intel.com>
-Cc: Daniel Byrne <daniel1.byrne@intel.com>,
-	Vinod Koul <vkoul@kernel.org>,
-	Fenghua Yu <fenghua.yu@intel.com>,
-	Vinicius Costa Gomes <vinicius.gomes@intel.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Ludovic Desroches <ludovic.desroches@microchip.com>,
-	dmaengine@vger.kernel.org,
-	linux-doc@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 2/3] dmaengine: idxd: generation-number transaction status
-Date: Mon, 30 Nov 2026 12:02:48 -0800
-Message-ID: <20261130200248.1903384-1-daniel1.byrne@intel.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <d7a9311c-f559-485e-b9bc-30d34188d24e@intel.com>
-References: <20261019150632.4026424-3-daniel1.byrne@intel.com> <d7a9311c-f559-485e-b9bc-30d34188d24e@intel.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eWlEmFq7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2304B1F00899;
+	Mon, 30 Nov 2026 20:09:30 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796069370;
+	bh=ykLYZMCgjVfKr/znoK3gjHoefwaZojf4rWILOI7PYGg=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=eWlEmFq73KFi/0FrhW/pLKyyGkqINKOE/z2TTUsOW7tNINznQ4Vky53Zk8npSiuhz
+	 00fsH1JpijuxzrnDvo65aMqNol7xoTP0J+Q7Giib8mHioH2AdiG+6PlfeDzCUpEcco
+	 wz5SBiGa4BuFJlgW4vBospsboC17WdP8QwEq1fBOVhsu7Gul/zW33FloL5FLEuXtFL
+	 sv9T3Y1yxdatQ2zi60eGeZxENzUn2IKq7Y2suUimeFNFrnRdY6aa/wz+1I/337pp1N
+	 1ybgim52IHWPVnuYUEwux5WITV+qSWgVeKwb6B+j/lAh4ahStgrXe4NbkQQxxB/x8c
+	 DBkuPKIPjsL0w==
+Message-ID: <sashiko-outbox-241935@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2 10/10] dmaengine: idxd: test a queue under its lock
+ before quiescing it
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Daniel Byrne" <daniel1.byrne@intel.com>, dmaengine@vger.kernel.org
+Cc: vkoul@kernel.org, Frank.Li@kernel.org
+In-Reply-To: <20261130194721.1900266-11-daniel1.byrne@intel.com>
+References: <20261130194721.1900266-1-daniel1.byrne@intel.com>
+ <20261130194721.1900266-11-daniel1.byrne@intel.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Mon, 30 Nov 2026 20:09:29 +0000
 X-Mailing-List: dmaengine@vger.kernel.org
 List-Id: <dmaengine.vger.kernel.org>
 List-Post: <mailto:dmaengine@vger.kernel.org>
@@ -87,71 +60,86 @@ List-Subscribe: <mailto:dmaengine+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:dmaengine+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:dmaengine+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-On Mon, 19 Oct 2026 18:53:11 +0000, Dave Jiang wrote:
-> LLM suggests possible race:
-> 1. Recording the count too early. idxd_dma_tx_submit() saves the reset count into desc->epoch (dma.c:321) before calling idxd_submit_desc(). Until __idxd_submit_desc() checks idxd->state (submit.c:230) and takes wq_active, the submitter holds no lock and no reference.
->
-> 2. The halt doesn't wait for this submitter. idxd_halt() (irq.c:509-529) sets HALTED and increments reset_epoch, then calls idxd_wqs_halt_flush(idxd, true). That flush's idxd_wq_kill() waits only for submitters holding wq_active, so it never waits on ours. It then revives wq_active and queues idxd_device_reinit().
->
-> 3. Recovery finishes. idxd_device_reinit() (irq.c:32-70) resets, configures and enables the device, which sets ENABLED (device.c:810). It then re-enables the queue (device.c:217). Nothing in this path touches the descriptors or desc->epoch.
->
-> 4. The descriptor runs on the new device. The submitter resumes and passes both state checks and the tryget. It then posts the descriptor, which still carries the old count, and the reset device runs it.
->
-> 5. The poll frees it early. The first poll after the post sees status 0, and the descriptor matches the cookie. The desc->epoch != reset_epoch branch (dma.c:264-267) then calls idxd_dma_complete_txd(..., true, ...), which frees the slot. It returns DMA_ERROR while the copy is still running.
->
-> 6. The late write corrupts the next user. __get_desc() clears the completion record when the slot is reused (submit.c:19). The device then writes its record to the same dener can see a result for a transfer that hasn't run.
->
-> LLM suggested fix:
-> Move the reset-count read (desc->epoch) out of idxd_dma_tx_submit() and into __idxd_submit_desc(), after the submitter holds wq_active and before the second state check. On the halt side, order the state store before the count store.
->
-> --- a/drivers/dma/idxd/dma.c
-> +++ b/drivers/dma/idxd/dma.c
-> @@ static dma_cookie_t idxd_dma_tx_submit(struct dma_async_tx_descriptor *tx)
->         tx->cookie = cookie;
-> -       desc->epoch = READ_ONCE(wq->idxd->reset_epoch);
->
->         rc = idxd_submit_desc(wq, desc);
-> --- a/drivers/dma/idxd/submit.c
-> +++ b/drivers/dma/idxd/submit.c
-> @@ static int __idxd_submit_desc(struct idxd_wq *wq, struct idxd_desc *desc,
->         smp_rmb();
-> +       /*
-> +        * Stamp under wq_active: a halt that bumps the epoch after this
-> +        * read waits in idxd_wq_kill() for the reference, so an old stamp
-> +        * proves the post came before that halt's flush. A halt stores its
-> +        * state before its bump, so a bumped stamp fails the check below.
-> +        */
-> +       desc->epoch = READ_ONCE(idxd->reset_epoch);
-> +       smp_rmb();
->         if (idxd->state != IDXD_DEV_ENABLED) {
->                 percpu_ref_put(&wq->wq_active);
->                 return -EIO;
->         }
-> --- a/drivers/dma/idxd/irq.c
-> +++ b/drivers/dma/idxd/irq.c
-> @@ static irqreturn_t idxd_halt(struct idxd_device *idxd)
->         if (gensts.state == IDXD_DEVICE_STATE_HALT) {
->                 idxd->state = IDXD_DEV_HALTED;
-> +               /* Pairs with the smp_rmb() after the submit's epoch stamp. */
-> +               smp_wmb();
->                 /*
->                  * Every descriptor submitted before this point is dead: the
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] dmaengine: idxd: deadlock on wq_lock vs cmd_done in
+  idxd_wqs_quiesce()
+--
 
-Yes, that race is real in v1. For v2, we use suggested flow: the
-epoch is stamped in __idxd_submit_desc() after the wq_active try get
-and before the queue-state gate, and idxd_halt() stores the state
-before it bumps the epoch, with the smp_wmb()/smp_rmb() pair between
-them. idxd_device_fail() bumps the epoch the same way. A halt that
-bumps after the stamp waits in idxd_wq_kill() for the reference, so a
-descriptor cannot post to a reset device with an old stamp, and a
-stamp taken after the bump fails the gate.
+commit 36a9678a1a099380b2c088bef490159f8c968311
+Author: Daniel Byrne <daniel1.byrne@intel.com>
 
-I tested with KCSAN (default and STRICT with WEAK_MEMORY),
-submitters running while a simulated halt bumps the epoch. No report
-on the stamp/bump pair and every parked submitter returned.
+dmaengine: idxd: test a queue under its lock before quiescing it
 
-Thanks,
-Daniel
+This commit re-checks wq->state and wq->type under wq->wq_lock in
+idxd_wqs_quiesce() before calling __idxd_wq_quiesce(), while keeping the
+unlocked check ahead of mutex_lock(&wq->wq_lock).
+
+> diff --git a/drivers/dma/idxd/init.c b/drivers/dma/idxd/init.c
+> index 4b827a3297564..4f3693fb7975d 100644
+> --- a/drivers/dma/idxd/init.c
+> +++ b/drivers/dma/idxd/init.c
+> @@ -1242,8 +1242,26 @@ void idxd_wqs_quiesce(struct idxd_device *idxd)
+> =20
+>  	for (i =3D 0; i < idxd->max_wqs; i++) {
+>  		wq =3D idxd->wqs[i];
+> +		/*
+> +		 * Skip a queue that does not read as an enabled kernel
+> +		 * queue without taking its lock. This runs in the thread
+> +		 * that completes the device commands, and the enable of a
+> +		 * kernel queue and a cdev open hold the lock of such a
+> +		 * queue while they wait for a command. An unbind holds the
+> +		 * lock of an enabled kernel queue across its commands, and
+> +		 * this waits behind it.
+> +		 */
+> +		if (wq->state !=3D IDXD_WQ_ENABLED || wq->type !=3D IDXD_WQT_KERNEL)
+> +			continue;
+> +		/*
+> +		 * Test again under the lock. The enable and the disable of
+> +		 * a queue hold it from end to end, so a queue that reads
+> +		 * enabled here has its reference.
+> +		 */
+> +		mutex_lock(&wq->wq_lock);
+>  		if (wq->state =3D=3D IDXD_WQ_ENABLED && wq->type =3D=3D IDXD_WQT_KERNE=
+L)
+> -			idxd_wq_quiesce(wq);
+> +			__idxd_wq_quiesce(wq);
+> +		mutex_unlock(&wq->wq_lock);
+>  	}
+>  }
+
+[Severity: Medium]
+Can idxd_misc_thread() still deadlock on wq->wq_lock against a command
+waiter in idxd_drv_enable_wq() or idxd_drv_disable_wq()?
+
+idxd_drv_enable_wq() sets wq->state =3D IDXD_WQ_ENABLED inside
+idxd_wq_enable() while wq->type is already IDXD_WQT_KERNEL, and then
+issues IDXD_CMD_REQUEST_INT_HANDLE via idxd_wq_request_irq() (and
+IDXD_CMD_DRAIN_WQ / IDXD_CMD_RESET_WQ on its err_map_portal unwind path)
+while still holding wq->wq_lock.  Likewise, idxd_drv_disable_wq() holds
+wq->wq_lock on an enabled kernel queue while issuing drain and reset
+commands.
+
+Because those commands wait in idxd_cmd_exec() for idxd_misc_thread() to
+complete idxd->cmd_done, the unlocked filter does not skip the queue and
+idxd_misc_thread() blocks on wq->wq_lock before reaching the
+IDXD_INTC_CMD check:
+
+CPU0                              CPU1 (idxd_misc_thread)
+idxd_drv_enable_wq()
+  mutex_lock(&wq->wq_lock)
+  idxd_wq_enable()
+    wq->state =3D IDXD_WQ_ENABLED
+  idxd_wq_request_irq()
+    ...
+      idxd_cmd_exec()
+                                  idxd_halt()
+                                    idxd_wqs_quiesce()
+                                      mutex_lock(&wq->wq_lock)
+        wait_for_completion(&done)      <-- deadlock
+                                  complete(idxd->cmd_done) (never reached)
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261130194721.1900=
+266-1-daniel1.byrne@intel.com?part=3D10
