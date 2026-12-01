@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.38.245.6
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796164830;
-	b=3LF1nP0pEeE+iyW3GYTWNC7a56swoqiZSUxrOXvh80PHbGw4BAFJYLG0atuijt/36Mso
-	 dpUt3lhLMCZ3/Rh8qFZ4ndRiQB6WUZKepixr/lEoWLD+AVSBjRLgYni/nccQyvIrDkCyx
-	 V5p3qJyfbv+53V7c/nhsfDGNTLzcQU2iqupFFqSXMET7wLHj2k5Ba/wv1YgrauhAvNfF4
-	 Uy1CyIoy278rBaYw5mNkLsJk2MCbM8nhX0a4KzZvl16+tgzrOa7lf4Km3V2IwPy92CeXJ
-	 lyUJ2RhfdjnXU/pgBaXe1vse/+R0Jvp0dJ/MeHM6yP3hSxqGTKcwJA7pz7scbF/kaCA==
+	b=BSpCueOPCvErQ0qL9EnXmG0zhFuZiNTmRRaWKy1oiAhZfBWvx5h1rK0A9TBSk/hu9s7J
+	 j+PGKyrad+k9G6dASH60wgGoxRMGDNpSz6PjLgOcI4va7HhQBoSO/vmnfdbTakOqmJRGA
+	 TWhlkMKevo9F5v3ueLeLmKihAbO9f2h8FYiEyYZTyi0bvpkLX6T3zPUeLoUKZEDWDGozG
+	 HILTOBmhSuRgSLsTcdksZYj7g4Bi0piqnTBMPKFYg4bbJdnsOrydMv3HUAvj7Rrga1XPX
+	 evsV5L9+PNyLGv8ocxHEHHKwYbOvHt1ufclj0HUERtFM+YvEV10XxeG+qIKDpv6LPzQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796164830;
 	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer;
-	bh=F4FIrjI0QVsdvNgNYUOVOEr/rTZocC7bdj0NovppTxY=;
-	b=W8MWTIdlnTaPmrfVL18FrBwi59kF+V0NrZnaQJlPv/j5p/u2k3dqa2fTzukYsSlHNee4
-	 yVtevGG2M06EEZhtecy2MK0XmyT6hcy3574GO05h3GBioejnn4lUI5pxiNfDJlw0xtY5b
-	 c1y+PTrGvyMZOhILwgCP3ocRUMMhmuCh3NPX7jtsQDShGtp/gpzXjvID8k4bzMvzgQaNY
-	 /yhBctygkSlogbNQtfKWRHnk/E/v3xvJ9MEBQLnri7eq9AN5FvYrB5tLSMPP2hg/nzXqP
-	 /UT0CdQOkBGusna3L0suvBQUWbcxlINUeqXhjGg5y8FUM/pC3R6zlWDp9p5coaLjCoQ==
+	bh=rnrPidhafu1EDqx2YSsAntUqyCBICxfHi1aqfF2B510=;
+	b=Q+M6cn5XGDcLyuqZQubJU+2AXanDcvxKZPASgjyYZelEbZKa5+XZDMDCqXBA+M2Wqz88
+	 6jXPW0swuRKMvpJhu5wwBxY3FX4VundCcd5q9ucx2S4rhwMF3W6qkgZSERr4e3A+7RRVI
+	 JQgEu1uK5ZHp4fYBXsKttgd8vs5AdNbcyDKPA1gRWORfCBav5T+/VUTDB0yjPzHmBlxbs
+	 FOlui8IVGLx773lf6xp/NEbPDFSboln3QmL85ZWEgnZUjXdUHYwmUX/aTpNLwfnGuVkbV
+	 mc7SRnjXF49NhdnYB1/gyrZIMLnsaS72ZvraxOAnfx53v8TNxll8SFDO4R2GpFTCQ2Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=kernel-space.org;
 	spf=pass smtp.mailfrom=kernel-space.org;
-	dkim=pass header.d=kernel-space.org header.i=@kernel-space.org header.a=rsa-sha256 header.s=s1 header.b="Jfmv/yoD";
+	dkim=pass header.d=kernel-space.org header.i=@kernel-space.org header.a=rsa-sha256 header.s=s1 header.b=0182hqym;
 	arc=none smtp.remote-ip=46.38.245.6
 Received: from mail.kernel-space.org (v2202511311555398556.powersrv.de [46.38.245.6])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9149C606A699;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A492E606A329;
 	Tue,  1 Dec 2026 22:40:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9149C606A699
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A492E606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=kernel-space.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel-space.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=kernel-space.org header.i=@kernel-space.org header.a=rsa-sha256 header.s=s1 header.b=Jfmv/yoD
+	dkim=pass (1024-bit key) header.d=kernel-space.org header.i=@kernel-space.org header.a=rsa-sha256 header.s=s1 header.b=0182hqym
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel-space.org;
-	s=s1; t=1796164818;
+	s=s1; t=1796164819;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=F4FIrjI0QVsdvNgNYUOVOEr/rTZocC7bdj0NovppTxY=;
-	b=Jfmv/yoD7SH5Rh0pqGd6pHlHQD16A/sqpBwhegA/9kTXdgSqU+EjE6Di63CGvqM25x+CIC
-	arest4VKETmt2bvAp4oCkEWowN9aiTs88qOUHPyusJWk87tLJftQewzMroKE+tX5Xvm2tX
-	SEEq+abUueRrQTCtMscbQJhivDxVaGk=
+	bh=rnrPidhafu1EDqx2YSsAntUqyCBICxfHi1aqfF2B510=;
+	b=0182hqym41cnfkVt3vrfPgxu7o6Z64Lnnx1nFs6vQOZb5eDArRm/JPMQOs7dMbQW15ZVMv
+	MPCwTu4f58jE1dizyrUvJHS91NWrL95npMfmoA5eEpu9Pgc7Lk6uHLit5WyT2SiCKaCI1A
+	hvRB6Cz3w3tS4KfVIIv4pXIsguFBCUA=
 Received: from [192.168.0.2] (host93-7-32-195.dimensionesrl.eu [195.32.7.93])
-	by oreshnik (OpenSMTPD) with ESMTPSA id 17b220f8 (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO);
-	Tue, 1 Dec 2026 22:40:18 +0000 (UTC)
+	by oreshnik (OpenSMTPD) with ESMTPSA id 968d9e1d (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO);
+	Tue, 1 Dec 2026 22:40:19 +0000 (UTC)
 From: Angelo Dureghello <angelo@kernel-space.org>
-Date: Tue, 01 Dec 2026 23:40:18 +0100
-Subject: [PATCH 07/10] dmaengine: mcf-edma: enable edma clock
+Date: Tue, 01 Dec 2026 23:40:20 +0100
+Subject: [PATCH 09/10] dmaengine: mcf-edma: fix wrong error handling
 X-Mailing-List: dmaengine@vger.kernel.org
 List-Id: <dmaengine.vger.kernel.org>
 List-Post: <mailto:dmaengine@vger.kernel.org>
@@ -60,7 +60,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261201-wip-ks-stmark2-dma-fix-v1-7-99748ff19937@kernel-space.org>
+Message-Id: <20261201-wip-ks-stmark2-dma-fix-v1-9-99748ff19937@kernel-space.org>
 References: <20261201-wip-ks-stmark2-dma-fix-v1-0-99748ff19937@kernel-space.org>
 In-Reply-To: <20261201-wip-ks-stmark2-dma-fix-v1-0-99748ff19937@kernel-space.org>
 To: Geert Uytterhoeven <geert@linux-m68k.org>, 
@@ -69,76 +69,61 @@ To: Geert Uytterhoeven <geert@linux-m68k.org>,
  Frank Li <Frank.Li@nxp.com>
 Cc: linux-m68k@lists.linux-m68k.org, linux-kernel@vger.kernel.org, 
  dmaengine@vger.kernel.org, imx@lists.linux.dev, 
- Angelo Dureghello <angelo@kernel-space.org>
+ Angelo Dureghello <angelo@kernel-space.org>, 
+ Sashiko AI Review <sashiko-bot@kernel.org>
 X-Mailer: b4 0.15.2
 
-Enable edma clock on probe for ColdFire (mcf) edma.
+Fix wrong error handling on error interrupt.
 
-Actually, the edma clock was default-enable from the ColdFire arch init.
-To be sure that module clock is always enabled, whatever defaults are and
-could be in the future, enabling it.
-
+Reported-by: Sashiko AI Review <sashiko-bot@kernel.org>
+Link: https://sashiko.dev/#/patchset/20260907134037.1855408-4-gerg@linux-m68k.org?part=1
+Fixes: e7a3ff92eaf1 ("dmaengine: fsl-edma: add ColdFire mcf5441x edma support")
 Signed-off-by: Angelo Dureghello <angelo@kernel-space.org>
 ---
- drivers/dma/mcf-edma-main.c | 18 +++++++++++++++++-
- 1 file changed, 17 insertions(+), 1 deletion(-)
+ drivers/dma/mcf-edma-main.c | 23 +++++++----------------
+ 1 file changed, 7 insertions(+), 16 deletions(-)
 
 diff --git a/drivers/dma/mcf-edma-main.c b/drivers/dma/mcf-edma-main.c
-index 4ed0ce644e37..4e46110a2a98 100644
+index 281919f59612..60940c891409 100644
 --- a/drivers/dma/mcf-edma-main.c
 +++ b/drivers/dma/mcf-edma-main.c
-@@ -3,6 +3,7 @@
- // Copyright (c) 2013-2014 Freescale Semiconductor, Inc
- // Copyright (c) 2017 Sysam, Angelo Dureghello  <angelo@sysam.it>
+@@ -42,29 +42,20 @@ static irqreturn_t mcf_edma_err_handler(int irq, void *dev_id)
+ {
+ 	struct fsl_edma_engine *mcf_edma = dev_id;
+ 	struct edma_regs *regs = &mcf_edma->regs;
+-	unsigned int err, ch;
+-
+-	err = ioread32be(regs->errl);
+-	if (!err)
+-		return IRQ_NONE;
+-
+-	for (ch = 0; ch < (EDMA_CHANNELS / 2); ch++) {
+-		if (err & BIT(ch)) {
+-			fsl_edma_disable_request(&mcf_edma->chans[ch]);
+-			iowrite8(EDMA_CERR_CERR(ch), regs->cerr);
+-			fsl_edma_err_chan_handler(&mcf_edma->chans[ch]);
+-		}
+-	}
++	unsigned int ch;
++	u64 err;
  
-+#include <linux/clk.h>
- #include <linux/module.h>
- #include <linux/interrupt.h>
- #include <linux/dmaengine.h>
-@@ -145,7 +146,7 @@ static void mcf_edma_irq_free(struct platform_device *pdev,
- }
+ 	err = ioread32be(regs->errh);
++	err <<= 32;
++	err |= ioread32be(regs->errl);
+ 	if (!err)
+ 		return IRQ_NONE;
  
- static struct fsl_edma_drvdata mcf_data = {
--	.flags = FSL_EDMA_DRV_EDMA64,
-+	.flags = FSL_EDMA_DRV_EDMA64 | FSL_EDMA_DRV_HAS_DMACLK,
- 	.setup_irq = mcf_edma_irq_init,
- };
+-	for (ch = (EDMA_CHANNELS / 2); ch < EDMA_CHANNELS; ch++) {
+-		if (err & (BIT(ch - (EDMA_CHANNELS / 2)))) {
++	for (ch = 0; ch < EDMA_CHANNELS; ch++) {
++		if (err & BIT_U64(ch)) {
+ 			fsl_edma_disable_request(&mcf_edma->chans[ch]);
+ 			iowrite8(EDMA_CERR_CERR(ch), regs->cerr);
+-			mcf_edma->chans[ch].status = DMA_ERROR;
++			fsl_edma_err_chan_handler(&mcf_edma->chans[ch]);
+ 		}
+ 	}
  
-@@ -186,6 +187,14 @@ static int mcf_edma_probe(struct platform_device *pdev)
- 	if (IS_ERR(mcf_edma->membase))
- 		return PTR_ERR(mcf_edma->membase);
- 
-+	if (mcf_edma->drvdata->flags & FSL_EDMA_DRV_HAS_DMACLK) {
-+		mcf_edma->dmaclk = devm_clk_get_enabled(&pdev->dev, "edma");
-+		if (IS_ERR(mcf_edma->dmaclk))
-+			return dev_err_probe(&pdev->dev,
-+					     PTR_ERR(mcf_edma->dmaclk),
-+					     "Missing DMA block clock.\n");
-+	}
-+
- 	fsl_edma_setup_regs(mcf_edma);
- 	regs = &mcf_edma->regs;
- 
-@@ -262,12 +271,19 @@ static void mcf_edma_remove(struct platform_device *pdev)
- 	dma_async_device_unregister(&mcf_edma->dma_dev);
- }
- 
-+static const struct platform_device_id mcf_edma_ids[] = {
-+	{ .name = "mcfedma" },
-+	{ }
-+};
-+MODULE_DEVICE_TABLE(platform, mcf_edma_ids);
-+
- static struct platform_driver mcf_edma_driver = {
- 	.driver		= {
- 		.name	= "mcf-edma",
- 	},
- 	.probe		= mcf_edma_probe,
- 	.remove		= mcf_edma_remove,
-+	.id_table	= mcf_edma_ids,
- };
- 
- bool mcf_edma_filter_fn(struct dma_chan *chan, void *param)
 
 -- 
 2.56.1
