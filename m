@@ -1,56 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.135
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796094512;
-	b=NKPyx3jv1m1cxkQVCMXG1ITkL+0A2QEAR5ocQKr2Y0cQ8I/2WsLpUwHHelqZ90FkW9yb
-	 zfstYehHX/Vg7D7cD3+MdvCvTC9sRF9ElPKHK9RQ/MB4psaVDll/FNqIHiDdsyaKqmhUM
-	 G9RRpXdPzyFtmOaF0v6sl5rSjQF4n5S7bFa0vKRGLEj+OIp/E6jEQPSARiIkORTn7jjCh
-	 YEmvFvij9cv82AMdI8f8ug2AIVhCp+iuKH4cC4rl2mrphnkagZ2AJ7vyyRryGbUPG3rYy
-	 QYmDJIiGmHm9qMb0nFlkEKk8Pwsv+Aqb5LoSA9wHu/As0pFxXPo6tvT9EjI3SuZv/HA==
+	t=1796111442;
+	b=44ykNh+V4I4uC7a1eCtvtE8D9k8M1duxOALnP3DTx1UsyehZPbqusu7y3kZgWUCHdm7z
+	 oxLWRBcMPMPq8Khh3LZKvmVrJXjSFo5mzWfeHbjpZIZ/OiB8MMg2VqCGKPEjAftEYBhf2
+	 owuSBn1ddhbNA6ucHuqXaugUGXNwe9HJAdYKwIzNJcHfVVrZ0+SnTM0cUirC2zalwoymu
+	 oG9JQDKpRzUa9EBcqd7ztjkwng/qXcjvhsu7xHyCco07xNd5Rvx+xIzBCKpX37zkQTSh9
+	 fTyIcSmLxVYVeLz3glmPQeiXkKF7ff5afaD0VnYXdu0ScXn4G2T/qO7ssi66hrtf/oQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796094512;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=vT8bye/vSnEbUC5kimHl/2oYBQJgpdw5D3beB1biGCI=;
-	b=jqP0/lMWzj9Ap6FKusC4346BWTnFyV4pCE6imaXpKnKe/5vBDKrfNE4hEwOXIpxwgfN9
-	 iwJLSco2Th6mzO+RwEc+W9xyXZPT4u8W36svfMIGaJKjqH9QEdw8FTRWpLvxnuGv/0KEf
-	 xZcYFgRgKjYueQ6ANka2vzPiaSCZLR24+CQcjmNxfHtEyekIlnnR9+sFeQmSZh9YT0c37
-	 NuOMnfp6ySpA6S8w5uP6BW0cYf9u1pyX7YpvFEr00GsRpXkxzOuEPbNlwzkn4ExhdJ2gi
-	 rHYWm+IUkaT/4E//vWfQswR2uN/+TGsgXUb/OWZhYc0SzrkQpy71r57MQ4gEdfNtAAA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796111442;
+	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
+	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
+	 To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=5jSjUqryDdpGKs06MnFF2x3cG3ru58bGdRaqoZgur9w=;
+	b=UY6IvWJYssa4Vh+V3aqBR7EXSYqTwseWuI+rwc0N/iyFQNT4FPbZAj+hPUxZmpmiQLFB
+	 SyEmvwQCXF1+glVHNSeaVV6DyARvDJ81Ub2UFO59au3pSLY4TVkDgYkrUdfqwOfUmVviX
+	 k+3DWl+TnFNj3ntV05KsmCMJ8Mdcy107uNp9kZKLjN0o4ROmy4EGCPUEqCGqf6ko9lPNu
+	 +xwtN0CtcXfcrhMojkhusrJcY2pmr6ZNAHHEqFE7nzXJjGhGMpoBRMASD74Nx1SU2BRdd
+	 wtltN9yUoi5J0Tc/IuIOmMlddEW9BC8OwUygGXI2lWEyNjO6A9xQ2WSNpVGfPguYjXg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gGsEd9dq;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C773606A31A
-	for <dmaengine@vger.kernel.org>; Tue,  1 Dec 2026 03:08:31 +0000 (UTC)
+	dmarc=pass header.from=cmss.chinamobile.com;
+	spf=pass smtp.mailfrom=cmss.chinamobile.com;
+	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=j9iWpUc4;
+	arc=none smtp.remote-ip=111.22.67.135
+Received: from cmccmta2.chinamobile.com (cmccmta2.chinamobile.com [111.22.67.135])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 02726606A31A;
+	Tue,  1 Dec 2026 07:50:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 02726606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gGsEd9dq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 864201F00893;
-	Tue,  1 Dec 2026 03:08:31 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796094511;
-	bh=vT8bye/vSnEbUC5kimHl/2oYBQJgpdw5D3beB1biGCI=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=gGsEd9dq5nZkApSs9wl7c6U6/ct3aWGGKKTfwqZybA1NisP7dwivRA11xu3WhIk+Y
-	 2/EdSrUNZ446fIBWj7FzDdiflUOcfNNhjA+GOA6FJhXHs3hYkQ59kpeLxNzWRgXf9P
-	 ByNdD72hHKbL5vSdPwSiAUJmoVfyvXSVo8rTH2HnQgib4KAtY1U5D3GW2N+zwj3TN+
-	 iPL5V01sOQgVu+ZDGxDFwAy8m0KbeZdOz+f0vXtBPkn2IKQrFXrrNl3yWA9yMVCE/9
-	 5OrAYIuWaLFMwqda4W0fICTZe9Jk6i1Ema91vSCx/89vAmpf7NDkwiIAVvLHlEkw9A
-	 1Bmd4CtnCvKyA==
-Message-ID: <sashiko-outbox-242402@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] dmaengine: dmatest: Add optional per-stage latency
- profiling
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Baineng Shou" <shoubaineng@gmail.com>
-Cc: dmaengine@vger.kernel.org, vkoul@kernel.org, Frank.Li@kernel.org
-In-Reply-To: <20261201025813.2994236-1-shoubaineng@gmail.com>
-References: <20261201025813.2994236-1-shoubaineng@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Tue, 01 Dec 2026 03:08:31 +0000
+	dkim=pass (1024-bit key) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=j9iWpUc4
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=cmss.chinamobile.com; s=default; l=0;
+	h=from:subject:message-id:to:cc:mime-version;
+	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
+	b=j9iWpUc4z1tgo+1jIWbcqsmaAzkNb6bpqIOOkO7WOOl1qd1gQa+Se5Wgs0/yCRP+jkShzL19X8Mzj
+	 Gywt4/Uy/3ur4zVADjfk2kkm61Q47d5NRrEh5aGsaMFfufKWOX3gd2EFLkMnCPT5MmJY3fxPuEDUrB
+	 mcW8ZZPBz/KDUy/A=
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
+	by rmmx-syy-dmz-app07-12007 (RichMail) with SMTP id 2ee76b0e7c4f8a1-84ea1;
+	Tue, 01 Dec 2026 15:50:39 +0800 (CST)
+X-RM-TRANSID:2ee76b0e7c4f8a1-84ea1
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from DESKTOP-3K8GUTQ (unknown[223.108.79.97])
+	by rmsmtp-syy-appsvr09-12009 (RichMail) with SMTP id 2ee96b0e7c4e30d-15c0c;
+	Tue, 01 Dec 2026 15:50:39 +0800 (CST)
+X-RM-TRANSID:2ee96b0e7c4e30d-15c0c
+From: Xiangwu Lai <laixiangwu@cmss.chinamobile.com>
+To: Vinod Koul <vkoul@kernel.org>
+Cc: Xiangwu Lai <laixiangwu@cmss.chinamobile.com>,
+	Amelie Delaunay <amelie.delaunay@foss.st.com>,
+	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+	Alexandre Torgue <alexandre.torgue@foss.st.com>,
+	Frank Li <Frank.Li@kernel.org>,
+	dmaengine@vger.kernel.org,
+	linux-stm32@st-md-mailman.stormreply.com,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] dmaengine: stm32-dma: Fix runtime PM reference leak in pm_suspend
+Date: Tue,  1 Dec 2026 15:50:37 +0800
+Message-ID: <20261201075900.794-1-laixiangwu@cmss.chinamobile.com>
+X-Mailer: git-send-email 2.50.1.windows.1
+In-Reply-To: <20261102104108.794-1-laixiangwu@cmss.chinamobile.com>
+References: <20261102104108.794-1-laixiangwu@cmss.chinamobile.com>
 X-Mailing-List: dmaengine@vger.kernel.org
 List-Id: <dmaengine.vger.kernel.org>
 List-Post: <mailto:dmaengine@vger.kernel.org>
@@ -59,106 +75,28 @@ List-Subscribe: <mailto:dmaengine+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:dmaengine+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:dmaengine+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [High] dmaengine: dmatest: missing Signed-off-by trailer in commit
-  message
-- [Medium] dmaengine: dmatest: shared-channel race on PROFILE_EXECUTE in
-  dmatest_func()
---
+Hello Vinod,
 
-commit 62ef94a524c9e2bd5d0c52778b817c95279c83ab
-Author: Baineng Shou <shoubaineng@gmail.com>
+A gentle ping on this patch, sent a month ago on Nov 2:
 
-> dmaengine: dmatest: Add optional per-stage latency profiling
->
-> The aggregate dmatest throughput does not show whether time is spent in
-> DMA mapping, descriptor preparation, execution or completion delivery.
-> This makes it difficult to investigate a low copy rate without adding
-> ad-hoc instrumentation to a test client or a controller driver.
->
-> Add a profile parameter to accumulate six consecutive latency intervals
-> per test thread: map, prep, submit, issue-to-callback, callback-to-wait-
-> return, and status-check/unmap. Report the average latency, elapsed time
-> and percentage for each interval after the existing summary, together
-> with the minimum, average and maximum map-to-unmap latency. Derive the
-> effective and execution rates from aggregate bytes and aggregate time.
->
-> Publish the callback timestamp before the completion flag using release
-> and acquire ordering. Include issue_pending() in the issue-to-callback
-> interval so that a callback running before the issue call returns does
-> not create overlapping intervals. Stop accumulating samples after the
-> first transfer error, verification failure or invalid timestamp sequence
-> to avoid attributing late callbacks to subsequent samples. Leave the
-> existing test flow and error handling in place.
->
-> Keep profiling disabled by default and print only per-thread totals at
-> test completion. Preserve the existing summary and verbose output, and
-> report profiling as unavailable in polled mode. Document the boundaries,
-> the accounting rules and the added measurement overhead. In particular,
-> execution latency includes queueing, interrupt and driver completion
-> processing; neither rate represents hardware-only or whole-run bandwidth.
+  dmaengine: stm32-dma: Fix runtime PM reference leak in pm_suspend
+  https://lore.kernel.org/all/20261102104108.794-1-laixiangwu@cmss.chinamobile.com/
 
-[Severity: High]
-The commit message is missing a Signed-off-by: trailer certifying the
-Developer's Certificate of Origin, as required by
-Documentation/process/submitting-patches.rst.
+stm32_dma_pm_suspend() increments the runtime PM usage counter with
+pm_runtime_resume_and_get(), but when a channel is still enabled it
+returns -EBUSY without dropping the reference, so each failed suspend
+attempt leaks one runtime PM reference and the device can never runtime
+suspend afterwards.
 
-> diff --git a/drivers/dma/dmatest.c b/drivers/dma/dmatest.c
-> index 2ae3469397f37..e692b41759d67 100644
-> --- a/drivers/dma/dmatest.c
-> +++ b/drivers/dma/dmatest.c
+The patch carries Reviewed-by from Amelie Delaunay (Nov 2) and
+Frank Li (Nov 13).  The sister fix for stm32-mdma (34c8c2ea213a) has
+already landed in mainline; could this one be queued as well?
 
-[ ... ]
+Thanks,
+Xiangwu Lai
 
-> @@ -826,6 +960,8 @@ static int dmatest_func(void *data)
->  			tx->callback =3D dmatest_callback;
->  			tx->callback_param =3D done;
->  		}
-> +		if (do_profile)
-> +			ps.ts[PROFILE_SUBMIT] =3D ktime_get_ns();
->  		cookie =3D tx->tx_submit(tx);
-> =20
->  		if (dma_submit_error(cookie)) {
-> @@ -841,12 +977,17 @@ static int dmatest_func(void *data)
->  			if (status =3D=3D DMA_COMPLETE)
->  				done->done =3D true;
->  		} else {
-> +			if (do_profile)
-> +				ps.ts[PROFILE_EXECUTE] =3D ktime_get_ns();
->  			dma_async_issue_pending(chan);
 
-[Severity: Medium]
-Can a sibling thread sharing chan issue this thread's submitted descriptor
-before ps.ts[PROFILE_EXECUTE] is recorded?
-
-When multiple dmatest threads share a channel (via threads_per_chan > 1 or
-when dmatest_add_channel() spawns threads for multiple transaction types on
-the same channel), tx->tx_submit(tx) places the armed descriptor on the
-shared channel queue before ps.ts[PROFILE_EXECUTE] is captured:
-
-Thread 0                          Thread 1 (same chan)      <IRQ / tasklet>
-dmatest_func()                    dmatest_func()
-  tx->callback =3D dmatest_callback
-  tx->tx_submit(tx)
-                                  dma_async_issue_pending(chan)
-                                                            dmatest_callbac=
-k()
-                                                              callback_ns =
-=3D
-                                                                ktime_get_n=
-s()
-  ps.ts[PROFILE_EXECUTE] =3D
-    ktime_get_ns()  <-- after callback_ns
-
-Because ps.ts[PROFILE_WAKEUP] is later set to done->callback_ns,
-ps.ts[PROFILE_WAKEUP] < ps.ts[PROFILE_EXECUTE].  dmatest_profile_add() then
-treats the sample as having an invalid timestamp sequence, sets
-stats->aborted =3D true, and stops profiling for the remainder of the threa=
-d's
-run.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261201025813.2994=
-236-1-shoubaineng@gmail.com?part=3D1
