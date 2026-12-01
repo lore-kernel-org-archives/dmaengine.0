@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.38.245.6
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796164826;
-	b=fRhhNBsgVdnXlHUKrBAOWzfMbIs6B8/bLQM6/WO6sqTEMcs23PmKfFskxCrb14MK7+7o
-	 WzhlWO2MMJRkgvs479wiIBwV5FZZwiOiisC5ApDLnfBDJNZ9uH7a1L16OurjgVYxMXG/Q
-	 B78DcxVVZVTnDa4OpqROedTdXsktwY+eFonNXxha4sWzN+goRKakhCed/JH2eevAMVIG7
-	 uxKO/CFvHSABWg0m+YTQHhmlrrCSTbvrnf9S3lvOD9tu+X/x42jM+gFaqGrEWkx1ysfbl
-	 MxwaQCplM+ZPYnMcJjndio7pnWgBmRrqz8FjnodAoUcqgOcxjBVWciqUefztfxT/VGQ==
+	t=1796164827;
+	b=xl6eMuUON5/q9vAT70624BPK6tUz+CiNoBo/78grAyZfg0j1FMWsdRQpos8V2f3jzlmI
+	 kFlHHnYAFcpjaEIQ2P6B8qjm4g9l+9GttP2OVK935iSWPkVe+kGv9474rRO5YLsyYEPsY
+	 15CdjmmWOUYgbHKHaFnagLlpmEGBFKuGt5UJbdTl4TV8MGRPRZG/6RH32hSaLFI53uK45
+	 q103SmDs/ZGcGaPBZNX3t7rjoS2Dm/qpc7saygaGuE56Pm/h0U9d994KhMTsoXJU/xCEj
+	 /3NE9pq3VKkxODhPYY5diLPR9EaZyoQp/YVS8qVqWQGWIBtIku3F61yvIxPRYoeSVXw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796164826;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796164827;
 	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer;
-	bh=OF1z8KwA7HZCjoY4ByWd8Ww6TrBgMdwha8c+eFP6idk=;
-	b=GfqWQfgIuEj7SAS80YuItxya/P4Vy+YFxnF9pCUMhzvWSWmNRIkYgQvHI7xtMv2GKBmN
-	 NROc3uPaTPs2qtKJVxE6hMaQtbJmE6qGBUwufw9J6r5c6EYvGfNcn1HHA5ugjitpw+nki
-	 w/jFP4SJsPTXK4QpVAk/lv3JWxJLWYDKdtFcCFlMQwgEQjfqDYVTMNtNQ0hu5jDgi6uQE
-	 4I+SrTZ37TKaZJH/hPhDqyvPbz6RwyQVu5lyg5KaRRuyL9fuY2zTxdwR2iYfshK9koXST
-	 EyAA5XbM2Xed00qv322uC5auD3tWehlTVLMkn9eAeJM1VgJ0lLW/fluz85QfGFB/mQA==
+	bh=5ySMYCmdYRZBC8A001ZkoIAqdfIh1RZZEX0yH1EEdwg=;
+	b=C//vJ8WEKLmlkpMmhkwInGD6mQjI7a1PZp19rbUv9tSbG16uIFnCMktYs1hExXgrke4+
+	 nNo8CJBwNHEAKFkb8bJeGPDvv60yo+Q4YVdBcj2PO1jZ+AMBLH7BqwH2cbpjXY9nLvPZQ
+	 gZkxi5JkQ9KJ2U8+5rW1jIxZyxfIYQsDbj6f2pYy3UgTwGrKIPiN4vCAXosvj1QLJxdrM
+	 sT3IRWPQwqBym+9yCSlkx5tr1SbjwanXdhoxM7LQR3evmljPXVed9DL+VTFORuhneU6CG
+	 NBYNg87Xx4+WkWR0Uhc7Q18z8VWUeyNZk26j0bQ975LwVv5ECRFsvMhWLYFDSnCKisg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=kernel-space.org;
 	spf=pass smtp.mailfrom=kernel-space.org;
-	dkim=pass header.d=kernel-space.org header.i=@kernel-space.org header.a=rsa-sha256 header.s=s1 header.b=fLS0N6wZ;
+	dkim=pass header.d=kernel-space.org header.i=@kernel-space.org header.a=rsa-sha256 header.s=s1 header.b=lC9jNqc6;
 	arc=none smtp.remote-ip=46.38.245.6
 Received: from mail.kernel-space.org (v2202511311555398556.powersrv.de [46.38.245.6])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D9B5606A32A;
-	Tue,  1 Dec 2026 22:40:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1D9B5606A32A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FF89606A32D;
+	Tue,  1 Dec 2026 22:40:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9FF89606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=kernel-space.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel-space.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=kernel-space.org header.i=@kernel-space.org header.a=rsa-sha256 header.s=s1 header.b=fLS0N6wZ
+	dkim=pass (1024-bit key) header.d=kernel-space.org header.i=@kernel-space.org header.a=rsa-sha256 header.s=s1 header.b=lC9jNqc6
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel-space.org;
-	s=s1; t=1796164815;
+	s=s1; t=1796164816;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=OF1z8KwA7HZCjoY4ByWd8Ww6TrBgMdwha8c+eFP6idk=;
-	b=fLS0N6wZuZzpdWDty+A6xAyCNpEJ1/0AwcEpSS2+6NLcPhA2KJPtduGBgkCFD4oNk/2HsJ
-	EVicavALND8hEfUzkQccew0KO62RGfHFd6S45Gt+xek42xSAxQL/lM3PZWrXrRjoUjFWvj
-	h6lrcUgornp5aK2IuL8DCfYlcltWyR8=
+	bh=5ySMYCmdYRZBC8A001ZkoIAqdfIh1RZZEX0yH1EEdwg=;
+	b=lC9jNqc6p953tnShPpPls4/i+vGpvSjPoidw16cXP7fUNmKWbdsVQVWjrfSTLi2PnMSdyf
+	n6C5uoDLlQCD/3LH5ja67WC3R8QVxvwIsO6AuS+AnCahuYzRpqEaqyR/gqtBIySl+v6J2C
+	QEe4stNV8ANe2ienoXmhoZ4Ak473T6I=
 Received: from [192.168.0.2] (host93-7-32-195.dimensionesrl.eu [195.32.7.93])
-	by oreshnik (OpenSMTPD) with ESMTPSA id c845cdab (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO);
-	Tue, 1 Dec 2026 22:40:15 +0000 (UTC)
+	by oreshnik (OpenSMTPD) with ESMTPSA id 34249fe7 (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO);
+	Tue, 1 Dec 2026 22:40:16 +0000 (UTC)
 From: Angelo Dureghello <angelo@kernel-space.org>
-Date: Tue, 01 Dec 2026 23:40:13 +0100
-Subject: [PATCH 02/10] m68k: add DMA global pool setup
+Date: Tue, 01 Dec 2026 23:40:15 +0100
+Subject: [PATCH 04/10] m68k: mcf54415: add DMA global pool initialization
 X-Mailing-List: dmaengine@vger.kernel.org
 List-Id: <dmaengine.vger.kernel.org>
 List-Post: <mailto:dmaengine@vger.kernel.org>
@@ -60,7 +60,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261201-wip-ks-stmark2-dma-fix-v1-2-99748ff19937@kernel-space.org>
+Message-Id: <20261201-wip-ks-stmark2-dma-fix-v1-4-99748ff19937@kernel-space.org>
 References: <20261201-wip-ks-stmark2-dma-fix-v1-0-99748ff19937@kernel-space.org>
 In-Reply-To: <20261201-wip-ks-stmark2-dma-fix-v1-0-99748ff19937@kernel-space.org>
 To: Geert Uytterhoeven <geert@linux-m68k.org>, 
@@ -72,63 +72,79 @@ Cc: linux-m68k@lists.linux-m68k.org, linux-kernel@vger.kernel.org,
  Angelo Dureghello <angelo@kernel-space.org>
 X-Mailer: b4 0.15.2
 
-Add DMA global pool setup.
+Add DMA global pool initialization at boot stage for mcf54415, when
+configured as MMU enabled.
 
 Signed-off-by: Angelo Dureghello <angelo@kernel-space.org>
 ---
- arch/m68k/coldfire/Makefile |  2 ++
- arch/m68k/coldfire/dma.c    | 30 ++++++++++++++++++++++++++++++
- 2 files changed, 32 insertions(+)
+ arch/m68k/coldfire/head.S   | 5 +++++
+ arch/m68k/coldfire/m5441x.c | 7 +++++++
+ arch/m68k/mm/kmap.c         | 5 +++++
+ 3 files changed, 17 insertions(+)
 
-diff --git a/arch/m68k/coldfire/Makefile b/arch/m68k/coldfire/Makefile
-index c56bc0dc7f2e..00f646f1c42f 100644
---- a/arch/m68k/coldfire/Makefile
-+++ b/arch/m68k/coldfire/Makefile
-@@ -35,6 +35,8 @@ obj-$(CONFIG_COLDFIRE_PIT_TIMER) += pit.o
- obj-$(CONFIG_COLDFIRE_TIMERS)	 += timers.o
- obj-$(CONFIG_COLDFIRE_SLTIMERS)	 += sltimers.o
+diff --git a/arch/m68k/coldfire/head.S b/arch/m68k/coldfire/head.S
+index c6d7fd28c602..415b50ea7b64 100644
+--- a/arch/m68k/coldfire/head.S
++++ b/arch/m68k/coldfire/head.S
+@@ -197,12 +197,17 @@ _start:
+ 	movec	%d0,%ACR0
+ 	movel	#ACR1_MODE,%d0			/* anything else to cache? */
+ 	movec	%d0,%ACR1
++#ifdef ACR4_MODE
++	movel	#ACR4_MODE,%d0
++	movec	%d0,#0x00c			/* ACR4 */
++#endif
+ #ifdef ACR2_MODE
+ 	movel	#ACR2_MODE,%d0
+ 	movec	%d0,%ACR2
+ 	movel	#ACR3_MODE,%d0
+ 	movec	%d0,%ACR3
+ #endif
++
+ 	movel	#CACHE_MODE,%d0			/* enable cache */
+ 	movec	%d0,%CACR
+ 	nop
+diff --git a/arch/m68k/coldfire/m5441x.c b/arch/m68k/coldfire/m5441x.c
+index dd39ecbf8422..214c634cf057 100644
+--- a/arch/m68k/coldfire/m5441x.c
++++ b/arch/m68k/coldfire/m5441x.c
+@@ -7,6 +7,7 @@
  
-+obj-$(CONFIG_DMA_GLOBAL_POOL)    += dma.o
+ #include <linux/clkdev.h>
+ #include <linux/kernel.h>
++#include <linux/memblock.h>
+ #include <linux/param.h>
+ #include <linux/init.h>
+ #include <linux/io.h>
+@@ -269,6 +270,12 @@ arch_initcall(m5441x_rcm_init);
+ 
+ void __init config_BSP(char *commandp, int size)
+ {
++#if defined(CONFIG_DMA_GLOBAL_POOL)
++	memblock_reserve(CONFIG_RAMBASE + CONFIG_RAMSIZE -
++			 CONFIG_DMA_GLOBAL_POOL_SIZE,
++			 CONFIG_DMA_GLOBAL_POOL_SIZE);
++#endif
 +
- obj-$(CONFIG_NETtel)	+= nettel.o
- obj-$(CONFIG_CLEOPATRA)	+= nettel.o
- obj-$(CONFIG_FIREBEE)	+= firebee.o
-diff --git a/arch/m68k/coldfire/dma.c b/arch/m68k/coldfire/dma.c
-new file mode 100644
-index 000000000000..7c23884d048a
---- /dev/null
-+++ b/arch/m68k/coldfire/dma.c
-@@ -0,0 +1,30 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * dma.c  -- common ColdFire SoC dma support
-+ *
-+ * (C) Copyright 2026, Angelo Dureghello <angelo@kernel-space.org>
-+ *
-+ * This file is subject to the terms and conditions of the GNU General Public
-+ * License.  See the file COPYING in the main directory of this archive
-+ * for more details.
-+ */
-+
-+#include <linux/dma-map-ops.h>
-+#include <linux/init.h>
-+#include <linux/sizes.h>
-+
-+#define DMA_POOL_SIZE		CONFIG_DMA_GLOBAL_POOL_SIZE
-+#define DMA_POOL_PHYS_ADDR	(CONFIG_RAMBASE + \
-+				 CONFIG_RAMSIZE - DMA_POOL_SIZE)
-+
-+static int __init coldfire_dma_init(void)
-+{
-+	if (WARN_ON(!IS_ALIGNED(DMA_POOL_PHYS_ADDR, SZ_16M) ||
-+		    !IS_ALIGNED(DMA_POOL_SIZE, SZ_16M)))
-+		return -EINVAL;
-+
-+	return dma_init_global_coherent(DMA_POOL_PHYS_ADDR, DMA_POOL_SIZE);
-+}
-+
-+core_initcall(coldfire_dma_init);
-+
+ 	m5441x_clk_init();
+ 	mach_sched_init = hw_timer_init;
+ 	m5441x_uarts_init();
+diff --git a/arch/m68k/mm/kmap.c b/arch/m68k/mm/kmap.c
+index 6167999402b1..b11c25e3d31b 100644
+--- a/arch/m68k/mm/kmap.c
++++ b/arch/m68k/mm/kmap.c
+@@ -188,6 +188,11 @@ void __iomem *__ioremap(unsigned long physaddr, unsigned long size, int cachefla
+ #ifdef CONFIG_COLDFIRE
+ 	if (__cf_internalio(physaddr))
+ 		return (void __iomem *) physaddr;
++#ifdef CONFIG_DMA_GLOBAL_POOL
++	if (physaddr >= (CONFIG_RAMBASE + CONFIG_RAMSIZE - CONFIG_DMA_GLOBAL_POOL_SIZE) &&
++	    physaddr < (CONFIG_RAMBASE + CONFIG_RAMSIZE))
++		return (void __iomem *) physaddr;
++#endif
+ #endif
+ 
+ #ifdef DEBUG
 
 -- 
 2.56.1
