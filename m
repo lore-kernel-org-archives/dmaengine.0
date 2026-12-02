@@ -1,54 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.38.245.6
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.3
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796164827;
-	b=KiObnRjmLB8kRtwo/KT7PsOBwk+tV3zuqXLJBWD9x0gc6vIYpcLYcHWBFzZrAhnbsVJX
-	 Vr4LmtIROUO1+OQYDOqDJxNuf88Q4+eM+EYQIGVBpIFOH4475msI+MClDNmWyb0SzGvgC
-	 DdActeVuUonqYJHhqG7Kn2UOtK3mj//La027/7tB+xYATg3nkGhXKMM7Q9+NMbtQ4Mzv5
-	 ZRAyAwvBAmlHDB34KXJwrGTAYajfInOnp1io5T6AtVJxCZtUULHRpbwliXYfDldnedxte
-	 olm8NECrideApSARGUs+gR0Q/yMNOpVP0wkG6Q/kN+jkJN0vUA67S1nTVGAgdywBGaA==
+	t=1796193956;
+	b=yosJ5fbwp+qQJ9D4oHLRu9V1qgfOGLd5zYuVGSAZ36flN74Wp2p52BdhbgNacXxeZaQ1
+	 WrZq4EmD9TDLi6piWxcyJpODOCkB6BCz8stO4vred3baVTx6/23DaAOcZgzBKy2p2dQ/4
+	 7Ww1/g7iUfQJbPpqlLuwN757wqfHQ4oonZwl59fywqNx2NGtDFsyyeIrQ2iw5NDTL4cGp
+	 IL4Vjmung4F0SV5blFQfaheB9CSJxG63mFewB7uM22LchiHnQNjRxaNwKAVJZT9rQ7NWV
+	 +RBR8tzINJeHz+Cvha/eDrn+fjgkpuMt8DMUdaWrraw3CA0ioB31LVzrsuCNqyXoWHQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796164827;
-	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer;
-	bh=Y5TenGKCnTw9m/5iZ8mQQYSZlsFyapjKir/rkcQAOCI=;
-	b=SyDgNAKUerfnYtr0Hul4d4dWoQL2hNEogw7Tr2erbk/ryDXjjtQVWWz7odfV7MedDejT
-	 YrrsSmCnZ1Dc2uyYzCaJrybnEGyhs8CN5va3nY0nIXagcbaWP8vxBVaOAhVYBuRXUBSs6
-	 cgTU/iAvcbudfrMr6YHPYF3UvfIIOAZyYOf2RK2LEbxaRVFI6WmYSnhI3H0amWL1tSL5C
-	 UAr+xF5XpNs1eYJBBt170CZdBddDJ7bL65p0d3JQkLzCGHESOVrGngpJdjZOICo58QLaS
-	 ByWUtlvujUCylSYS3gQYLx0xu+ufR9TVejVTjr1N8lFONlUV2Idhum5Qgc5BWCFPEzw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796193956;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=XAeRMXneTpKy9L/FwnWyWTiNqakS93sb5762CC+BOwY=;
+	b=BgA73abAsg/hT3NbkNROG0K7UxHvTLxutn2h4qEu2HJ7wdI1tF1En9Tz8HR5aV7VeeNO
+	 nHxOZYk7KfXDCVHs/EWE2/+TuQS2nyf7Za3j9WEm+mIvxjclkx6mQHyvznFacqpsk0oSa
+	 Ud5Ahr29RBaj+9z42PK2pV9DgM5sgxQ2DGiva8dIAYcxkG+7NV8Ua8j1YWS+GcTaq0GCz
+	 XLrqeJRT+N48gwUIDuaQQ7hcUV6ICCa1nO0gKCb3YHq2oa2C8t9bj1BvFEbFo2dLC4jMJ
+	 vG/j7YwybkNr6J8NHqxmBWYfAy6L0Nky0ZR1nBELFPpcKL/lqSDjU2TEKUKmUNSrgSQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kernel-space.org;
-	spf=pass smtp.mailfrom=kernel-space.org;
-	dkim=pass header.d=kernel-space.org header.i=@kernel-space.org header.a=rsa-sha256 header.s=s1 header.b="SC/Wu0+f";
-	arc=none smtp.remote-ip=46.38.245.6
-Received: from mail.kernel-space.org (v2202511311555398556.powersrv.de [46.38.245.6])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=SmHBwZq8;
+	arc=none smtp.remote-ip=117.135.210.3
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.3])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4AB2E606A339;
-	Tue,  1 Dec 2026 22:40:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4AB2E606A339
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=kernel-space.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel-space.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E144A606A31A;
+	Wed,  2 Dec 2026 06:45:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E144A606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=kernel-space.org header.i=@kernel-space.org header.a=rsa-sha256 header.s=s1 header.b=SC/Wu0+f
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel-space.org;
-	s=s1; t=1796164816;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=Y5TenGKCnTw9m/5iZ8mQQYSZlsFyapjKir/rkcQAOCI=;
-	b=SC/Wu0+fpnlAHzGDZJJ8jqxpgr6HUZ4bK2j85zDmbG3Xpkzc1REiYQaIKLgjmLtgqNVNCJ
-	QY/fQNFfH036YAihnDHMmJUOpurQmozzZBpb6AqaS+wmAIanpeZVh8SjuGicFxk9AiXUqs
-	29JieySFZ2vMGhgu0Z2H7DZl0GvjH94=
-Received: from [192.168.0.2] (host93-7-32-195.dimensionesrl.eu [195.32.7.93])
-	by oreshnik (OpenSMTPD) with ESMTPSA id 600f1f09 (TLSv1.3:TLS_AES_256_GCM_SHA384:256:NO);
-	Tue, 1 Dec 2026 22:40:16 +0000 (UTC)
-From: Angelo Dureghello <angelo@kernel-space.org>
-Date: Tue, 01 Dec 2026 23:40:14 +0100
-Subject: [PATCH 03/10] m68k: mcf54415: add defines for DMA global pool
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=SmHBwZq8
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=XA
+	eRMXneTpKy9L/FwnWyWTiNqakS93sb5762CC+BOwY=; b=SmHBwZq8AtCTQFRaV7
+	qr7xf680UzpqiyLA+t3hOFioaxeohKNlH19aTP2CBWJLpmyL5mCs4j1YDD38W4vQ
+	Wg2c3H8rBqvwswkuUl3Om4x4zDMzyMDi6sK/b4ZVSV9Xw9jFcd2nqFA0ffbPa02t
+	0OTMdtmjOoImxWMtnOxTykCDs=
+Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
+	by gzga-smtp-mtada-g0-4 (Coremail) with SMTP id _____wDXP9iAvg9rI6nUMg--.17351S2;
+	Wed, 02 Dec 2026 14:45:21 +0800 (CST)
+From: Ziheng Wei <zihengw03@163.com>
+To: Frank Li <Frank.li@oss.nxp.com>
+Cc: Sean Wang <sean.wang@mediatek.com>,
+	Vinod Koul <vkoul@kernel.org>,
+	Frank Li <Frank.Li@kernel.org>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	dmaengine@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2] dmaengine: mediatek: mtk-cqdma: fix list entry type, channel check, and locking in tx_status
+Date: Wed,  2 Dec 2026 14:45:17 +0800
+Message-ID: <20261202064517.1605347-1-zihengw03@163.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <aw8raE-BcEerThlO@SMW015318>
+References: <20261130134245.1412154-1-zihengw03@163.com> <aw8raE-BcEerThlO@SMW015318>
 X-Mailing-List: dmaengine@vger.kernel.org
 List-Id: <dmaengine.vger.kernel.org>
 List-Post: <mailto:dmaengine@vger.kernel.org>
@@ -58,71 +69,46 @@ List-Unsubscribe: <mailto:dmaengine+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:dmaengine+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261201-wip-ks-stmark2-dma-fix-v1-3-99748ff19937@kernel-space.org>
-References: <20261201-wip-ks-stmark2-dma-fix-v1-0-99748ff19937@kernel-space.org>
-In-Reply-To: <20261201-wip-ks-stmark2-dma-fix-v1-0-99748ff19937@kernel-space.org>
-To: Geert Uytterhoeven <geert@linux-m68k.org>, 
- Greg Ungerer <gerg@linux-m68k.org>, Vinod Koul <vkoul@kernel.org>, 
- Frank Li <Frank.Li@kernel.org>, Angelo Dureghello <angelo@sysam.it>, 
- Frank Li <Frank.Li@nxp.com>
-Cc: linux-m68k@lists.linux-m68k.org, linux-kernel@vger.kernel.org, 
- dmaengine@vger.kernel.org, imx@lists.linux.dev, 
- Angelo Dureghello <angelo@kernel-space.org>
-X-Mailer: b4 0.15.2
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wDXP9iAvg9rI6nUMg--.17351S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7Zr1kWF1DAF48Zw1fWr4rKrg_yoW8Jw45p3
+	98tr1Utay8trs7ur4DGr4jqrWftay5JFZ8Jw4ruF13CrZ8Zryrur17CFWY9FyxK3Z3Arnx
+	Aa1jq3sxA3WDC3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jIGQfUUUUU=
+X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7gFuvmsPvoFtpQAA3s
 
-Add ACR4 register configuration to enable a non cacheable area in SDRAM,
-to enable DMA global pool on that area.
+Hi Frank,
 
-Signed-off-by: Angelo Dureghello <angelo@kernel-space.org>
----
- arch/m68k/include/asm/m54xxacr.h | 21 +++++++++++++++++----
- 1 file changed, 17 insertions(+), 4 deletions(-)
+On Tue, Dec 01, 2026 at 02:17:44PM -0600, Frank Li wrote:
+> On Mon, Nov 30, 2026 at 09:42:45PM +0800, Ziheng Wei wrote:
+> > mtk_cqdma_issue_vchan_pending() links active descriptors onto pc->queue
+> > via struct mtk_cqdma_vdesc::node, whereas mtk_cqdma_find_active_desc()
+> > walks pc->queue using struct virt_dma_desc::node.
+>
+> how it work previously?
 
-diff --git a/arch/m68k/include/asm/m54xxacr.h b/arch/m68k/include/asm/m54xxacr.h
-index 466df7b03c6b..e5e6981d9e2b 100644
---- a/arch/m68k/include/asm/m54xxacr.h
-+++ b/arch/m68k/include/asm/m54xxacr.h
-@@ -90,6 +90,13 @@
- #define CACHE_INIT (CACR_DCINVA+CACR_BCINVA+CACR_ICINVA)
- 
- #if defined(CONFIG_MMU)
-+
-+#if defined(CONFIG_CACHE_COPYBACK)
-+#define ACR_CACHE_MODE	ACR_CM_CP
-+#else
-+#define ACR_CACHE_MODE	ACR_CM_WT
-+#endif
-+
- /*
-  *	If running with the MMU enabled then we need to map the internal
-  *	register region as non-cacheable. And then we map all our RAM as
-@@ -97,13 +104,19 @@
-  */
- #define ACR0_MODE	(ACR_BA(IOMEMBASE)+ACR_ADMSK(IOMEMSIZE)+ \
- 			 ACR_ENABLE+ACR_SUPER+ACR_CM_OFF_PRE+ACR_SP)
--#if defined(CONFIG_CACHE_COPYBACK)
--#define ACR1_MODE	(ACR_BA(CONFIG_RAMBASE)+ACR_ADMSK(CONFIG_RAMSIZE)+ \
--			 ACR_ENABLE+ACR_SUPER+ACR_SP+ACR_CM_CP)
-+#if defined(CONFIG_DMA_GLOBAL_POOL)
-+#define RAM_CACHEABLE	(CONFIG_RAMSIZE-CONFIG_DMA_GLOBAL_POOL_SIZE)
-+#define ACR1_MODE	(ACR_BA(CONFIG_RAMBASE+RAM_CACHEABLE)+ \
-+			 ACR_ADMSK(CONFIG_DMA_GLOBAL_POOL_SIZE)+ \
-+			 ACR_ENABLE+ACR_SUPER+ACR_CM_OFF_PRE+ACR_SP)
-+			/* ACR4 (lower priority): full RAM cacheable */
-+#define ACR4_MODE	(ACR_BA(CONFIG_RAMBASE)+ACR_ADMSK(CONFIG_RAMSIZE)+ \
-+			 ACR_ENABLE+ACR_SUPER+ACR_SP+ACR_CACHE_MODE)
- #else
- #define ACR1_MODE	(ACR_BA(CONFIG_RAMBASE)+ACR_ADMSK(CONFIG_RAMSIZE)+ \
--			 ACR_ENABLE+ACR_SUPER+ACR_SP+ACR_CM_WT)
-+			 ACR_ENABLE+ACR_SUPER+ACR_SP+ACR_CACHE_MODE)
- #endif
-+
- #define ACR2_MODE	0
- #define ACR3_MODE	(ACR_BA(CONFIG_RAMBASE)+ACR_ADMSK(CONFIG_RAMSIZE)+ \
- 			 ACR_ENABLE+ACR_SUPER+ACR_SP)
+It was silently masked in normal use:
+1) mtk_cqdma_tx_status() returns early when ret == DMA_COMPLETE or
+   txstate == NULL, which covers most DMA_MEMCPY callers.
+2) Even when it does walk pc->queue, the shifted vd pointer makes
+   vd->tx.cookie read an unrelated field inside struct mtk_cqdma_vdesc,
+   so the cookie check almost always fails. mtk_cqdma_find_active_desc()
+   then returns NULL and mtk_cqdma_tx_status() silently reports residue
+   as 0 without crashing. The slab-out-of-bounds read on cvd->residue
+   only triggers if that misread field happens to equal cookie.
 
--- 
-2.56.1
+> > +	if (vd) {
+> > +		cvd = to_cqdma_vdesc(vd);
+> > +		bytes = cvd->residue;
+> > +	}
+> > +	spin_unlock(&cvc->vc.lock);
+> > +	spin_unlock_irqrestore(&cvc->pc->lock, flags);
+>
+> Use two patches to fix it. one patch only fix one problem.
+
+Makes sense. I will split the pc->queue lookup fix and the locking fix
+into two separate patches and send v3 shortly.
+
+Thanks,
+Ziheng
 
