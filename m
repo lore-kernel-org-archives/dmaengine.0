@@ -1,55 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.70.183.193
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796215997;
-	b=Kg30Vn67be+DGxVHqbXjM8CTVGzYjiYOn5GJT9vhLLzka7Q+tly8xylRzAr7L9hbtrjb
-	 MpageUfvC1J/zamB3fmJfX30i/srqExJg7iljiXzFaq2aXyzMQ2+r270PrdpuHCuC4ymQ
-	 9UKzzmOIacMzp9mEoZfJ6qkQV5vGuleL0gETxAoMNMkV8PdNgDWY+GaoFXSwczTYgg+gL
-	 BOBLqH+pmoqvru9Xo4WaTNGI/T/SrdJ0zI/z2+Bsgm5s6T04g6OpOPot2w4QAcgGqD6JZ
-	 Wh2DZLlO+umo7+0oLo500CAzkXQV64bt23WVVVZv8dWWwoOnCIrN0lKxJHbzNay8/GA==
+	t=1796221190;
+	b=WN7ZOIDWnnIh3ik0pcG6yFmoiAdwUU7pBIHEgEgsPfD7vcOurkYm841cFdTUTz/7sxTa
+	 WCirs9ETh1CifRuL3PrwT6/AH122kYdZ9P01xL8PRiWLnI25kplam4tFZxcq9tU+qGWLv
+	 IKlVQh/CXO9um7Izsc/9FsDNvaBLpeTA8d+cA0eHdlAOFktJz0UlgdDJs56lZv14EMgvy
+	 F95X9ve+965hh02wPduxDZ+4g19GsDtTfMB+hA5MP4WB7XK1oJ+kI2kQwmnfjR7BdnLbA
+	 EFhphHYThiSxGD8CAPl1iyzXHpXE6TdaNkoKTpTp8Gr4RU5evVj3ugEnQ665Iamdh/g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796215997;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:From:Content-Language:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-GND-Sasl:X-GND-Score:
-	 X-GND-Cause:X-GND-State;
-	bh=OKY1rhat340XSHakQuHsxZjGof2tKyFV88rYG10YJPc=;
-	b=Qt1klIbCQEuB0ohlqMu9mK/5YUd5bf90fnI8uynVhWMeyS9xyOG2oBfb1PevHm+3vMeV
-	 mu0ONupcwgsO/qjAqqlpnR8EPTYHR5PmlyXV8tXu0t4+gJVKIf9EAXMh1zNykg7/TH3W6
-	 W6xDWWnZVocGp5ucS+FAT896seDQaj9QQjK9zqweACGiTWe/AO0BlecPx1kTBNpaPB0ps
-	 QZCDL6fukHimOXNKFA1GKDLfPLJh9OJYl+M/UU/bmJPQEgRTLM9RA/blzNFkLHYYiy/zO
-	 3VIjNcNfPxORRHb+nAFiaTh8RMf6IiUL2ZwB2cIJOs+t+uq08A97QDZUlZOO5j+jJAw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796221190;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=P7vHH5tPB6XBGrzx+OoAnbNCBNEzUcei4Jrfb+V3p6w=;
+	b=oNYlWgQxpbRqp83joflG1DwjJrxQIli00pgeGfAvvacHPk2NA2Zf7vLRWWUkT9kFKqbJ
+	 gEM5o4IWBu22huGJ5KqPArOJdzRGgSuO34sBPGG+2i8jSM1QuHGCMyKs9707wjJTYXPoC
+	 b930qRqEwVEGFyXIRnmPuyZ4dw8MSPbIAsFtY0wIE8b69o7AuEwMsHjC201LmQPzf7CYZ
+	 CSi74moFdj1JNNwLFn8Ya4XQknoActgwUrLPpC1vOry+2Ec8r42IqPaeutQmsTRAU5U4I
+	 4c168IBuPq1XJlhhjQAIcN+Xk+jpZtA5A0fs81Y4rlYTevD/cpvXH1kIL3OY/Fkmiyw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=yoseli.org;
-	spf=pass smtp.mailfrom=yoseli.org;
-	dkim=pass header.d=yoseli.org header.i=@yoseli.org header.a=rsa-sha256 header.s=gm1 header.b=dZ3ywlFV;
-	arc=none smtp.remote-ip=217.70.183.193
-Received: from relay1-d.mail.gandi.net (relay1-d.mail.gandi.net [217.70.183.193])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X8KCBsmq;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D63A606A322;
-	Wed,  2 Dec 2026 12:53:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3D63A606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=yoseli.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yoseli.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 265D9606A323
+	for <dmaengine@vger.kernel.org>; Wed,  2 Dec 2026 14:19:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=yoseli.org header.i=@yoseli.org header.a=rsa-sha256 header.s=gm1 header.b=dZ3ywlFV
-Received: by mail.gandi.net (Postfix) with ESMTPSA id 2053D3EC10;
-	Wed,  2 Dec 2026 12:53:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yoseli.org; s=gm1;
-	t=1796215988;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=OKY1rhat340XSHakQuHsxZjGof2tKyFV88rYG10YJPc=;
-	b=dZ3ywlFVEy3BuYmE6gPOQSDoHkGQKTwbtJEr1Rgh87sfOKULELMajRSRrsYyj5nNz4WR8y
-	QAPDRwPL8Ckk0mBRzmcy8YBd/AZVo6N34kvMO1yBK7VXVFKNqy8bttXkpSOyorlu2WV5un
-	i4XGjtP664BKKdez9WcKsYEsGsMBUFPXpnK16xdhMiHPLdQS7JZgrTf7sdurtK9xGwf6j+
-	27f7bThErpw2NwH5ttXRRK/EOmfTKYcrGAVsN2D33xtbsGLdp/rrlktAG9lnBbXt776fwV
-	w1mmykWaNI82higqAtmsmOgiELu8oXMaVaNbuNMsErXoUfYXZrvjXDU6/WZCSA==
-Message-ID: <be143500-bc4a-4d51-b3d5-aba0e2d9196d@yoseli.org>
-Date: Wed, 2 Dec 2026 13:53:06 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X8KCBsmq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7F7021F00896;
+	Wed,  2 Dec 2026 14:19:47 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796221189;
+	bh=P7vHH5tPB6XBGrzx+OoAnbNCBNEzUcei4Jrfb+V3p6w=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=X8KCBsmqCbx53lGLeT9Xqsgiu94C1G/rdjlTY1QExQu6wQcm3ozk2vhtkBK0Y2DUp
+	 TWQ2lG13xNpMIHe2Tc4lxYAnMA9bvPdNIhnxQE119VOcFZqgPtYb8pW0owrFMW+WtH
+	 KEHPvRr4fY6TJnqS/fEHlDtH08diqkoZJ8ZjEel4/lV6lGFJNl88lZ5WkjMcKStpdx
+	 h0piWcVpzrZUa3XYrtyZ/rKgOkpp8KJb3GM1Au5wcxVVWDWiT9Sn3MP8si/rmdUACw
+	 lSLG88i9uJry7i4qQzvHHGq/VfQVZL5OxfynVxOmWp/8u57zPmtDk8cMO/JWU49+wO
+	 TvkwF2W8G8EGw==
+Message-ID: <sashiko-outbox-245938@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [RFC PATCH 03/10] mm/migrate: add copy offload registration
+ infrastructure
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Daniel Byrne" <daniel1.byrne@intel.com>, "Shivank Garg" <shivankg@amd.com>, "Ravi
+ Jonnalagadda" <ravis.opensrc@gmail.com>
+Cc: "Andrew Morton" <akpm@linux-foundation.org>, "David Hildenbrand" <david@kernel.org>, "Zi
+ Yan" <ziy@nvidia.com>, "Matthew Brost" <matthew.brost@intel.com>, "Joshua
+ Hahn" <joshua.hahnjy@gmail.com>, "Rakie Kim" <rakie.kim@sk.com>, "Byungchul
+ Park" <byungchul@sk.com>, "Gregory Price" <gourry@gourry.net>, "Ying Huang" <ying.huang@linux.alibaba.com>, "Alistair
+ Popple" <apopple@nvidia.com>, "Lorenzo Stoakes" <ljs@kernel.org>, "Liam R.
+ Howlett" <liam@infradead.org>, "Vlastimil Babka" <vbabka@kernel.org>, "Mike
+ Rapoport" <rppt@kernel.org>, "Suren Baghdasaryan" <surenb@google.com>, "Michal
+ Hocko" <mhocko@suse.com>, "Karim Manaouil" <kmanaouil.dev@gmail.com>, "Frank
+ van der Linden" <fvdl@google.com>, "Teja Vojjala" <tejavojjala@google.com>, "Pravin
+ Tamkhane" <pravintamkhane@google.com>, "Kinsey Ho" <kinseyho@google.com>, "Wei
+ Xu" <weixugc@google.com>, "Matthew Wilcox" <willy@infradead.org>, "Davidlohr
+ Bueso" <dave@stgolabs.net>, "Vinod Koul" <vkoul@kernel.org>, "Bharata B Rao" <bharata@amd.com>, "SeongJae
+ Park" <sj@kernel.org>, "David Rientjes" <rientjes@google.com>, "Xuezheng
+ Chu" <xuezhengchu@huawei.com>, "Yiannis Nikolakopoulos" <yiannis@zptcorp.com>, "Dave
+ Hansen" <dave.hansen@intel.com>, "Johannes Weiner" <hannes@cmpxchg.org>, "John
+ Hubbard" <jhubbard@nvidia.com>, "Peter Xu" <peterx@redhat.com>, "Rik van
+ Riel" <riel@surriel.com>, "Shakeel Butt" <shakeel.butt@linux.dev>, "Tejun
+ Heo" <tj@kernel.org>, "Fan Ni" <nifan.cxl@gmail.com>, "Jonathan Cameron" <jic23@kernel.org>, "Aneesh
+ Kumar K.V" <aneesh.kumar@kernel.org>, "Nathan Lynch" <nathan.lynch@amd.com>, "Frank
+ Li" <Frank.li@nxp.com>, "Dan Williams" <djbw@kernel.org>, linux-mm@kvack.org, "Mike
+ Day" <michael.day@amd.com>, dmaengine@vger.kernel.org, "Vinicius Costa
+ Gomes" <vinicius.gomes@intel.com>, "Frank Li" <Frank.Li@kernel.org>, "Dave
+ Jiang" <dave.jiang@intel.com>
+In-Reply-To: <20261201141259.2124188-4-daniel1.byrne@intel.com>
+References: <20261201141259.2124188-1-daniel1.byrne@intel.com>
+ <20261201141259.2124188-4-daniel1.byrne@intel.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Wed, 02 Dec 2026 14:19:47 +0000
 X-Mailing-List: dmaengine@vger.kernel.org
 List-Id: <dmaengine.vger.kernel.org>
 List-Post: <mailto:dmaengine@vger.kernel.org>
@@ -58,99 +83,68 @@ List-Subscribe: <mailto:dmaengine+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:dmaengine+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:dmaengine+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 00/10] m68k: mcf54415: fix ColdFire edma-related issues
-To: Angelo Dureghello <angelo@kernel-space.org>,
- Greg Ungerer <gerg@linux-m68k.org>, Frank Li <Frank.Li@nxp.com>
-Cc: Geert Uytterhoeven <geert@linux-m68k.org>, Vinod Koul <vkoul@kernel.org>,
- Frank Li <Frank.Li@kernel.org>, linux-m68k@lists.linux-m68k.org,
- linux-kernel@vger.kernel.org, dmaengine@vger.kernel.org, imx@lists.linux.dev
-References: <20261201-wip-ks-stmark2-dma-fix-v1-0-99748ff19937@kernel-space.org>
- <20261202092645.2315294-1-jeanmichel.hautbois@yoseli.org>
- <ca3eb21f-8074-40fe-a1a9-0269ab60ad9b@kernel-space.org>
-From: Jean-Michel Hautbois <jeanmichel.hautbois@yoseli.org>
-Content-Language: fr-FR, en-US, en-GB
-In-Reply-To: <ca3eb21f-8074-40fe-a1a9-0269ab60ad9b@kernel-space.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-GND-Sasl: jeanmichel.hautbois@yoseli.org
-X-GND-Score: -100
-X-GND-Cause: dmFkZTFPPVYVD+BwFUpsrvYH338QIOCSM1XLbqdudO86j4R8z/PNJqlGS12rapWsMMxVUMkJe5t9sXSzUu8ZZ26tSeYo3ILj5iFBu3VgO8xBH+SVvfir5SbbX/euOR4OLVICeGhwkqQQrsoXXiwfTeftVcXeWIsyV9BBMhWrkpwEvVEkRfJUYkv2qeNI95qwlEdA1jPz2MI0PIoi94ssxscMhgEhuOPIM09k/7L60Cd6Ud+yLZA/kbfsYfhqoEIILWbFcVEPipu61f1LRPYTXqDihIVZ5+ygVR+2m16rZaxvpcY9ihUN97memKBiRlrRzq1K1sofpP8ygPabBWS7h+JgYWIPlbNFXpUNffhkAjYfsO90F507k+tc0+MUXbf5lzcdn+k4BVwDWHUKIf4lxmOQ7KdA3+7fz9idfR+cI/Lq7ptZH+lFIxGRnOCXGtRSWreJgYUZL7G1EtbMabG+82ixVfsrr5iTc4CU+NXDqiMmxfl57IAwHbq/bX33IUNIaDRSq+pgBjpZ1oaN22JakUraiSDoZticBpdoUqs+UMP8lz+HCTzKLEmJOex31cE3MpD03NYp8T6cTEAAzFOnHbxpnN08tq3MaJZQ3jY93QBidqWvd9rU6tUqBunnfxJaM82VMx/6CwKXt9NzK/Erx8Aht/dCP53r6PkwNQWiHdrkOE2mPA
-X-GND-State: clean
 
-Hi Angelo,
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Low] mm/migrate: MR_NEVER sentinel included in offload reason mask
+  and parser
+- [Low] mm/migrate: missing static linkage on file-local offload key and
+  SRCU
+--
 
-Le 02/12/2026 à 13:12, Angelo Dureghello a écrit :
-> Hi Jean-Michel,
-> 
-> regarding dma pool, i contacted you 2 times, personally (june 2026) and on
-> the m68k list, with no answers, was not clear if you wanted to go on with
-> this. I was anyway blocked so had someway to go on to fix edma and dspi,
-> depending on global pool.
+commit f2a2c20880534acbec520167f96c6e3241b1324c
+Author: Shivank Garg <shivankg@amd.com>
 
-You are right, and I owe you a proper apology. You asked twice and I 
-never answered. I simply did not have the time, which does not excuse 
-leaving you without a word.
+mm/migrate: add copy offload registration infrastructure
 
-> 
-> Just to be clear, DMA pool and all that is in this patchset is
-> written from scratch, not looking on your job at all.
-> I did it from scratch to understand this global pool area and being able to
-> fix edma, i can keep it locally.
+This commit adds a registration interface and reason-mask helpers allowing a
+batch-copy offload provider to handle folio copying in migrate_pages_batch(=
+).
 
-I never doubted it, and I am sorry my previous mail read as a claim on 
-your work. The links were only there for the history. Your ACR window is 
-precisely the piece my attempt was missing.
+> diff --git a/include/linux/migrate_copy_offload.h b/include/linux/migrate=
+_copy_offload.h
+> new file mode 100644
+> index 0000000000000..97941ebd49791
+> --- /dev/null
+> +++ b/include/linux/migrate_copy_offload.h
+> @@ -0,0 +1,69 @@
+[ ... ]
+> +/*
+> + * Reasons that may ever be offloaded. A driver's mask is clamped to thi=
+s.
+> + * Allow all reasons by default.
+> + */
+> +#define MIGRATE_OFFLOAD_REASONS_ALLOWED		(BIT(MR_TYPES) - 1)
 
-<snip>
+[Severity: Low]
+Should MIGRATE_OFFLOAD_REASONS_ALLOWED, migrate_offload_reason_mask_parse(),
+and migrate_offload_reason_mask_format() stop at MR_NEVER instead of
+MR_TYPES?
 
+In enum migrate_reason, MR_NEVER ("never_migrated") is a page_owner sentinel
+for pages that have never been migrated rather than a valid migration reaso=
+n.
+Using MR_TYPES includes BIT(MR_NEVER) in default and "all" masks, causing
+migrate_offload_reason_mask_format() to emit "never_migrated" and
+migrate_offload_reason_mask_parse() to accept it as an offload reason.
 
-> To Greg: please disregard the patchset fully, don't want to overlap on any
-> Jean-Micheal job. Just know that your readX/writeX is ok for me, fix you
-> did on dspi and edma are working,
-> but the fix in 10/10 is needed in edma, unless i missed any recent fix
-> (not rebased from some days).
+> diff --git a/mm/migrate_copy_offload.c b/mm/migrate_copy_offload.c
+> new file mode 100644
+> index 0000000000000..335db8e805560
+> --- /dev/null
+> +++ b/mm/migrate_copy_offload.c
+> @@ -0,0 +1,249 @@
+[ ... ]
+> +DEFINE_STATIC_KEY_FALSE(migrate_offload_enabled);
+> +DEFINE_SRCU(migrate_offload_srcu);
 
+[Severity: Low]
+Should migrate_offload_enabled and migrate_offload_srcu be static (using
+static DEFINE_STATIC_KEY_FALSE() and DEFINE_STATIC_SRCU())?  Neither symbol
+is declared in a header or used outside mm/migrate_copy_offload.c, so
+defining them with external linkage triggers sparse -Wdecl and compiler
+-Wmissing-variable-declarations warnings.
 
-Please don't withdraw it on my account. You have the hardware, and DMA 
-on ColdFire stays broken upstream until something like your series goes in.
-
-Greg, I would rather see Angelo's series move forward than mine.
-
-For patches 8 and 9, keep them with EDMA_MASK_CH() in 9. I will drop my 
-v3 so that reviewers only have one version to look at, and once your 
-series is in, I will rebase what is left of it on top.
-
-Thanks for all the work on ColdFire,
-JM
-
-
-> Regards,
-> angelo
-> 
-> 
-> On 12/2/26 10:26, Jean-Michel Hautbois wrote:
->> Hi Angelo,
->>
->> Thanks for picking this up, and sorry for leaving your September question on my global pool thread[1] unanswered.
->>
->> Part of this series overlaps with work I posted earlier, so here are the links for reviewers.
->>
->> Patches 1 to 4 follow what Christoph suggested on that thread: DMA_GLOBAL_POOL filled with dma_init_global_coherent(), rather than arch dma_map_ops. The ACR window that keeps the pool out of the cache is the part I never got right, and I am glad to see it.
->>
->> Patches 8 and 9 fix the same bugs as 3/5 and 4/5 of my dmaengine v3[2], which Frank reviewed in June. I never sent the v4, my fault again.
->>
->> On patch 9, one detail differs. The loop still clears the error with EDMA_CERR_CERR(ch), which masks with GENMASK(4, 0). EDMA_CERR takes a 6-bit channel number (MCF54418RM, Table 19-13), so for channels 32 to 63 the write clears the flag of channel (ch & 31) and leaves the real one set. My 4/5 used EDMA_MASK_CH(ch) for that reason.
->>
->> How would you like to proceed? I can rebase my 3/5 and 4/5 on top of Greg's readX()/writeX() patch and send them as v4, or you can carry them in your series with their tags, whichever is simpler for you and Vinod.
->>
->> [1] https://lore.kernel.org/all/20250121-coldfire-global-pool-v1-0-382a7235c2aa@yoseli.org
->> [2] https://lore.kernel.org/all/20260625-b4-edma-dmaengine-v3-0-44be00ace37d@yoseli.org
->>
->> Thanks,
->> JM
-> 
-> -- Angelo
-> 
-
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261201141259.2124=
+188-1-daniel1.byrne@intel.com?part=3D3
