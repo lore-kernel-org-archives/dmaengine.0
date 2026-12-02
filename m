@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796221192;
-	b=Ap7nhWgmBDg/eKnIV/4MYZfWuwCeKBsM8RQ/yGWm2TT2mB2Gi+J1Ed5MbSi0ccOkpCCf
-	 17wyMCHNKuafjwO+3iDcv1IS9xO06TjDV/+jTLIqEQnDXtbCndCFeqPPzLE3jSn2OsmUT
-	 hzHCSR92PA4olRc0N+HxPfWKF1MV2bELcscEpisvSURUIM67Knh1Ulg4QVMrquVC1nzKh
-	 q/FdMe5Nwb3OSRE8bRICOk4dcEAPJVjCe0y9Vuhej4q3lkBrvHoV5aNX75RY2yKdTlNg2
-	 vumR/E0s5sawW2Cu/BLPmDuMoTMFdEyZO2XzdircxtxXP3cvCvVIdHrPz3rBNx4wIgA==
+	t=1796221196;
+	b=yCINg3BysAjE7Bh/yxF5l/91AjftTlM3aS7315IQdJS+yBKgOh8BDscfYAsh9F4YMHsC
+	 7s9O17zytWsD0ECLcFL14KOQD0w6LBuVie7affzso04avm/URXCq9ej0IXHN5ecDy82sd
+	 TRBClZOTJpYsCsCNYu+GulGWJkYx9ttxO9/BHJp5ALZSXXTObHuQpLX0cNow2RHUNc6o1
+	 qNQlFwL2wYhBI0JOnDHQQlklVG+EpSE2SqWRc/h9csgmcZSlD9lUIm4xO5ipTRkDRny62
+	 W8ySempXo5/RhhIdJ1mY1oybGT5WLX+HyeaQZFhaUa7YPS+SQb+d8bK5PRJRVv42l/Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796221192;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796221196;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=z4ycNy2eD8NiVYInQ0dz0BKhI6uptK9knE0UbFysGxI=;
-	b=KWIQTmHf9Gn90JvHXGauyHAE6cJdg12Ka4mk63b6zmbAfBGw6xsK7fDPkqrGh57406dH
-	 4QgV9fYYPFT0wf92gNaY/jQQgQIqPHEVV9NKWdFIAeztwVe4d2DA5KZ+HVBMs6BJds0Z2
-	 F+eJ5jKlyFWrr0p1nDqtgwb//5Zzk9CtyJmZbhY0i9XHevfozWiyP5CzelUal8oL/igYI
-	 UMNUt6awtFElkkKdqkpV3wSnQXtrVbeG9dTht3zL3y/yhYuBDP/saEyQLlksyWGMw6jpm
-	 9OGZSeU9QEPE1j+zXqCY4EfgLDfS91CCeI0GXWcUzIM7CS+06TY0Kd67CBwpZHY4Q/A==
+	bh=2/y8sR9TAovaQdfNoy9yIC7thT6FFRFdt0aOZ4wcYtQ=;
+	b=lJl09A6nOcOF2MkksEoTogyr2l4QQqYAbt7rmJTzVLsKvlri3leWtzOu4ZrzAjOQBzX3
+	 N98GjxXdcIk4x3xguwnO8fpb63qcj2g3OukO8nF8CH5iSiIDMBamWbSeiFVi6UAeEv9qD
+	 do2QD7fserM4Rh7XwZ5LDXCoY/Wf2yUoglzqNSVT6DKmn8a6qqa/h0wY7+0S2nDc1CmBr
+	 fLxdxX+lY2MTTHt24yOl1UCa84KK4qOeBi48GCm/b5+BYBluQBKn67BHds9SZthiqdVaV
+	 J95KVe6MGYWiBE3W7JyGdj9bi4W1eJhtX+AcLGRC5a+puQU/I6iyc3YFnQRDGDtRgPQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QIhxZXi9;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ANzXM5aJ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F965606A327
-	for <dmaengine@vger.kernel.org>; Wed,  2 Dec 2026 14:19:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC6C7606A330
+	for <dmaengine@vger.kernel.org>; Wed,  2 Dec 2026 14:19:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QIhxZXi9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 28C661F000C1;
-	Wed,  2 Dec 2026 14:19:50 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ANzXM5aJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D2C791F000C1;
+	Wed,  2 Dec 2026 14:19:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796221192;
-	bh=z4ycNy2eD8NiVYInQ0dz0BKhI6uptK9knE0UbFysGxI=;
+	s=k20260515; t=1796221196;
+	bh=2/y8sR9TAovaQdfNoy9yIC7thT6FFRFdt0aOZ4wcYtQ=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=QIhxZXi9ANhkGEGiEiOU2SxyNUV/2TUW8Zwz3iqTD6u/jMXc4vRONfR2RaHtFf5uw
-	 Esj4ksJ/fw71Ytzhv+CFtVgmMdpxthWbMEADSf/7sfEF4FIXvTMOcy1nG3l55jx/3n
-	 bcLfRAFF8PeTPCnVMLE6Fs2D0PMi7MNGbLHMt2Mq8JHYjgKdb6mEC5mFwlVB3a4f6x
-	 avpWLDrV6Drt5IdBOVMORU+Xf966of19sl2kO3+TGVXnnAgDPIJkc9CnOtB7difJUj
-	 LBXqRbfXNL3zRvNKnXCvAhjTWRxXyUOGv1tH68+wW3djB/080uU3eySM9cT/vye0f/
-	 Du7Ra4t7aOLZw==
-Message-ID: <sashiko-outbox-245939@kernel.org>
+	b=ANzXM5aJufAx833ZQuqdwVVzsdcUBeNSwzeCw/ztb8H0Z2xAOslSWuZruia6Borcw
+	 0WkGI54cGwnAp1VpZTeEU57l+gFOkRUZoi6eKzGNd8PGCBnfXxIbP8j+jX1tSPyCiR
+	 G9riTYKBOBomnI6XDseN0gzVhVDj+4Cgj6ZizQCtDABjTXdStzTzOuBHTIZMVj+jQG
+	 kJF9oDVxkW/XqplcUYNoFu85dLVA8Wvx6xsDvHBLwqqSZ46yHPx73NfomQuKJPrNN9
+	 f0l4Bat3+yhD78U1me2gxg3JTxhheHRbhxo/y7BGYiAprADnXSW4mTAdY+C73D/XPQ
+	 kZ5eAGzMZZDVw==
+Message-ID: <sashiko-outbox-245941@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH 04/10] drivers/migrate_offload: add DMA batch copy
- driver (dcbm)
+Subject: Re: [RFC PATCH 06/10] mm/migrate: keep folios with private data off
+ the batch copy
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Daniel Byrne" <daniel1.byrne@intel.com>, "Shivank Garg" <shivankg@amd.com>, "Ravi
  Jonnalagadda" <ravis.opensrc@gmail.com>
@@ -69,12 +69,12 @@ Cc: "Andrew Morton" <akpm@linux-foundation.org>, "David Hildenbrand" <david@kern
  Day" <michael.day@amd.com>, dmaengine@vger.kernel.org, "Vinicius Costa
  Gomes" <vinicius.gomes@intel.com>, "Frank Li" <Frank.Li@kernel.org>, "Dave
  Jiang" <dave.jiang@intel.com>
-In-Reply-To: <20261201141259.2124188-5-daniel1.byrne@intel.com>
+In-Reply-To: <20261201141259.2124188-7-daniel1.byrne@intel.com>
 References: <20261201141259.2124188-1-daniel1.byrne@intel.com>
- <20261201141259.2124188-5-daniel1.byrne@intel.com>
+ <20261201141259.2124188-7-daniel1.byrne@intel.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Date: Wed, 02 Dec 2026 14:19:49 +0000
+Date: Wed, 02 Dec 2026 14:19:52 +0000
 X-Mailing-List: dmaengine@vger.kernel.org
 List-Id: <dmaengine.vger.kernel.org>
 List-Post: <mailto:dmaengine@vger.kernel.org>
@@ -86,126 +86,65 @@ Precedence: list
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [High] drivers/migrate_offload: premature registration in
-  offloading_param_set()
+- [Medium] mm/migrate: link failure in folio_can_batch_copy() when
+  !CONFIG_BUFFER_HEAD
 --
 
-commit 756c8331350631160d2eb5687889ba87ecc81d24
-Author: Shivank Garg <shivankg@amd.com>
+commit e70a8d154bb9f1be5ae698f19221f707a0703f6b
+Author: Daniel Byrne <daniel1.byrne@intel.com>
 
-drivers/migrate_offload: add DMA batch copy driver (dcbm)
+mm/migrate: keep folios with private data off the batch copy
 
-This commit adds a DMAEngine-based batch folio copy driver (dcbm) that
-plugs into the page migration copy-offload infrastructure, controlled via
-module parameters.
+This commit excludes folios with attached private data or non-standard
+migrate_folio callbacks from the batch-copy migration path.
 
-> diff --git a/drivers/migrate_offload/dcbm/dcbm.c b/drivers/migrate_offloa=
-d/dcbm/dcbm.c
-> new file mode 100644
-> index 0000000000000..bacbcc6891711
-> --- /dev/null
-> +++ b/drivers/migrate_offload/dcbm/dcbm.c
-[ ... ]
-> +static const struct migrator dma_migrator =3D {
-> +	.name =3D "DCBM",
-> +	.offload_copy =3D folios_copy_dma,
-> +	.owner =3D THIS_MODULE,
-> +};
+> diff --git a/mm/migrate.c b/mm/migrate.c
+> index 79970170a53a8..e584c37766189 100644
+> --- a/mm/migrate.c
+> +++ b/mm/migrate.c
+> @@ -1722,10 +1722,34 @@ static int migrate_hugetlbs(struct list_head *fro=
+m, new_folio_t get_new_folio,
+> =20
+>  static bool folio_can_batch_copy(struct folio *folio)
+>  {
+> +	struct address_space *mapping;
 > +
-> +static unsigned long dcbm_reason_mask =3D MIGRATE_OFFLOAD_REASONS_ALLOWE=
-D;
+>  	/* movable_ops pages have a separate migration path */
+>  	if (unlikely(page_has_movable_ops(&folio->page)))
+>  		return false;
+> =20
+> +	/*
+> +	 * Buffer heads are written through without a folio reference, and
+> +	 * __buffer_migrate_folio() keeps such writers out only in the move
+> +	 * phase, after a batched copy would already have run. Other users
+> +	 * of folio->private have migrate_folio() callbacks with checks of
+> +	 * their own that a copy made ahead of them would bypass as well.
+> +	 */
+> +	if (folio_has_attached_private(folio))
+> +		return false;
 > +
-> +/* offloading: enable/disable DMA migration offload */
-> +static int offloading_param_set(const char *val, const struct kernel_par=
-am *kp)
-> +{
-> +	bool enable;
-> +	int ret;
+> +	mapping =3D folio_mapping(folio);
+> +	if (mapping) {
+> +		const struct address_space_operations *a_ops =3D mapping->a_ops;
 > +
-> +	ret =3D kstrtobool(val, &enable);
-> +	if (ret)
-> +		return ret;
-> +
-> +	mutex_lock(&dcbm_mutex);
-> +	if (enable =3D=3D offloading_enabled) {
-> +		mutex_unlock(&dcbm_mutex);
-> +		return 0;
+> +		if (a_ops->migrate_folio &&
+> +		    a_ops->migrate_folio !=3D migrate_folio &&
+> +		    a_ops->migrate_folio !=3D filemap_migrate_folio &&
+> +		    a_ops->migrate_folio !=3D buffer_migrate_folio &&
+> +		    a_ops->migrate_folio !=3D buffer_migrate_folio_norefs)
+> +			return false;
 > +	}
-> +	if (enable) {
-> +		ret =3D migrate_offload_register(&dma_migrator,
-> +					       READ_ONCE(dcbm_reason_mask));
-> +		if (ret) {
-> +			mutex_unlock(&dcbm_mutex);
-> +			return ret;
-> +		}
-> +		WRITE_ONCE(offloading_enabled, true);
-> +	} else {
-> +		migrate_offload_unregister(&dma_migrator);
-> +		WRITE_ONCE(offloading_enabled, false);
-> +	}
-> +	mutex_unlock(&dcbm_mutex);
-> +	return 0;
-> +}
-> +
-> +static int offloading_param_get(char *buffer, const struct kernel_param =
-*kp)
-> +{
-> +	return sysfs_emit(buffer, "%d\n", READ_ONCE(offloading_enabled));
-> +}
-> +
-> +static const struct kernel_param_ops offloading_param_ops =3D {
-> +	.set =3D offloading_param_set,
-> +	.get =3D offloading_param_get,
-> +};
-> +module_param_cb(offloading, &offloading_param_ops, NULL, 0644);
-> +MODULE_PARM_DESC(offloading, "Enable DMA migration offload (0/1)");
-[ ... ]
-> +/* reason_mask: set of MR_* reasons this migrator handles */
-> +static int reason_mask_param_set(const char *val, const struct kernel_pa=
-ram *kp)
-> +{
-> +	unsigned long mask;
-> +	int ret;
-> +
-> +	ret =3D migrate_offload_reason_mask_parse(val, &mask);
-> +	if (ret)
-> +		return ret;
-> +
-> +	mutex_lock(&dcbm_mutex);
-> +	WRITE_ONCE(dcbm_reason_mask, mask);
-> +	if (offloading_enabled)
-> +		migrate_offload_set_reason_mask(&dma_migrator, mask);
-> +	mutex_unlock(&dcbm_mutex);
-> +	return 0;
-> +}
 
-[Severity: High]
-Can registering dma_migrator directly from offloading_param_set() leave a
-dangling pointer to dma_migrator and folios_copy_dma() if module loading
-fails?
+[Severity: Medium]
+Does this fail to link when CONFIG_BUFFER_HEAD is disabled and
+CONFIG_MIGRATION_COPY_OFFLOAD is enabled?
 
-During load_module(), parse_args() invokes offloading_param_set() while
-the module is still in MODULE_STATE_COMING, before remaining module
-parameters are validated and before mod_sysfs_setup() or dcbm_init() run.
-If "offloading=3D1" is followed by an invalid parameter (such as
-"nr_dma_chan=3D99"), load_module() aborts and frees the module memory
-without calling dcbm_exit(), causing a use-after-free on the next
-offloaded page migration.
-
-When CONFIG_DCBM_DMA=3Dy, module_param_cb() also runs at level -1 during
-start_kernel() -> parse_args() with interrupts disabled and before
-mm_core_init() initializes the slab allocator, so passing
-"dcbm.reason_mask=3Dcompaction,demotion" on the kernel command line calls
-migrate_offload_reason_mask_parse() -> kstrdup(..., GFP_KERNEL) before
-kmalloc caches exist, and "dcbm.offloading=3D1" calls static_call_update()
-before poking_init().
-
-In addition, because dma_migrator sets .owner =3D THIS_MODULE, calling
-migrate_offload_register() from within dcbm pins its own module reference
-count via try_module_get(THIS_MODULE), so rmmod fails with -EBUSY while
-offloading is enabled and the unregister path in dcbm_exit() is never
-reached.
+include/linux/buffer_head.h declares buffer_migrate_folio() and
+buffer_migrate_folio_norefs() under #ifdef CONFIG_MIGRATION, while
+mm/migrate.c defines them only under #ifdef CONFIG_BUFFER_HEAD.  Comparing
+against them unconditionally leaves unresolved symbol references in
+mm/migrate.o when CONFIG_BUFFER_HEAD=3Dn.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261201141259.2124=
-188-1-daniel1.byrne@intel.com?part=3D4
+188-1-daniel1.byrne@intel.com?part=3D6
