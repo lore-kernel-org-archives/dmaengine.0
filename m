@@ -1,80 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796221199;
-	b=P7tTsLXlZir/wseYZIO+OOXDF4G2jeSXBuadqrEUsMnxC7ZGBUc6gM5en4hURdAd3yHZ
-	 wYu5FJ+jEz0mS5Bp5312LWR21TNglAdKfn4PhJvbqmMrf1XxZA0uPqdS7OI1xT1cBSQxa
-	 3nPGcyrOO1Li+NwFec2rlzHD8gruHxbJdTzxoO09s50g1aKLpR5OdeHsg8v+OzTXfaO2X
-	 DgE6ek18qe44dbnn94pC1Rh/ZKin2KkLpintIsECb3cAzRJQFCVL0xuUyaj+acdc89oJ9
-	 73MDsYBcDA9JTYKL/ePi/qec46Vd6BAbA0UkXXUS6WxnfHjpTGnNfJwRGlVvMqHCnRQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796221199;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=Lit+/XKQNZImHC+ONu0vaOGgmqurhU7Xz2ps6OYmDS8=;
-	b=T6UoHdCJkUnYeFm9KcKJHKQ4I3O22iYS/rTIQZvMri4blRqPLGtbaQ0ujHPMf4IcVACB
-	 JXbg0tZypYGfXzEx0/z0CQqshb2on77AYnwIZf6hP6ZwYg+jEJ4P02eVqn5j6x5+fSkA9
-	 N4IbR8ICM3+tiZVs2EYwVeGR4zwzS4G0h/pUfPvl7FLfIpd+mhTxmMZKQw4D0h2Au8qTD
-	 Z6lVkvsM4pBW/9PLiPrq9q2KYDO9esSWz7hBnNWoFghNBlRGHZQigskvYwiNF1bOKcwyK
-	 dGJ3oK3lEGCl5i4foZX19xWXFsmxJGufgx7RfYsZfjmlAIitsHHGMr7qVxkn733VL3A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IzvbP6m+;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.65.46
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796230014;
+	b=GOXyIsAznkVFrimDdVhDhENvGYeemRyX+g0RoP5gYtBTFEb62gNasBFhrryMX9OQ7LHH
+	 fBRULGwocsJWJApWRw6CUtXrLNLR7WdX4O7qBW0QPJ9lSXW2CIstUChdpRtqAU5lQqH69
+	 iJ2JMRgzOcb9vtoUYYTM+SNnjwaKtBvtvVaZNNRKCX+rJwDd3FUWRRRwPIvAGNNp41UNu
+	 3eG7qw+rKlXaz4An4jBIzTFIjEvk19+1ouGRcaBgGvj5Q5iIDXlIK8LFELK4wmjNUTlS2
+	 s0fisNKSM9iRJCSUbDTTFNAlROAfoRznAl0+ziPLOZMVIEtG3qCoA68wYzNUC/HGZDw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796230014;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:Content-Type:Content-Disposition:
+	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=NbIvj5k+TNnvuaO6D78xL6gi/NVafw89tHFFmGWHb2Y=;
+	b=s6pJuIgHn46iXvwGZTxDb7+sKawSEwr2n12FdjjdeWi5KC7RWGMY0a0LLUmO0rA9jdct
+	 Q/duYky0LApRrgOlKPis8OD67I7rnYXbXxFkcpXFYFPHWFuPEK1q9MN3Zg66ECmfUNTdl
+	 FkNayBHeiA9PbEiGzSj2WDwUOpwyNdpiehVzvQZBhkoNIMG44iIe6CaviEfVVmaT00y1K
+	 XnxCSbTfKVsLc/UteQJKyf5PMw4/6ATSSMhhcrPzT+nQYYOMOExRqHTsD5O18FHJJQrED
+	 ByjGJbajvCpfvuyZix67+hAQHp5XX5BcDluHIpwhvrvwBxwozh8ZFpXm2DcDzCVM6Dg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.nxp.com;
+	spf=pass smtp.mailfrom=oss.nxp.com;
+	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b="S5m3J/E+";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.65.46
+Received: from DU2PR03CU002.outbound.protection.outlook.com (mail-northeuropeazon11011046.outbound.protection.outlook.com [52.101.65.46])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62397606A337
-	for <dmaengine@vger.kernel.org>; Wed,  2 Dec 2026 14:19:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68559606A31A;
+	Wed,  2 Dec 2026 16:46:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 68559606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IzvbP6m+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D8CBB1F00899;
-	Wed,  2 Dec 2026 14:19:56 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796221199;
-	bh=Lit+/XKQNZImHC+ONu0vaOGgmqurhU7Xz2ps6OYmDS8=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=IzvbP6m+qTgr7xUycPsZYtKwBoPnjVm51Skx+v3WHGJzIT/yOCosyPYKMNFZJWKz5
-	 szA8gDKC4XKE5eiJgNE15ni/RBi7SXtHKd+JPZNwtu4cayhJrEiTZSPsTKUvwvVTD0
-	 99VEKQn5wO0LXTF1bYZPqC+yCqpdFryHI0SwMmzMyLTSo6+e4Wq9JrFLmRD7GmDVcu
-	 +XqFKcaiJJQYjLAvy1ewZ+9L+DniplsQWQp5w1IWwf3HPo03p/3tyJctXIQ1zpeM9J
-	 jy8T+3y4aWUDdo9Aw7Jcy5q3wVgTc3AbrRN8Jnnkpp0djhGX1LkW1I5mQ0s4CaaTu+
-	 4wUmHHrsNhHZQ==
-Message-ID: <sashiko-outbox-245945@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [RFC PATCH 10/10] drivers/migrate_offload: make dcbm correct on
- shared, out-of-order engines
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Daniel Byrne" <daniel1.byrne@intel.com>, "Shivank Garg" <shivankg@amd.com>, "Ravi
- Jonnalagadda" <ravis.opensrc@gmail.com>
-Cc: "Andrew Morton" <akpm@linux-foundation.org>, "David Hildenbrand" <david@kernel.org>, "Zi
- Yan" <ziy@nvidia.com>, "Matthew Brost" <matthew.brost@intel.com>, "Joshua
- Hahn" <joshua.hahnjy@gmail.com>, "Rakie Kim" <rakie.kim@sk.com>, "Byungchul
- Park" <byungchul@sk.com>, "Gregory Price" <gourry@gourry.net>, "Ying Huang" <ying.huang@linux.alibaba.com>, "Alistair
- Popple" <apopple@nvidia.com>, "Lorenzo Stoakes" <ljs@kernel.org>, "Liam R.
- Howlett" <liam@infradead.org>, "Vlastimil Babka" <vbabka@kernel.org>, "Mike
- Rapoport" <rppt@kernel.org>, "Suren Baghdasaryan" <surenb@google.com>, "Michal
- Hocko" <mhocko@suse.com>, "Karim Manaouil" <kmanaouil.dev@gmail.com>, "Frank
- van der Linden" <fvdl@google.com>, "Teja Vojjala" <tejavojjala@google.com>, "Pravin
- Tamkhane" <pravintamkhane@google.com>, "Kinsey Ho" <kinseyho@google.com>, "Wei
- Xu" <weixugc@google.com>, "Matthew Wilcox" <willy@infradead.org>, "Davidlohr
- Bueso" <dave@stgolabs.net>, "Vinod Koul" <vkoul@kernel.org>, "Bharata B Rao" <bharata@amd.com>, "SeongJae
- Park" <sj@kernel.org>, "David Rientjes" <rientjes@google.com>, "Xuezheng
- Chu" <xuezhengchu@huawei.com>, "Yiannis Nikolakopoulos" <yiannis@zptcorp.com>, "Dave
- Hansen" <dave.hansen@intel.com>, "Johannes Weiner" <hannes@cmpxchg.org>, "John
- Hubbard" <jhubbard@nvidia.com>, "Peter Xu" <peterx@redhat.com>, "Rik van
- Riel" <riel@surriel.com>, "Shakeel Butt" <shakeel.butt@linux.dev>, "Tejun
- Heo" <tj@kernel.org>, "Fan Ni" <nifan.cxl@gmail.com>, "Jonathan Cameron" <jic23@kernel.org>, "Aneesh
- Kumar K.V" <aneesh.kumar@kernel.org>, "Nathan Lynch" <nathan.lynch@amd.com>, "Frank
- Li" <Frank.li@nxp.com>, "Dan Williams" <djbw@kernel.org>, linux-mm@kvack.org, "Mike
- Day" <michael.day@amd.com>, dmaengine@vger.kernel.org, "Vinicius Costa
- Gomes" <vinicius.gomes@intel.com>, "Frank Li" <Frank.Li@kernel.org>, "Dave
- Jiang" <dave.jiang@intel.com>
-In-Reply-To: <20261201141259.2124188-11-daniel1.byrne@intel.com>
-References: <20261201141259.2124188-1-daniel1.byrne@intel.com>
- <20261201141259.2124188-11-daniel1.byrne@intel.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Wed, 02 Dec 2026 14:19:56 +0000
+	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=S5m3J/E+
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=M71v0Of2B1IQRVIAxsYE7u1TLWT+FdUh5g0R2QWC/VvXRPl2mWiWcl71li9zj5+/uZKI0t48qeKDxFpxIdhLIUttUal+eR2Uu81/83JzYtUJW+KIUZ6cecunsc+u3yb2kf/ESUBfoQiUDZMd5N8/i/I8HKk64tNqVPc3V6b0fA7FlgtlwtRyRThK6ZkTQyc2aOUCVoEa/O2OPXyJOw1NDPKp9urOhy6EyVxcoAD5B4CXXNWnTS7IZT7pPFiDdEcO3KGwark8kq540bfz5t9OzZdV9igyH/wEJybYnDXGFNCmfz2zKOfj04eBF87bxVAmQPpbBrtNIJFsXALdyG7L6Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=NbIvj5k+TNnvuaO6D78xL6gi/NVafw89tHFFmGWHb2Y=;
+ b=jEEa1GCNjR16uz59Nz0sqYFvdvcmyPiy99pTE8nf02FWE//lsBSOFeMhrhQj5mVX7P4bwBhIEWU2TS/4m6sx+WYpjJYXf4SCpGKflc8bsshF6kheO+RGrHWfwDUnyBi3Y5wQx+EhMplpdKgsxlqHGWe3hv9YH9ZmTZwWIIbaLoKNX+tpyUqTY1iPHtMaIGUHQ+RfvjPBnfQVPwvDFHUJbi6DQfSev7zu+SaYXx3Q1l9oE/vIQnJCd0AQjqePDxpo0nHOa0Jauv/bymAdrdjNhevPX0mmM8i/Pne5HKwiJf9p99fjX33c9vmW82e6J8uiYYzgxloP8Lw2XWAF03723A==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
+ dkim=pass header.d=oss.nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
+ s=selector1-NXP1-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=NbIvj5k+TNnvuaO6D78xL6gi/NVafw89tHFFmGWHb2Y=;
+ b=S5m3J/E+xkd5sRY1eZnOi7aWeTpt1Gb/lokMUY6xFmGEcWCkYoJFFdiXgH3rCuP/ioWHhtCB/Lqt2AJoj4WCbCHUQdjjFovw8phi66gWpV8DXVEt+b+7dlXjzDNqGzEM+x1k3alathBr+DVLDLnkbiDLMasF5h8KlXgBUFPSp7zccdxuJTm+ws/hCisWxQZ/MBFVVIHTy4StZ8ctwexoS1RqOESv8yJAiypkvFvuiOYt9hwn2fJ7ORRMdlz0V8bA1EzhNh8fgRacp+3MASA5+DJnP62ys61UHvBioBZGkhxfAeUsT0MmVo8tdCZ4vpLXJONe+m56zBHs76xqoc0alQ==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=oss.nxp.com;
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
+ by PA2PR04MB10508.eurprd04.prod.outlook.com (2603:10a6:102:41c::6) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Wed, 2 Dec
+ 2026 16:46:49 +0000
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0688.009; Wed, 2 Dec 2026
+ 16:46:49 +0000
+Date: Wed, 2 Dec 2026 10:46:40 -0600
+From: Frank Li <Frank.li@oss.nxp.com>
+To: Angelo Dureghello <angelo@kernel-space.org>
+Cc: Geert Uytterhoeven <geert@linux-m68k.org>,
+	Greg Ungerer <gerg@linux-m68k.org>, Vinod Koul <vkoul@kernel.org>,
+	Frank Li <Frank.Li@kernel.org>, Angelo Dureghello <angelo@sysam.it>,
+	Frank Li <Frank.Li@nxp.com>, linux-m68k@lists.linux-m68k.org,
+	linux-kernel@vger.kernel.org, dmaengine@vger.kernel.org,
+	imx@lists.linux.dev, Sashiko AI Review <sashiko-bot@kernel.org>
+Subject: Re: [PATCH 08/10] dmaengine: mcf-edma: fix wrong BIT() usage on u64
+Message-ID: <axBLcOuMZC01HhjI@SMW015318>
+References: <20261201-wip-ks-stmark2-dma-fix-v1-0-99748ff19937@kernel-space.org>
+ <20261201-wip-ks-stmark2-dma-fix-v1-8-99748ff19937@kernel-space.org>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261201-wip-ks-stmark2-dma-fix-v1-8-99748ff19937@kernel-space.org>
+X-ClientProxiedBy: PH8P222CA0024.NAMP222.PROD.OUTLOOK.COM
+ (2603:10b6:510:2d7::14) To MI3PR04MB12438.eurprd04.prod.outlook.com
+ (2603:10a6:290:76::14)
 X-Mailing-List: dmaengine@vger.kernel.org
 List-Id: <dmaengine.vger.kernel.org>
 List-Post: <mailto:dmaengine@vger.kernel.org>
@@ -83,245 +99,92 @@ List-Subscribe: <mailto:dmaengine+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:dmaengine+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:dmaengine+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|PA2PR04MB10508:EE_
+X-MS-Office365-Filtering-Correlation-Id: b9ab2a65-b266-41c8-4ca1-08df5093dc21
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|19092799006|1800799024|366016|376014|7416014|23010399003|4143699003|22082099003|18002099003|56012099006|261022105027099003|11063799006|10067099003|261022075727099003|261026121527099003|261026140227099003|261021121427099003|261102123227099003|261021123027099003|261009223027099003|261028144727099003;
+X-Microsoft-Antispam-Message-Info:
+	ocNtx6AXlcl51BhplOVRoW8PFrb+cSeEtFF5xTxHKEpW6DxyYc6CKwQpu+cxdd2kiCGoeGOYwwAsSz1e42knuTgK9HXEuk8r1MiY7kqHzflpVOmt+j3IDB1yxXcL47vpGF1ouWEyBRRW3HTEXgj8azZps5x7HUB6PJfJeXCswGHqJjpgwd/iRHA7U4IPy6WqH2JAoVYh8OjvKe9CBktIwdW/U1E0rhI/9XMPIa4UfCc+sNuZMz8KGusKRV6XqB0tXv3k5RBgteAb2Xg8KdwxdgOHtGBxU85tf7HmAzAaLOjdxujO2tjfC70rkzkUeFPwWO7PQmVAO2Wx3ovFCaaJhQFSVpUXKAHPZVAg4Yh6l685cu7orLT4RYQILqFgDCAdt7zWI1qzk5IlH2aASbBUCTSQ0bdaOsrCSxG+QKalJ9LHJgBDi8k7waDOU9si1p6cMpoRsyC/on6qcYjnNz3EExZaHhg0+0l5ZKkAqhwNEM8MvwKhCL89hp/Gt7tm9EQ35mt69b1BtgcfOoHVc3fVVI7U73bOaPDuQeTa9vczEkiw3jmrpXOCtc72sjeMnGu32S6sB2FO8F4nnrPcsfdbc51t/T68B4+1J6sqkzi9Opo=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:MI3PR04MB12438.eurprd04.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(19092799006)(1800799024)(366016)(376014)(7416014)(23010399003)(4143699003)(22082099003)(18002099003)(56012099006)(261022105027099003)(11063799006)(10067099003)(261022075727099003)(261026121527099003)(261026140227099003)(261021121427099003)(261102123227099003)(261021123027099003)(261009223027099003)(261028144727099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?4jDY4zVKU6J18Q/CKZ20dQzEtydcxvIEKwJhFjqyV56bkV0AfEVBqdZtKZWY?=
+ =?us-ascii?Q?X3QlJZSRO5m6prkP9Y34OVSzBjhLMIVACDIKDXkRIkTPLuuo5hWbACwhTQLf?=
+ =?us-ascii?Q?STLVYN5rkZ676r/n9U4o4SDwAC6hbBPIoxVZjyyzTuPHbgoPFYgD0CArQkMB?=
+ =?us-ascii?Q?mNjdcqaW65WFNLvQwbgrWARZQvvYCcCsdzJ0L0ucxKOQbmeSV841RqH7eulp?=
+ =?us-ascii?Q?G2B1ZuRpsP0OmtC4By1nCXPcCqWKsr+yLGaCJWoc3xNm1E8lezZPgVtAC+yO?=
+ =?us-ascii?Q?9TqEWVAtUWBmA/ujhXPDoQhNPcbKi2/Xz5/pdXjds1cB7ZqWrNAhZG9bDps9?=
+ =?us-ascii?Q?Qua0/TXbmtaIXX+Og52Zpgj7C6du5wSUw1lWTOA80Ks6EHVKhtuzZ+NdUkji?=
+ =?us-ascii?Q?G8rS/x0y+N8OBs1XF03qKo+sHNZjyN6dGnaKbEfN3qIqtmqwc8mnPE4ScAwd?=
+ =?us-ascii?Q?k0wukBOZR5BgLZKLph1SacMlEtx/cILgVB2negM6aJ5xFKngjxjUq1JOAf3F?=
+ =?us-ascii?Q?tnGUG6/bcKyxJ78YIfJ774Kb9JBfrNtaALJCdcZUMRkTTSqJTahsYU6gOVqs?=
+ =?us-ascii?Q?v+eEefiqWdaLeZGsOkKUiUsK7raaRenliPU5orHOU31nBY9u9CsFkjX2CTQi?=
+ =?us-ascii?Q?SL6RqozgmZ3RftFKB6MOMMTRVmzeOOrGb/eRvhDzGWGSwaxnROGFSLohrMyn?=
+ =?us-ascii?Q?q1StGvWYCunhGgZ64rYPVSR9+oMXoHYywNExWBzjwm/3i3Gy/ddu/Ngc9xoU?=
+ =?us-ascii?Q?5AcMNe5S34WWT6EgOeEgkmdtvA6HD1BQjW05gto5ak7bQ4gXEKBQwwMpHDPM?=
+ =?us-ascii?Q?4+PDA31FQhpp0WXhx5/5mbPYWd8+9QygI2C1bmvaGsefmhy+cg6OrD5WdbQw?=
+ =?us-ascii?Q?UGSRMqpobRk8eOJxJXgWXDeUwqWJZRy13frt6x8dmElIEU8e8kXvFzMrnnSO?=
+ =?us-ascii?Q?QQuxpN8eOF48TUHPNfSy72+HtBymsnAhmyEPGbjfGgG52M9fQWMpiQOa3d4a?=
+ =?us-ascii?Q?vkH+skhHaILV2ihyhZEofnuDFn7/KLkE4oxKwVMf/5BjOXL6p9XGtK3XolrC?=
+ =?us-ascii?Q?4arbOQH+YLNLlmkgCiAnyFuCxCxWS11T9ax7DGvEBvAqB7CZ87cz5cXy6Bur?=
+ =?us-ascii?Q?f9SLgCjrOJmGR+NhbqrLEZqtL5lrjwhEoqzwCMSkpvPRjYEdNO8V/ZSaQzIJ?=
+ =?us-ascii?Q?nyElKxeq2O2Q7xFft/UCEc2waaVQLOmUw5FVnJsFyF71wwgEZGYAXMXogeDJ?=
+ =?us-ascii?Q?JBztCUrgh1YTVjZJZzH2vjB6/WIaE8MYhfRyN0gaOe0xDawNKHBaL709ZXdG?=
+ =?us-ascii?Q?nfWReHvWn5Rdcso7ZU+ZusBBLiPt95UW7bkXM7WshXAiRqqj72urGnWhGbbL?=
+ =?us-ascii?Q?wiMX5tRZRs9qevr9ZohfbGv2naKxhBBA8MjYxfixQBVvew5et3AlAN2bCMZL?=
+ =?us-ascii?Q?iL49+oXfW6IMqZy7s//vlgGMo1Q0EeQ2VYyuw4TPWVfUepkYfvHrZBvsYhuY?=
+ =?us-ascii?Q?Ym8OgeMecnfbtLtK7tcY8M43P1+uTo7WDYZw0i4gTqCmK6YT+1MMUaD4YVdU?=
+ =?us-ascii?Q?v6VCOpEVmVUrl08wRPRrPK3n3BAm5i09N7haOWMF8G49xlMjqJrhlGC2yc6p?=
+ =?us-ascii?Q?r8PmnVEy5Z3d+LMwVag7eTt88BAIpYP2XirIVGZ4MnTzi8W/skF4XEIK9LfA?=
+ =?us-ascii?Q?av5EETfyLAsx9hFlPOaHlaDk6uIO1gixrrS3MLemosku0t9qp4a3YlyCdpoo?=
+ =?us-ascii?Q?RZwCvgXTvqoIGDwVXI4F2LKqGmaQ/9oSzRGJyF2N4KoMX8l6Q0Z7?=
+X-OriginatorOrg: oss.nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: b9ab2a65-b266-41c8-4ca1-08df5093dc21
+X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 16:46:49.5719
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: a6yoxhsScwAr6gd2lts7NuWFytqRPikS3IxqSV1rmaEjSEVoatHzMwFFWGhrhJGU1xdb+HzhBUvzcKMIEj3m3FFW6W0WMM2Wu6bzUzNhIwj4rR13eIgF0xFkYIRR3Vtk
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PA2PR04MB10508
 
-Thank you for your contribution! Sashiko AI review found 5 potential
-issues to consider:
-- [High] drivers/migrate_offload: UAF on work->waitq in
-  dma_completion_callback()
-- [Medium] drivers/migrate_offload: deadlock in dma_work_throttle() on
-  bad max_inflight
-- [Medium] drivers/migrate_offload: OOB write in submit_sg_transfers()
-  on bad sg_elems
-- [Medium] drivers/migrate_offload: UAF and channel leak on module param
-  parse failure
-- [Medium] drivers/migrate_offload: folios_copy_dma() stalls claimed
-  channels on throttle
---
+On Tue, Dec 01, 2026 at 11:40:19PM +0100, Angelo Dureghello wrote:
+> [You don't often get email from angelo@kernel-space.org. Learn why this is important at https://aka.ms/LearnAboutSenderIdentification ]
+>
+> Fix wrong BIT() macro usage on u64.
+>
+> Reported-by: Sashiko AI Review <sashiko-bot@kernel.org>
+> Link: https://sashiko.dev/#/patchset/20260907134037.1855408-4-gerg@linux-m68k.org?part=1
+> Fixes: e7a3ff92eaf1 ("dmaengine: fsl-edma: add ColdFire mcf5441x edma support")
+> Signed-off-by: Angelo Dureghello <angelo@kernel-space.org>
+> ---
 
-commit 3a2193077cc84a75579aba88a063d111f5f2b975
-Author: Daniel Byrne <daniel1.byrne@intel.com>
+Reviewed-by: Frank Li <Frank.Li@nxp.com>
 
-drivers/migrate_offload: make dcbm correct on shared, out-of-order engines
-
-This commit reworks DCBM to track completion per descriptor, pool and
-group DMA channels by NUMA node, map folios individually with optional
-DMA_MEMCPY_SG batching, and throttle in-flight descriptors per channel.
-
-Link: https://lore.kernel.org/linux-mm/20260619160725.lfcxrbj5go67qy6u@wran=
-gler/
-
-> diff --git a/drivers/migrate_offload/dcbm/dcbm.c b/drivers/migrate_offloa=
-d/dcbm/dcbm.c
-> index 3df9232586ff2..03785a8221610 100644
-> --- a/drivers/migrate_offload/dcbm/dcbm.c
-> +++ b/drivers/migrate_offload/dcbm/dcbm.c
-
-[ ... ]
-
-> @@ -9,127 +9,290 @@
-> +static void dma_completion_callback(void *data,
-> +				    const struct dmaengine_result *result)
->  {
->  	struct dma_work *work =3D data;
-> =20
-> -	if (atomic_dec_and_test(&work->pending))
-> -		complete(&work->done);
-> +	if (!result || result->result !=3D DMA_TRANS_NOERROR)
-> +		atomic_set(&work->error, -EIO);
-> +
-> +	atomic_dec(&work->pending);
-> +	wake_up(&work->waitq);
->  }
-> =20
-> -static int setup_sg_tables(struct dma_work *work, struct list_head **src=
-_pos,
-> -			   struct list_head **dst_pos, int nr)
-> +static void dma_work_init(struct dma_work *work)
->  {
-> -	struct scatterlist *sg_src, *sg_dst;
-> -	struct device *dev;
-> -	int i, ret;
-> +	init_waitqueue_head(&work->waitq);
-> +	/* Submission reference, dropped by dma_work_done_submitting(). */
-> +	atomic_set(&work->pending, 1);
-> +	atomic_set(&work->error, 0);
-> +}
-> =20
-> -	work->src_sgt =3D kmalloc_obj(*work->src_sgt, GFP_KERNEL);
-> -	if (!work->src_sgt)
-> -		return -ENOMEM;
-> -	work->dst_sgt =3D kmalloc_obj(*work->dst_sgt, GFP_KERNEL);
-> -	if (!work->dst_sgt) {
-> -		ret =3D -ENOMEM;
-> -		goto err_free_src;
-> +static void dma_work_done_submitting(struct dma_work *work)
-> +{
-> +	atomic_dec(&work->pending);
-> +	wake_up(&work->waitq);
-> +}
-> +
-> +/*
-> + * Throttle submission to max_inflight descriptors per channel, so a
-> + * slice never outruns the channel's descriptor pool.
-> + */
-> +static void dma_work_throttle(struct dma_work *work)
-> +{
-> +	unsigned int limit =3D READ_ONCE(max_inflight) + 1;
-> +
-> +	wait_event(work->waitq, atomic_read(&work->pending) < limit);
-> +}
-
-[Severity: High]
-Can dma_completion_callback() access work->waitq after cleanup_dma_work()
-has freed works?
-
-Unlike complete(), which holds the waitqueue lock across marking the
-completion done and waking waiters, dma_completion_callback() decrements
-work->pending before acquiring work->waitq.lock in wake_up():
-
-CPU0                                  CPU1
-folios_copy_dma()
-  ...                                 dma_completion_callback()
-                                        atomic_dec(&work->pending)
-  dma_work_wait()
-    wait_event(work->waitq,
-               !atomic_read(&work->pending))
-  cleanup_dma_work()
-    kfree(works)
-                                        wake_up(&work->waitq)
-                                          spin_lock_irqsave(&work->waitq.lo=
-ck)
-                                            <-- use-after-free
-
-[Severity: Medium]
-Can dma_work_throttle() hang forever if max_inflight is set to 0 or
-UINT_MAX?
-
-max_inflight is exposed as an unvalidated uint module parameter.  Because
-dma_work_init() sets work->pending to 1 for the submitter reference until
-submit_dma_transfers() returns, setting max_inflight to 0 makes limit 1
-before any descriptor is submitted, and setting it to UINT_MAX wraps
-limit to 0.  In either case atomic_read(&work->pending) < limit is false
-with no descriptors in flight to wake work->waitq, deadlocking the
-migrating task with the folio locks and channel mutexes held.
-
-[ ... ]
-
-> @@ -138,71 +301,121 @@ static void cleanup_dma_work(struct dma_work *work=
-s, int actual_channels)
-> +static int submit_sg_transfers(struct dma_work *work, unsigned long flag=
-s)
-> +{
-> +	struct scatterlist *src_sg, *dst_sg;
-> +	unsigned int elems =3D READ_ONCE(sg_elems);
-> +	unsigned int done =3D 0;
-> +	int ret =3D 0;
-> +
-> +	src_sg =3D kmalloc_array(2 * elems, sizeof(*src_sg), GFP_KERNEL);
-> +	if (!src_sg)
-> +		return -ENOMEM;
-> +	dst_sg =3D src_sg + elems;
-> +
-> +	while (done < work->nr_copies) {
-> +		unsigned int n =3D min(elems, work->nr_copies - done);
-> +		struct dma_async_tx_descriptor *tx;
-> +		unsigned int i;
-> +
-> +		sg_init_table(src_sg, n);
-> +		sg_init_table(dst_sg, n);
-
-[Severity: Medium]
-Can an invalid sg_elems module parameter cause an out-of-bounds write in
-submit_sg_transfers()?
-
-sg_elems is also an unvalidated uint module parameter.  If sg_elems is 0,
-kmalloc_array(0, ...) returns ZERO_SIZE_PTR, n is 0, and
-sg_init_table(src_sg, 0) writes to src_sg[-1].  If sg_elems is at least
-0x80000000, 2 * elems overflows in 32-bit unsigned arithmetic before
-kmalloc_array() widens it to size_t, allocating a small buffer that
-sg_init_table() and the loop below overrun.
-
-[ ... ]
-
-> @@ -256,34 +470,27 @@ static int folios_copy_dma(struct list_head *dst_li=
-st,
->  	for (i =3D 0; i < actual_channels; i++) {
-> -		if (!works[i].mapped)
-> +		if (!works[i].copies)
->  			continue;
->  		ret =3D submit_dma_transfers(&works[i]);
-> +		dma_work_done_submitting(&works[i]);
-> +		works[i].submitted =3D true;
->  		if (ret)
-> -			goto err_cleanup;
-> +			goto err_wait;
->  	}
-
-[Severity: Medium]
-Does calling submit_dma_transfers() sequentially across works[] stall the
-remaining claimed channels whenever a slice exceeds max_inflight
-descriptors?
-
-folios_copy_dma() locks all claimed channels up front, but
-submit_dma_transfers(&works[i]) blocks in dma_work_throttle() once
-max_inflight descriptors are queued on channel i.  On a 512-folio batch
-split across 4 channels without DMA_MEMCPY_SG, channel 0 must complete 96
-of its 128 descriptors in hardware before any descriptors are submitted
-to channels 1..3, while channels 1..3 sit idle with their locks held and
-cause concurrent batches to fail dcbm_claim_channels() with -EBUSY.
-
-[ ... ]
-
-> @@ -330,15 +594,23 @@ static int offloading_param_set(const char *val, co=
-nst struct kernel_param *kp)
->  		return 0;
->  	}
->  	if (enable) {
-> +		ret =3D dcbm_get_channels();
-> +		if (ret) {
-> +			mutex_unlock(&dcbm_mutex);
-> +			return ret;
-> +		}
->  		ret =3D migrate_offload_register(&dma_migrator,
->  					       READ_ONCE(dcbm_reason_mask));
->  		if (ret) {
-> +			dcbm_put_channels();
->  			mutex_unlock(&dcbm_mutex);
->  			return ret;
->  		}
->  		WRITE_ONCE(offloading_enabled, true);
->  	} else {
->  		migrate_offload_unregister(&dma_migrator);
-> +		/* No batch is in flight past unregister; channels are idle. */
-> +		dcbm_put_channels();
->  		WRITE_ONCE(offloading_enabled, false);
->  	}
->  	mutex_unlock(&dcbm_mutex);
-> @@ -370,6 +642,10 @@ static int nr_dma_chan_param_set(const char *val, co=
-nst struct kernel_param *kp)
->  		return -EINVAL;
-> =20
->  	mutex_lock(&dcbm_mutex);
-> +	if (offloading_enabled) {
-> +		mutex_unlock(&dcbm_mutex);
-> +		return -EBUSY;
-> +	}
->  	WRITE_ONCE(nr_dma_channels, new_val);
->  	mutex_unlock(&dcbm_mutex);
->  	return 0;
-
-[Severity: Medium]
-What happens if the module is loaded with "offloading=3D1 nr_dma_chan=3D4" =
-on
-the command line?
-
-parse_args() runs module parameter setters in command-line order before
-dcbm_init().  offloading_param_set() acquires a channel and registers
-dma_migrator, and then nr_dma_chan_param_set() sees offloading_enabled and
-returns -EBUSY.  load_module() then aborts and frees the module without
-running dcbm_exit(), leaking the DMA channel and leaving dma_migrator
-registered in freed module memory.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261201141259.2124=
-188-1-daniel1.byrne@intel.com?part=3D10
+>  drivers/dma/mcf-edma-main.c | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
+>
+> diff --git a/drivers/dma/mcf-edma-main.c b/drivers/dma/mcf-edma-main.c
+> index 4e46110a2a98..281919f59612 100644
+> --- a/drivers/dma/mcf-edma-main.c
+> +++ b/drivers/dma/mcf-edma-main.c
+> @@ -29,7 +29,7 @@ static irqreturn_t mcf_edma_tx_handler(int irq, void *dev_id)
+>                 return IRQ_NONE;
+>
+>         for (ch = 0; ch < mcf_edma->n_chans; ch++) {
+> -               if (intmap & BIT(ch)) {
+> +               if (intmap & BIT_U64(ch)) {
+>                         iowrite8(EDMA_MASK_CH(ch), regs->cint);
+>                         fsl_edma_tx_chan_handler(&mcf_edma->chans[ch]);
+>                 }
+>
+> --
+> 2.56.1
+>
