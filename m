@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.66.36
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.72.34
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796335367;
-	b=CfsL7nd3v9QU69mj2bv0lFCUiUzkV3VVifVmNpKyT/WD8KJYKMOFSQKnXLLQJhxEp9Nx
-	 ZcC+ljQ4oAKZcRxJ+yV3EoHtDgqOPMmHHBKGCgNVcLTw1m9U6OGKpg8GHdviSKCuXUAw0
-	 2cYoyBUlwCgQ4UwrLWBLNXd9Qx2n+OUVHHx1IQcLDE4L9MSxRGToQow7WSOg0Mw2JEt1f
-	 hO9b2IALDyw9PMJo/Nz/2CvajZZAnMHsI8k64VOUaYbUsIDoiWcOMr4y1/6Vzv+c+2U+u
-	 1FUEApkG0/xc03z7pSwo+3u7jLYa7g/ORvHW9HxZ+VW5OMoku9mtAhHjXRi6UyjUvnw==
+	t=1796335576;
+	b=5ZFZM22F0xUuQR9+fWAIY+NChH6E5YD/WcvbspHEVJ34UPA8ejkmbcmQhHyewYlrhVxB
+	 4iOj2yFxW0HwluhWPSWfFzs4wi47r3vui9T3cQwBHJoPBfDBF5i7N7TO9NX9/oqvuXAmB
+	 G4YjThmUZiHKvl1EA3dFUzD9aBUQR5LxE/gXZrXVNl7Xx9Rhu2GsUilUpQ8uGWT8HDJKC
+	 9xlAAFC1Pb+5L51cEn+TBkyVQpqH3X4VaQEGP5G8QbQIhoHgk8yiu6u9Z2+bV3hnHZelS
+	 8/fSudDA3rOjIUZpFjseSKxJ3Eu4GJ1yiBAWxiU9BGRPxnfLC1jkjwfFyJZQiotUBpg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796335367;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796335576;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
 	 Subject:Message-ID:References:Content-Type:Content-Disposition:
 	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
@@ -24,55 +24,55 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
 	 X-MS-Exchange-CrossTenant-UserPrincipalName:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=UPkftE1FB16dCHWgcyaptePPOa7jXVvYh+CwGOLpoNc=;
-	b=sRE1rW1VqAbhC6IuSbfwYfzGS2EybZbVMQpuQB1E7Rj0iBfWWrc36Ei0yBaSWTRR32IY
-	 PxEg41fJwxp1nFPx/QanE2y5IHOKenGzCAMKXx11nyG+K5wbfaYepNHmYGeDBKDpA5eQu
-	 V6sj5y1cruvHJe80rVAr2aOzq44S/TAs2DrQNH6NOoDlLgmlRP2lZWgae2hA0An5j/m8q
-	 ImAcv4gidr0AD/oF0easCjoKEJBNSAKI/dvT9YwAeIYjCqIHDzohNyQfaeJ4afKZnA4iS
-	 bKxD0+L7HJPcjYeot+JSbamV+gXMPxxdnUOXz1J6KdDf+RTQx5AMbrueZ1HyHYf77Ig==
+	bh=F0PdtN95tHRBOhXZRrnhKHphHfk3pnoCMp9h4V4y8hA=;
+	b=lpAxHIrMfsFgI/su/ZjqTty+Hz4kC61RGELrjeaBURTq/JH8eB9XLcg88Ru5ptK3OOCX
+	 eLJpXq6ugFGMAWyhrFeaY6GB90gAOIocGNqwXFbHpAXa4e7fhSa8b5arEyhXZgNheLtta
+	 xC0NJrqQ2VfQIk/i+qEYIGOw6N15lsQ5VQvJ28pX8PYnEjNrGJEN/1aUulK05Z6B8REs6
+	 7/walc+JEMUHEx2uboR2R6l1MjDO6P5op49AmjoDo9Tpb6SRmhMEOEcSHKY+MW2HvrEva
+	 iQMzUuFZc84zTcY4N0e7WReuegOOq8GMjf5Zwou3eQc+I9UVtoN03APzo1bL8+4K0fg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.nxp.com;
 	spf=pass smtp.mailfrom=oss.nxp.com;
-	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=x3ohcnxx;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.66.36
-Received: from DUZPR83CU001.outbound.protection.outlook.com (mail-northeuropeazon11012036.outbound.protection.outlook.com [52.101.66.36])
+	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=i8X7E6si;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.72.34
+Received: from AM0PR02CU008.outbound.protection.outlook.com (mail-westeuropeazon11013034.outbound.protection.outlook.com [52.101.72.34])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D64A606A32F;
-	Thu,  3 Dec 2026 22:02:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8D64A606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADC83606A32D;
+	Thu,  3 Dec 2026 22:06:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ADC83606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=x3ohcnxx
+	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=i8X7E6si
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=JL/meUIhry2K11epHp+oQerF0rZzfqtmu5tfC4OgpFAWUt8QVocOREHj1lLXa+CkJCEXJK/C3NvpYscigEGBJBjxWLqCMQn/v+f3u8QHxDySsN4QHB8aF8amGyYmjRLPrSjeeo+y7xd1EZDXfBYRlZ8hz95p4psLMBOgnkZi5t3oBRD/XAXQM8OjP5Q670+wKMLCz1/kv0PIRIRwWcyp3xBtfVFz1f9xyd9eyjsiWzP2dg3OWNl5ynt+fIyAGBC4wKxMEO4mB28nFxzgK1tMj46HliqOiFFFai7rVQIlM/8RRFitQnorxB0rVy1zL1EsocQNTjuieaFYZIw2kV/dow==
+ b=HlkB+qPqhOkQbSWYv5MCVQEggxo6e1HoOUb9x1g5aDQglP0hOQ8VBcLmTnVPs3NCNNw5V2GSSK0dkj0ydcc/LS/JUPxud99wjLX4ScaznUBAb3v14yok0SMrLjAxq2G0WdzHsbxZhcCwFfEibxviCAShUMzPVMn+gCT/BN1/+WqzjLlthV2Cvy8FqE/bEXGJ98g6BqVCNg452pxOq8EbQmv8JwoxnYflhC/GypSsyHB465LBzH3knpNJlwvNc/pTpu0VDPFLEdbC/WWjwIQ+52iB1ezJU+85Sojv0gSYrnproafwCKPKv19u4fkO13WYut+yqKWkCad5PhvFwWG34Q==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=UPkftE1FB16dCHWgcyaptePPOa7jXVvYh+CwGOLpoNc=;
- b=MBBoLCHAW6ygeXv8M0a1HaM2JYRDhp9YU2qisKPZreHdkDDshf/qJPWFpwzDNz6/NopqQtMVNc5npNmRTMmK9sqvDtQQngvaFmNFzLw01QYnUDmPLoWy4gpHUM1h7Gxc67OstvhPEcX6V+aLI4AE9tS5F9HwjeIAv+gn3eLVlCrJoNx3sUDzxwMckD9SLme2BVxXYMJi5Okicg8KFqKzcJr2o2CVFTRvBYmYoxXqIBRT94pJ9+GEG5JlnvWaw4M5HPZ05HdovVIQiAxo5GJtlgLFPazUqv3uNSL/RYcSGwPleZ7HOAr1+oMu3jcAAQBsuepgSIX159EwXRxkdx0zew==
+ bh=F0PdtN95tHRBOhXZRrnhKHphHfk3pnoCMp9h4V4y8hA=;
+ b=sHSkTA9/MaW9RZM0z2kfsFGfYAmBLXJ2iel4YBsDJzyzqSLYLKOQkGTy6MCXxwM+Fy7fIkakesfEte1HgIMh6nHZe/bfppxCAHp6PMZQP0NbmEpzZs8wmfs0iXIfa+aVlaNGo9PqPWxoeFVFMpsNbVY+lAdJqiUBYUdBaIV2mf4vTFOTGx3+Phpq9YMzwjvgOautit5Hfx/eWflyMhu7ITs0s/4kKG6Vau+vOQ7rmgq2lKRXft63DQrPYko6j04SdP8KrVt+wYvjdT2uFruz6q/dJg8ru99UBAZl7vXXmgfE4Qz456X13Mp6rYmusuoVDBB9cE8TH/1XU6q98BHERg==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
  dkim=pass header.d=oss.nxp.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
  s=selector1-NXP1-onmicrosoft-com;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=UPkftE1FB16dCHWgcyaptePPOa7jXVvYh+CwGOLpoNc=;
- b=x3ohcnxxtou+4h9waTjWa14vHBfr5fVIaDNnJj8/klT/QuaocnSmMVJJD3HvtQmSoxKfL8pmMGJT7Fm989gjhTtjH7YyQSjscyRRmDItN3Vf0RpvrzYZbb8PEAs5oVCNP5kUKLRZgaqguyvLwASe9MkWw1tB6PoRA7P7yVYnnQFgR4cdTHa0GkHRnbd77WNcQTHcpOnL4eVAzrTu2JN2K0vDqLDAELF+frFbbmgTZG1rBbv8oPVSgTs+xvl0hp5gaD1SyOECqsNH9MzecVYPVxRReRTwWF5mTF+5mS9v7DUBhmwbQ1Q8IYuj8oa+kBqgIKNeLlUam7jW2F/MI6EzFQ==
+ bh=F0PdtN95tHRBOhXZRrnhKHphHfk3pnoCMp9h4V4y8hA=;
+ b=i8X7E6siAuPaWmz8Z2kh2pPJ+CcekFxxVNbEikRDiYFnkN66iLZM24Q9Vgxdp/Uy1ZzqWJHBbdUmylnET8VoeYHQ5JEE26K3XhCcbzgyamFBK/5/P6/LEBHBjhi6Sz6m65+3wvtnO78bViRM2ChqueooXjJWjnPsuw6Sz89ujR+8M9LcAvW9UcPfCshZ5c10ELfGEe/Mz/VVLq3LUM+3x9ewOgkA6fuqxMvjcpkRr6wt0zNHyKTq6V3EQEv1u6XzOli9Ridh9pVUR8nvZ3DwwIpx7bzCfqY+Her73B7Of5CKJbt4JswLl6WiIYObFcH31gAqWpc9fnmmm1xkXxRHLA==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=oss.nxp.com;
 Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
  by GV1PR04MB9086.eurprd04.prod.outlook.com (2603:10a6:150:21::7) with
  Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Thu, 3 Dec
- 2026 22:02:43 +0000
+ 2026 22:06:12 +0000
 Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
  ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
  ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0688.009; Thu, 3 Dec 2026
- 22:02:43 +0000
-Date: Thu, 3 Dec 2026 16:02:35 -0600
+ 22:06:12 +0000
+Date: Thu, 3 Dec 2026 16:06:04 -0600
 From: Frank Li <Frank.li@oss.nxp.com>
 To: s-adivi@ti.com
 Cc: Vignesh Raghavendra <vigneshr@ti.com>, Vinod Koul <vkoul@kernel.org>,
@@ -84,17 +84,16 @@ Cc: Vignesh Raghavendra <vigneshr@ti.com>, Vinod Koul <vkoul@kernel.org>,
 	Conor Dooley <conor+dt@kernel.org>, dmaengine@vger.kernel.org,
 	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
 	devicetree@vger.kernel.org, sebin.francis@ti.com
-Subject: Re: [PATCH v13 13/20] drivers: soc: ti: k3-ringacc: handle absence
- of tisci
-Message-ID: <axHm-xX8sMQVw4rR@SMW015318>
+Subject: Re: [PATCH v13 16/20] dmaengine: ti: k3-psil-am62l: Add AM62Lx PSIL
+ and PDMA data
+Message-ID: <axHnzKlrZqOtwH3B@SMW015318>
 References: <20261124-dma-upstream-v13-v13-0-bd4251fdc6d4@ti.com>
- <20261124-dma-upstream-v13-v13-13-bd4251fdc6d4@ti.com>
+ <20261124-dma-upstream-v13-v13-16-bd4251fdc6d4@ti.com>
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261124-dma-upstream-v13-v13-13-bd4251fdc6d4@ti.com>
-X-ClientProxiedBy: CPAP307CA0012.DNKP307.PROD.OUTLOOK.COM
- (2603:10a6:380:3::11) To MI3PR04MB12438.eurprd04.prod.outlook.com
- (2603:10a6:290:76::14)
+In-Reply-To: <20261124-dma-upstream-v13-v13-16-bd4251fdc6d4@ti.com>
+X-ClientProxiedBy: CPCP307CA0010.DNKP307.PROD.OUTLOOK.COM (2603:10a6:380::9)
+ To MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
 X-Mailing-List: dmaengine@vger.kernel.org
 List-Id: <dmaengine.vger.kernel.org>
 List-Post: <mailto:dmaengine@vger.kernel.org>
@@ -106,428 +105,458 @@ Precedence: list
 MIME-Version: 1.0
 X-MS-PublicTrafficType: Email
 X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|GV1PR04MB9086:EE_
-X-MS-Office365-Filtering-Correlation-Id: 0ff75812-d491-46c8-a6c4-08df518927d4
+X-MS-Office365-Filtering-Correlation-Id: 4fd7225b-5734-4fbf-0fff-08df5189a435
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|19092799006|23010399003|376014|7416014|366016|18002099003|22082099003|261021121427099003|261021123027099003|261102123227099003|261102130727099003|261028144727099003|261022075727099003|261022105027099003|261026121527099003|261026140227099003|56012099006|11063799006|4143699003|10067099003|6133799003|261009223027099003;
+	BCL:0;ARA:13230040|1800799024|19092799006|23010399003|376014|7416014|366016|18002099003|22082099003|261021135927099003|261021133027099003|261021130227099003|261021121427099003|261021123027099003|261102123227099003|261102130727099003|261028144727099003|261022075727099003|261022105027099003|261022113327099003|261022115727099003|261026135527099003|261026121527099003|261026140227099003|261026130827099003|3023799007|56012099006|11063799006|4143699003|10067099003|6133799003|261009220027099003|261009221227099003|261009221727099003|261009223327099003|261009223027099003;
 X-Microsoft-Antispam-Message-Info:
-	fbbZK7vx/v1YPhIwP4QHrBFYJXpNgNUyBq+goz5DCJNP6vagOykYwT0mG00MPBQBOMVod8Xdlb0cyrw2tO/vZJP4xrsku1U3O2mY0pwczzz7xi/djxWcfgROWsa0WxNiJI47crInApPLyqgpcXc4iuZv36c9HrYUUmsC6h2VdjZChi4IeH0mTP+ICduQrpzWk15rQ04iaPS1GcLSOV1Lm0n3bOqtdGMk+tEr5ZpREwXUWlouO7Ru5BXt4t6s0MO+zE/ivBeC902bKARKrl4S8I5dwrQJpe3nzjx4sFtXLQLkeVXsSseSbKvqiGsYeU5QwrE5aH/pnA9XauY4bJnr+3XyUmIX9476xitpN8EmvYo0F439q4dLvmeueS7z5J6AyWyrBu80mAud0kpOqv4YihzBk07FB+mtVDfiBP/+6Jxk8TpS5KG5uzgKim4HbXXs2Txtf2MQ/LuuMmXg2dGl6gdB/7nri8usH0Np9d77B3MG/2TvrDAw0/jnr7Hcs7DANp7ob+caOj0zxh1Pyf26J3aOSK+mGA8FcDcMOkcqAhb86XNnf3WK79oX4LnbG8eTACPIrU45ljesvwGYyBUMFIHHSf+ybGarB/2wLKP+7E6G7mHAaPKYv7qBf0jXgUMLzTtRqVJIN6mODJ47cw9/wDN14oBXog13ctLI1JVacws=
+	VQwaNmzuGRahvEclV5GV81O+eHG1H4cyukdEjOGsguenSM8I2cWdAxe238rxqMiZ7nNoRECkZFIzsNn5B+QY/LrURRAcWj6jwPNNeotr/k+U4WkMwOaDTUByXrrUaP7iZo615G+30fWtURS7EjCWkfvVv5krE7g6Newjb3t4qdCQt5uBJUacseB9hab/asHUdDz+2Ob4jwgpcGb4hs+AeDIAPURyBXRdlbSy0oLGyS3xLf3STzuIHl3GT4Da4Wn3g5899O+65ky4R4Eah3Qx+NBublcyMzcO06iWQxZzkYmCH+E24p4HBiOnhwIke0b77vd/vMpNlui1lBvesbZf6SLu+Cmv5GqZvnbRFwd0gJvygX6epkGiVJe0KeQ6OSfhuF7JrzoDz4QtSFzIFIeIhCLE3BYAtib7Wqj0zxosHrPtHIWFzd96K0XvkFsrfhAD2CSoeUFnzMiHFQBRZikO4QDpRTEysvYpou3zNz5+TrgbwfGCWodC9Oh/QRGC1s1dUfP8ZIBfW6t6oJGkjf/V8xunN/YmURoOK1KckS3xLvm5rH9aWYS40pRYwGLaLkRuhaKfzQR10c7Y7jl8ft4rte5WQUTqY8nfZxk7MQ62EaU=
 X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:MI3PR04MB12438.eurprd04.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(19092799006)(23010399003)(376014)(7416014)(366016)(18002099003)(22082099003)(261021121427099003)(261021123027099003)(261102123227099003)(261102130727099003)(261028144727099003)(261022075727099003)(261022105027099003)(261026121527099003)(261026140227099003)(56012099006)(11063799006)(4143699003)(10067099003)(6133799003)(261009223027099003);DIR:OUT;SFP:1101;
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:MI3PR04MB12438.eurprd04.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(19092799006)(23010399003)(376014)(7416014)(366016)(18002099003)(22082099003)(261021135927099003)(261021133027099003)(261021130227099003)(261021121427099003)(261021123027099003)(261102123227099003)(261102130727099003)(261028144727099003)(261022075727099003)(261022105027099003)(261022113327099003)(261022115727099003)(261026135527099003)(261026121527099003)(261026140227099003)(261026130827099003)(3023799007)(56012099006)(11063799006)(4143699003)(10067099003)(6133799003)(261009220027099003)(261009221227099003)(261009221727099003)(261009223327099003)(261009223027099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?csK6rjmb66zMA3OkDIn/nAP5wMnIKFo5TwQ/0X8OHl9y7oYekeJ2GpyT0LfY?=
- =?us-ascii?Q?dxKXSGR4WB4a23ff8UK18lEhOrMH6xP8hZbOZylRlPxqdKfBAQuruxHaWJ8b?=
- =?us-ascii?Q?chgQsH1DMsjc8TP76N4hfLd/UzjkEWzKBkGGe54tNWZwJokZtEEm37f4G267?=
- =?us-ascii?Q?f7oRHUZ5p574tJr8q1x3/IJETxatzx/B7DlzcLaPjcerw8uiZz9Rzc3nIhGR?=
- =?us-ascii?Q?59EbrZOfhdwzNK1q+nZ2EAYKBYCSsC5oZwQVi+9/QJBckSvxSJDUx8F5y/8E?=
- =?us-ascii?Q?qX28FvDSF2iUk83RRE2MGwfv3wRfiQwHKfI1Xw+qDM11f4Qdln3KkXWW0eT5?=
- =?us-ascii?Q?0Od9b/k+it4je7ZjucQ+LhFwgV3xPvDEIO3+ipF7zKELgAKt7jQchML4R//S?=
- =?us-ascii?Q?vk5ZCvkCKR9oddlR/kHJ5cZnTnvxDT02k+wGLcmK9WWWBPPq9psMjWZlPK6z?=
- =?us-ascii?Q?WP+AzEim0YWTyj/eTJRR4nUsJp114C9kTtiQ5Yyv79MklvnZV5VYOzoLZDIp?=
- =?us-ascii?Q?BncTe9GJTyuJ6qnskgXqNfmVq+O46ezvnaBZsigxQl6TuAQnOXwTlZljmyj0?=
- =?us-ascii?Q?WTm9SZfjUrAfoCK47F0ffgE0Fnm6fUkdmMnP8Tj9nuBrV3NnZS/dhqC+5mu4?=
- =?us-ascii?Q?QVxyD6kIuE6rgt8vy2mCxsqz0UuiwTH6jonPKA3kAeZgfprmB2+dcb3ikuo5?=
- =?us-ascii?Q?826Hj1dATasLx4Zahi3FNaPJTKpotoDX8yVfRZz7tgwl6MpsyWM56lxhJusx?=
- =?us-ascii?Q?auvw1ee1Yv+sDWQquc8z4CmcKJcgvhkBbVVp07J9IXUfg8TemCECLx/NnSyb?=
- =?us-ascii?Q?YGb1eQgLnEYO8NLauylnvrmIKGcBCYwR6WIWPxwW+l2xVoJDFti+elbix9Yb?=
- =?us-ascii?Q?DST4YbR+B2Pnee6CZrK5jKIgofU7meZxUmhk2X5+iv10WWfewvEtn4aTsqPN?=
- =?us-ascii?Q?aayEnlTTXOkuVa7mpUF8QfEDTsmObblTlArZe7is++2sWvr8uvfY3rLpVaRb?=
- =?us-ascii?Q?kJjWgkZIHSKmqCDIuwjITN3C99Q/oyW0VgTDr68T6WRgT6KDsZuBrH4VEoml?=
- =?us-ascii?Q?gSNriYF95aCb3ogy8ZEK+M3lAg/dTgdrih2gzVmdIpZakIkLtoGiPWf2uv9l?=
- =?us-ascii?Q?UvXmk43OWPU0UHxGO3aPzLGULXwlt/dyBzHcZ3vDtxCC57K8rLXe7qGyb9Yk?=
- =?us-ascii?Q?6iwBnWFLmDbVhAt/4dXYPCO4pAeJ5d2/WhCbvK7KEj9bgOAlPqUYXrVl1eBC?=
- =?us-ascii?Q?owAwtInUwunx4R6Rrl40+12WbqWhtOQ9agDpjxNT1z/atKDLlotoUC7r8LGg?=
- =?us-ascii?Q?R3JGICcXQ6IiNXkG299UpH36XflCk4CdmjBhPybyEg4b/YQ1TLCNH+pqOHJb?=
- =?us-ascii?Q?TyLmjjYiyFkEx/GdcUpsrXPzkAxSc2l92CMF1LpU8jzyN6bzt0/Gya8fUZx5?=
- =?us-ascii?Q?F8Pn+hWdSU3OA3YVuDUIcyfVWpI69bFVsPGtEOQAopb0ikCCtwhPd4VUo5+Z?=
- =?us-ascii?Q?oSPtf1hMmmwXW3V3Tfrd7vXe1vu9NJSPIP67M4VwRgsTiD8A+XMGdwsPJ3fX?=
- =?us-ascii?Q?Y5ZOoWV3s14sfp3UwtNO2yBZEV/aqJFFGs/6N/oJeZg4drm2Fq8oEZlmljxO?=
- =?us-ascii?Q?taqLmqF4PiGGMyNI4iiAyJRCjW9t8b2EAp/AKFAyTm9eCvIzZg/oLVmiFZA6?=
- =?us-ascii?Q?YmkKoaKDWgwd42CK4/eOKw3Wf+hiWiz+299/4SJv5B5a41m1P/E+2Tzn4CUZ?=
- =?us-ascii?Q?UtYnkVpXgJbIPx5i/mOsJeR/OKuus5XZQU0dfLrIKGJ+GxKd77W3?=
+	=?us-ascii?Q?UvhvPf6aCTpvHgLvWlmChsr9jtCBaI4EerMWEzH1qj1bPPL3EWi73onF3dNc?=
+ =?us-ascii?Q?Th8aD7LJHkgBjl94whaltY4cVqYAkzSoBHIbUr4nFMdE26xAHcozW7oMnDRD?=
+ =?us-ascii?Q?9JrF+1q3ckF+e06T+IhXaDpgNW5mLp4rQ6iSWxoVkDoZfF5OTyfXx8V6wAo2?=
+ =?us-ascii?Q?gVaZZElBaDU0km0wdERN6CtI9feyqtluuh3nyQZaqv6KkX3igS9CdgAcJplE?=
+ =?us-ascii?Q?IFzzUcb8MKbaLwrX1lSxv4DJtKdeMiwHmAJ3O4meMndJx5UM0ixDFDQseVtk?=
+ =?us-ascii?Q?sY3T9Ipfrdwz3R4502KE3FstpK9msqDhIVOtIreBglKS9F4IvTpS2xI6h/Lg?=
+ =?us-ascii?Q?3pUDps4L7qiCNCTHIXINv68tjWHTTddRR7yYlDe89SFO0b8WucmbjT1+d02E?=
+ =?us-ascii?Q?5kRJqMi14VXaCEFQcZjwq2PloFLVT2J1Vz5R3/gveaJ/xgms/XapNxyLDQPM?=
+ =?us-ascii?Q?pXlDFvlFd0MekgTYLJfqKF5rKld6mVNnLeBwjQ67jZDjY36bM95dcY4BkOvN?=
+ =?us-ascii?Q?STLz4i1bxXYwgcn9xLh/1Uo7bqEIhfr70q/5JKCY35y3cB1gKHRLsTdjnWTT?=
+ =?us-ascii?Q?bS97dPk/5Z+fqbaRSImDOiPGSOef779+xHW89PPej+bTsAcvj1eNmOsURQ8i?=
+ =?us-ascii?Q?X0waL2DnbGJWSgLlcFtzmzKGJZK+YyrjcBPmNBzaxiTYn2dw0IEaC3DAaFTM?=
+ =?us-ascii?Q?upZj1KmHcnpoxDrJ0PyLrgy72DhNvTb7F6g/bqcIde+hdGav/tweB2FJz78d?=
+ =?us-ascii?Q?nasjcQM1BOLDwAQIVDBhCMT5u/0sK99V5yjKxmP3tFD16NOM8LY1l1m+7XQd?=
+ =?us-ascii?Q?1k8LkeJIc7Zkc7r1y06VGp5QzDJvZH9flGMJ4k5nJJodDwUrsqgjwL+pLTjz?=
+ =?us-ascii?Q?QUekyRsVSGy61tX6tpsgWiwX06mv3Ht9hfvFozXt3sqHdmtTnFyomI+Th4db?=
+ =?us-ascii?Q?CF08aFA0YPp6wjEBFJ3n/IU0FKiUQof6RYJ6LnrMEeNLJ7THgqJGkPdpCM+4?=
+ =?us-ascii?Q?EbGejnzzK1PjoU3CBn4e3EKBAiHNwannbLbbSCIp5n3kSfI0RRRqTwrKvV5Z?=
+ =?us-ascii?Q?ec3ytaCbbye4GxczmpWDwpMvUti3j19LC2gEUODHlyXqV6Gpa7QOokYjmfNL?=
+ =?us-ascii?Q?FA2nI/jw7+D1n9m2rf98Oj53pq43hpIpBB+WmBCkwwxTFAg15ztrvWSbbDBC?=
+ =?us-ascii?Q?ZbbqudCrvQ2D+udTKCz64GzShTS9P3g9/Al+vrGDmUEPPxiXkcOBnXWiGVvC?=
+ =?us-ascii?Q?o3UiTycpIAEQwdXu7aOoSfU8Fxn4jIECFDGe6OVI7JZAeNP1KjPe7qyF7t2Q?=
+ =?us-ascii?Q?2kPm2yMm8U+m3NFrIcf8TBi8cLu/G681//OiHD6EooeH936/H6oUMa719mxk?=
+ =?us-ascii?Q?vSugws+A1vki/a9UhaVlnt8TtalMhvxjsNdmG3vjkR5axsLP+Axj83Yb5f46?=
+ =?us-ascii?Q?Mz7hJV2bO9HrXsRaGL3OtFq74S7v+6vb1RGa+KI4Y2xINcnA/VTXfVj8/5xJ?=
+ =?us-ascii?Q?v4i8EFP4daiqFDdC4FRzzXme16gq8Hue8kqipYpMnyy87EZXiVS08slevdrP?=
+ =?us-ascii?Q?inm39CAZaah09Y/ryKV2Y7lOAsYBszXxInSLNBYfUY/cOiixWm+nvN/5cuBf?=
+ =?us-ascii?Q?t44Jtg5FPnq56ROjNujbb1JyPN+oB/zfUi8l3rMqRSLSGxn2RlPf5S88p+so?=
+ =?us-ascii?Q?wHESNe6ExZvS5oHatKZEz3oXjHmQ+FXF1Z8ZfbBxPSATTKDPiImW0p5Y230L?=
+ =?us-ascii?Q?SZekPzkqadPAlrv5OZH492QXAAzW81Jm7p4BDKSuQH2/v8H/URp4?=
 X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 0ff75812-d491-46c8-a6c4-08df518927d4
+X-MS-Exchange-CrossTenant-Network-Message-Id: 4fd7225b-5734-4fbf-0fff-08df5189a435
 X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 22:02:43.2933
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 22:06:11.9752
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 0o1pniPNGfMNu2QlmTXu/H7zk2JB6qH2KUs/54D2z4EV+zKU3F0VfSuTDD/WaHtf2kuSYelw8Z565i3uyg8mXZG9htNnw3x4V15xHhHP184Oy0TFumLSaOYcyCHqO4Tk
+X-MS-Exchange-CrossTenant-UserPrincipalName: nb6UgcZ4dTHGfCzilfV6+PtOJIq9/dcDnTOy5ydm9aZNOSlcE5egPC2s2f7AM9raDwgw6lcRK29mCfdjzo4EmCFYOdJz2FzYKpurfM1tEX91qQx5l/NNKyjAWxafTfAw
 X-MS-Exchange-Transport-CrossTenantHeadersStamped: GV1PR04MB9086
 
-On Tue, Nov 24, 2026 at 05:15:15PM +0530, Sai Sree Kartheek Adivi via B4 Relay wrote:
+On Tue, Nov 24, 2026 at 05:15:18PM +0530, Sai Sree Kartheek Adivi via B4 Relay wrote:
 > [You don't often get email from devnull+s-adivi.ti.com@kernel.org. Learn why this is important at https://aka.ms/LearnAboutSenderIdentification ]
 >
 > From: Sai Sree Kartheek Adivi <s-adivi@ti.com>
 >
-> Handle absence of tisci with direct register writes. This will support
-> platforms that do not have tisci firmware like AM62L.
+> Add PSIL and PDMA data for AM62Lx SoC.
+>
+> Introduce new PSIL_EP_PDMA_XYMF type for channels that have multiple
+> selectable fifos. Also add a new fifo_id field to psil_endpoint_config
+> to specify the selectable fifo_id.
 >
 > Reviewed-by: Vignesh Raghavendra <vigneshr@ti.com>
 > Signed-off-by: Sai Sree Kartheek Adivi <s-adivi@ti.com>
 > ---
->  drivers/soc/ti/k3-ringacc.c       | 209 ++++++++++++++++++++++++++++++++++----
->  include/linux/soc/ti/k3-ringacc.h |  18 ++++
->  2 files changed, 208 insertions(+), 19 deletions(-)
+>  drivers/dma/ti/Makefile        |   3 +-
+>  drivers/dma/ti/k3-psil-am62l.c | 169 +++++++++++++++++++++++++++++++++++++++++
+>  drivers/dma/ti/k3-psil-priv.h  |   5 ++
+>  drivers/dma/ti/k3-psil.c       | 106 ++++++++++++++++++++++++--
+>  include/linux/dma/k3-psil.h    |   3 +
+>  5 files changed, 279 insertions(+), 7 deletions(-)
 >
-> diff --git a/drivers/soc/ti/k3-ringacc.c b/drivers/soc/ti/k3-ringacc.c
-> index 8c5f685e10f68..8094bb821f5f9 100644
-> --- a/drivers/soc/ti/k3-ringacc.c
-> +++ b/drivers/soc/ti/k3-ringacc.c
-> @@ -7,6 +7,7 @@
->
->  #include <linux/dma-mapping.h>
->  #include <linux/io.h>
-> +#include <linux/iopoll.h>
->  #include <linux/module.h>
->  #include <linux/of.h>
->  #include <linux/platform_device.h>
-> @@ -46,6 +47,53 @@ struct k3_ring_rt_regs {
->         u32     hwindx;
+> diff --git a/drivers/dma/ti/Makefile b/drivers/dma/ti/Makefile
+> index 3b91c02e55eaf..41bfba944dc6c 100644
+> --- a/drivers/dma/ti/Makefile
+> +++ b/drivers/dma/ti/Makefile
+> @@ -14,6 +14,7 @@ k3-psil-lib-objs := k3-psil.o \
+>                     k3-psil-am62.o \
+>                     k3-psil-am62a.o \
+>                     k3-psil-j784s4.o \
+> -                   k3-psil-am62p.o
+> +                   k3-psil-am62p.o \
+> +                   k3-psil-am62l.o
+>  obj-$(CONFIG_TI_K3_PSIL) += k3-psil-lib.o
+>  obj-$(CONFIG_TI_DMA_CROSSBAR) += dma-crossbar.o
+> diff --git a/drivers/dma/ti/k3-psil-am62l.c b/drivers/dma/ti/k3-psil-am62l.c
+> new file mode 100644
+> index 0000000000000..ee77fae3787a4
+> --- /dev/null
+> +++ b/drivers/dma/ti/k3-psil-am62l.c
+> @@ -0,0 +1,169 @@
+> +// SPDX-License-Identifier: GPL-2.0
+> +/*
+> + *  Copyright (C) 2024-2025 Texas Instruments Incorporated - https://www.ti.com
+> + */
+> +
+> +#include <linux/kernel.h>
+> +
+> +#include "k3-psil-priv.h"
+> +
+> +#define PSIL_PDMA_XY_TR(x, ch)                                 \
+> +       {                                                       \
+> +               .thread_id = x,                                 \
+> +               .ep_config = {                                  \
+> +                       .ep_type = PSIL_EP_PDMA_XY,             \
+> +                       .mapped_channel_id = ch,                \
+> +                       .default_flow_id = -1,                  \
+> +               },                                              \
+> +       }
+> +
+> +#define PSIL_PDMA_XYMF_TR(x, ch, fifo)                         \
+> +       {                                                       \
+> +               .thread_id = x,                                 \
+> +               .ep_config = {                                  \
+> +                       .ep_type = PSIL_EP_PDMA_XYMF,           \
+> +                       .mapped_channel_id = ch,                \
+> +                       .default_flow_id = -1,                  \
+> +                       .fifo_id = fifo,                        \
+> +               },                                              \
+> +       }
+> +
+> +#define PSIL_PDMA_XY_PKT(x, ch)                                        \
+> +       {                                                       \
+> +               .thread_id = x,                                 \
+> +               .ep_config = {                                  \
+> +                       .ep_type = PSIL_EP_PDMA_XY,             \
+> +                       .mapped_channel_id = ch,                \
+> +                       .pkt_mode = 1,                          \
+> +                       .default_flow_id = -1                   \
+> +               },                                              \
+> +       }
+> +
+> +#define PSIL_ETHERNET(x, ch, flow_base, flow_cnt)              \
+> +       {                                                       \
+> +               .thread_id = x,                                 \
+> +               .ep_config = {                                  \
+> +                       .ep_type = PSIL_EP_NATIVE,              \
+> +                       .pkt_mode = 1,                          \
+> +                       .needs_epib = 1,                        \
+> +                       .psd_size = 16,                         \
+> +                       .mapped_channel_id = ch,                \
+> +                       .flow_start = flow_base,                \
+> +                       .flow_num = flow_cnt,                   \
+> +                       .default_flow_id = flow_base,           \
+> +               },                                              \
+> +       }
+> +
+> +#define PSIL_PDMA_MCASP(x, ch)                         \
+> +       {                                               \
+> +               .thread_id = x,                         \
+> +               .ep_config = {                          \
+> +                       .ep_type = PSIL_EP_PDMA_XY,     \
+> +                       .pdma_acc32 = 1,                \
+> +                       .pdma_burst = 1,                \
+> +                       .mapped_channel_id = ch,        \
+> +                       .default_flow_id = -1           \
+> +               },                                      \
+> +       }
+> +
+> +/* PSI-L source thread IDs, used for RX (DMA_DEV_TO_MEM) */
+> +static struct psil_ep am62l_src_ep_map[] = {
+> +       /* PDMA_MAIN1 - UART0-6 */
+> +       PSIL_PDMA_XY_PKT(0x4400, 0),
+> +       PSIL_PDMA_XY_PKT(0x4401, 2),
+> +       PSIL_PDMA_XY_PKT(0x4402, 4),
+> +       PSIL_PDMA_XY_PKT(0x4403, 6),
+> +       PSIL_PDMA_XY_PKT(0x4404, 8),
+> +       PSIL_PDMA_XY_PKT(0x4405, 10),
+> +       PSIL_PDMA_XY_PKT(0x4406, 12),
+> +       /* PDMA_MAIN0 - SPI0 - CH0-3 */
+> +       PSIL_PDMA_XYMF_TR(0x4300, 16, 0),
+> +       PSIL_PDMA_XYMF_TR(0x4300, 18, 1),
+> +       PSIL_PDMA_XYMF_TR(0x4300, 20, 2),
+> +       PSIL_PDMA_XYMF_TR(0x4300, 22, 3),
+> +       /* PDMA_MAIN0 - SPI1 - CH0-3 */
+> +       PSIL_PDMA_XYMF_TR(0x4301, 24, 0),
+> +       PSIL_PDMA_XYMF_TR(0x4301, 26, 1),
+> +       PSIL_PDMA_XYMF_TR(0x4301, 28, 2),
+> +       PSIL_PDMA_XYMF_TR(0x4301, 30, 3),
+> +       /* PDMA_MAIN0 - SPI2 - CH0-3 */
+> +       PSIL_PDMA_XYMF_TR(0x4302, 32, 0),
+> +       PSIL_PDMA_XYMF_TR(0x4302, 34, 1),
+> +       PSIL_PDMA_XYMF_TR(0x4302, 36, 2),
+> +       PSIL_PDMA_XYMF_TR(0x4302, 38, 3),
+> +       /* PDMA_MAIN0 - SPI3 - CH0-3 */
+> +       PSIL_PDMA_XYMF_TR(0x4303, 40, 0),
+> +       PSIL_PDMA_XYMF_TR(0x4303, 42, 1),
+> +       PSIL_PDMA_XYMF_TR(0x4303, 44, 2),
+> +       PSIL_PDMA_XYMF_TR(0x4303, 46, 3),
+> +       /* PDMA_MAIN2 - MCASP0-2 */
+> +       PSIL_PDMA_MCASP(0x4500, 48),
+> +       PSIL_PDMA_MCASP(0x4501, 50),
+> +       PSIL_PDMA_MCASP(0x4502, 52),
+> +       /* PDMA_MAIN0 - AES */
+> +       PSIL_PDMA_XY_TR(0x4700, 65),
+> +       /* PDMA_MAIN0 - ADC */
+> +       PSIL_PDMA_XY_TR(0x4503, 80),
+> +       PSIL_PDMA_XY_TR(0x4504, 81),
+> +       PSIL_ETHERNET(0x4600, 96, 96, 16),
+> +};
+> +
+> +/* PSI-L destination thread IDs, used for TX (DMA_MEM_TO_DEV) */
+> +static struct psil_ep am62l_dst_ep_map[] = {
+> +       /* PDMA_MAIN1 - UART0-6 */
+> +       PSIL_PDMA_XY_PKT(0xC400, 1),
+> +       PSIL_PDMA_XY_PKT(0xC401, 3),
+> +       PSIL_PDMA_XY_PKT(0xC402, 5),
+> +       PSIL_PDMA_XY_PKT(0xC403, 7),
+> +       PSIL_PDMA_XY_PKT(0xC404, 9),
+> +       PSIL_PDMA_XY_PKT(0xC405, 11),
+> +       PSIL_PDMA_XY_PKT(0xC406, 13),
+> +       /* PDMA_MAIN0 - SPI0 - CH0-3 */
+> +       PSIL_PDMA_XYMF_TR(0xC300, 17, 0),
+> +       PSIL_PDMA_XYMF_TR(0xC300, 19, 1),
+> +       PSIL_PDMA_XYMF_TR(0xC300, 21, 2),
+> +       PSIL_PDMA_XYMF_TR(0xC300, 23, 3),
+> +       /* PDMA_MAIN0 - SPI1 - CH0-3 */
+> +       PSIL_PDMA_XYMF_TR(0xC301, 25, 0),
+> +       PSIL_PDMA_XYMF_TR(0xC301, 27, 1),
+> +       PSIL_PDMA_XYMF_TR(0xC301, 29, 2),
+> +       PSIL_PDMA_XYMF_TR(0xC301, 31, 3),
+> +       /* PDMA_MAIN0 - SPI2 - CH0-3 */
+> +       PSIL_PDMA_XYMF_TR(0xC302, 33, 0),
+> +       PSIL_PDMA_XYMF_TR(0xC302, 35, 1),
+> +       PSIL_PDMA_XYMF_TR(0xC302, 37, 2),
+> +       PSIL_PDMA_XYMF_TR(0xC302, 39, 3),
+> +       /* PDMA_MAIN0 - SPI3 - CH0-3 */
+> +       PSIL_PDMA_XYMF_TR(0xC303, 41, 0),
+> +       PSIL_PDMA_XYMF_TR(0xC303, 43, 1),
+> +       PSIL_PDMA_XYMF_TR(0xC303, 45, 2),
+> +       PSIL_PDMA_XYMF_TR(0xC303, 47, 3),
+> +       /* PDMA_MAIN2 - MCASP0-2 */
+> +       PSIL_PDMA_MCASP(0xC500, 49),
+> +       PSIL_PDMA_MCASP(0xC501, 51),
+> +       PSIL_PDMA_MCASP(0xC502, 53),
+> +       /* PDMA_MAIN0 - SHA */
+> +       PSIL_PDMA_XY_TR(0xC700, 64),
+> +       /* PDMA_MAIN0 - AES */
+> +       PSIL_PDMA_XY_TR(0xC701, 66),
+> +       /* PDMA_MAIN0 - CRC32 - CH0-1 */
+> +       PSIL_PDMA_XYMF_TR(0xC702, 67, 0),
+> +       PSIL_PDMA_XYMF_TR(0xC702, 68, 1),
+> +       /* CPSW3G */
+> +       PSIL_ETHERNET(0xc600, 64, 64, 2),
+> +       PSIL_ETHERNET(0xc601, 66, 66, 2),
+> +       PSIL_ETHERNET(0xc602, 68, 68, 2),
+> +       PSIL_ETHERNET(0xc603, 70, 70, 2),
+> +       PSIL_ETHERNET(0xc604, 72, 72, 2),
+> +       PSIL_ETHERNET(0xc605, 74, 74, 2),
+> +       PSIL_ETHERNET(0xc606, 76, 76, 2),
+> +       PSIL_ETHERNET(0xc607, 78, 78, 2),
+> +};
+> +
+> +struct psil_ep_map am62l_ep_map = {
+> +       .name = "am62l",
+> +       .src = am62l_src_ep_map,
+> +       .src_count = ARRAY_SIZE(am62l_src_ep_map),
+> +       .dst = am62l_dst_ep_map,
+> +       .dst_count = ARRAY_SIZE(am62l_dst_ep_map),
+> +};
+> diff --git a/drivers/dma/ti/k3-psil-priv.h b/drivers/dma/ti/k3-psil-priv.h
+> index a577be97e3447..970afd46a79e6 100644
+> --- a/drivers/dma/ti/k3-psil-priv.h
+> +++ b/drivers/dma/ti/k3-psil-priv.h
+> @@ -35,6 +35,10 @@ struct psil_ep_map {
 >  };
 >
-> +#define K3_RINGACC_RT_CFG_REGS_OFS     0x40
-> +#define K3_DMARING_CFG_ADDR_HI_MASK    GENMASK(3, 0)
-> +#define K3_DMARING_CFG_ASEL_SHIFT      16
-> +#define K3_DMARING_CFG_SIZE_MASK       GENMASK(15, 0)
-> +
-> +/**
-> + * struct k3_ring_cfg_regs - The RA Configuration Registers region
-> + *
-> + * @ba_lo: Ring Base Address Low Register
-> + * @ba_hi: Ring Base Address High Register
-> + * @size: Ring Size Register
-> + */
-> +struct k3_ring_cfg_regs {
-> +       u32     ba_lo;
-> +       u32     ba_hi;
-> +       u32     size;
-> +};
-> +
-> +#define K3_RINGACC_RT_INT_REGS_OFS             0x140
-> +#define K3_RINGACC_RT_INT_ENABLE_SET_COMPLETE  BIT(0)
-> +#define K3_RINGACC_RT_INT_ENABLE_SET_TR                        BIT(2)
-> +
-> +/**
-> + * struct k3_ring_intr_regs {
-> + *
-> + * @enable_set: Ring Interrupt Enable Register
-> + * @resv_1: Reserved
-> + * @clr: Ring Interrupt Clear Register
-> + * @resv_2: Reserved
-> + * @status_set: Ring Interrupt Status Set Register
-> + * @resv_3: Reserved
-> + * @status: Ring Interrupt Status Register
-> + * @resv_4: Reserved
-> + * @status_masked: Ring Interrupt Status Masked Register
-> + */
-> +struct k3_ring_intr_regs {
-> +       u32     enable_set;
-> +       u32     resv_1;
-> +       u32     clr;
-> +       u32     resv_2;
-> +       u32     status_set;
-> +       u32     resv_3;
-> +       u32     status;
-> +       u32     resv_4;
-> +       u32     status_masked;
-> +};
-> +
->  #define K3_RINGACC_RT_REGS_STEP                        0x1000
->  #define K3_DMARING_RT_REGS_STEP                        0x2000
->  #define K3_DMARING_RT_REGS_REVERSE_OFS         0x1000
-> @@ -139,6 +187,8 @@ struct k3_ring_state {
->   * struct k3_ring - RA Ring descriptor
->   *
->   * @rt: Ring control/status registers
-> + * @cfg: Ring config registers
-> + * @intr: Ring interrupt registers
->   * @fifos: Ring queues registers
->   * @proxy: Ring Proxy Datapath registers
->   * @ring_mem_dma: Ring buffer dma address
-> @@ -158,6 +208,8 @@ struct k3_ring_state {
->   */
->  struct k3_ring {
->         struct k3_ring_rt_regs __iomem *rt;
-> +       struct k3_ring_cfg_regs __iomem *cfg;
-> +       struct k3_ring_intr_regs __iomem *intr;
->         struct k3_ring_fifo_regs __iomem *fifos;
->         struct k3_ringacc_proxy_target_regs  __iomem *proxy;
->         dma_addr_t      ring_mem_dma;
-> @@ -467,15 +519,49 @@ static void k3_ringacc_ring_reset_sci(struct k3_ring *ring)
->         struct k3_ringacc *ringacc = ring->parent;
->         int ret;
+>  struct psil_endpoint_config *psil_get_ep_config(u32 thread_id);
+> +struct psil_endpoint_config *psil_get_ep_config_by_id(u32 channel_id,
+> +                                                     bool is_pktdma,
+> +                                                     u32 *thread_id,
+> +                                                     bool *dev_to_mem);
 >
-> -       ring_cfg.nav_id = ringacc->tisci_dev_id;
-> -       ring_cfg.index = ring->ring_id;
-> -       ring_cfg.valid_params = TI_SCI_MSG_VALUE_RM_RING_COUNT_VALID;
-> -       ring_cfg.count = ring->size;
-> +       /*
-> +        * The register-poll path below uses the atomic poll variant because
-> +        * this function can be called from atomic context (e.g. K3 UDMA V2's
-> +        * autopair-timeout cleanup, which runs under uc->vc.lock, including
-> +        * from hardirq context). This is only safe because K3 UDMA V2 never
-> +        * sets ringacc->tisci, so this function always takes this branch for
-> +        * V2 callers. If V2 ever gains TI SCI firmware-managed ring support,
-> +        * the branch below will need an atomic-safe path as well, since a
-> +        * TI SCI mailbox RPC cannot be made non-sleeping.
-> +        */
-> +       if (!ringacc->tisci) {
-> +               u32 reg;
+>  /* SoC PSI-L endpoint maps */
+>  extern struct psil_ep_map am654_ep_map;
+> @@ -46,5 +50,6 @@ extern struct psil_ep_map am62_ep_map;
+>  extern struct psil_ep_map am62a_ep_map;
+>  extern struct psil_ep_map j784s4_ep_map;
+>  extern struct psil_ep_map am62p_ep_map;
+> +extern struct psil_ep_map am62l_ep_map;
+>
+>  #endif /* K3_PSIL_PRIV_H_ */
+> diff --git a/drivers/dma/ti/k3-psil.c b/drivers/dma/ti/k3-psil.c
+> index c4b6f0df46861..1c4ae124d172d 100644
+> --- a/drivers/dma/ti/k3-psil.c
+> +++ b/drivers/dma/ti/k3-psil.c
+> @@ -28,6 +28,7 @@ static const struct soc_device_attribute k3_soc_devices[] = {
+>         { .family = "J784S4", .data = &j784s4_ep_map },
+>         { .family = "AM62PX", .data = &am62p_ep_map },
+>         { .family = "J722S", .data = &am62p_ep_map },
+> +       { .family = "AM62LX", .data = &am62l_ep_map },
+>         { /* sentinel */ }
+>  };
+>
+> @@ -71,12 +72,70 @@ struct psil_endpoint_config *psil_get_ep_config(u32 thread_id)
+>  }
+>  EXPORT_SYMBOL_GPL(psil_get_ep_config);
+>
+> +struct psil_endpoint_config *psil_get_ep_config_by_id(u32 channel_id,
+> +                                                      bool is_pktdma,
+> +                                                      u32 *thread_id,
+> +                                                      bool *dev_to_mem)
+> +{
+> +       int i;
 > +
-> +               if (!ring->cfg)
-> +                       return;
+> +       mutex_lock(&ep_map_mutex);
+> +       if (!soc_ep_map) {
+> +               const struct soc_device_attribute *soc;
 > +
-> +               reg = readl(&ring->cfg->size);
-> +               reg &= ~K3_DMARING_CFG_SIZE_MASK;
-> +               writel(reg, &ring->cfg->size);
-> +
-> +               ret = readl_poll_timeout_atomic(&ring->cfg->size, reg,
-> +                                                !(reg & K3_DMARING_CFG_SIZE_MASK),
-> +                                                1, 100);
-> +               if (ret) {
-> +                       dev_err(ringacc->dev, "ring %d size clear timeout\n",
-> +                               ring->ring_id);
-> +                       return;
+> +               soc = soc_device_match(k3_soc_devices);
+> +               if (soc) {
+> +                       soc_ep_map = soc->data;
+> +               } else {
+> +                       pr_err("PSIL: No compatible machine found for map\n");
+> +                       mutex_unlock(&ep_map_mutex);
+> +                       return ERR_PTR(-ENOTSUPP);
 > +               }
->
-> -       ret = ringacc->tisci_ring_ops->set_cfg(ringacc->tisci, &ring_cfg);
-> -       if (ret)
-> -               dev_err(ringacc->dev, "TISCI reset ring fail (%d) ring_idx %d\n",
-> -                       ret, ring->ring_id);
-> +               reg = readl(&ring->cfg->size);
-> +               reg |= ring->size;
-> +               writel(reg, &ring->cfg->size);
-> +       } else {
-> +               ring_cfg.nav_id = ringacc->tisci_dev_id;
-> +               ring_cfg.index = ring->ring_id;
-> +               ring_cfg.valid_params = TI_SCI_MSG_VALUE_RM_RING_COUNT_VALID;
-> +               ring_cfg.count = ring->size;
+> +       }
 > +
-> +               ret = ringacc->tisci_ring_ops->set_cfg(ringacc->tisci, &ring_cfg);
+> +       if (soc_ep_map->src) {
+> +               for (i = 0; i < soc_ep_map->src_count; i++) {
+> +                       struct psil_ep *ep = &soc_ep_map->src[i];
+> +
+> +                       if (ep->ep_config.mapped_channel_id != (s16)channel_id)
+> +                               continue;
+> +                       if ((bool)ep->ep_config.pkt_mode != is_pktdma)
+> +                               continue;
+> +                       *thread_id = ep->thread_id;
+> +                       *dev_to_mem = true;
+> +                       mutex_unlock(&ep_map_mutex);
+> +                       return &ep->ep_config;
+> +               }
+> +       }
+> +
+> +       if (soc_ep_map->dst) {
+> +               for (i = 0; i < soc_ep_map->dst_count; i++) {
+> +                       struct psil_ep *ep = &soc_ep_map->dst[i];
+> +
+> +                       if (ep->ep_config.mapped_channel_id != (s16)channel_id)
+> +                               continue;
+> +                       if ((bool)ep->ep_config.pkt_mode != is_pktdma)
+> +                               continue;
+> +                       *thread_id = ep->thread_id;
+> +                       *dev_to_mem = false;
+> +                       mutex_unlock(&ep_map_mutex);
+> +                       return &ep->ep_config;
+> +               }
+> +       }
+> +
+> +       mutex_unlock(&ep_map_mutex);
+> +       return ERR_PTR(-ENOENT);
+> +}
+> +EXPORT_SYMBOL_GPL(psil_get_ep_config_by_id);
+> +
+>  int psil_set_new_ep_config(struct device *dev, const char *name,
+>                            struct psil_endpoint_config *ep_config)
+>  {
+>         struct psil_endpoint_config *dst_ep_config;
+> -       struct of_phandle_args dma_spec;
+> -       u32 thread_id;
+> +       struct of_phandle_args dma_spec = { 0 };
+> +       u32 thread_id = 0;
+> +       u32 channel_id = 0;
+> +       bool by_channel_id = false;
+>         int index;
+>
+>         if (!dev || !dev->of_node)
+> @@ -90,17 +149,52 @@ int psil_set_new_ep_config(struct device *dev, const char *name,
+>                                        index, &dma_spec))
+>                 return -ENOENT;
+>
+> -       thread_id = dma_spec.args[0];
+> +       if (of_device_is_compatible(dma_spec.np, "ti,am62l-dmss-pktdma")) {
+> +               bool dev_to_mem;
+>
+> -       dst_ep_config = psil_get_ep_config(thread_id);
+> +               if (dma_spec.args_count < 1) {
+> +                       of_node_put(dma_spec.np);
+> +                       return -EINVAL;
+> +               }
+> +
+> +               by_channel_id = true;
+> +               channel_id = dma_spec.args[0];
+> +               thread_id = dma_spec.args[0];
+> +               dst_ep_config = psil_get_ep_config_by_id(dma_spec.args[0],
+> +                                                         true,
+> +                                                         &thread_id, &dev_to_mem);
+> +       } else if (of_device_is_compatible(dma_spec.np, "ti,am62l-dmss-bcdma")) {
 
-Is it possilbe to implement special set_cfg for direct register read/write?
-
-So needn't these check branch
+Can you use drv data ?
 
 Frank
 
-> +               if (ret)
-> +                       dev_err(ringacc->dev, "TISCI reset ring fail (%d) ring_idx %d\n",
-> +                               ret, ring->ring_id);
-> +       }
->  }
->
->  void k3_ringacc_ring_reset(struct k3_ring *ring)
-> @@ -501,6 +587,9 @@ static void k3_ringacc_ring_reconfig_qmode_sci(struct k3_ring *ring,
->         ring_cfg.valid_params = TI_SCI_MSG_VALUE_RM_RING_MODE_VALID;
->         ring_cfg.mode = mode;
->
-> +       if (!ringacc->tisci)
-> +               return;
+> +               bool dev_to_mem;
 > +
->         ret = ringacc->tisci_ring_ops->set_cfg(ringacc->tisci, &ring_cfg);
->         if (ret)
->                 dev_err(ringacc->dev, "TISCI reconf qmode fail (%d) ring_idx %d\n",
-> @@ -576,10 +665,40 @@ static void k3_ringacc_ring_free_sci(struct k3_ring *ring)
->         ring_cfg.index = ring->ring_id;
->         ring_cfg.valid_params = TI_SCI_MSG_VALUE_RM_ALL_NO_ORDER;
->
-> -       ret = ringacc->tisci_ring_ops->set_cfg(ringacc->tisci, &ring_cfg);
-> -       if (ret)
-> -               dev_err(ringacc->dev, "TISCI ring free fail (%d) ring_idx %d\n",
-> -                       ret, ring->ring_id);
-> +       if (!ringacc->tisci) {
-> +               u32 reg;
-> +
-> +               writel(K3_RINGACC_RT_INT_ENABLE_SET_COMPLETE | K3_RINGACC_RT_INT_ENABLE_SET_TR,
-> +                      &ring->intr->clr);
-> +
-> +               reg = readl(&ring->cfg->size);
-> +               reg &= ~K3_DMARING_CFG_SIZE_MASK;
-> +               writel(reg, &ring->cfg->size);
-> +
-> +               ret = readl_poll_timeout(&ring->cfg->size, reg,
-> +                                         !(reg & K3_DMARING_CFG_SIZE_MASK),
-> +                                         1, 100);
-> +               if (ret) {
-> +                       dev_err(ringacc->dev, "ring %d size clear timeout\n",
-> +                               ring->ring_id);
-> +                       return;
+> +               if (dma_spec.args_count < 3) {
+> +                       of_node_put(dma_spec.np);
+> +                       return -EINVAL;
 > +               }
 > +
-> +               reg = readl(&ring->cfg->size);
-> +               reg |= ring_cfg.count & K3_DMARING_CFG_SIZE_MASK;
-> +
-> +               writel(reg, &ring->cfg->size);
-> +
-> +               writel(ring_cfg.addr_lo, &ring->cfg->ba_lo);
-> +               writel((ring_cfg.addr_hi & K3_DMARING_CFG_ADDR_HI_MASK) +
-> +                               (ring_cfg.asel << K3_DMARING_CFG_ASEL_SHIFT),
-> +                               &ring->cfg->ba_hi);
+> +               by_channel_id = true;
+> +               channel_id = dma_spec.args[2];
+> +               thread_id = dma_spec.args[2];
+> +               dst_ep_config = psil_get_ep_config_by_id(dma_spec.args[2],
+> +                                                         false,
+> +                                                         &thread_id, &dev_to_mem);
 > +       } else {
-> +               ret = ringacc->tisci_ring_ops->set_cfg(ringacc->tisci, &ring_cfg);
-> +               if (ret)
-> +                       dev_err(ringacc->dev, "TISCI ring free fail (%d) ring_idx %d\n",
-> +                               ret, ring->ring_id);
+> +               thread_id = dma_spec.args[0];
+> +               dst_ep_config = psil_get_ep_config(thread_id);
 > +       }
->  }
->
->  int k3_ringacc_ring_free(struct k3_ring *ring)
-> @@ -670,15 +789,36 @@ int k3_ringacc_get_ring_irq_num(struct k3_ring *ring)
->  }
->  EXPORT_SYMBOL_GPL(k3_ringacc_get_ring_irq_num);
->
-> +u32 k3_ringacc_ring_get_irq_status(struct k3_ring *ring)
-> +{
-> +       struct k3_ringacc *ringacc = ring->parent;
-> +       struct k3_ring *fwd_ring = &ringacc->rings[ring->ring_id];
-> +
-> +       if (!fwd_ring->intr)
-> +               return 0;
-> +
-> +       return readl(&fwd_ring->intr->status);
-> +}
-> +EXPORT_SYMBOL_GPL(k3_ringacc_ring_get_irq_status);
-> +
-> +void k3_ringacc_ring_clear_irq(struct k3_ring *ring, u32 status)
-> +{
-> +       struct k3_ringacc *ringacc = ring->parent;
-> +       struct k3_ring *fwd_ring = &ringacc->rings[ring->ring_id];
-> +
-> +       if (!fwd_ring->intr)
-> +               return;
-> +
-> +       writel(status, &fwd_ring->intr->status);
-> +}
-> +EXPORT_SYMBOL_GPL(k3_ringacc_ring_clear_irq);
-> +
->  static int k3_ringacc_ring_cfg_sci(struct k3_ring *ring)
->  {
->         struct ti_sci_msg_rm_ring_cfg ring_cfg = { 0 };
->         struct k3_ringacc *ringacc = ring->parent;
->         int ret;
->
-> -       if (!ringacc->tisci)
-> -               return -EINVAL;
-> -
->         ring_cfg.nav_id = ringacc->tisci_dev_id;
->         ring_cfg.index = ring->ring_id;
->         ring_cfg.valid_params = TI_SCI_MSG_VALUE_RM_ALL_NO_ORDER;
-> @@ -689,6 +829,24 @@ static int k3_ringacc_ring_cfg_sci(struct k3_ring *ring)
->         ring_cfg.size = ring->elm_size;
->         ring_cfg.asel = ring->asel;
->
-> +       if (!ringacc->tisci) {
-> +               u32 reg;
-> +
-> +               writel(ring_cfg.addr_lo, &ring->cfg->ba_lo);
-> +               writel((ring_cfg.addr_hi & K3_DMARING_CFG_ADDR_HI_MASK) +
-> +                               (ring_cfg.asel << K3_DMARING_CFG_ASEL_SHIFT),
-> +                               &ring->cfg->ba_hi);
-> +
-> +               reg = readl(&ring->cfg->size);
-> +               reg &= ~K3_DMARING_CFG_SIZE_MASK;
-> +               reg |= ring_cfg.count & K3_DMARING_CFG_SIZE_MASK;
-> +
-> +               writel(reg, &ring->cfg->size);
-> +               writel(K3_RINGACC_RT_INT_ENABLE_SET_COMPLETE | K3_RINGACC_RT_INT_ENABLE_SET_TR,
-> +                      &ring->intr->enable_set);
-> +               return 0;
-> +       }
-> +
->         ret = ringacc->tisci_ring_ops->set_cfg(ringacc->tisci, &ring_cfg);
->         if (ret)
->                 dev_err(ringacc->dev, "TISCI config ring fail (%d) ring_idx %d\n",
-> @@ -1347,6 +1505,11 @@ static int k3_ringacc_probe_dt(struct k3_ringacc *ringacc)
->                 return PTR_ERR(ringacc->rm_gp_range);
+>         if (IS_ERR(dst_ep_config)) {
+> -               pr_err("PSIL: thread ID 0x%04x not defined in map\n",
+> -                      thread_id);
+> +               if (by_channel_id)
+> +                       pr_err("PSIL: channel ID 0x%04x not defined in map\n",
+> +                              channel_id);
+> +               else
+> +                       pr_err("PSIL: thread ID 0x%04x not defined in map\n",
+> +                              thread_id);
+>                 of_node_put(dma_spec.np);
+>                 return PTR_ERR(dst_ep_config);
 >         }
 >
-> +       if (!IS_ENABLED(CONFIG_TI_SCI_INTA_MSI_DOMAIN)) {
-> +               dev_err(dev, "TI_SCI_INTA_MSI_DOMAIN is required for a DT-probed ringacc with ti,sci\n");
-> +               return -ENODEV;
-> +       }
-> +
->         return ti_sci_inta_msi_domain_alloc_irqs(ringacc->dev,
->                                                  ringacc->rm_gp_range);
->  }
-> @@ -1481,9 +1644,12 @@ struct k3_ringacc *k3_ringacc_dmarings_init(struct platform_device *pdev,
+> +       mutex_lock(&ep_map_mutex);
+>         memcpy(dst_ep_config, ep_config, sizeof(*dst_ep_config));
+> +       mutex_unlock(&ep_map_mutex);
 >
->         mutex_init(&ringacc->req_lock);
->
-> -       base_rt = devm_platform_ioremap_resource_byname(pdev, "ringrt");
-> -       if (IS_ERR(base_rt))
-> -               return ERR_CAST(base_rt);
-> +       base_rt = data->base_rt;
-> +       if (!base_rt) {
-> +               base_rt = devm_platform_ioremap_resource_byname(pdev, "ringrt");
-> +               if (IS_ERR(base_rt))
-> +                       return ERR_CAST(base_rt);
-> +       }
->
->         ringacc->rings = devm_kzalloc(dev,
->                                       sizeof(*ringacc->rings) *
-> @@ -1499,6 +1665,10 @@ struct k3_ringacc *k3_ringacc_dmarings_init(struct platform_device *pdev,
->                 struct k3_ring *ring = &ringacc->rings[i];
->
->                 ring->rt = base_rt + K3_DMARING_RT_REGS_STEP * i;
-> +               ring->cfg = base_rt + K3_RINGACC_RT_CFG_REGS_OFS +
-> +                           K3_DMARING_RT_REGS_STEP * i;
-> +               ring->intr = base_rt + K3_RINGACC_RT_INT_REGS_OFS +
-> +                            K3_DMARING_RT_REGS_STEP * i;
->                 ring->parent = ringacc;
->                 ring->ring_id = i;
->                 ring->proxy_id = K3_RINGACC_PROXY_NOT_USED;
-> @@ -1512,7 +1682,8 @@ struct k3_ringacc *k3_ringacc_dmarings_init(struct platform_device *pdev,
->                 ring->flags = K3_RING_FLAG_REVERSE;
->         }
->
-> -       ringacc->tisci_ring_ops = &ringacc->tisci->ops.rm_ring_ops;
-> +       if (ringacc->tisci)
-> +               ringacc->tisci_ring_ops = &ringacc->tisci->ops.rm_ring_ops;
->
->         dev_info(dev, "Number of rings: %u\n", ringacc->num_rings);
->
-> diff --git a/include/linux/soc/ti/k3-ringacc.h b/include/linux/soc/ti/k3-ringacc.h
-> index 7b7fc237c08f5..2a9b7834bc430 100644
-> --- a/include/linux/soc/ti/k3-ringacc.h
-> +++ b/include/linux/soc/ti/k3-ringacc.h
-> @@ -156,6 +156,23 @@ u32 k3_ringacc_get_ring_id(struct k3_ring *ring);
->   */
->  int k3_ringacc_get_ring_irq_num(struct k3_ring *ring);
->
-> +/**
-> + * k3_ringacc_ring_get_irq_status - Get the irq status for the ring
-> + * @ring: pointer on ring
-> + *
-> + * Returns the interrupt status
-> + */
-> +u32 k3_ringacc_ring_get_irq_status(struct k3_ring *ring);
-> +
-> +/**
-> + * k3_ringacc_ring_clear_irq - Clear the given interrupts
-> + * @ring: pointer on ring
-> + * @status: mask of interrupt status bits to clear
-> + *
-> + * Clears only the interrupt status bits set in @status on the ring
-> + */
-> +void k3_ringacc_ring_clear_irq(struct k3_ring *ring, u32 status);
-> +
->  /**
->   * k3_ringacc_ring_cfg - ring configure
->   * @ring: pointer on ring
-> @@ -263,6 +280,7 @@ struct k3_ringacc_init_data {
->         const struct ti_sci_handle *tisci;
->         u32 tisci_dev_id;
->         u32 num_rings;
-> +       void __iomem *base_rt;
+>         of_node_put(dma_spec.np);
+>         return 0;
+> diff --git a/include/linux/dma/k3-psil.h b/include/linux/dma/k3-psil.h
+> index 5f106d852f1cf..36e347311f8b2 100644
+> --- a/include/linux/dma/k3-psil.h
+> +++ b/include/linux/dma/k3-psil.h
+> @@ -35,6 +35,7 @@ enum udma_tp_level {
+>  enum psil_endpoint_type {
+>         PSIL_EP_NATIVE = 0,
+>         PSIL_EP_PDMA_XY,
+> +       PSIL_EP_PDMA_XYMF,
+>         PSIL_EP_PDMA_MCAN,
+>         PSIL_EP_PDMA_AASRC,
+>  };
+> @@ -78,6 +79,8 @@ struct psil_endpoint_config {
+>         u16 flow_start;
+>         u16 flow_num;
+>         s16 default_flow_id;
+> +       /* XYMF FIFO index (0-3 for CS0-CS3), Only for PSIL_EP_PDMA_XYMF */
+> +       u8 fifo_id;
 >  };
 >
->  struct k3_ringacc *k3_ringacc_dmarings_init(struct platform_device *pdev,
+>  int psil_set_new_ep_config(struct device *dev, const char *name,
 >
 > --
 > 2.55.0
