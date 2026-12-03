@@ -1,67 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796295994;
-	b=ytJKwtDlz6XxTuhWdugYANetqnlXq+cOukng0ogoCIYYT2E7JhxomHgqahsGgyhfTrZ7
-	 zHKHH9k8OXAVtFy8n+J2KJZ0JcrbnBS8fXFp86qXiK3bySiewls9RAuXELYxotuH1pYdb
-	 0shtcskpJoduaudcQuY/p4ttMyjOL1m/YNzlBD1h8Yn8NFO9OIng9rn1PmajBjp/ZyarC
-	 aGTvsgSuGmWJaqM5cAEoX9D+keLvtP68LjLYFFra+eq3s7pXnJGe0D9XSYjOwbg08bUQ7
-	 WzzznnixQ5vGi5qTELWBDhAkQDmdgSQepHvFdSxyQGN99pfdt0Kyqo9GjScKigZ4Tpg==
+	t=1796296949;
+	b=T1xurfnS/bbVUL6UC6juOlaQ3lssmaejoRwSBSWfu+7yRqjo5YzZm1tJ7h0VffqXvetV
+	 mQyChYjmY//+RTSA4ix+7vgniVsBl/gNqtkJ1HfibbGp1H5EtQluPx4ElFGih3X5GTXW0
+	 AdFOy98df5ou17d3oWCt37QpR6j5sSWYAlzAf1u4ABRvVI2p7pqiuOBL8wZNlm1LftbqX
+	 GXRSlaCAUjOqhjktP0lOF/NArNikFfsEtcdYJ01BukrmXFmgpToxsl9j3EC5Sp+YEHHrV
+	 2ddn518klw4jwC6lYT+Gb6l6o3d9Wp92LnwW8tpALF4PJBZ4BQaA+j0ydzmOJmRH5Rg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796295994;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
-	 Subject:In-Reply-To:References:User-Agent:Date:Message-ID:
-	 MIME-Version:Content-Type:X-Last-TLS-Session-Version;
-	bh=Byd0ipnYHxLlWLcslIsz51i/IQjAEqHnAgBVURCeLe0=;
-	b=XYQX8Ixfhb1ytB8jtmnEGXMQd2k859bdFkXU6bqf2lyQ6vmLL7KyPnIalEjj6OhQBdv4
-	 naraN8vfxn1q+qzYrkoy7hb+nb6qTbmQzmXbcxPhtx9pnLyD6JLJcQ7ajlwwY8Iuy0yFt
-	 nVZqBA4IqZ43/eUk/TUCyX9kYEQ/zyP8wUVolah27rqWLbTYiM8PxVjvciqxhPz8cDGMe
-	 u84N4fsW6ipHqT/K7neclqcVit0lAGIIpIEFsb7+yJMyVl4/rt0WboLAkd7Pph638LisQ
-	 OvetxA3zNrcMsWb640Zi10sO7WPZkpyTB5xofVZ6orx8uyJ/bc9HNDJioglAwfvdbsQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796296949;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
+	 Date:Message-ID:MIME-Version:Content-Type;
+	bh=WZqvaoQ8RmgTGDGMN53OxKBt8GJZhs0bRpoBH8YXaJA=;
+	b=JPNTRhicWWSCdnOwfIWKVhDrMmncQzVAsb1anvW4f+LPFkO0ZLDmO4by2yvCrBJ48l/G
+	 a69j3OveVc7EBvLcXQdahdfPBcAGoDsvsX4LilXmGl6zBOq4jy3vW1vAamyFTVTf+6bbJ
+	 RUBoy39473mLf08Qgyw7sdpa9gTyrWLKWKsfrhC0EPdYVVC+WLZgASpgqM+TMrHUVob2U
+	 V4i5c8JBxkZ+WLYCJfGwZFz0pW1Px6wbxm2j8wzZupEFIZzQqXz/5WJEsR74W5WsD/gO+
+	 lPlz/ZPf/di7awGxTbkG9R3lq36T7fwcu12f07j3Ds59Qm1Y5jcDYZMFvBa3qeH6Yvg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=hTrQzhvC;
-	arc=none smtp.remote-ip=185.246.84.56
-Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mfjOMEU+;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02411606A32C
-	for <dmaengine@vger.kernel.org>; Thu,  3 Dec 2026 11:06:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 02411606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBF9B606A322;
+	Thu,  3 Dec 2026 11:22:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=hTrQzhvC
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id 79F0A1A190C;
-	Thu,  3 Dec 2026 11:06:32 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 4EC9E604ED;
-	Thu,  3 Dec 2026 11:06:32 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 14A2C11EA1C91;
-	Thu, 03 Dec 2026 12:06:23 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796295991; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 in-reply-to:references; bh=Byd0ipnYHxLlWLcslIsz51i/IQjAEqHnAgBVURCeLe0=;
-	b=hTrQzhvCZKBjjeB1RHGsUfl4/JlE7FKR2dxo/lH95Wsemq6P4yvrVszKCacJIo+lhXDTz4
-	AnMNexNWQYId0iLtQpfy67PJdD1N9KaPlHtxxIDHQS0bcWB8rIKQZs4m8d3qcqnARcz3q1
-	IKTcUkv8a3eDP0bznHx7pRUn39MG+eltEoy4HdYssEwivwbxbr+WxTkt7fzfBrsJvy893p
-	px4xIvEyXSkxW5wYtu6kpPbUpriV8XaFZcNtymo6bKEy+vbRR/oLHZroZqZZ3UOt/eTURi
-	5WHdYCa7BH8qH/P6ZrIjxl6c7UjYaz0WHI7Qrld2rUSiAL6HyP04V2szYC/43g==
-From: Miquel Raynal <miquel.raynal@bootlin.com>
-To: Tian Xuechen <202300460064@mail.sdu.edu.cn>
-Cc: vireshk@kernel.org,  vkoul@kernel.org,  ilpo.jarvinen@linux.intel.com,
-  andriy.shevchenko@linux.intel.com,  Frank.Li@kernel.org,
-  dmaengine@vger.kernel.org,  liguangshuo@mail.sdu.edu.cn
-Subject: Re: [PATCH] dmaengine: dw: dmamux: Unregister the RZ/N1 DMA router
- on removal
-In-Reply-To: <20261129094743.1691766-1-202300460064@mail.sdu.edu.cn> (Tian
-	Xuechen's message of "Sun, 29 Nov 2026 17:47:43 +0800")
-References: <20261129094743.1691766-1-202300460064@mail.sdu.edu.cn>
-User-Agent: mu4e 1.12.12; emacs 30.2
-Date: Thu, 03 Dec 2026 12:06:23 +0100
-Message-ID: <87qzfyipxs.fsf@bootlin.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mfjOMEU+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8ABE21F000C1;
+	Thu,  3 Dec 2026 11:22:28 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796296949;
+	bh=WZqvaoQ8RmgTGDGMN53OxKBt8GJZhs0bRpoBH8YXaJA=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=mfjOMEU+NwlG9jVajHRfCf6Xf2PxpQcDsFAYlPWyxEB0bWgzkGYAh5uNBtEtPgagd
+	 +bGsTOq/lj5+aJSsl/CYh01lBDXp92AS6yiJQQnQroQAAMmJ1Z4OlZ8077ceIG9SLI
+	 03p/S6P91tZYIqaPvoUMbJP/V8DiZ3uSw2MaEU/WrhuN9NhWiafb1CMhPGeGKMZuYQ
+	 2ZDufpEeu40njykyUZSDA750JBxbK4ldLGcYURgKqtE3hG+eOK0tkVG4O7lCXwBzgq
+	 X14Mlgy3OHUboSWLqz3iLhNphYAap9T88FAL6J6HQatXH5ajtWKFocxMSYS6kCJ9IX
+	 yZOUO1sNDbXdw==
+From: Thomas Gleixner <tglx@kernel.org>
+To: Jelly Jia <Jelly.Jia@cixtech.com>
+Cc: vkoul@kernel.org, Frank.Li@kernel.org, robh@kernel.org,
+ krzk+dt@kernel.org, conor+dt@kernel.org, robin.murphy@arm.com,
+ sboyd@kernel.org, bmasney+clk@redhat.com, jbrunet+clk@baylibre.com,
+ devicetree@vger.kernel.org, cix-kernel-upstream@cixtech.com,
+ dmaengine@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-kernel@vger.kernel.org, linux-clk@vger.kernel.org,
+ joakim.zhang@cixtech.com, radu@rendec.net
+Subject: Re: [PATCH v5 2/6] irqchip: Add the Sky1 AUDSS auxiliary interrupt
+ controller
+In-Reply-To: <87h5guoey9.ffs@fw13>
+References: <20261120053529.371923-1-Jelly.Jia@cixtech.com>
+ <20261120053529.371923-3-Jelly.Jia@cixtech.com> <87ecc0q2im.ffs@fw13>
+ <axAQ8Yw7TW0U7p9r@ubuntu> <87h5guoey9.ffs@fw13>
+Date: Thu, 03 Dec 2026 12:22:25 +0100
+Message-ID: <87bj72obgu.ffs@fw13>
 X-Mailing-List: dmaengine@vger.kernel.org
 List-Id: <dmaengine.vger.kernel.org>
 List-Post: <mailto:dmaengine@vger.kernel.org>
@@ -72,19 +66,45 @@ List-Owner: <mailto:dmaengine+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain
-X-Last-TLS-Session-Version: TLSv1.3
 
-On 29/11/2026 at 17:47:43 +08, Tian Xuechen <202300460064@mail.sdu.edu.cn> wrote:
+On Thu, Dec 03 2026 at 11:07, Thomas Gleixner wrote:
+> On Wed, Dec 02 2026 at 20:37, Jelly Jia wrote:
+>>>> +static int sky1_audss_irq_request_resources(struct irq_data *d)
+>>>> +{
+>>>> +	return try_module_get(THIS_MODULE) ? 0 : -ENODEV;
+>>>> +}
+>>>> +
+>>>> +static void sky1_audss_irq_release_resources(struct irq_data *d)
+>>>> +{
+>>>> +	module_put(THIS_MODULE);
+>>>> +}
+>>>
+>>> What's the point of this exercise?
+>>
+>> These callbacks pin the IRQ driver module while a child IRQ is
+>> requested, preventing the provider from being unloaded while a DMA
+>> consumer still owns an IRQ. Runtime PM references do not pin the module.
+>> This follows the same pattern as irq-pruss-intc.c.
+>
+> Ok. I wonder if this should be made generic as that's a general life
+> time problem for all modular interrupt chip drivers. Let me think about
+> it.
 
-> From: Tian Xuechen <202300460064@mail.sdu.edu.cn>
->
-> The RZ/N1 driver leaves its router in the OF DMA registry when the
-> device is unbound. Unregister the router before devres releases the
-> router data.
->
-> This issue was found by our static analysis tool under development.
->
-> Fixes: 134d9c52fca2 ("dmaengine: dw: dmamux: Introduce RZN1 DMA router support")
-> Signed-off-by: Tian Xuechen <202300460064@mail.sdu.edu.cn>
+It's worse. module_get() on interrupt request is not sufficient because
+there still might be an interrupt mapped, even if not requested.
 
-Acked-by: Miquel Raynal <miquel.raynal@bootlin.com>
+But that's not a driver level problem. This needs to be addressed in the
+generic infrastructure.
+
+Thanks,
+
+        tglx
+
+   
+
+
+
+
+
+
+
