@@ -1,34 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.3
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796344404;
-	b=3f0TRi1ckgB4IB26lcSBEsoRBIYJRck+XKQcy01bb29jdKaBJ3gHf6Mm7wz9i/dx23vW
-	 +lEB+VjebCmZ/l3tZh3LaIL1OF5E/+pyjTxVIqoClhs4iiVPXgxKneirCVCO1eX2q3DV9
-	 Daabz0A3FKXVt+3FuNOYMwE2e4vXirXL+VSTVWq+Tnw7mtBmLHMiRlkXaTQznIIdXOjXz
-	 dOsmefRPGmyfPxEleUsAsP3zTI7vzyyDAQEKjJ5+d7Wpxf/Mbw6SeNCJ+31zfu1Z1IdHQ
-	 vR/mh5hUUx0axrcn7kIwdOn1dQnksRIJk+9PzxJc5UkGMCwC0pM31I7lTFHKV4V8kNQ==
+	t=1796351682;
+	b=aBNm64s7HR1xYChmqdtEIFEH4J0u2BVoX1HuS89ZPOLz5q0auaKlbRrpGB+tD7zHvPju
+	 XJ8QXtGVhXKKHbYk0J+cZbOzfhqZ+UzCHDzRxE9S71JkHy1IvhCbz4dgkaOjLYe/KoARF
+	 JPwHXVU3AqR6Ckg+BumAlL9BtI/DCTwQ2iwKoqieMps3czFjDSSRLvtDDfLGxqzeg3pTy
+	 ZUl9CJNFivwY1N5aHM2VGi1qs1CDiJU3cNOSq9i3ficx+tk6hclxG7NDcQ+Yyfa+TeoBZ
+	 oSofoETE41eO9fac9lwnZ1UeqlOvElJInpZXUneyy83B01R3G3hI4ofowFXcocTSQhg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796344404;
-	h=Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=CN4pl3Vr9/FdGv7ePlXdsFFEyPgUYfyOTPniNQOBvpA=;
-	b=VZ8PTiA4v8X7nX/j4QMDT8vtG59Mzcaz4SPMtQ0STCgOXICxdHpsP2BVmMl1lSy4RvbG
-	 9ZtipSoQg44GvsutYQsjieBI53ep2178uoPKcC0cxhNpNbKq6KyxZW+kviied7b5Gimiw
-	 OfbRMXkFWWU6wJmkA0wZTSSnxcANYKbUEHU1FZdt4gXL2X2eeDnlreKybsh9YVh/TRASo
-	 sdOT+Y5c0jYtzjyDu5TX8JtY5OlNH/Kf6yuq1M5vAmAitSqj4lopg2dJBwGgc8tUhY9Sk
-	 7uMq49lIzSFrRXyq3hPaseLcdpzt9lTq58nP75hdHyuv+X5wyZa3sF3S5Ntgik0jPzA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796351682;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=8MYADYXZe4MTAUUD/+ealXOHfRWfHY+liSMTa8NdSKY=;
+	b=Efm22NErLOR4pTeLcgrfG8GXxAw8OcyBi2DLPK3++H9KsPjFdh3JhdgLuikjSLPbDuhM
+	 14qyAv9xCSshweIUWBIBZn6je3bHqxcARjKlIjDd1UBthcSf2N5HSLRcPEdvLWYZqdfj4
+	 M4UO4hqeBFaihjN+LvpbTKfCHdwwO08cUsz+gJdeT3nR1Ldk9CT7b1Vqt/OmSY7Yo8XAr
+	 +zqAzw1fn4lsMBlYXQhzTY7OeYYeifaqVHy+5xSuoYe6+93E4bniPLIwwplxN32eOYbOW
+	 TX4phfabnept/P7NzSfuFguxbAKW8U1P+DSUcxBKjMmvzsE/E7EoNzSTEpIY3XXD92A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=EAd9WH0j;
+	arc=none smtp.remote-ip=117.135.210.3
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.3])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64FD3606A32C;
-	Fri,  4 Dec 2026 00:33:24 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B15721F00A1F;
-	Fri,  4 Dec 2026 00:33:21 +0000 (UTC)
-Message-ID: <cd49bd7a-e76a-4e3f-a4c7-3610cfdb5887@linux-m68k.org>
-Date: Fri, 4 Dec 2026 10:33:17 +1000
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 710E8606A322;
+	Fri,  4 Dec 2026 02:34:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 710E8606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=EAd9WH0j
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=8M
+	YADYXZe4MTAUUD/+ealXOHfRWfHY+liSMTa8NdSKY=; b=EAd9WH0jrbRYiWP6yV
+	uVqSi93prjQ6Lo26TbyOv2+aIjp9TXvAmE03A2zJIt1YEZ89+Na+9gQu95ZFxlDx
+	xc7X2R8uswZ65otO3tUVHyut7ECI9Om19+c+B6/w+T+PYI5xi4eCQPFWcSWqC2hp
+	hKFsdUlaZ8s+K6joIKh1GtR/Y=
+Received: from localhost.localdomain (unknown [])
+	by gzsmtp5 (Coremail) with SMTP id QCgvCgCHZqWrJhJrIH8BJw--.39172S2;
+	Fri, 04 Dec 2026 10:34:20 +0800 (CST)
+From: Pengpeng Hou <hppiscas@163.com>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Jiri Slaby <jirislaby@kernel.org>
+Cc: linux-kernel@vger.kernel.org,
+	linux-serial@vger.kernel.org,
+	Pengpeng Hou <hppiscas@163.com>,
+	Vinod Koul <vkoul@kernel.org>,
+	Frank Li <Frank.Li@kernel.org>,
+	dmaengine@vger.kernel.org
+Subject: [PATCH] serial: pch_uart: allow DMA channel lookup with modular PCH DMA
+Date: Fri,  4 Dec 2026 10:34:17 +0800
+Message-ID: <179635165732.74470.15556338453226119146@163.com>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: dmaengine@vger.kernel.org
 List-Id: <dmaengine.vger.kernel.org>
 List-Post: <mailto:dmaengine@vger.kernel.org>
@@ -38,96 +64,48 @@ List-Unsubscribe: <mailto:dmaengine+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:dmaengine+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 00/10] m68k: mcf54415: fix ColdFire edma-related issues
-To: Angelo Dureghello <angelo@kernel-space.org>,
- Jean-Michel Hautbois <jeanmichel.hautbois@yoseli.org>,
- Frank Li <Frank.Li@nxp.com>
-Cc: Geert Uytterhoeven <geert@linux-m68k.org>, Vinod Koul <vkoul@kernel.org>,
- Frank Li <Frank.Li@kernel.org>, linux-m68k@lists.linux-m68k.org,
- linux-kernel@vger.kernel.org, dmaengine@vger.kernel.org, imx@lists.linux.dev
-References: <20261201-wip-ks-stmark2-dma-fix-v1-0-99748ff19937@kernel-space.org>
- <20261202092645.2315294-1-jeanmichel.hautbois@yoseli.org>
- <ca3eb21f-8074-40fe-a1a9-0269ab60ad9b@kernel-space.org>
-Content-Language: en-US
-From: Greg Ungerer <gerg@linux-m68k.org>
-In-Reply-To: <ca3eb21f-8074-40fe-a1a9-0269ab60ad9b@kernel-space.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:QCgvCgCHZqWrJhJrIH8BJw--.39172S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7CFWUZF13Cr48tFW8GF4xXrb_yoW8XF13pa
+	93t3yqyr1DJFyftan2yFn8XFWrC3Z8Wa42grW8K3Wj9rWFvrnxKr1rK3yYyF9Y9r4xJr4F
+	vrZYy3y3ZF40yaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pE1CJgUUUUU=
+X-CM-SenderInfo: 5kssx2xfdvqiywtou0bp/xtbC7QwU3GsSJqwHNQAA3o
 
-Hi Angelo,
+When PCH DMA is built as a module, pch_uart_verify_port() returns
+-EOPNOTSUPP before attempting to acquire a DMA channel.
 
-On 2/12/26 22:12, Angelo Dureghello wrote:
-> Hi Jean-Michel,
-> 
-> regarding dma pool, i contacted you 2 times, personally (june 2026) and on
-> the m68k list, with no answers, was not clear if you wanted to go on with
-> this. I was anyway blocked so had someway to go on to fix edma and dspi,
-> depending on global pool.
-> 
-> Just to be clear, DMA pool and all that is in this patchset is
-> written from scratch, not looking on your job at all.
-> I did it from scratch to understand this global pool area and being able to
-> fix edma, i can keep it locally.
-> 
-> About edma, i missed there was something ongoiung on edma too from your
-> side, sorry for that.
-> 
-> I have no much time now a day except late evening for some development
-> so cannot guarantee any collaboration. Also losing some enthusiasm to be
-> honest.
-> 
-> @Frank Li,
-> edma driver is actually broken due mainly to the issue i pointed in patch 
-> 10/10. Please have a look, an endian swap was missing there. 
-> Please disregard all the rest since there are some overlappings with Jean
-> patches that i missed.
-> You can keep patch 10/10 if you want.
-> 
-> To Greg: please disregard the patchset fully, don't want to overlap on any
-> Jean-Micheal job. Just know that your readX/writeX is ok for me, fix you
-> did on dspi and edma are working,
-> but the fix in 10/10 is needed in edma, unless i missed any recent fix
-> (not rebased from some days). 
+Test IS_ENABLED instead. This lets the driver look for channels when the
+DMA provider is modular. DMA mode is still enabled only after channel
+acquisition and RX buffer allocation succeed.
 
-Thanks for your efforts on this. Follow up seems to be that if
-you can you should move forward with this. Maybe a v2 to address
-Frank's comments.
+The issue was found by our static-analysis tool and manually reviewed.
 
-High level it looks like patches 1 through 6 are m68k specific,
-so would go through the m68knommu git tree. Patches 7 through 10
-should go via the dma maintainers.
+Fixes: 3c6a483275f4 ("Serial: EG20T: add PCH_UART driver")
+Signed-off-by: Pengpeng Hou <hppiscas@163.com>
+---
+The original patch was prepared with Gemini. Codex assisted with this
+review and revision (Assisted-by: gpt 5).
+Built pch_uart.o on x86-64 with GCC 11.4 and W=1
+(CONFIG_SERIAL_PCH_UART=m, CONFIG_PCH_DMA=m). No runtime or hardware
+test was performed.
 
-Regards
-Greg
+ drivers/tty/serial/pch_uart.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
+diff --git a/drivers/tty/serial/pch_uart.c b/drivers/tty/serial/pch_uart.c
+index 9505d255f09c522ce30d95021f549907eb025284..b37d4bfc60f6f47ae571c23a02f48879e3742083 100644
+--- a/drivers/tty/serial/pch_uart.c
++++ b/drivers/tty/serial/pch_uart.c
+@@ -1418,7 +1418,7 @@ static int pch_uart_verify_port(struct uart_port *port,
+ 		priv->use_dma = 0;
+ 		serinfo->flags &= ~UPF_LOW_LATENCY;
+ 	} else {
+-#ifndef CONFIG_PCH_DMA
++#if !IS_ENABLED(CONFIG_PCH_DMA)
+ 		dev_err(priv->port.dev, "%s : PCH DMA is not Loaded.\n",
+ 			__func__);
+ 		return -EOPNOTSUPP;
 
-
-> Regards,
-> angelo 
-> 
-> 
-> On 12/2/26 10:26, Jean-Michel Hautbois wrote:
->> Hi Angelo,
->>
->> Thanks for picking this up, and sorry for leaving your September question on my global pool thread[1] unanswered.
->>
->> Part of this series overlaps with work I posted earlier, so here are the links for reviewers.
->>
->> Patches 1 to 4 follow what Christoph suggested on that thread: DMA_GLOBAL_POOL filled with dma_init_global_coherent(), rather than arch dma_map_ops. The ACR window that keeps the pool out of the cache is the part I never got right, and I am glad to see it.
->>
->> Patches 8 and 9 fix the same bugs as 3/5 and 4/5 of my dmaengine v3[2], which Frank reviewed in June. I never sent the v4, my fault again.
->>
->> On patch 9, one detail differs. The loop still clears the error with EDMA_CERR_CERR(ch), which masks with GENMASK(4, 0). EDMA_CERR takes a 6-bit channel number (MCF54418RM, Table 19-13), so for channels 32 to 63 the write clears the flag of channel (ch & 31) and leaves the real one set. My 4/5 used EDMA_MASK_CH(ch) for that reason.
->>
->> How would you like to proceed? I can rebase my 3/5 and 4/5 on top of Greg's readX()/writeX() patch and send them as v4, or you can carry them in your series with their tags, whichever is simpler for you and Vinod.
->>
->> [1] https://lore.kernel.org/all/20250121-coldfire-global-pool-v1-0-382a7235c2aa@yoseli.org
->> [2] https://lore.kernel.org/all/20260625-b4-edma-dmaengine-v3-0-44be00ace37d@yoseli.org
->>
->> Thanks,
->> JM
-> 
-> -- Angelo
-> 
+base-commit: d06ce6f1eb5eeffd4ebcfde345dc34a98131d106
 
