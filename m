@@ -1,85 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796379269;
-	b=TUBxF91EP4c29ydo2IzIHiK0MHKaVJKsefH1+zcbpji1F9RfkbF5X8GxN4l2oRMmJEwf
-	 ss2ItxXRV4wnXCxomGah5nEmpWO1mUHxmR2NOvZNjWPee84NVFVkT1FWsfyTezBgDZqub
-	 SCM7mvnsyfEF/dmdPhSTSWltf5fC20r3AhONdlK7sEfGj4lT4raTAm1GTHY6hfkc8mDpK
-	 wrYhljj0n8DztRjoZbOYadC5fMUd27jPf9VEMDnq/10nq96oz+ys02uNJWHxeNtiELgiM
-	 3KWoQTKAa1DV/LQNOnQPN3ffkuEwqg8/raBJtee+dy7CsPnpfBavyveKVg7ISBGoxzg==
+	t=1796380943;
+	b=wpCeDOQ53MYJaKwO6tFPFK53xnl6KP1CkW3/XkitU6ba6J3Zciit2YzrzABifQWy0JNM
+	 HyMz2RXVdxyuEcDRWKQ+CyhwrrjE/U7zHZ2KtkjvoF4SlgGxmMY0Gn6vp119vdkFxJcAC
+	 QTcMQwN885C9QDU7G4zlrziMzdd1b3EvLgBRxxzzDqNVQDn+EHwPKPKvqF8cLlYDI3wUQ
+	 zVWKg7M1MumkQDBqKkxas0kJ0+xaK5YIYtpQTKrC6s82JYx36XSTUQcqKcYBa9x3j98U7
+	 U/JwSHSdnWg3iKht9JLjoThtI9T0xLxYipxulSPjw579cpnsvj+akgjkm8AASAvd7VQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796379269;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796380943;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
 	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=2/sLlDpaRjjJBP4mGymrjuE2CubvPgxzqMDmwbYoEvg=;
-	b=KuZ4bKEFvlEIfU7uSc3igea2zsg6k09LMaSXuyn7Q+a8BqPkZQqzTdrGVvh6+oQkbABb
-	 q1gzVG680hmSiFC3dufrBIM/y4q06LaXdEg7T+br3OmFRk47T+vRxgf34uSaH07K4X2g4
-	 liS0vivar9SgYpe0OqKKBk2YTUCDGBHDZPvcHDvja18jLzZ9KnN5YDQ8K5wUTRtbUs/9s
-	 Lp4CFkqKajJbs36KuTpkov8+0qyn5mOdGmSLjZPw8br581+KnUt5XnicFJ5PJpWQDtVK/
-	 j47MxgTeB3CR9gzeAcIVsb9W2R0mkX3kkwjIS67G92wr8WGv9vY+NsTKzTbDmqt4Mbg==
+	bh=s2ULYbP/2uCGXZ2qEN/Be2Idd4GH1WfQdnA/HUoBeNI=;
+	b=rCJVzerFqSVp+WrAAUMvK7nP22Lnpz7QJpI6ivbDuLxM4bx79lzgW6pPKYAJs7LrA5Q7
+	 uUY/0vcl5fpQVuH8UEhlpJy3jHHZpq4ti4Xc0Qti2mfGAyeWeRP7TKE1oOyen1ZhVrZ9n
+	 lbKGvDL+f8gBHYhzt26wu24iPJuPL+Kl1f15W6eKSDBYJ1pPsbRv5xCEgslDCojSScXtI
+	 ZBGASY0qeLIl4paOGu5JvG2HTB/0/2FeqMOzequJNT4ypjW7pThxkPUD0Ype8oSPSh50J
+	 k1Midl5/lEF6MvQaa74o0qZxBgF8V05pNvP+nxVFawMlACM6g48pjemd0gxz6Y0ZvbA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linaro.org;
 	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=iJfXNsZ6;
-	arc=none smtp.remote-ip=209.85.128.54
-Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=El8yEm8U;
+	arc=none smtp.remote-ip=209.85.221.43
+Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1496606A687
-	for <dmaengine@vger.kernel.org>; Fri,  4 Dec 2026 10:14:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F1496606A687
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B01A606A338
+	for <dmaengine@vger.kernel.org>; Fri,  4 Dec 2026 10:42:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8B01A606A338
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=iJfXNsZ6
-Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bb702a7548so3092045e9.1
-        for <dmaengine@vger.kernel.org>; Fri, 04 Dec 2026 02:14:28 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=El8yEm8U
+Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-4c3f0acc1easo545018f8f.0
+        for <dmaengine@vger.kernel.org>; Fri, 04 Dec 2026 02:42:22 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796379267; x=1796984067; darn=vger.kernel.org;
+        d=linaro.org; s=google; t=1796380941; x=1796985741; darn=vger.kernel.org;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:from:date:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=2/sLlDpaRjjJBP4mGymrjuE2CubvPgxzqMDmwbYoEvg=;
-        b=iJfXNsZ6LDjojWgfAB34SdzlQBj8sPZFw7ADyfibz9Ka8RBM9fgtZAfE411GiZtcLg
-         9PPH/8xte5l1WsTU3GO8RRt8TwNM8dhBRPBC1jxgx/Nsr+qtwI5xCn85NacYTWJnebak
-         3gNtO+mi+0jsm0rO2fY9z4D2EzUWPK0ZJbXs71Rtpo5cvaCAY8jYf6UJfb54DRnRdypC
-         K1eiYjPh5FRAzt51BNVWYn/KdN0jND2nAWBaXfJsxwloUSvatkEHgJFrgjRhddpsfXSJ
-         E9O8nVp4JAer5D/DAaXQadL4MN7KTBQ/790/ZpYPK10bWAiP0wrFP1lyDJs5u7Z9fJWB
-         BWlg==
+        bh=s2ULYbP/2uCGXZ2qEN/Be2Idd4GH1WfQdnA/HUoBeNI=;
+        b=El8yEm8UpWDbXwcCKi7tiqnl79nFsyvs3ZnTVbfYQfLqtgpVbu4q2DNMHggB4Bx6/7
+         MilDHphDuXGD2zAF8Syema6NlB+Gh7/xzJnG+eO4DXc6ULEonWe6+XBjZVwXCMZjSswK
+         AqihU5XoZiT943KnRHM2fBsM5FUiR1DJkG6rnXs2FfOlys1vQ/10KXrS/yLNoyaVRRys
+         zpNsUgxX8HRFZBXaiYXJkfUyep2maVwAuoeR16tbsE25xthOH0Nkix0r929FLaj4tiqB
+         W7w9tJWaPwuveadFtrHdt5D1oXgsnDljy5pJJY2AihvBD7PVHSv2y0TwRFxxP93+S2cQ
+         K4sA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796379267; x=1796984067;
+        d=1e100.net; s=20260707; t=1796380941; x=1796985741;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=2/sLlDpaRjjJBP4mGymrjuE2CubvPgxzqMDmwbYoEvg=;
-        b=BUc0OLlIYJeLDpGjsBL0rP9viNswMQ9caztTtei1LostzcZPmKhWZeW4smUo87ZN9H
-         uDdPIgoIWTyX7W4iNYwcNMRf3offRaGAOLNxsUkN6nZsj8RHCTm84tEWiL7rI5EkUAR8
-         m9bogL9qTrblrO2L0kf9VWx7qLD/5YK/g/erRuRt4Rk6eFuRgX/T23E0NR+CuTiTrdnI
-         1mhrvCL8mtp3a6uPpH6PUdBSy1n0ypHSaAZmHJnBt0Kv2KeiX6tqXwtxAX/pXZJMKhWQ
-         3QQXW+7diH1F+8JgRUNiTLcOfa4USbjvR1FbD8fBhLHldhKDRDjj5IEXD3FNbsIntYL/
-         AVvg==
-X-Forwarded-Encrypted: i=1; AL+hErGTbjQwFihHL7jR5Y1mZEI+gYKOTRDZaSbW5XkefAxqC5N9Oi7a+jeojcU6uI4bcLRA2G65JlK+9do=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+4m6mKKEKoKXrMRujR9yVmhxSA/ol/B6fGS6CkjRNOQvgn3E3m
-	rD7QpjcwgYQpp9zX+Jo/4/7YvrN2t5FUa51gUdSYIxh6JPCkmkGAlzWTZ90kfgVE4sI=
-X-Gm-Gg: AZFdTZdDxOiglXpiUJpZ9JVWvXkwEA7cL/xGQz1Yi4etEtR6fj+kH2ge2E6oFyW2E43
-	tutiw4Hd5P/6GA5CLKzvOdd8jHCjS+rePprYuSIvFeAk0zyESg43QRzzKLFo7f7hrkqOMjCGytj
-	oXnv4muuXz71IAqc7OAwk0AMtY6KWzTD0fH6QnJDLIu6g23VGjkefSw1XFX5uuXLbDRfgcnFF4Y
-	spJWrzbO6vQ9TLy/1IHDjekmjU+RiarmgAwgosvomuIVorboZW/4KcW+9zha4soIFNaLDTEOQ1a
-	29WmoGLVUn5Io0eL8GgdaC2rPlzehXAzA4SNxht4JFvWWCGGoWFYIWqruZdTYfZUBrqJJpid2pT
-	GAorSu+ELQAlkw6Jpmf2QGhxgGo7YOKm7xdDoU1bKh/mBYopAd7COspHrUEHXbjPWbMdR2dGZSO
-	Etc1/zrSWhsxTgFKF/e7NA5SP1lPxmniEkQaSgloU1pW1DcDoVMdZYmjnF6D/h3zwxL59fk2plt
-	dxC0wbSNHZnryJXH7ATVoYXEzR9N01z3bKdI4mnOebeV1LaAqrbu5T6s48NPDL4CntQwrtYRvSt
-	8OFrZsokY184TPf5Li09EdJ0P5LP94JQBYLVquY=
-X-Received: by 2002:a05:600c:2289:b0:4bb:e25c:ea10 with SMTP id 5b1f17b1804b1-4bbeb8f6cf9mr18201995e9.32.1796379267224;
-        Fri, 04 Dec 2026 02:14:27 -0800 (PST)
+        bh=s2ULYbP/2uCGXZ2qEN/Be2Idd4GH1WfQdnA/HUoBeNI=;
+        b=xav3Z1salnZ3aPZitHyYBj8EeaPQnYeoN0Tf8twPfJu1h+NIN1FypEavmLvUUccnaX
+         zQ2vtI1QtOP2UbvD30E9zIKzukZ7nPjiH9uwDOBH5m2mqOqvR08qycMaZVoWeWaCy1RX
+         SYogcwsSzfh+PjC3AOegcIzrzGBslaLTJaxpOTOi+vYH16t5wItklGRx/Ioqmmj7NILv
+         39XaKT3y+ZgPNZnrgT2gcbLXtLOCH24wy7ZC+qtTGRLJXsqM4Ep0aNXCcQl+3+y5dXkO
+         9HRcttd5kUuMPmSQd7t+EWWtkrBXUe/xx+bqP2mD3N3Y6nFrAxVDdSxGzKyv3SfHJvxV
+         0xQA==
+X-Forwarded-Encrypted: i=1; AL+hErFlTESus78Nx4RTAlTJqey3ZHaZRbnfmagG6xF1Hg5l/T34LoQdw49u1o6ObXVfQKVkTZRivrChkWk=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+Si0eNSm5KRvBg+AcW8kz3W7QDsgjp+Y4K9P9NT2LfHH9kKe/L
+	joPU6ZZ6K90xlJcPIzJ+9vUPyYgTNUTAmAgd5zF8j5nPA/dSlVXPdoA9dU3UserLHAA=
+X-Gm-Gg: AZFdTZe0U8ci5oASEwvEDnK6HkkmgHlrRzfSUP3wijSGXGG6i4yjHvVf/GY4ztlPwWl
+	sVcNHYA30DcPFnA6jcVATGC6c7kT3i6CjKxY5xtX0VjAdDyV1c8T/zgPYtECuk39FPA6C1f30+Z
+	g6b3m9vIkXLXeqhn62AmSbfRVgmVKuyTs2RBEHmE1CLWVEf0YQ2hgJ32I6JHKYB0Z2z0WeQD5U2
+	bxmoryElTQ5tSyxzZWbp4bmwIwAPqmqL/cMLyAk2TaQL2caiiSfPRhUUFIKpHq0c6X63LLWBxn6
+	Ew1qsL8psX0MVnPRO5wqa4l/xQ1qWFsW6P//e97F/eM5qpD9DJqU7MPo9IspKbfYiJyFNV7ok2E
+	pP1BLB/xWyVF2E2dka8lUyoAAXmMjbYZ20EYEiM3mwFikYa2k3dDn1WjrhcRnRC0UCvTvyEzpVK
+	mV77XW/kD7SjHR+rdPWKcTE9ICdr8zE7AySHZUCrbzC5RA6L7PNt11h5zHrVJjgKHDL7bXlPbR1
+	UbXLLwVkG1aZysZP6XkDzyC0F7DkceSK4qZvDEa83jad0SCh0kcHTxYSQr2YV42Mg0Kk5xKqGF2
+	U7WxLliiJKg6riAZUR8jHBXCWckcvT8JkSafEzc0aTp0usXb5mCRaQ4FyA2r
+X-Received: by 2002:a5d:584d:0:b0:48e:6651:5956 with SMTP id ffacd0b85a97d-4cf3ecc74bemr10215137f8f.0.1796380941000;
+        Fri, 04 Dec 2026 02:42:21 -0800 (PST)
 Received: from linaro.org ([2a02:2454:ff25:4f10:9821:14d4:1c0d:e790])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d2f5494205sm959413f8f.6.2026.12.04.02.14.26
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d17435daf3sm4533302f8f.49.2026.12.04.02.42.20
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 02:14:26 -0800 (PST)
-Date: Fri, 4 Dec 2026 11:14:24 +0100
+        Fri, 04 Dec 2026 02:42:20 -0800 (PST)
+Date: Fri, 4 Dec 2026 11:42:18 +0100
 From: Stephan Gerhold <stephan.gerhold@linaro.org>
 To: Vishnu Santhosh <vishnu.santhosh@oss.qualcomm.com>
 Cc: Vinod Koul <vkoul@kernel.org>, Frank Li <Frank.Li@kernel.org>,
@@ -94,11 +94,11 @@ Cc: Vinod Koul <vkoul@kernel.org>, Frank Li <Frank.Li@kernel.org>,
 	linux-arm-msm@vger.kernel.org, dmaengine@vger.kernel.org,
 	netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
 	Deepak Kumar Singh <deepak.singh@oss.qualcomm.com>
-Subject: Re: [PATCH net-next 2/3] net: wwan: qcom_bam_dmux: use DMA transfer
- size for RX packets
-Message-ID: <axKSgIkcbRwliRni@linaro.org>
+Subject: Re: [PATCH net-next 3/3] net: wwan: qcom_bam_dmux: enable QMAP if
+ supported by the modem
+Message-ID: <axKZCkHIHOrF99GO@linaro.org>
 References: <20261203-qcom-bam-dmux-qmap-v1-0-abc2e80a03af@oss.qualcomm.com>
- <20261203-qcom-bam-dmux-qmap-v1-2-abc2e80a03af@oss.qualcomm.com>
+ <20261203-qcom-bam-dmux-qmap-v1-3-abc2e80a03af@oss.qualcomm.com>
 X-Mailing-List: dmaengine@vger.kernel.org
 List-Id: <dmaengine.vger.kernel.org>
 List-Post: <mailto:dmaengine@vger.kernel.org>
@@ -110,60 +110,73 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261203-qcom-bam-dmux-qmap-v1-2-abc2e80a03af@oss.qualcomm.com>
+In-Reply-To: <20261203-qcom-bam-dmux-qmap-v1-3-abc2e80a03af@oss.qualcomm.com>
 
-On Thu, Dec 03, 2026 at 09:40:53PM +0530, Vishnu Santhosh wrote:
-> With QMAP, the multiplexing protocol handled by the rmnet driver, the
-> modem sets the length in the header of DATA packets to 0xffff. This
-> means that the payload fills the rest of the DMA transfer, which can
-> hold several QMAP packets. The driver treats 0xffff as a real length
-> and drops every such packet:
+On Thu, Dec 03, 2026 at 09:40:54PM +0530, Vishnu Santhosh wrote:
+> Newer modem firmware can use QMAP to carry several data connections over
+> one BAM-DMUX channel, with the rmnet driver handling QMAP on top of the
+> BAM-DMUX network interfaces.
+
+Nitpick: "Newer" is a quite ambiguous term here. Most MSM8916 from 2015
+(11 years ago) already support QMAP. I think I only had a single device
+with an old modem firmware from 2014 that did not support that yet.
+
+The reason I never added support for QMAP is that BAM-DMUX itself
+already supports multiple data connections through its channels, so that
+alone is not a reason to use the more complex QMAP approach. What you
+might gain is support for aggregation/flow control that are also
+implemented in the rmnet driver, although I don't remember if I was able
+to determine back then if this is actually functional on BAM-DMUX
+platforms (it's been 6 years since I tried).
+
+Please add a motivation to the commit message to explain what we really
+gain in practice from enabling this feature.
+
+> The modem only enables QMAP on a channel if
+> bit 1 is set in the signal byte of the OPEN command it receives. The
+> driver always sends 0, so QMAP stays disabled.
 > 
->   Data larger than buffer? (65535 > 2040)
-> 
-> Get the number of received bytes from the DMA result, and:
-> 
->  - drop the buffer if the transfer failed or is shorter than a header
->  - take the payload length from the received size if the header says
->    0xffff
->  - drop packets that claim more data than was received, replacing the
->    check against the buffer size, since a transfer cannot be larger
->    than the buffer
+> The modem sets the same bit in its own OPEN command if it supports QMAP.
+> Remember the bit for each channel and set it in the OPEN command sent to
+> the modem. The modem always opens a channel before its network interface
+> is created, so the bit is known by the time ndo_open() sends the OPEN
+> command. Firmware that does not set the bit is not affected.
 > 
 > Co-developed-by: Deepak Kumar Singh <deepak.singh@oss.qualcomm.com>
 > Signed-off-by: Deepak Kumar Singh <deepak.singh@oss.qualcomm.com>
 > Signed-off-by: Vishnu Santhosh <vishnu.santhosh@oss.qualcomm.com>
 > ---
->  drivers/net/wwan/qcom_bam_dmux.c | 38 ++++++++++++++++++++++++++++++--------
->  1 file changed, 30 insertions(+), 8 deletions(-)
+>  drivers/net/wwan/qcom_bam_dmux.c | 12 +++++++++++-
+>  1 file changed, 11 insertions(+), 1 deletion(-)
 > 
 > diff --git a/drivers/net/wwan/qcom_bam_dmux.c b/drivers/net/wwan/qcom_bam_dmux.c
-> index e1cc3038a724ee2a3eba4a9d97715f1f5966452d..a7d05b1b8b1230d1d54e9a7abcbc16a16681797e 100644
+> index a7d05b1b8b1230d1d54e9a7abcbc16a16681797e..9e82a30b16a68d786cd7523a8d6a8bb52dd9fe89 100644
 > --- a/drivers/net/wwan/qcom_bam_dmux.c
 > +++ b/drivers/net/wwan/qcom_bam_dmux.c
-> [...]
-> @@ -593,9 +611,13 @@ static void bam_dmux_rx_callback(void *data)
->  		goto out;
->  	}
+> @@ -32,6 +32,9 @@
+>  #define BAM_DMUX_HDR_MAGIC		0x33fc
+>  #define BAM_DMUX_LEN_FROM_DMA		0xffff
 >  
-> +	/* The remote side may leave it to us to use the DMA transfer size */
-> +	if (hdr->cmd == BAM_DMUX_CMD_DATA && hdr->len == BAM_DMUX_LEN_FROM_DMA)
-> +		hdr->len = rx_len - sizeof(*hdr);
+> +/* Signal bits in OPEN commands */
+> +#define BAM_DMUX_OPEN_QMAP		BIT(1)
 > +
->  	switch (hdr->cmd) {
->  	case BAM_DMUX_CMD_DATA:
-> -		bam_dmux_cmd_data(skb_dma);
-> +		bam_dmux_cmd_data(skb_dma, rx_len);
->  		break;
 
-We already check for if (hdr->cmd == BAM_DMUX_CMD_DATA ...) in the
-switch statement here, so I think the code would be easier to read if
-you move the if statement above directly into bam_dmux_cmd_data().
+The downstream bam_dmux driver calls this bit "DYNAMIC_MTU_MASK" and
+it's a bit more involved than just a simple "QMAP" signal [1]. It's used
+for some kind of dynamic MTU negotiation feature where both sides
+dynamically negotiate the MTU/buffer sizes, once statically during OPEN
+and technically also dynamically later on new DATA packets.
 
-I'm also not sure if we need to modify the hdr->len at all, since this
-is kind of a header/struct owned" by BAM-DMUX and not us.
-bam_dmux_cmd_data() could just read it into a variable and override it
-with your calculation from the BAM if it's BAM_DMUX_LEN_FROM_DMA.
+I recall that signaling this bit is required for QMAP to work, but is
+only indirectly related to it. Based on your patch, it's not clear to me
+if this feature was simplified for Shikra or you have intentionally
+implemented it only partially with no reference to the dynamic MTU
+feature.
+
+Please explain the impact/applicability for older platforms in the
+commit message.
 
 Thanks,
 Stephan
+
+[1]: https://git.codelinaro.org/clo/la/kernel/msm-4.9/-/blob/dd6b65e15999156292e8108ec45062a419bbe98a/drivers/soc/qcom/bam_dmux.c#L1006-L1062
