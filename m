@@ -1,104 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=5.75.144.95
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796380943;
-	b=wpCeDOQ53MYJaKwO6tFPFK53xnl6KP1CkW3/XkitU6ba6J3Zciit2YzrzABifQWy0JNM
-	 HyMz2RXVdxyuEcDRWKQ+CyhwrrjE/U7zHZ2KtkjvoF4SlgGxmMY0Gn6vp119vdkFxJcAC
-	 QTcMQwN885C9QDU7G4zlrziMzdd1b3EvLgBRxxzzDqNVQDn+EHwPKPKvqF8cLlYDI3wUQ
-	 zVWKg7M1MumkQDBqKkxas0kJ0+xaK5YIYtpQTKrC6s82JYx36XSTUQcqKcYBa9x3j98U7
-	 U/JwSHSdnWg3iKht9JLjoThtI9T0xLxYipxulSPjw579cpnsvj+akgjkm8AASAvd7VQ==
+	t=1796383138;
+	b=phBL4/ip6tXLHBw57RP9ngELetnQ4dJMzVMSFxueqj/V+HMSVd/vNQA/sZ5Cyqf36OTu
+	 +YTMJ4y4d0y/XTp3/IOFa4vavxLei3/iASTbMfznli1NBnKNPGsWFDJKe3Wed14cjAZNL
+	 YZiC/VM20eNVnHk3+iwZuMR0R+Unr4uO31FzG3eA5KZf0a+U5ZxLodfeykzbnzJy2CPLS
+	 opKh4pxUZ4bTCQfWSX8wbXQ3kjKGuIqdiiGuE+VPaG0ropTMhkHsXR3yFSLc7rilUr/Pj
+	 unf05fOEF7kUSALvwQxUOI1/Cu5zhhlS1xFZqFZ5oCDQ2muMvG96F5RS2h8K/Y76+Fg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796380943;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=s2ULYbP/2uCGXZ2qEN/Be2Idd4GH1WfQdnA/HUoBeNI=;
-	b=rCJVzerFqSVp+WrAAUMvK7nP22Lnpz7QJpI6ivbDuLxM4bx79lzgW6pPKYAJs7LrA5Q7
-	 uUY/0vcl5fpQVuH8UEhlpJy3jHHZpq4ti4Xc0Qti2mfGAyeWeRP7TKE1oOyen1ZhVrZ9n
-	 lbKGvDL+f8gBHYhzt26wu24iPJuPL+Kl1f15W6eKSDBYJ1pPsbRv5xCEgslDCojSScXtI
-	 ZBGASY0qeLIl4paOGu5JvG2HTB/0/2FeqMOzequJNT4ypjW7pThxkPUD0Ype8oSPSh50J
-	 k1Midl5/lEF6MvQaa74o0qZxBgF8V05pNvP+nxVFawMlACM6g48pjemd0gxz6Y0ZvbA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796383138;
+	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=l/5gdI9rleg1L9THo2lLJD1yCxvPiPLCBbn0TIhYxRc=;
+	b=womovKbG+SvkXTV+epqi18kWb5r/T/uCRn62wlOgN4YqKZMgkCbCETSEmELUJHo4tXPv
+	 FB5UzECNOvOq78R57sSgJd+LttP8Q4za6famA48BnLNj1J3y0ZgX2qNEN12b1JKPk+nTi
+	 uNeMFh7SpflUyR9ogndNEUaq14noHXjJNFM4Utlbl2vSnfrXP+wpOB2GsOkIEf8lzPXCL
+	 86uC0geEtDYv2w5FqSsOip2CRp+kQxEnDJRMHW6UVcN70RsVupI5QJ2OYmDyMKpYVIfMW
+	 aHNDj+RKeM04wB4dCSq7TQ5iCyu+6ptY8JA9eX8ajFXASftPE6VBTVqHCpjGzVoMQVw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=El8yEm8U;
-	arc=none smtp.remote-ip=209.85.221.43
-Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=mainlining.org;
+	spf=pass smtp.mailfrom=mainlining.org;
+	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=rsa-sha256 header.s=202507r header.b=VgRnZIvu;
+	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=ed25519-sha256 header.s=202507e header.b=WJicOH4G;
+	arc=none smtp.remote-ip=5.75.144.95
+Received: from mail.mainlining.org (mail.mainlining.org [5.75.144.95])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B01A606A338
-	for <dmaengine@vger.kernel.org>; Fri,  4 Dec 2026 10:42:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8B01A606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E712B606A68C;
+	Fri,  4 Dec 2026 11:18:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E712B606A68C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mainlining.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mainlining.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=El8yEm8U
-Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-4c3f0acc1easo545018f8f.0
-        for <dmaengine@vger.kernel.org>; Fri, 04 Dec 2026 02:42:22 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796380941; x=1796985741; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=s2ULYbP/2uCGXZ2qEN/Be2Idd4GH1WfQdnA/HUoBeNI=;
-        b=El8yEm8UpWDbXwcCKi7tiqnl79nFsyvs3ZnTVbfYQfLqtgpVbu4q2DNMHggB4Bx6/7
-         MilDHphDuXGD2zAF8Syema6NlB+Gh7/xzJnG+eO4DXc6ULEonWe6+XBjZVwXCMZjSswK
-         AqihU5XoZiT943KnRHM2fBsM5FUiR1DJkG6rnXs2FfOlys1vQ/10KXrS/yLNoyaVRRys
-         zpNsUgxX8HRFZBXaiYXJkfUyep2maVwAuoeR16tbsE25xthOH0Nkix0r929FLaj4tiqB
-         W7w9tJWaPwuveadFtrHdt5D1oXgsnDljy5pJJY2AihvBD7PVHSv2y0TwRFxxP93+S2cQ
-         K4sA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796380941; x=1796985741;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=s2ULYbP/2uCGXZ2qEN/Be2Idd4GH1WfQdnA/HUoBeNI=;
-        b=xav3Z1salnZ3aPZitHyYBj8EeaPQnYeoN0Tf8twPfJu1h+NIN1FypEavmLvUUccnaX
-         zQ2vtI1QtOP2UbvD30E9zIKzukZ7nPjiH9uwDOBH5m2mqOqvR08qycMaZVoWeWaCy1RX
-         SYogcwsSzfh+PjC3AOegcIzrzGBslaLTJaxpOTOi+vYH16t5wItklGRx/Ioqmmj7NILv
-         39XaKT3y+ZgPNZnrgT2gcbLXtLOCH24wy7ZC+qtTGRLJXsqM4Ep0aNXCcQl+3+y5dXkO
-         9HRcttd5kUuMPmSQd7t+EWWtkrBXUe/xx+bqP2mD3N3Y6nFrAxVDdSxGzKyv3SfHJvxV
-         0xQA==
-X-Forwarded-Encrypted: i=1; AL+hErFlTESus78Nx4RTAlTJqey3ZHaZRbnfmagG6xF1Hg5l/T34LoQdw49u1o6ObXVfQKVkTZRivrChkWk=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+Si0eNSm5KRvBg+AcW8kz3W7QDsgjp+Y4K9P9NT2LfHH9kKe/L
-	joPU6ZZ6K90xlJcPIzJ+9vUPyYgTNUTAmAgd5zF8j5nPA/dSlVXPdoA9dU3UserLHAA=
-X-Gm-Gg: AZFdTZe0U8ci5oASEwvEDnK6HkkmgHlrRzfSUP3wijSGXGG6i4yjHvVf/GY4ztlPwWl
-	sVcNHYA30DcPFnA6jcVATGC6c7kT3i6CjKxY5xtX0VjAdDyV1c8T/zgPYtECuk39FPA6C1f30+Z
-	g6b3m9vIkXLXeqhn62AmSbfRVgmVKuyTs2RBEHmE1CLWVEf0YQ2hgJ32I6JHKYB0Z2z0WeQD5U2
-	bxmoryElTQ5tSyxzZWbp4bmwIwAPqmqL/cMLyAk2TaQL2caiiSfPRhUUFIKpHq0c6X63LLWBxn6
-	Ew1qsL8psX0MVnPRO5wqa4l/xQ1qWFsW6P//e97F/eM5qpD9DJqU7MPo9IspKbfYiJyFNV7ok2E
-	pP1BLB/xWyVF2E2dka8lUyoAAXmMjbYZ20EYEiM3mwFikYa2k3dDn1WjrhcRnRC0UCvTvyEzpVK
-	mV77XW/kD7SjHR+rdPWKcTE9ICdr8zE7AySHZUCrbzC5RA6L7PNt11h5zHrVJjgKHDL7bXlPbR1
-	UbXLLwVkG1aZysZP6XkDzyC0F7DkceSK4qZvDEa83jad0SCh0kcHTxYSQr2YV42Mg0Kk5xKqGF2
-	U7WxLliiJKg6riAZUR8jHBXCWckcvT8JkSafEzc0aTp0usXb5mCRaQ4FyA2r
-X-Received: by 2002:a5d:584d:0:b0:48e:6651:5956 with SMTP id ffacd0b85a97d-4cf3ecc74bemr10215137f8f.0.1796380941000;
-        Fri, 04 Dec 2026 02:42:21 -0800 (PST)
-Received: from linaro.org ([2a02:2454:ff25:4f10:9821:14d4:1c0d:e790])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d17435daf3sm4533302f8f.49.2026.12.04.02.42.20
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 02:42:20 -0800 (PST)
-Date: Fri, 4 Dec 2026 11:42:18 +0100
-From: Stephan Gerhold <stephan.gerhold@linaro.org>
-To: Vishnu Santhosh <vishnu.santhosh@oss.qualcomm.com>
-Cc: Vinod Koul <vkoul@kernel.org>, Frank Li <Frank.Li@kernel.org>,
-	Stephan Gerhold <stephan@gerhold.net>,
-	Loic Poulain <loic.poulain@oss.qualcomm.com>,
-	Sergey Ryazanov <ryazanov.s.a@gmail.com>,
-	Johannes Berg <johannes@sipsolutions.net>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	linux-arm-msm@vger.kernel.org, dmaengine@vger.kernel.org,
-	netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
-	Deepak Kumar Singh <deepak.singh@oss.qualcomm.com>
-Subject: Re: [PATCH net-next 3/3] net: wwan: qcom_bam_dmux: enable QMAP if
- supported by the modem
-Message-ID: <axKZCkHIHOrF99GO@linaro.org>
-References: <20261203-qcom-bam-dmux-qmap-v1-0-abc2e80a03af@oss.qualcomm.com>
- <20261203-qcom-bam-dmux-qmap-v1-3-abc2e80a03af@oss.qualcomm.com>
+	dkim=pass (2048-bit key, unprotected) header.d=mainlining.org header.i=@mainlining.org header.a=rsa-sha256 header.s=202507r header.b=VgRnZIvu;
+	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=ed25519-sha256 header.s=202507e header.b=WJicOH4G
+DKIM-Signature: v=1; a=rsa-sha256; s=202507r; d=mainlining.org; c=relaxed/relaxed;
+	h=From:To:Subject:Date:Message-ID; t=1796383117; bh=l/5gdI9rleg1L9THo2lLJD1
+	yCxvPiPLCBbn0TIhYxRc=; b=VgRnZIvuqPrv6LCK1ko6BREYm9w0zQHN4d6YbsGacWujUDEyjW
+	r1/5JgKTMbjpDp1X7RAzFlRFbj3bifirS/KPNJw6hHu7aXR7ut6KDnu0iSYXWUsUVq1hV0L9LR3
+	RMK9gG1gNj6Bllaw2qtAJ88dBaj6mmpRpefxgGAjEuYMVpW7x1pB/K6C4JW+isAmPQ8L8AfSGET
+	UbMIwXPM1m844C7I5Ngak3h4HOQpqWGrJ5LJUbRmbJ6BLVhZCIdi0VxdMCkWbj4JlBqoQ62Wr69
+	kKImLIXcywe3wJUbRUgilDYwYl/MDOYqN34ITgofpN+fDDlQlJFdpm8n5gYLiHxw4bw==;
+DKIM-Signature: v=1; a=ed25519-sha256; s=202507e; d=mainlining.org; c=relaxed/relaxed;
+	h=From:To:Subject:Date:Message-ID; t=1796383117; bh=l/5gdI9rleg1L9THo2lLJD1
+	yCxvPiPLCBbn0TIhYxRc=; b=WJicOH4G7559gZL7FYPKLjnw3NbDehYiWnxEnikT5uhEqwRPQB
+	bsTS27mVOb30/RHt8rqYlPWy0CeDk8Lb4NDw==;
+Message-ID: <ba4037ac-e5d7-418d-a7ba-76ba4230abda@mainlining.org>
+Date: Fri, 4 Dec 2026 14:18:35 +0300
 X-Mailing-List: dmaengine@vger.kernel.org
 List-Id: <dmaengine.vger.kernel.org>
 List-Post: <mailto:dmaengine@vger.kernel.org>
@@ -108,75 +57,70 @@ List-Unsubscribe: <mailto:dmaengine+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:dmaengine+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261203-qcom-bam-dmux-qmap-v1-3-abc2e80a03af@oss.qualcomm.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next 1/3] dmaengine: qcom: bam_dma: report residue for
+ completed RX transfers
+To: Stephan Gerhold <stephan.gerhold@linaro.org>,
+ Vishnu Santhosh <vishnu.santhosh@oss.qualcomm.com>
+Cc: Vinod Koul <vkoul@kernel.org>, Frank Li <Frank.Li@kernel.org>,
+ Stephan Gerhold <stephan@gerhold.net>,
+ Loic Poulain <loic.poulain@oss.qualcomm.com>,
+ Sergey Ryazanov <ryazanov.s.a@gmail.com>,
+ Johannes Berg <johannes@sipsolutions.net>,
+ Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
+ <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ linux-arm-msm@vger.kernel.org, dmaengine@vger.kernel.org,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
+ Deepak Kumar Singh <deepak.singh@oss.qualcomm.com>
+References: <20261203-qcom-bam-dmux-qmap-v1-0-abc2e80a03af@oss.qualcomm.com>
+ <20261203-qcom-bam-dmux-qmap-v1-1-abc2e80a03af@oss.qualcomm.com>
+ <axKRmSq4vQwAlrgM@linaro.org>
+Content-Language: ru-RU, en-US
+From: Nickolay Goppen <setotau@mainlining.org>
+In-Reply-To: <axKRmSq4vQwAlrgM@linaro.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-On Thu, Dec 03, 2026 at 09:40:54PM +0530, Vishnu Santhosh wrote:
-> Newer modem firmware can use QMAP to carry several data connections over
-> one BAM-DMUX channel, with the rmnet driver handling QMAP on top of the
-> BAM-DMUX network interfaces.
 
-Nitpick: "Newer" is a quite ambiguous term here. Most MSM8916 from 2015
-(11 years ago) already support QMAP. I think I only had a single device
-with an old modem firmware from 2014 that did not support that yet.
+04.12.2026 13:10, Stephan Gerhold пишет:
+> On Thu, Dec 03, 2026 at 09:40:52PM +0530, Vishnu Santhosh wrote:
+>> For device-to-memory transfers, the BAM writes the number of bytes it
+>> transferred back into the size field of each completed descriptor in the
+>> FIFO. The driver ignores this and always reports a residue of zero, so
+>> clients cannot tell how much data was received.
+>>
+>> BAM-DMUX needs this, because the modem can send packets whose length is
+>> only given by the size of the transfer.
+>>
+>> Read the written-back sizes when a transfer completes, and report the
+>> unused part of the buffers as residue through callback_result. If the
+>> BAM reports more bytes than were queued, mark the transfer as
+>> DMA_TRANS_WRITE_FAILED. If a descriptor other than the last one is
+>> short, the received data is not contiguous and cannot be described by a
+>> residue, so mark the transfer as DMA_TRANS_ABORTED.
+>>
+>> All existing users set the plain callback, which does not receive the
+>> result, so they are not affected.
+>>
+>> Co-developed-by: Deepak Kumar Singh <deepak.singh@oss.qualcomm.com>
+>> Signed-off-by: Deepak Kumar Singh <deepak.singh@oss.qualcomm.com>
+>> Signed-off-by: Vishnu Santhosh <vishnu.santhosh@oss.qualcomm.com>
+> I think you should coordinate this patch with Nickolay, there is a
+> similar patch already on the list. (I haven't checked if any of the
+> patches is preferable, I suggest you both cross-review/test and pick
+> your favorite for Vinod to apply). :-)
 
-The reason I never added support for QMAP is that BAM-DMUX itself
-already supports multiple data connections through its channels, so that
-alone is not a reason to use the more complex QMAP approach. What you
-might gain is support for aggregation/flow control that are also
-implemented in the rmnet driver, although I don't remember if I was able
-to determine back then if this is actually functional on BAM-DMUX
-platforms (it's been 6 years since I tried).
+My patch is a preparation for upcoming ipa2 support in the ipa driver, 
+but I can rebase it onto this patch
 
-Please add a motivation to the commit message to explain what we really
-gain in practice from enabling this feature.
+https://github.com/sdm660-mainline/linux/commits/setotau/sdm660-7.3-ipa2/
 
-> The modem only enables QMAP on a channel if
-> bit 1 is set in the signal byte of the OPEN command it receives. The
-> driver always sends 0, so QMAP stays disabled.
-> 
-> The modem sets the same bit in its own OPEN command if it supports QMAP.
-> Remember the bit for each channel and set it in the OPEN command sent to
-> the modem. The modem always opens a channel before its network interface
-> is created, so the bit is known by the time ndo_open() sends the OPEN
-> command. Firmware that does not set the bit is not affected.
-> 
-> Co-developed-by: Deepak Kumar Singh <deepak.singh@oss.qualcomm.com>
-> Signed-off-by: Deepak Kumar Singh <deepak.singh@oss.qualcomm.com>
-> Signed-off-by: Vishnu Santhosh <vishnu.santhosh@oss.qualcomm.com>
-> ---
->  drivers/net/wwan/qcom_bam_dmux.c | 12 +++++++++++-
->  1 file changed, 11 insertions(+), 1 deletion(-)
-> 
-> diff --git a/drivers/net/wwan/qcom_bam_dmux.c b/drivers/net/wwan/qcom_bam_dmux.c
-> index a7d05b1b8b1230d1d54e9a7abcbc16a16681797e..9e82a30b16a68d786cd7523a8d6a8bb52dd9fe89 100644
-> --- a/drivers/net/wwan/qcom_bam_dmux.c
-> +++ b/drivers/net/wwan/qcom_bam_dmux.c
-> @@ -32,6 +32,9 @@
->  #define BAM_DMUX_HDR_MAGIC		0x33fc
->  #define BAM_DMUX_LEN_FROM_DMA		0xffff
->  
-> +/* Signal bits in OPEN commands */
-> +#define BAM_DMUX_OPEN_QMAP		BIT(1)
-> +
+> https://lore.kernel.org/r/20261116-qcom-bam-dma-metadata-v2-1-aade3a42fcb4@mainlining.org/
+>
+> Thanks,
+> Stephan
 
-The downstream bam_dmux driver calls this bit "DYNAMIC_MTU_MASK" and
-it's a bit more involved than just a simple "QMAP" signal [1]. It's used
-for some kind of dynamic MTU negotiation feature where both sides
-dynamically negotiate the MTU/buffer sizes, once statically during OPEN
-and technically also dynamically later on new DATA packets.
-
-I recall that signaling this bit is required for QMAP to work, but is
-only indirectly related to it. Based on your patch, it's not clear to me
-if this feature was simplified for Shikra or you have intentionally
-implemented it only partially with no reference to the dynamic MTU
-feature.
-
-Please explain the impact/applicability for older platforms in the
-commit message.
-
-Thanks,
-Stephan
-
-[1]: https://git.codelinaro.org/clo/la/kernel/msm-4.9/-/blob/dd6b65e15999156292e8108ec45062a419bbe98a/drivers/soc/qcom/bam_dmux.c#L1006-L1062
+-- 
+Best regards,
+Nickolay
