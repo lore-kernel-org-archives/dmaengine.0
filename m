@@ -1,16 +1,16 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.201.4
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.48.57
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796374722;
-	b=tVntduAmZFWRb4YHZ007cqZIS/3hqxv9DJAKKI/dRhVJvpOj3WzgMG2Mvc5lq3ynwuJL
-	 lheNyIRXMo9VPC7ZjahtekqQX3Agv0917nLtQDG5bNjZ5nez2nA5UibfaowdwSZzxzlqI
-	 +EjNjMnigT+A+MsgM66rK6RRx243fPMSDZm9+zeMgZ1rW+lTCqpkR4mEoSUMk6KFXZlEd
-	 hlf6NDY3AGpHDtHPgHxc2dPIabvzp8OC5K3Q53TXnfx+LvARWCG63tb0njpXt5eN+mR8d
-	 g+crKXyBORaClB3F+veUC3Reeqby8kX7w7W+kAVRtRdJNFpAJmVugU2RKpBGA7UkE7Q==
+	t=1796374717;
+	b=cl9OMkS/CPVX/qpnUvof2/3FL0zsVZ+bn4EsiPWjLLrAIXX8hTWzYWECf6i/FlXcBfGA
+	 PtAjs8vmRZmRsV1oM735t7kOYIoD6M9b4DWju8U3Q14KDrXkteCWkbxJGAaVppnzKNLF8
+	 ThYmsVaeD6/gBA41ApEyRViXZQIQunTli3k1vhTKsG7XSKZOznBY5ppWrKH4Qq+QkDFWG
+	 K62TCB7XHfCbvrf5+mfWshEXKauwW9T/Koj+nbIocH/qL9KMuEIz0u4+dzUKM0pk9iSQq
+	 JVmMA6Q6socvq9HqQ12M+IJ2MJIXZGWZ7caihoBz1Jh8K1emUqh2/VlqNsJh2dq/jgg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796374722;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796374717;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:
 	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 Received:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-ID:References:In-Reply-To:To:CC:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-EOPAttributedMessage:
 	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
@@ -26,53 +26,52 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
 	 X-MS-Exchange-CrossTenant-FromEntityHeader:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=2/Rj3H+jn+2EPM34pcVQEYOjrPN3HeSvMOTpJOAIekE=;
-	b=drPD4V66mPh+Ix69uY03ebsmYvPXcfscw5YNg1Z79cTy9GF5+FySORQvhKqJhumEUkIA
-	 l/blk3LXWWutBB4BwBKxqhnU6QPPBBLE3E8l5tP3xIDyJUOLpnlMkpOMUJAP4G29BJ3T5
-	 2uRMVRqLQC8ins3H1bBggFTzp0ATfS3UVv1F68h20rSNTXc5ASSU8ORFSKRQb6VHiRld5
-	 maOLifOFREZ3wUfRzY9CB1v0K3T0zbAL86jd1IJkWaooNpkEWmO0oGT0hsvnZTCNonQS2
-	 1uZDGv23g+cpqLLjnDuknVinm/c/YWGRVBFCwBs/jnBsG8kEDqspdmYbbHkIOyQA6WA==
+	bh=RLIOEyTU3P9fsNe92DW/Vsj/ERZ/hgOx/iwyBP/8f7I=;
+	b=U5wF2BPtNiOYKk5TyS+IzaZ6BlJKxHpswwHIdroY+e3SS5lmp/IF4G7PWsBQRr/+PeIi
+	 KQHScW+hl7HXIsOntL8tUoBo/xcAArtPc9tXZLFa7/odODiR7XucJOzEel9Cqo65hB4FN
+	 1PKPDke588OJk1IOwxs/Kux3wIOrlPMj8BFFjpjMnxFJ6CikTWhBkB9LHgAiy2QXoGln/
+	 iZtkKgCdHR/rr/sqMQGUEm/17Cu//N5sIWriv68KJIq8IFjSVOhbuMuVuqVOONswnj9Kq
+	 P0qYcv/yEfQncEz8P4Hwhi4AphL54iRW0r1RfU7cyOwtz+4r6z7qldrYOCbmdEgfybQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=amd.com;
 	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b="xjKkS2B/";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.201.4
-Received: from PH7PR06CU001.outbound.protection.outlook.com (mail-westus3azon11010004.outbound.protection.outlook.com [52.101.201.4])
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=47v+g4um;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.48.57
+Received: from MW6PR02CU001.outbound.protection.outlook.com (mail-westus2azon11012057.outbound.protection.outlook.com [52.101.48.57])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5AF27606A32D;
-	Fri,  4 Dec 2026 08:58:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5AF27606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E019606A322;
+	Fri,  4 Dec 2026 08:58:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4E019606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=xjKkS2B/
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=47v+g4um
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=TQvwk7AGGDDYx4MtA3/BQrVlXKm+jLVn503CPupxtKAzDh3VZQyQ8qiAZLIqng60VJmsZLbzNoOmyk2uNbcyLUZlphqo1bnsxX4Sg3VDl+NBgsHb9mrqGEB+aN3m73TT64Ukew4AdAffoK4OpcirATUWhlxVqEIFmpsrA6iofrZpLSWuJJKplTRwN8qTEHaHaXQGG7wqlo1lNr4qdTrjaVtr1xG22h8yniL635HhR8LWBw2w5wLNHfnwhRV80s7nsVPNNRJnlImyQznLqxDNJ9fuu23kextG7t7Z0nvwEwyBjN7tzeF1AQJ7pIWh31t8UgjDkfh9vn1wAqDD2WJhpA==
+ b=HQg5a7T50xdVDoOzU7Rem2GP84QU/HfFlWJf8jlWxXHVP7/sMUkpyUhzQHF0vATDGTHd3zNbosPFzHbfSMmoDpjnajn1MEZMXtpT88S5pAfwHALWHGCml0lm9SdsDid9DnBdqFPlXXojKQ+3Ax/jmQiUJyqzmFz/GdEsUtwkTHi/liAtVgEGosqsQ6tuGGXE6wfycmH7FQfRMoQpEPwWEgyNsImq+z8h+vAo0DspMbh0Pr8U3Kj/KtfC6CbzGDksf4tqQmUkqIQtrGuYYCZRKTcnj1wjwYw9MyH1x9vflCn67qzaC9EmBlYf+G2QgQ07zVU/Gnhe5tpSY1C0Y1CtiA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=2/Rj3H+jn+2EPM34pcVQEYOjrPN3HeSvMOTpJOAIekE=;
- b=Ia9iWcQucHWtx2/mId8UCfY9d8x6dgyMfF4XG3GRZh/hPFvupWRKI11PmQNkw6IpelM0vc/yg+uxUt/cjIvLy+QqDTUOrzia5nNUJQYRYFJZGDJbbFzfi//1CFDeqkmTpsqssfYNTy3x9PRYC1N6FPyknuw3RHJTXJrhsgGLvW29KRLQ3dICjuRD7ihnS72YDEOTNKoE4Gi/vQsxRqsaXx1E80U4W0/Kxjv8RMVKrPO/d3rTq/FmKsGT5IwQ/w/riyn7kZrtKRLCPaRU6jR4hs5z2vgUvNkkjF+eCgIH9VyZnnH1eLuvDbMWSCFwUef6Iao1gx0zSY37qGv1AzRpOA==
+ bh=RLIOEyTU3P9fsNe92DW/Vsj/ERZ/hgOx/iwyBP/8f7I=;
+ b=GrUJv56XdEGx0+SIOUeBuBg5eeFe2L7Nala4QWpLebku5RC7h0QN1o7p0U+0299AOVa79S/AXTG5YdTv+HfwehGwVsiI9eSPoF7aDe7xv+bOxdKwQ6JR1rwRNGgg0G7caVD+LQAYX9NQjKYSozjW80srACslrTspbkORAsGr/9wC7oRhCtVt/G6tdlMZTLRTqSm40bww1KQjx+/V8u0PGH94lZKuKrznbN+qxID9iAJhIlAQybVzqZbwmmGaZGySfhgXIGosWmKjA8icH1FXaLRuS5eQDELTzraozsS4Lf+w0mlimtzj+lQoBHYQImMHQCU65B9dZ+hbr0xAltswLg==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
  165.204.84.17) smtp.rcpttodomain=kernel.org smtp.mailfrom=amd.com; dmarc=pass
  (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
  dkim=none (message not signed); arc=none (0)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=2/Rj3H+jn+2EPM34pcVQEYOjrPN3HeSvMOTpJOAIekE=;
- b=xjKkS2B/SIHORnYaYRdA9WjRMl/Vdey+reyEWnZ33Vd54Ej2NdqL8plJNOT4vh73CRKmB45Wz1eah2vfzxaXjhqYw80VBApyOqXHVuThYt0eE/WIO6vMAlH4whR7niwxHVDoQi7PW/X2B6d0G02EMUCg0ercZw8MU4JMG49yCdw=
-Received: from CY8P220CA0038.NAMP220.PROD.OUTLOOK.COM (2603:10b6:930:47::9) by
- SA1PR12MB7319.namprd12.prod.outlook.com (2603:10b6:806:2b5::19) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.11; Fri, 4 Dec
- 2026 08:58:36 +0000
-Received: from CY7PEPF000000F0.namprd05.prod.outlook.com
- (2603:10b6:930:47:cafe::2f) by CY8P220CA0038.outlook.office365.com
- (2603:10b6:930:47::9) with Microsoft SMTP Server (version=TLS1_3,
+ bh=RLIOEyTU3P9fsNe92DW/Vsj/ERZ/hgOx/iwyBP/8f7I=;
+ b=47v+g4um0wcV6npunwFXZecUO0dmZ0A+E6S8Uhp8Ey99cIs1tnQ6uqDIjSjYEfWYZWQ26Qe5By7h/3XVjBMnLouS2EmlPt+cOtQajuPZ3cLxC1vVai6nCauOjMm7/10OlegDwc9c3ryuxsaJj622qFiTuUfmeQtg9zNeUz0Ma+c=
+Received: from DS1PR04CA0001.namprd04.prod.outlook.com (2603:10b6:8:44f::8) by
+ DM3PR12MB9434.namprd12.prod.outlook.com (2603:10b6:0:4b::18) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.688.12; Fri, 4 Dec 2026 08:58:32 +0000
+Received: from CY7PEPF000000F3.namprd05.prod.outlook.com
+ (2603:10b6:8:44f:cafe::5c) by DS1PR04CA0001.outlook.office365.com
+ (2603:10b6:8:44f::8) with Microsoft SMTP Server (version=TLS1_3,
  cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.13 via Frontend Transport; Fri, 4
- Dec 2026 08:58:36 +0000
+ Dec 2026 08:58:32 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
  is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
  header.d=none;dmarc=pass action=none header.from=amd.com;
@@ -80,24 +79,20 @@ Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
  165.204.84.17 as permitted sender) receiver=protection.outlook.com;
  client-ip=165.204.84.17; helo=satlexmb07.amd.com; pr=C
 Received: from satlexmb07.amd.com (165.204.84.17) by
- CY7PEPF000000F0.mail.protection.outlook.com (10.167.247.148) with Microsoft
+ CY7PEPF000000F3.mail.protection.outlook.com (10.167.247.151) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.6 via Frontend Transport; Fri, 4 Dec 2026 08:58:36 +0000
-Received: from Satlexmb09.amd.com (10.181.42.218) by satlexmb07.amd.com
+ 15.21.709.6 via Frontend Transport; Fri, 4 Dec 2026 08:58:31 +0000
+Received: from satlexmb07.amd.com (10.181.42.216) by satlexmb07.amd.com
  (10.181.42.216) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Fri, 4 Dec
- 2026 02:58:36 -0600
-Received: from satlexmb07.amd.com (10.181.42.216) by satlexmb09.amd.com
- (10.181.42.218) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Fri, 4 Dec
- 2026 02:58:35 -0600
+ 2026 02:58:30 -0600
 Received: from xhdnaggolla50x.amd.com (10.180.168.240) by satlexmb07.amd.com
  (10.181.42.216) with Microsoft SMTP Server id 15.2.2562.57 via Frontend
- Transport; Fri, 4 Dec 2026 02:58:31 -0600
+ Transport; Fri, 4 Dec 2026 02:58:26 -0600
 From: Golla Nagendra <nagendra.golla@amd.com>
-Date: Fri, 4 Dec 2026 14:28:19 +0530
-Subject: [PATCH v8 2/3] dt-bindings: dma: xlnx,zynqmp-dma: Add Versal Net
- compatible
+Date: Fri, 4 Dec 2026 14:28:18 +0530
+Subject: [PATCH v8 1/3] dt-bindings: dma: xlnx,zynqmp-dma: Require resets
+ for Versal Gen2
 X-Mailing-List: dmaengine@vger.kernel.org
 List-Id: <dmaengine.vger.kernel.org>
 List-Post: <mailto:dmaengine@vger.kernel.org>
@@ -109,7 +104,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-ID: <20261204-v7_reser_series_adma-v8-2-f160586a3b9c@amd.com>
+Message-ID: <20261204-v7_reser_series_adma-v8-1-f160586a3b9c@amd.com>
 References: <20261204-v7_reser_series_adma-v8-0-f160586a3b9c@amd.com>
 In-Reply-To: <20261204-v7_reser_series_adma-v8-0-f160586a3b9c@amd.com>
 To: Vinod Koul <vkoul@kernel.org>, Frank Li <Frank.Li@kernel.org>, Rob Herring
@@ -122,99 +117,109 @@ CC: Krzysztof Kozlowski <krzk@kernel.org>, <dmaengine@vger.kernel.org>,
 	<linux-kernel@vger.kernel.org>, <git@amd.com>, Golla Nagendra
 	<nagendra.golla@amd.com>, Frank Li <Frank.Li@nxp.com>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796374701; l=2031;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796374701; l=2406;
  i=nagendra.golla@amd.com; s=20261008; h=from:subject:message-id;
- bh=8Qoff09fcU/kD+isfsQE/dSew2dN+Zu4TtHTOAmsY9E=;
- b=7hYjQu3dABgp6su4vGuYxG1nqfpPQpX+Yt47qzbN07afZ+85wlgaDRgGkkJX6HuevEiBiMIid
- 0yUNZR0sydzDQkDjxfe3ura404b2R1Y3l4dvdBbCJHmlaA7d+Fefzxw
+ bh=6YHYi3fTn/ZzM2g/VOrTi5P1nFs5LQUp4qnElOuOz/U=;
+ b=5fTNadKD5YD1XsApfjuPtBsk6VHBlCSP7+7xjqze212+DVlDnLJQsmfMhx5scbVLaZ9I738Wv
+ Ax+9mLWSWPvBsdlGwmPi1Da3TGQxAFUdLkwqKGhUwJSqZlssRfhWFiw
 X-Developer-Key: i=nagendra.golla@amd.com; a=ed25519;
  pk=pCRGj/0mb0C3aDMpVVZeyBqOIQZUKGJjCKL4QZTu7nQ=
 X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CY7PEPF000000F0:EE_|SA1PR12MB7319:EE_
-X-MS-Office365-Filtering-Correlation-Id: 34d04fc0-bf70-4970-756e-08df51e4c868
+X-MS-TrafficTypeDiagnostic: CY7PEPF000000F3:EE_|DM3PR12MB9434:EE_
+X-MS-Office365-Filtering-Correlation-Id: c3178562-d424-4f2c-9579-08df51e4c59b
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|82310400026|23010399003|36860700016|7416014|376014|1800799024|11063799006|261009223027099003|22082099003|18002099003|10067099003|56012099006|261026140227099003|261026121527099003|261102123227099003|261022105027099003|261021121427099003|261022075727099003|261028144727099003|261021123027099003;
+	BCL:0;ARA:13230040|23010399003|82310400026|36860700016|1800799024|376014|7416014|11063799006|6133799003|261009223027099003|22082099003|18002099003|10067099003|56012099006|261028144727099003|261022105027099003|261021123027099003|261022075727099003|261026121527099003|261021121427099003|261102123227099003|261026140227099003;
 X-Microsoft-Antispam-Message-Info:
-	EWiV0flwCD0RkXl5M53PKoRFrnVqJB9O9CrA/o2zqqCll3jv3Lv0woRsUVXhlWAaJiWAqkW3hCJe9ePietyOPbptq3zUsEzN3abIbCLmTsuPje2Mzl3LuV47Hlj86jmS87mlXCp6p+CFZj+9wljADhW15qeQcaSee4uqoawvrmebDPihZtVqjh8qKckXHvlVD532aht/rVzl7Ikm5O58TpnXP9lJuNAa2ZfxO5XPuhdkbFJNHDLCmwSg6kR7j3+CmOAfUVVA/f1zvk0x4+zrq/Y6AhtCqcBAeYNTSSfZjOIl3swweRqQ5VY3pOZRMv2WQcIoxoE6j3fpFPpj/QGoGaj4mm6kkOm8wgEG8gNqT5vJ2tduAB3ndhgDiC4qLKNOmLcdmXYmz3NPTatd5LkEvew3bAjFvl2Vt1lJuskldtgxlcT20if9eln8T0Mb1PE16Ee6ykSEx/GIxgncy1I28L7Cnc6f/Sx5rKQhkweNhcfztomvAifDl8z4g8N6dd9TSLw6uDkeEU4iW4JHf5eB/K3Z+mOMs4h/dnRQ3t2QyPdskoPlr7j/iKdI74q01Wvy5CHiY/C8JVm+GzFzLKWPkJDVB9qUBBObxVS10ZuWWGTuDRnV4rOKNUbsWHrIDIZOIk4GTcaQyYlhNt9Euh6tq2NaXKPQKV6BhAd44WYrk1iQroPQ4FQZ0aRq51QGYH03ef2al+DnLkoKudH6a6zMbg==
+	EnwOk+GYbOaAV6w+vrzdTR7WQFPAOii8jGh1f7gEypfzsNx5LqEMgPJeWSiTMydPZu5a1Om8YKrYm51Iwt+7WQewd1OGz9PmA651bL3xDMml5eXmIRPP843x4Do2oa8kM4tgQjJzH+3HxaW59XprzQlNEhUHET0wfgkrnT/LlSEvMNCd/+IzA75z+/qcUOL29KPSi0No5OXNk1VURGz7BSDMrYtt8jsB2BlhD5g41hk7vJbNxCF8Z16lfEklzc92K3yoTCMBwRFsPXfFOT1rp1FU5NryLf7P7FB3h4Tg+zobdQhHn9bt5B57grFONxsjUOUn1sVgU6uVvptMDMMaOymdiCg+oEipGjtqvuV9wLGdk1rSE6kgMOmAa8SwB48Nspwv/kB4J7S3m8ZLWxqQf3gyoma2I9DDIy3IL0drsV/RZMpm6dznD+YtFetr9Bhg+t1oBn51ou6hf8ukJpO+xjHKM9S5iZQ66DcK9GE+zSHuXOX809wOY4c+caaJUVsWrFohDoB3uID8V+KhRacfGRfaCauDb9K76Qd+5XjS9Lv4YX89xN4lPf2btHTar+WVz6Wc+eBz3PnaPwxOJtC8qKCJ1j3QN+uLcUxWFI89LH2lhC2gUZtYZrHJ2tUtLwnOkS2vptxdIiXcCEfnQ+KxDmDnMlZ5jJTuHnVAIyot6gwtfaRJkG+9tWiewSGCuAJJAE8gZ40KbPU77CH843ZG5Q==
 X-Forefront-Antispam-Report:
-	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb07.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(82310400026)(23010399003)(36860700016)(7416014)(376014)(1800799024)(11063799006)(261009223027099003)(22082099003)(18002099003)(10067099003)(56012099006)(261026140227099003)(261026121527099003)(261102123227099003)(261022105027099003)(261021121427099003)(261022075727099003)(261028144727099003)(261021123027099003);DIR:OUT;SFP:1101;
+	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb07.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(23010399003)(82310400026)(36860700016)(1800799024)(376014)(7416014)(11063799006)(6133799003)(261009223027099003)(22082099003)(18002099003)(10067099003)(56012099006)(261028144727099003)(261022105027099003)(261021123027099003)(261022075727099003)(261026121527099003)(261021121427099003)(261102123227099003)(261026140227099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	y78mdTmfVpsiOKNrkUPiDOW2uWeM6rNrViy1ebpvND3z4rYnrB+L6OefWt2HOG0bsyUe1+OYqkGxV8tuI2Lr+E4JWQLWWJQKrHZd6gvThQbbmQBFT4LMKdYaS1/kJb4QNyQdHbGZMvJZYU8sclWi1cX7ZV9vJYW2noietI4FWAsejDYEGIoITqcM8Kq3ewCCIpE/+6mm6OwW69QDn1kFMoTXPnHQbhE7SDOAihfhotlIr9nYor+XGar+O3GLOQcG+mLZ9K/CCIK8T5iYtaRGsc5aDdMRAlyTBOk/Q1/BG2Uh1LuvJQc/LpbSswQTVoFwmT8ocM0RfdSivXUMySwwlm/nSR7LpkI1N4COzxbbpcjg1xeLvjKQTV1NDp56+C5GnPPhcsQRoJ+1FES8I9DGf4l7ZqAx8/G/Ri0a1S+/+OPUOb316cuMZFCMRLS/S/F5
+	JGXT5ZF4/XTo6FxNKIMTVh1g9FH6QC9geny8Wb0FbOMEnlgQgPth3O5qEJU5M3t0RkjW80K8rCsJQG10Go95PqQvEO3smK29g8aw4I37u+K8kNyV5yYRc4OSK4J3gERokpV4stiAFjaJHs4SINUczj1XtrT5umHH+Vh044v/G5BWHisjIIN/mgIQpmQBvhG7hqnwsxLrw9X0b1hPggpyZZoitN0ed6MYDg8dCackfVjjwTGKzs1UGvlMgbcmOJkJFuC3aWk88/HDR4KpVoRrM1aLFJ9lWJ9OAKkBoVBy0mY7uSVnzQkPBK9mBa6s7GZEeaF4bgesMzIjWeFeKxlKIR0YslqBZGul/SKZykVUQH0Dh0o5018ce5p4esSIoY/tAHGkDR4U7xek1OP3cR2akzL0WrjT9vypYPofTZpHn8Wvgxbh25xIAEW7EZRHkJKi
 X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 08:58:36.5706
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 04 Dec 2026 08:58:31.8715
  (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 34d04fc0-bf70-4970-756e-08df51e4c868
+X-MS-Exchange-CrossTenant-Network-Message-Id: c3178562-d424-4f2c-9579-08df51e4c59b
 X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb07.amd.com]
 X-MS-Exchange-CrossTenant-AuthSource:
-	CY7PEPF000000F0.namprd05.prod.outlook.com
+	CY7PEPF000000F3.namprd05.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA1PR12MB7319
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DM3PR12MB9434
 
-Add support for the amd,versal-net-dma-1.0 compatible with
-xlnx,zynqmp-dma-1.0 as its fallback compatible.
+Require the per-channel resets property for Versal Gen2
+DMA devices, which expose dedicated reset lines.
 
-Include the Versal Net compatible in the reset requirements,
-making the per-channel resets property mandatory for Versal Net
-devices.
+Making resets required for Versal Gen2 results in an ABI break, but this
+is unavoidable. While the driver works in many scenarios when no other
+firmware has used the DMA prior to Linux boot, there is no guarantee the
+channel is left in a clean state. In observed error scenarios, a reset is
+necessary before Linux can reconfigure the IP after previous use by other
+firmware components. Due to configuration differences or the DMA being
+left in a bad state, DMA functionality fails when sequential software
+components use the channel (e.g., firmware before Linux boot). The channel
+can only be cleanly re-configured after a per-channel reset, making it
+essential. This ABI break is only applied to Versal Gen2 and where the
+per-channel reset capability is available.
 
+Fixes: 36545c6a68b8 ("dt-bindings: dmaengine: zynqmp_dma: Add a new compatible string")
 Signed-off-by: Golla Nagendra <nagendra.golla@amd.com>
 Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
 Reviewed-by: Frank Li <Frank.Li@nxp.com>
 ---
- .../bindings/dma/xilinx/xlnx,zynqmp-dma-1.0.yaml           | 14 ++++++++++----
- 1 file changed, 10 insertions(+), 4 deletions(-)
+ .../bindings/dma/xilinx/xlnx,zynqmp-dma-1.0.yaml    | 21 ++++++++++++++++++---
+ 1 file changed, 18 insertions(+), 3 deletions(-)
 
 diff --git a/Documentation/devicetree/bindings/dma/xilinx/xlnx,zynqmp-dma-1.0.yaml b/Documentation/devicetree/bindings/dma/xilinx/xlnx,zynqmp-dma-1.0.yaml
-index 59dec441307e..7efbcf282a14 100644
+index 2da86037ad79..59dec441307e 100644
 --- a/Documentation/devicetree/bindings/dma/xilinx/xlnx,zynqmp-dma-1.0.yaml
 +++ b/Documentation/devicetree/bindings/dma/xilinx/xlnx,zynqmp-dma-1.0.yaml
-@@ -21,9 +21,13 @@ properties:
+@@ -16,9 +16,6 @@ maintainers:
+   - Harini Katakam <harini.katakam@amd.com>
+   - Radhey Shyam Pandey <radhey.shyam.pandey@amd.com>
+ 
+-allOf:
+-  - $ref: ../dma-controller.yaml#
+-
+ properties:
+   "#dma-cells":
      const: 1
+@@ -59,6 +56,9 @@ properties:
+   power-domains:
+     maxItems: 1
  
-   compatible:
--    enum:
--      - amd,versal2-dma-1.0
--      - xlnx,zynqmp-dma-1.0
-+    oneOf:
-+      - enum:
-+          - amd,versal2-dma-1.0
-+          - xlnx,zynqmp-dma-1.0
-+      - items:
-+          - const: amd,versal-net-dma-1.0
-+          - const: xlnx,zynqmp-dma-1.0
++  resets:
++    maxItems: 1
++
+   dma-coherent: true
  
-   reg:
-     description: memory map for gdma/adma module access
-@@ -78,6 +82,7 @@ allOf:
-           contains:
-             enum:
-               - amd,versal2-dma-1.0
-+              - amd,versal-net-dma-1.0
-     then:
-       required:
-         - resets
-@@ -91,7 +96,7 @@ examples:
-   - |
+ required:
+@@ -70,6 +70,21 @@ required:
+   - clock-names
+   - xlnx,bus-width
  
-     fpd_dma_chan1: dma-controller@fd500000 {
--      compatible = "xlnx,zynqmp-dma-1.0";
-+      compatible = "amd,versal-net-dma-1.0", "xlnx,zynqmp-dma-1.0";
-       reg = <0xfd500000 0x1000>;
-       interrupt-parent = <&gic>;
-       interrupts = <0 117 0x4>;
-@@ -99,5 +104,6 @@ examples:
-       clock-names = "clk_main", "clk_apb";
-       clocks = <&zynqmp_clk 19>, <&zynqmp_clk 31>;
-       xlnx,bus-width = <128>;
-+      resets = <&reset 0>;
-       dma-coherent;
-     };
++allOf:
++  - $ref: ../dma-controller.yaml#
++  - if:
++      properties:
++        compatible:
++          contains:
++            enum:
++              - amd,versal2-dma-1.0
++    then:
++      required:
++        - resets
++    else:
++      properties:
++        resets: false
++
+ additionalProperties: false
+ 
+ examples:
 
 -- 
 2.43.7
