@@ -1,67 +1,34 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796343351;
-	b=AooKHkUpVFaNiBsSRgW3UfPzWAXBxxlbyM2TUPPZteR1QA8m6EzlGN0tafaKPu9oIttw
-	 dFwlk3hmvmsB8Fv4EwsDAFl46z3CpCY/PC48Dvd1divkWLlvgvx9Nj/SlMZpQEtEW8sZ0
-	 bsTH+8KUELTEsuV4sk8PXxufz1RtMCnSvP4uuxxksiJoviLbHozUCQBkHqv28eivkxA5L
-	 okiecL522oiwwoAOOPJdX+4p//zB/LerxA/GGeqgHWfkGmJ9dK/mw73TVt7n0MM9JORs9
-	 3ZCUzhMEwKB1QViEE9FFyGtMHcgA3aCOxAJJydAOK7G8+UhqDrD/shnwQ4rPzSw5EqA==
+	t=1796344404;
+	b=3f0TRi1ckgB4IB26lcSBEsoRBIYJRck+XKQcy01bb29jdKaBJ3gHf6Mm7wz9i/dx23vW
+	 +lEB+VjebCmZ/l3tZh3LaIL1OF5E/+pyjTxVIqoClhs4iiVPXgxKneirCVCO1eX2q3DV9
+	 Daabz0A3FKXVt+3FuNOYMwE2e4vXirXL+VSTVWq+Tnw7mtBmLHMiRlkXaTQznIIdXOjXz
+	 dOsmefRPGmyfPxEleUsAsP3zTI7vzyyDAQEKjJ5+d7Wpxf/Mbw6SeNCJ+31zfu1Z1IdHQ
+	 vR/mh5hUUx0axrcn7kIwdOn1dQnksRIJk+9PzxJc5UkGMCwC0pM31I7lTFHKV4V8kNQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796343351;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=5z6KznWpyhqmPsgVyvMAStGSvo7JHpZ3UYLUKPgCygA=;
-	b=vvuasnbeegUY1/BHYwIB3W07AvX7ON7DX/SuH72ETchgh2RR/VE8E/7qiWess9aR3pnL
-	 VgKh632vwv4TkJveyC0dEpO4f88z2YGDHMzb8ihKqqIwkb89JiqPAapo4nu3q68TgFxkS
-	 6C4Tpr4oSo/t4vUPAmZqR0vsZ76J/zMzbGb0oi7UujLB4+U8YmT4A8+7b0PxLp6lkPzL6
-	 NK3+iv8mx5KziQZHRa809eDna32i8A3sZI34fCvUitBpn1Z9DvD6WI69q05b6shoPXXJV
-	 R8wkEtOfvu6LuJKG5GoThkk1UUlDRmJsIJ94myWjWK5+IUfdUygWFrpxaL51WKxjiIw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796344404;
+	h=Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=CN4pl3Vr9/FdGv7ePlXdsFFEyPgUYfyOTPniNQOBvpA=;
+	b=VZ8PTiA4v8X7nX/j4QMDT8vtG59Mzcaz4SPMtQ0STCgOXICxdHpsP2BVmMl1lSy4RvbG
+	 9ZtipSoQg44GvsutYQsjieBI53ep2178uoPKcC0cxhNpNbKq6KyxZW+kviied7b5Gimiw
+	 OfbRMXkFWWU6wJmkA0wZTSSnxcANYKbUEHU1FZdt4gXL2X2eeDnlreKybsh9YVh/TRASo
+	 sdOT+Y5c0jYtzjyDu5TX8JtY5OlNH/Kf6yuq1M5vAmAitSqj4lopg2dJBwGgc8tUhY9Sk
+	 7uMq49lIzSFrRXyq3hPaseLcdpzt9lTq58nP75hdHyuv+X5wyZa3sF3S5Ntgik0jPzA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZIK4NmTF;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38DFD606A322;
-	Fri,  4 Dec 2026 00:15:50 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZIK4NmTF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9BDC71F000C2;
-	Fri,  4 Dec 2026 00:15:50 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796343350;
-	bh=5z6KznWpyhqmPsgVyvMAStGSvo7JHpZ3UYLUKPgCygA=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=ZIK4NmTFmdq+vXKJd//pUQWXONJjkak5UW1RXWMtBwa6nj09s2sCxTCD6mLfnhChq
-	 9aTG+L5oubM2G10xQ3fV0CV6HrvmI1UKn/mVx6BW3+Zlwb9e3Rlp064vbWOb4EF+dk
-	 lnS2pky4QtdC7155/Z7jY52Id40iPlKlAGhbH9I+arMn7WS8bf9w0xssdjuMGBc2Kb
-	 aOuyfFOsFvuJiB6txMjao08EqC7I+NdYwlxP3X8X/+D63UG/efDRp7+tRvSTMU5KGC
-	 klhIcZ9EsQo2UzIdLASej7PljaVTd/jQQ16ojT9kqxgb0yuLKMZrhSh62HsUoYR0xO
-	 GCWgp3W2HbHdw==
-Date: Thu, 3 Dec 2026 18:15:49 -0600
-From: "Rob Herring (Arm)" <robh@kernel.org>
-To: Andrea della Porta <andrea.porta@suse.com>
-Cc: Dom Cobley <popcornmix@gmail.com>, Stefan Wahren <wahrenst@gmx.net>,
-	Frank Li <Frank.Li@kernel.org>,
-	Scott Branden <sbranden@broadcom.com>, dmaengine@vger.kernel.org,
-	Phil Elwell <phil@raspberrypi.com>, devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	Dave Stevenson <dave.stevenson@raspberrypi.com>,
-	Saenz Julienne <nsaenz@kernel.org>,
-	linux-rpi-kernel@lists.infradead.org,
-	Florian Fainelli <florian.fainelli@broadcom.com>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Robin Murphy <robin.murphy@arm.com>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>,
-	Ray Jui <rjui@broadcom.com>, Vinod Koul <vkoul@kernel.org>,
-	Maxime Ripard <mripard@kernel.org>, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v4 24/28] dt-bindings: dma: brcm,bcm2835-dma: Add BCM2712
- 40-bit DMA
-Message-ID: <179634334831.1907582.16132825881081395111.robh@kernel.org>
-References: <20261127122236.4976-1-andrea.porta@suse.com>
- <20261127122236.4976-25-andrea.porta@suse.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64FD3606A32C;
+	Fri,  4 Dec 2026 00:33:24 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B15721F00A1F;
+	Fri,  4 Dec 2026 00:33:21 +0000 (UTC)
+Message-ID: <cd49bd7a-e76a-4e3f-a4c7-3610cfdb5887@linux-m68k.org>
+Date: Fri, 4 Dec 2026 10:33:17 +1000
 X-Mailing-List: dmaengine@vger.kernel.org
 List-Id: <dmaengine.vger.kernel.org>
 List-Post: <mailto:dmaengine@vger.kernel.org>
@@ -71,21 +38,96 @@ List-Unsubscribe: <mailto:dmaengine+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:dmaengine+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261127122236.4976-25-andrea.porta@suse.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 00/10] m68k: mcf54415: fix ColdFire edma-related issues
+To: Angelo Dureghello <angelo@kernel-space.org>,
+ Jean-Michel Hautbois <jeanmichel.hautbois@yoseli.org>,
+ Frank Li <Frank.Li@nxp.com>
+Cc: Geert Uytterhoeven <geert@linux-m68k.org>, Vinod Koul <vkoul@kernel.org>,
+ Frank Li <Frank.Li@kernel.org>, linux-m68k@lists.linux-m68k.org,
+ linux-kernel@vger.kernel.org, dmaengine@vger.kernel.org, imx@lists.linux.dev
+References: <20261201-wip-ks-stmark2-dma-fix-v1-0-99748ff19937@kernel-space.org>
+ <20261202092645.2315294-1-jeanmichel.hautbois@yoseli.org>
+ <ca3eb21f-8074-40fe-a1a9-0269ab60ad9b@kernel-space.org>
+Content-Language: en-US
+From: Greg Ungerer <gerg@linux-m68k.org>
+In-Reply-To: <ca3eb21f-8074-40fe-a1a9-0269ab60ad9b@kernel-space.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
+Hi Angelo,
 
-On Fri, 27 Nov 2026 13:22:14 +0100, Andrea della Porta wrote:
-> BCM2712 has six DMA channels (6 to 11) with the same 40-bit programming
-> model as the BCM2711 ones, each with a dedicated interrupt. Add a
-> compatible for them.
+On 2/12/26 22:12, Angelo Dureghello wrote:
+> Hi Jean-Michel,
 > 
-> Signed-off-by: Andrea della Porta <andrea.porta@suse.com>
-> ---
->  .../bindings/dma/brcm,bcm2835-dma.yaml          | 17 ++++++++++++++++-
->  1 file changed, 16 insertions(+), 1 deletion(-)
+> regarding dma pool, i contacted you 2 times, personally (june 2026) and on
+> the m68k list, with no answers, was not clear if you wanted to go on with
+> this. I was anyway blocked so had someway to go on to fix edma and dspi,
+> depending on global pool.
 > 
+> Just to be clear, DMA pool and all that is in this patchset is
+> written from scratch, not looking on your job at all.
+> I did it from scratch to understand this global pool area and being able to
+> fix edma, i can keep it locally.
+> 
+> About edma, i missed there was something ongoiung on edma too from your
+> side, sorry for that.
+> 
+> I have no much time now a day except late evening for some development
+> so cannot guarantee any collaboration. Also losing some enthusiasm to be
+> honest.
+> 
+> @Frank Li,
+> edma driver is actually broken due mainly to the issue i pointed in patch 
+> 10/10. Please have a look, an endian swap was missing there. 
+> Please disregard all the rest since there are some overlappings with Jean
+> patches that i missed.
+> You can keep patch 10/10 if you want.
+> 
+> To Greg: please disregard the patchset fully, don't want to overlap on any
+> Jean-Micheal job. Just know that your readX/writeX is ok for me, fix you
+> did on dspi and edma are working,
+> but the fix in 10/10 is needed in edma, unless i missed any recent fix
+> (not rebased from some days). 
 
-Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
+Thanks for your efforts on this. Follow up seems to be that if
+you can you should move forward with this. Maybe a v2 to address
+Frank's comments.
+
+High level it looks like patches 1 through 6 are m68k specific,
+so would go through the m68knommu git tree. Patches 7 through 10
+should go via the dma maintainers.
+
+Regards
+Greg
+
+
+
+> Regards,
+> angelo 
+> 
+> 
+> On 12/2/26 10:26, Jean-Michel Hautbois wrote:
+>> Hi Angelo,
+>>
+>> Thanks for picking this up, and sorry for leaving your September question on my global pool thread[1] unanswered.
+>>
+>> Part of this series overlaps with work I posted earlier, so here are the links for reviewers.
+>>
+>> Patches 1 to 4 follow what Christoph suggested on that thread: DMA_GLOBAL_POOL filled with dma_init_global_coherent(), rather than arch dma_map_ops. The ACR window that keeps the pool out of the cache is the part I never got right, and I am glad to see it.
+>>
+>> Patches 8 and 9 fix the same bugs as 3/5 and 4/5 of my dmaengine v3[2], which Frank reviewed in June. I never sent the v4, my fault again.
+>>
+>> On patch 9, one detail differs. The loop still clears the error with EDMA_CERR_CERR(ch), which masks with GENMASK(4, 0). EDMA_CERR takes a 6-bit channel number (MCF54418RM, Table 19-13), so for channels 32 to 63 the write clears the flag of channel (ch & 31) and leaves the real one set. My 4/5 used EDMA_MASK_CH(ch) for that reason.
+>>
+>> How would you like to proceed? I can rebase my 3/5 and 4/5 on top of Greg's readX()/writeX() patch and send them as v4, or you can carry them in your series with their tags, whichever is simpler for you and Vinod.
+>>
+>> [1] https://lore.kernel.org/all/20250121-coldfire-global-pool-v1-0-382a7235c2aa@yoseli.org
+>> [2] https://lore.kernel.org/all/20260625-b4-edma-dmaengine-v3-0-44be00ace37d@yoseli.org
+>>
+>> Thanks,
+>> JM
+> 
+> -- Angelo
+> 
 
