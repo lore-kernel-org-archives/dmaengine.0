@@ -1,51 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796386607;
-	b=iUmCltZ+sDg72WDhobw6qAb7iQsu/mhllnNKNrwWyxwy0OpH66Ysc/xbq4P/wqjyJh9L
-	 NhmwNulyiBx06GgkMF4PZnP/aXPTUAuDJQoA+71r6LkqEVgzLmJS4h9gYVUWBwDAYgfEU
-	 tJr8mcgtq4727nZ6F9CTfU3zGcOwWuSISiP4kERrZd2ShWSi783GRIrtmVDks6lWtIx+r
-	 WXi5mYYIXJobAl2dl5OUYQV6j3BDywaHPGaiWn0E3aoay5+m8o3SV9hIUTIywxJOaZ/FN
-	 p4Ph8hvWaE6SMNVY7yGhscbyErxaZ6TsyRs7cHSwkLYlh05sOK5Nc+2ISEVDATOEh1Q==
+	t=1796386613;
+	b=rDFlE2f9QsmE8A63LKeVS+d4ptV92PysaJ9df7qpM/wSH03h/XVyhLJp4pWoOP0y90Zr
+	 NMjSWJPsensH6Qdlf1BOPG2Bk+HFIKH7JO46AvZYGf2wogmQvZq1rQeSZrtK92846fdsf
+	 m69YXMUt/Y3d7/YxP0KGyUgL+iwlGiAbpSEoUKPJGN9a9EFhQaN71C1xqd5GSK/feT7Cr
+	 f+QL9oFi1y/EKdFORLmP1DCDqNNtGSdvHbM3sHwAIX1jtvVL6XpZDjGZCZhIx9qLUTlxm
+	 fK2PLajPvIw5FQ+dqo520VluXQf3LShFF2JjKWStETT3833neGNPBiRCQ7/MQxQYiKQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796386607;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796386613;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
 	 X-HM-Tid:X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
-	bh=NWSDhf6T7mvunbh+qnChCVQKVTq0oMEIlM4bG4WPm3E=;
-	b=fAlhi4eg54dr5GcGTqqyyVEGdh8mxmCnTMzo2TfW/rB4uuCxVqWqZpe5+PbBM0gyYP3Y
-	 wK59B2BuRY8GytZ4hp/h6igPunsGtkFp6v+RfymozGu8rVEzXhgScutMj0nSKp2JoXvFP
-	 k20RnR1/opXrPEbnVzWicuP4o4ZG/Kv23IXJWXWctI+xdbsx7wPfNt6YZIdtx8cJkKrfO
-	 S0KIhNTzgJh0Zs9fHd0eoOtw07JToMOUXED2Dc3+TzZH62BWDJ234Mh5Qbnk/ERWFGCiv
-	 ECDc1zK6ZY+MPBPlj66h62wog9GqLQcufr33/xoHoxOd1K60VZcRJvaDMelJZHAuAyQ==
+	bh=yLvVhYvLt2b9bNmU8bFTV8E2IbfUxp76skdgiGfbye4=;
+	b=A9KtJFrsfQ1PjXQyKBtWUC5M/QM6qXnXVXR+30P3hHUZdQB0AjA9LiszeXEehLWOo2SI
+	 AfJzzdUpEtoJL7QGVNvR41+RxXX/s2Y40DWMX1Lj1s5nGhX+K9N2GU2R55snTJc63eovz
+	 FTVfbF+wxg90ZXUDA7sAeG1wtqZo/roV8lsi1sfRbfwwKVyyOBCkT6zZ0NY2Bk/5XeNRW
+	 iqCyW3/P365sYkOklXWxbXx0weJ015qbuRstP8tysKyhnql2GloFHJ1rtv9xubGObQUW+
+	 ho5G451Mn+LYD7cbtWN9SOzx7KR16ShE9mir3uhrh9xUBMAmUh7BhDm9s5NpYx1F2DA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=mail.sdu.edu.cn;
 	spf=pass smtp.mailfrom=mail.sdu.edu.cn;
-	dkim=pass header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=F1CPhRra;
-	arc=none smtp.remote-ip=45.254.49.198
-Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
+	dkim=pass header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=FdzDvBlp;
+	arc=none smtp.remote-ip=45.254.49.197
+Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A0A8606A32C;
-	Fri,  4 Dec 2026 12:16:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4A0A8606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E4D2606A330
+	for <dmaengine@vger.kernel.org>; Fri,  4 Dec 2026 12:16:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6E4D2606A330
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=mail.sdu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.sdu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=F1CPhRra
+	dkim=pass (1024-bit key) header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=FdzDvBlp
 Received: from user.localdomain (unknown [223.80.110.101])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 572225161;
-	Fri, 4 Dec 2026 20:16:43 +0800 (GMT+08:00)
+	by smtp.qiye.163.com (Hmail) with ESMTP id 572225164;
+	Fri, 4 Dec 2026 20:16:49 +0800 (GMT+08:00)
 From: Tian Xuechen <202300460064@mail.sdu.edu.cn>
 To: vkoul@kernel.org
 Cc: Frank.Li@kernel.org,
 	dmaengine@vger.kernel.org,
-	robh@kernel.org,
-	saravanak@kernel.org,
-	devicetree@vger.kernel.org
-Subject: [PATCH v3 1/7] dmaengine: of: Add managed DMA router registration
-Date: Fri,  4 Dec 2026 20:16:24 +0800
-Message-Id: <20261204121630.1720746-2-202300460064@mail.sdu.edu.cn>
+	vz@mleia.com,
+	piotr.wojtaszczyk@timesys.com,
+	linux-arm-kernel@lists.infradead.org
+Subject: [PATCH v3 3/7] dmaengine: lpc32xx-dmamux: Use managed DMA router registration
+Date: Fri,  4 Dec 2026 20:16:26 +0800
+Message-Id: <20261204121630.1720746-4-202300460064@mail.sdu.edu.cn>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261204121630.1720746-1-202300460064@mail.sdu.edu.cn>
 References: <20261204121630.1720746-1-202300460064@mail.sdu.edu.cn>
@@ -59,73 +59,45 @@ List-Owner: <mailto:dmaengine+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa240fc405f03a2kunm1884b72141885
+X-HM-Tid: 0aa240fc588803a2kunm1884b72141895
 X-HM-MType: 10
 X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCGU4YVksaTUJMQh1OQ01LHVYeHw
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZTEsZVkpJTRhIGEpIHUIfSlYeHw
 	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlJSUhVQ0tVSkpLVUpLSllXWRYaDxIVHRRZQVlPS0hVSktJQk
 	NDTFVKS0tVS1kG
 DKIM-Signature: a=rsa-sha256;
-	b=F1CPhRra7OSM0HmQuN3tugiWuDW9CXDM1rBMJwPDmuEHp7yFnH/oaOoqKSb8ECNyzW7mo/UX3ei1tXLkS6rP0Iaio1/LvduFRrCvzRQRZYeEumMbnePdh9WJUt3ZxibvRHHQ1onossLXFCnR2R+rRpVQacmzVvJ6mSmySouerGk=; c=relaxed/relaxed; s=default; d=mail.sdu.edu.cn; v=1;
-	bh=NWSDhf6T7mvunbh+qnChCVQKVTq0oMEIlM4bG4WPm3E=;
+	b=FdzDvBlp2irgmQJT430vWOh+GPVdNo+jXpCVnKw271WJJtm02v1EVR66lA6WkVUlYlmqyRfwhnZJOIPOLjlSVPMc2LmyebHKSmdzsh/T5RNx6Ak7wRmyn4gTaT5j5OH/JjMuVp0Y0J3hnDJCFhA1Nqb7p3HaHzR+h2VrmFXjJKM=; c=relaxed/relaxed; s=default; d=mail.sdu.edu.cn; v=1;
+	bh=yLvVhYvLt2b9bNmU8bFTV8E2IbfUxp76skdgiGfbye4=;
 	h=date:mime-version:subject:message-id:from;
 
-Add devm_of_dma_router_register() to unregister an OF DMA router
-when its device is detached. Reuse the controller release action
-because controllers and routers share the same registry.
+The DMA router remains in the OF registry after its device-managed
+data is released. Use managed registration to remove the routing
+entry before the router data is freed.
 
-Install the release action before publishing the router so allocating
-the action cannot fail after publication. If router registration
-fails, remove the unused action.
+This issue was found by our static analysis tool under development.
 
+Fixes: 5d318b595982 ("dmaengine: Add dma router for pl08x in LPC32XX SoC")
+Cc: stable+noautosel@kernel.org # relies on new API
+Reviewed-by: Frank Li <Frank.Li@nxp.com>
+Reviewed-by: Vladimir Zapolskiy <vz@mleia.com>
 Signed-off-by: Tian Xuechen <202300460064@mail.sdu.edu.cn>
 ---
- include/linux/of_dma.h | 28 ++++++++++++++++++++++++++++
- 1 file changed, 28 insertions(+)
+ drivers/dma/lpc32xx-dmamux.c | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/include/linux/of_dma.h b/include/linux/of_dma.h
-index 16b08234d..df200c0cb 100644
---- a/include/linux/of_dma.h
-+++ b/include/linux/of_dma.h
-@@ -64,6 +64,25 @@ extern int of_dma_router_register(struct device_node *np,
- 		struct dma_router *dma_router);
- #define of_dma_router_free of_dma_controller_free
+diff --git a/drivers/dma/lpc32xx-dmamux.c b/drivers/dma/lpc32xx-dmamux.c
+index 33be71474..3218be8e8 100644
+--- a/drivers/dma/lpc32xx-dmamux.c
++++ b/drivers/dma/lpc32xx-dmamux.c
+@@ -180,8 +180,9 @@ static int lpc32xx_dmamux_probe(struct platform_device *pdev)
+ 	dmamux->dmarouter.dev = &pdev->dev;
+ 	dmamux->dmarouter.route_free = lpc32xx_dmamux_release;
  
-+static inline int
-+devm_of_dma_router_register(struct device *dev, struct device_node *np,
-+			    void *(*of_dma_route_allocate)
-+			    (struct of_phandle_args *, struct of_dma *),
-+			    struct dma_router *dma_router)
-+{
-+	int ret;
-+
-+	ret = devm_add_action(dev, __of_dma_controller_free, np);
-+	if (ret)
-+		return ret;
-+
-+	ret = of_dma_router_register(np, of_dma_route_allocate, dma_router);
-+	if (ret)
-+		devm_remove_action(dev, __of_dma_controller_free, np);
-+
-+	return ret;
-+}
-+
- extern struct dma_chan *of_dma_request_slave_channel(struct device_node *np,
- 						     const char *name);
- extern struct dma_chan *of_dma_simple_xlate(struct of_phandle_args *dma_spec,
-@@ -103,6 +122,15 @@ static inline int of_dma_router_register(struct device_node *np,
+-	return of_dma_router_register(np, lpc32xx_dmamux_reserve,
+-				      &dmamux->dmarouter);
++	return devm_of_dma_router_register(&pdev->dev, np,
++					   lpc32xx_dmamux_reserve,
++					   &dmamux->dmarouter);
+ }
  
- #define of_dma_router_free of_dma_controller_free
- 
-+static inline int
-+devm_of_dma_router_register(struct device *dev, struct device_node *np,
-+			    void *(*of_dma_route_allocate)
-+			    (struct of_phandle_args *, struct of_dma *),
-+			    struct dma_router *dma_router)
-+{
-+	return -ENODEV;
-+}
-+
- static inline struct dma_chan *of_dma_request_slave_channel(struct device_node *np,
- 						     const char *name)
- {
+ static const struct of_device_id lpc32xx_dmamux_match[] = {
