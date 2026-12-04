@@ -1,88 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796379040;
-	b=oaixA0CGYEXUdCaQHfQItKdW6C9/j+CHVMhOcR6b7dNitqlfxM6DlTBMwMX2IcxSjgvK
-	 9R4D2TTjC9hQ15KPoE6xtqg7GBwzycs3vlDNcutQAipgRhiJ6j6S40uQALZ8iMV3g9Iwe
-	 JWaXIjeD6ymtTyqHEMV8zplFylFGyo6UTG6BfLCe4Q+XYe5GnfQ2bLDkpBVL5+1sSfHE1
-	 gWlQ8mte3Pq5zjEfGrNQmJRmErXuhWQ6g9nCaFODWoz91LcbV7laTZWhoqpX1Z2kskl/4
-	 6RL2DoigZwCrg4i/S2NJ6/+dmxPR03x7iacz6rUpiXNy9ULy+PteP+V7RguVzOfRhzA==
+	t=1796379269;
+	b=TUBxF91EP4c29ydo2IzIHiK0MHKaVJKsefH1+zcbpji1F9RfkbF5X8GxN4l2oRMmJEwf
+	 ss2ItxXRV4wnXCxomGah5nEmpWO1mUHxmR2NOvZNjWPee84NVFVkT1FWsfyTezBgDZqub
+	 SCM7mvnsyfEF/dmdPhSTSWltf5fC20r3AhONdlK7sEfGj4lT4raTAm1GTHY6hfkc8mDpK
+	 wrYhljj0n8DztRjoZbOYadC5fMUd27jPf9VEMDnq/10nq96oz+ys02uNJWHxeNtiELgiM
+	 3KWoQTKAa1DV/LQNOnQPN3ffkuEwqg8/raBJtee+dy7CsPnpfBavyveKVg7ISBGoxzg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796379040;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796379269;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
 	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=3jUkcF9Zg2I514iUqCt5bIwjtEUp0tmYLJk9X8WBAHQ=;
-	b=CNvmHe8PP/BbmEZWJXRBV4jSu/bOAHCFrqgW7B4hwL/WG9ftZZ57POiShI0Tjefd47hm
-	 gnF3h5o2U/DFFcV1eEu02RBN+NfSm8iHPuFTxow+uyYvQ72wEJASf1EGRddxFSSomIuDO
-	 CQWtiWKv0Rd2NhsJdo+BE4InICkYfIm/yQq3rEmK+RcDMMNqmj6/HFUf7a0S2ZY+aml5g
-	 M09fBreAJoMZjsUsRAUGz67cAjNTkOdKlF6TZVpGAobO/2TZTUpdTOUlF30Jq79ecrRG0
-	 /eobObBaXchqYjStPEWdZqt0Rx477rrZHOVTQeuWbdpGK27VoFfybMCCKRQ1/Wz6LOg==
+	bh=2/sLlDpaRjjJBP4mGymrjuE2CubvPgxzqMDmwbYoEvg=;
+	b=KuZ4bKEFvlEIfU7uSc3igea2zsg6k09LMaSXuyn7Q+a8BqPkZQqzTdrGVvh6+oQkbABb
+	 q1gzVG680hmSiFC3dufrBIM/y4q06LaXdEg7T+br3OmFRk47T+vRxgf34uSaH07K4X2g4
+	 liS0vivar9SgYpe0OqKKBk2YTUCDGBHDZPvcHDvja18jLzZ9KnN5YDQ8K5wUTRtbUs/9s
+	 Lp4CFkqKajJbs36KuTpkov8+0qyn5mOdGmSLjZPw8br581+KnUt5XnicFJ5PJpWQDtVK/
+	 j47MxgTeB3CR9gzeAcIVsb9W2R0mkX3kkwjIS67G92wr8WGv9vY+NsTKzTbDmqt4Mbg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linaro.org;
 	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=MCwiQLmP;
-	arc=none smtp.remote-ip=209.85.128.41
-Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=iJfXNsZ6;
+	arc=none smtp.remote-ip=209.85.128.54
+Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 285D1606A333
-	for <dmaengine@vger.kernel.org>; Fri,  4 Dec 2026 10:10:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 285D1606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1496606A687
+	for <dmaengine@vger.kernel.org>; Fri,  4 Dec 2026 10:14:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F1496606A687
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=MCwiQLmP
-Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bbd2c5931bso4696615e9.2
-        for <dmaengine@vger.kernel.org>; Fri, 04 Dec 2026 02:10:39 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=iJfXNsZ6
+Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bb702a7548so3092045e9.1
+        for <dmaengine@vger.kernel.org>; Fri, 04 Dec 2026 02:14:28 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796379039; x=1796983839; darn=vger.kernel.org;
+        d=linaro.org; s=google; t=1796379267; x=1796984067; darn=vger.kernel.org;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:from:date:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=3jUkcF9Zg2I514iUqCt5bIwjtEUp0tmYLJk9X8WBAHQ=;
-        b=MCwiQLmPluwvQMn+6OKhChnR2iIlU9zU+QfoFCXKOB8MDtccjSzSSwD07NrMrVv4+9
-         4Hf6yTdAtVM2oZUyUV8s9tFUqqAE14omQABLJtf5zfAR7ikCq5LpZ8Nk9V2nMico7dxw
-         FiTXfkhMk08G/imK4Y8+me9lP3Cye7LgizZlwbj8wvGJpIcmy1pJXzBW5BLSbvFA2khu
-         VnakuZOs4CiavFA3AzmDXzwTZrgealTd2uOCWJtfsuM5/xncaKimXKWv7ipeaVI+Z0Mz
-         4cK08NwvokzAMmgKvTyDTT6Lh563spAq1p06prLglmQ1cHpuJiNCUAhBV/j4in4TZ01B
-         QdEQ==
+        bh=2/sLlDpaRjjJBP4mGymrjuE2CubvPgxzqMDmwbYoEvg=;
+        b=iJfXNsZ6LDjojWgfAB34SdzlQBj8sPZFw7ADyfibz9Ka8RBM9fgtZAfE411GiZtcLg
+         9PPH/8xte5l1WsTU3GO8RRt8TwNM8dhBRPBC1jxgx/Nsr+qtwI5xCn85NacYTWJnebak
+         3gNtO+mi+0jsm0rO2fY9z4D2EzUWPK0ZJbXs71Rtpo5cvaCAY8jYf6UJfb54DRnRdypC
+         K1eiYjPh5FRAzt51BNVWYn/KdN0jND2nAWBaXfJsxwloUSvatkEHgJFrgjRhddpsfXSJ
+         E9O8nVp4JAer5D/DAaXQadL4MN7KTBQ/790/ZpYPK10bWAiP0wrFP1lyDJs5u7Z9fJWB
+         BWlg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796379039; x=1796983839;
+        d=1e100.net; s=20260707; t=1796379267; x=1796984067;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=3jUkcF9Zg2I514iUqCt5bIwjtEUp0tmYLJk9X8WBAHQ=;
-        b=e2Gm1E5Kp92/MiDUsNTTUF9QeVMW75/hb6EDmAt21ebOolUig/OPk2xnwcGhMYnJCo
-         xNzXpTu3ez+M9V7G+AWXhGGhisdfaDXNMEOBM0ah4bILG2qhUbs6rtFKuDiVlN74fGs7
-         kxPdmvl5c9BYzwSMLszsyahuIgcW73PIGKswijeGsPhB6H8Avqw/o4/YTm6+UnzdycrM
-         jbt5b+xmZzEBxSxOhTfv4bBGJzmLQ4NjUc8RlQ4YHVH2wIyPfN7K+zWKhpUPIplLyAU+
-         E/b9YxXASk3yH7fYWQ7Hza+fmXwErjNncnps2Yo+EHMpiqXLTbLD2qEMR/0kCbvJ+rX5
-         bUuA==
-X-Forwarded-Encrypted: i=1; AL+hErEYXZX2lRPfzAWXEzt8l6FCWu6ICKgWCoYCVpD34r+d4K3GmAs3aZbgiFQKCPDX13mTVMP4VqjKg0g=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9B4+RsmZqU+uHVQzP1/3N6rOBHbA3yai06gfCdhXCbgesJE15S
-	RLY5NOudKriFUq9j2F/oMou/Pfpdu7x4jYAinneiP+XqC+W4iKGxoYf6IzwenFYsUDE=
-X-Gm-Gg: AZFdTZcXZne9346gDWAGPG5rASo1zGWcu2GR80hV5xHBDrEHlfk9BbB8q3r/4rnSxJC
-	04a7fIzh2qhi83QqFuxmU9K+heFGkxSl1u+2+HXAcfOZMaLCU0fS6XbF7gFiV8IgQXVcJL4+EZa
-	MYeNS8URfSvzBoRoidHjrpGQGizon255FRS4/ZJi1ezY8VO5pQ/nxAtWZN19/VF/21PMrIDhdtk
-	84JkHMMJX4Lej7dIKf2xt962Mbk54k+tGXmIfzZDXmKt7zAQakCUhWtUD2c6BNrqKfcKTePyawR
-	2t0ReTIcpGOcm61/j1i6mfH01MLmzhKidPkJe8XlrY0OSjz0kffW2Lrk9wolgLcuUCVXJeKXxHw
-	Wftff9vJBbd4MhHJf0i3scqJJhgxacx7tn92oPAzWCa82vWrO3zqjNITIwn/vvGIL4T4aUapfz5
-	KkIKLYPjI0z+hFxZOjHKD/vA181urns1mwleiRli44PPM6FVuD7lOKasonVIZjra9OsmEgUI9s1
-	sUTjNSQz6ADz4bur/+xv91clb6USSrCiAgMYjHNEKPYl++mg9hVHD+kH5/F45iDr67h/nTcPqGq
-	u4F4xpjt0jt6IkPxByP6x8tz7wXUWr0MmqQShuA=
-X-Received: by 2002:a05:600c:3ba6:b0:4bb:7bee:5496 with SMTP id 5b1f17b1804b1-4bbeb8997ffmr33011925e9.13.1796379038597;
-        Fri, 04 Dec 2026 02:10:38 -0800 (PST)
+        bh=2/sLlDpaRjjJBP4mGymrjuE2CubvPgxzqMDmwbYoEvg=;
+        b=BUc0OLlIYJeLDpGjsBL0rP9viNswMQ9caztTtei1LostzcZPmKhWZeW4smUo87ZN9H
+         uDdPIgoIWTyX7W4iNYwcNMRf3offRaGAOLNxsUkN6nZsj8RHCTm84tEWiL7rI5EkUAR8
+         m9bogL9qTrblrO2L0kf9VWx7qLD/5YK/g/erRuRt4Rk6eFuRgX/T23E0NR+CuTiTrdnI
+         1mhrvCL8mtp3a6uPpH6PUdBSy1n0ypHSaAZmHJnBt0Kv2KeiX6tqXwtxAX/pXZJMKhWQ
+         3QQXW+7diH1F+8JgRUNiTLcOfa4USbjvR1FbD8fBhLHldhKDRDjj5IEXD3FNbsIntYL/
+         AVvg==
+X-Forwarded-Encrypted: i=1; AL+hErGTbjQwFihHL7jR5Y1mZEI+gYKOTRDZaSbW5XkefAxqC5N9Oi7a+jeojcU6uI4bcLRA2G65JlK+9do=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+4m6mKKEKoKXrMRujR9yVmhxSA/ol/B6fGS6CkjRNOQvgn3E3m
+	rD7QpjcwgYQpp9zX+Jo/4/7YvrN2t5FUa51gUdSYIxh6JPCkmkGAlzWTZ90kfgVE4sI=
+X-Gm-Gg: AZFdTZdDxOiglXpiUJpZ9JVWvXkwEA7cL/xGQz1Yi4etEtR6fj+kH2ge2E6oFyW2E43
+	tutiw4Hd5P/6GA5CLKzvOdd8jHCjS+rePprYuSIvFeAk0zyESg43QRzzKLFo7f7hrkqOMjCGytj
+	oXnv4muuXz71IAqc7OAwk0AMtY6KWzTD0fH6QnJDLIu6g23VGjkefSw1XFX5uuXLbDRfgcnFF4Y
+	spJWrzbO6vQ9TLy/1IHDjekmjU+RiarmgAwgosvomuIVorboZW/4KcW+9zha4soIFNaLDTEOQ1a
+	29WmoGLVUn5Io0eL8GgdaC2rPlzehXAzA4SNxht4JFvWWCGGoWFYIWqruZdTYfZUBrqJJpid2pT
+	GAorSu+ELQAlkw6Jpmf2QGhxgGo7YOKm7xdDoU1bKh/mBYopAd7COspHrUEHXbjPWbMdR2dGZSO
+	Etc1/zrSWhsxTgFKF/e7NA5SP1lPxmniEkQaSgloU1pW1DcDoVMdZYmjnF6D/h3zwxL59fk2plt
+	dxC0wbSNHZnryJXH7ATVoYXEzR9N01z3bKdI4mnOebeV1LaAqrbu5T6s48NPDL4CntQwrtYRvSt
+	8OFrZsokY184TPf5Li09EdJ0P5LP94JQBYLVquY=
+X-Received: by 2002:a05:600c:2289:b0:4bb:e25c:ea10 with SMTP id 5b1f17b1804b1-4bbeb8f6cf9mr18201995e9.32.1796379267224;
+        Fri, 04 Dec 2026 02:14:27 -0800 (PST)
 Received: from linaro.org ([2a02:2454:ff25:4f10:9821:14d4:1c0d:e790])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe003108asm137727505e9.1.2026.12.04.02.10.37
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d2f5494205sm959413f8f.6.2026.12.04.02.14.26
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 02:10:38 -0800 (PST)
-Date: Fri, 4 Dec 2026 11:10:33 +0100
+        Fri, 04 Dec 2026 02:14:26 -0800 (PST)
+Date: Fri, 4 Dec 2026 11:14:24 +0100
 From: Stephan Gerhold <stephan.gerhold@linaro.org>
-To: Vishnu Santhosh <vishnu.santhosh@oss.qualcomm.com>,
-	Nickolay Goppen <setotau@mainlining.org>
+To: Vishnu Santhosh <vishnu.santhosh@oss.qualcomm.com>
 Cc: Vinod Koul <vkoul@kernel.org>, Frank Li <Frank.Li@kernel.org>,
 	Stephan Gerhold <stephan@gerhold.net>,
 	Loic Poulain <loic.poulain@oss.qualcomm.com>,
@@ -95,11 +94,11 @@ Cc: Vinod Koul <vkoul@kernel.org>, Frank Li <Frank.Li@kernel.org>,
 	linux-arm-msm@vger.kernel.org, dmaengine@vger.kernel.org,
 	netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
 	Deepak Kumar Singh <deepak.singh@oss.qualcomm.com>
-Subject: Re: [PATCH net-next 1/3] dmaengine: qcom: bam_dma: report residue
- for completed RX transfers
-Message-ID: <axKRmSq4vQwAlrgM@linaro.org>
+Subject: Re: [PATCH net-next 2/3] net: wwan: qcom_bam_dmux: use DMA transfer
+ size for RX packets
+Message-ID: <axKSgIkcbRwliRni@linaro.org>
 References: <20261203-qcom-bam-dmux-qmap-v1-0-abc2e80a03af@oss.qualcomm.com>
- <20261203-qcom-bam-dmux-qmap-v1-1-abc2e80a03af@oss.qualcomm.com>
+ <20261203-qcom-bam-dmux-qmap-v1-2-abc2e80a03af@oss.qualcomm.com>
 X-Mailing-List: dmaengine@vger.kernel.org
 List-Id: <dmaengine.vger.kernel.org>
 List-Post: <mailto:dmaengine@vger.kernel.org>
@@ -111,37 +110,60 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261203-qcom-bam-dmux-qmap-v1-1-abc2e80a03af@oss.qualcomm.com>
+In-Reply-To: <20261203-qcom-bam-dmux-qmap-v1-2-abc2e80a03af@oss.qualcomm.com>
 
-On Thu, Dec 03, 2026 at 09:40:52PM +0530, Vishnu Santhosh wrote:
-> For device-to-memory transfers, the BAM writes the number of bytes it
-> transferred back into the size field of each completed descriptor in the
-> FIFO. The driver ignores this and always reports a residue of zero, so
-> clients cannot tell how much data was received.
+On Thu, Dec 03, 2026 at 09:40:53PM +0530, Vishnu Santhosh wrote:
+> With QMAP, the multiplexing protocol handled by the rmnet driver, the
+> modem sets the length in the header of DATA packets to 0xffff. This
+> means that the payload fills the rest of the DMA transfer, which can
+> hold several QMAP packets. The driver treats 0xffff as a real length
+> and drops every such packet:
 > 
-> BAM-DMUX needs this, because the modem can send packets whose length is
-> only given by the size of the transfer.
+>   Data larger than buffer? (65535 > 2040)
 > 
-> Read the written-back sizes when a transfer completes, and report the
-> unused part of the buffers as residue through callback_result. If the
-> BAM reports more bytes than were queued, mark the transfer as
-> DMA_TRANS_WRITE_FAILED. If a descriptor other than the last one is
-> short, the received data is not contiguous and cannot be described by a
-> residue, so mark the transfer as DMA_TRANS_ABORTED.
+> Get the number of received bytes from the DMA result, and:
 > 
-> All existing users set the plain callback, which does not receive the
-> result, so they are not affected.
+>  - drop the buffer if the transfer failed or is shorter than a header
+>  - take the payload length from the received size if the header says
+>    0xffff
+>  - drop packets that claim more data than was received, replacing the
+>    check against the buffer size, since a transfer cannot be larger
+>    than the buffer
 > 
 > Co-developed-by: Deepak Kumar Singh <deepak.singh@oss.qualcomm.com>
 > Signed-off-by: Deepak Kumar Singh <deepak.singh@oss.qualcomm.com>
 > Signed-off-by: Vishnu Santhosh <vishnu.santhosh@oss.qualcomm.com>
+> ---
+>  drivers/net/wwan/qcom_bam_dmux.c | 38 ++++++++++++++++++++++++++++++--------
+>  1 file changed, 30 insertions(+), 8 deletions(-)
+> 
+> diff --git a/drivers/net/wwan/qcom_bam_dmux.c b/drivers/net/wwan/qcom_bam_dmux.c
+> index e1cc3038a724ee2a3eba4a9d97715f1f5966452d..a7d05b1b8b1230d1d54e9a7abcbc16a16681797e 100644
+> --- a/drivers/net/wwan/qcom_bam_dmux.c
+> +++ b/drivers/net/wwan/qcom_bam_dmux.c
+> [...]
+> @@ -593,9 +611,13 @@ static void bam_dmux_rx_callback(void *data)
+>  		goto out;
+>  	}
+>  
+> +	/* The remote side may leave it to us to use the DMA transfer size */
+> +	if (hdr->cmd == BAM_DMUX_CMD_DATA && hdr->len == BAM_DMUX_LEN_FROM_DMA)
+> +		hdr->len = rx_len - sizeof(*hdr);
+> +
+>  	switch (hdr->cmd) {
+>  	case BAM_DMUX_CMD_DATA:
+> -		bam_dmux_cmd_data(skb_dma);
+> +		bam_dmux_cmd_data(skb_dma, rx_len);
+>  		break;
 
-I think you should coordinate this patch with Nickolay, there is a
-similar patch already on the list. (I haven't checked if any of the
-patches is preferable, I suggest you both cross-review/test and pick
-your favorite for Vinod to apply). :-)
+We already check for if (hdr->cmd == BAM_DMUX_CMD_DATA ...) in the
+switch statement here, so I think the code would be easier to read if
+you move the if statement above directly into bam_dmux_cmd_data().
 
-https://lore.kernel.org/r/20261116-qcom-bam-dma-metadata-v2-1-aade3a42fcb4@mainlining.org/
+I'm also not sure if we need to modify the hdr->len at all, since this
+is kind of a header/struct owned" by BAM-DMUX and not us.
+bam_dmux_cmd_data() could just read it into a variable and override it
+with your calculation from the BAM if it's BAM_DMUX_LEN_FROM_DMA.
 
 Thanks,
 Stephan
