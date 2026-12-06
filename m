@@ -1,119 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=5.75.144.95
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796563881;
-	b=zytkt86j0eBXMk+7vaffB/Mni4/Ltsga0cqlfUl2Ia7wEd7HYpQ4My44/OcDJBsFxA/l
-	 GWyb/SDRLG5uXGioAbYGm+5HmNHGpprcoqO0ov4l41GTK+kkzW6totkWxAp1SFazMoqaV
-	 NC+g6PqqyUd0zx6mdCUet24gB7SoA6+KRmiuYVw8yz1eMHWmUmugDQtDWIQBWTo9EKtgr
-	 KjQ4oDV1bXqEapyChB/HLAku3xwWBbCh7ClfkzaL8Cw3Sp7I+4Szo+57LXrKj0Z0HVGYc
-	 osixvU8fxjXvHfzCe5YLD+jxW6ZGz74ez+c46qGQ8B5FEkkUvdg/3gQusjGngfKw92Q==
+	t=1796577742;
+	b=0kUTYHQVS3TOuMkFj6pd29g6OODa0v4WtlCsfIOq0jxGrZYkm3/H6NRlYMBStsrww3AK
+	 h20IByBjgbeUBfGs8kMP6EkevpJuuXW/wjm0gz0CTjbtUbiQLxvN/Ijzo+ZosMy8kDrVg
+	 3CIy2+RxlOldP6F65WrAWYBlpLmdai7b8J0IPvZEc2BvG6vdrtLfB9QJZlIGSjM+x8NjL
+	 kmjh0bWpJOKSOcf+r2bzsGfOQrBOONEpig1laslphWIvlOSapZ6CdbR/GMyoQ6MJrpS1i
+	 KvGh8gVlWv9By2OPhn37UTgtd7eFNcuFquSBMqw1KkXGzn5njtq13yRah04H/v6K4Cg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796563881;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Message-Instance:
-	 DKIM2-Signature:Message-ID:Date:MIME-Version:User-Agent:Subject:From:
-	 To:Cc:References:Content-Language:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=fmFMUUvcxrVDWbZMXaumlmXmpn3Y789shOUsmEo0E0o=;
-	b=23bWNBNviwDrRA7YkCZES953hFaZm32SRMoFiTqlVr+dl15vctywwH9yJqcBtxWdPQuQ
-	 KNYaWDmFcxxwAkJMDgwABl9IvUHXUe29zPAXmCjjxM8JDIrmWIzPsjfLk1qye5VrD0nmG
-	 B8ssDO5sGEWXeb0g7z6mCze6JhJ9yxHS0TQ1VLLzh+4bzHVtWZ7E9qES5tWtodxmtDqMH
-	 1zYFn5NAPErL3KdIvXMno/MGud9493ESOEmbhJYXF3Po0b7ZbhjQM0X87wuSK8l3ESq3T
-	 4+NM2vrpdfHONAYu0n093AI4r7P6f7KoANw5byBBRcRv0+xWCKRACpFa5acebVHvzuA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796577742;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=hZh04KKHsimWh9KJeu76+BuFQRCo4s7DmysGPn0RXg4=;
+	b=u5A7ulDvPJjf1jORbYu9WN81AYgv6f3Fjr+RUP74XVf7WVxmqn/mwPePzTOhFLgRt7dC
+	 c+yAvQGXxsxnpqqMCmyLC2Zk53tX8lsOsWlQ2MNQ3nnafggKiLXlOqEdssrd2vFt0IsNY
+	 ZZDm1qIk5mcspQ3eqOEbUpMN+JtEgemjb9S00b82LnLIcVA8ngoSOlqIL5B2gBxiliW4W
+	 KvUHEUsy7D9Gqg1PM1qYTZ2/J6ta9roRmh4k7D18xPuOGqhseI53Jg01WqoDAV30zpNt6
+	 P8+fXdl+a/OsuNywn67MT4yR06Mp6qJcccTsDSXtCIbC6B+tR46ZZUImlgxtrGDKa4A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mainlining.org;
-	spf=pass smtp.mailfrom=mainlining.org;
-	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=ed25519-sha256 header.s=v1-ed25519-20261206 header.b=JOuUIuTu;
-	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=rsa-sha256 header.s=v1-rsa-20261206 header.b=epunFdPW;
-	arc=none smtp.remote-ip=5.75.144.95
-Received: from mail.mainlining.org (mail.mainlining.org [5.75.144.95])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=jI2sq582;
+	arc=none smtp.remote-ip=74.125.82.198
+Received: from mail-dy1-f198.google.com (mail-dy1-f198.google.com [74.125.82.198])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19937606A31F;
-	Sun,  6 Dec 2026 13:31:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 19937606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mainlining.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mainlining.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DDE5606A321
+	for <dmaengine@vger.kernel.org>; Sun,  6 Dec 2026 17:22:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4DDE5606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=ed25519-sha256 header.s=v1-ed25519-20261206 header.b=JOuUIuTu;
-	dkim=pass (2048-bit key, unprotected) header.d=mainlining.org header.i=@mainlining.org header.a=rsa-sha256 header.s=v1-rsa-20261206 header.b=epunFdPW
-DKIM-Signature: v=1; a=ed25519-sha256; s=v1-ed25519-20261206; d=mainlining.org; c=relaxed/relaxed; r=y;
-	h=To:From:Subject:Date:Message-ID; t=1796563855; bh=fmFMUUvcxrVDWbZMXaumlmX
-	mpn3Y789shOUsmEo0E0o=; b=JOuUIuTub4QLcoyxM6hubs3KVr4FjPefbUd8Vx/72qdjg+hH6+
-	tGV3binz6Xmlp8t7e2gIFWC50NONleqfDYAg==;
-DKIM-Signature: v=1; a=rsa-sha256; s=v1-rsa-20261206; d=mainlining.org; c=relaxed/relaxed; r=y;
-	h=To:From:Subject:Date:Message-ID; t=1796563855; bh=fmFMUUvcxrVDWbZMXaumlmX
-	mpn3Y789shOUsmEo0E0o=; b=epunFdPWhze49HcJL1wIlzR7JurA2nNvcTBv+qizn+lFGeGOnb
-	LJ9rJrA0tnHROFGI8FA3vkT7JMpF0l6yOp9OXmIaDgFCW7dn8Wd1eLieznSjSI69NNeN/7iXqMh
-	o0V+MTQ59O+GTwqJ37EICBZhvMzJM8wzwJVuG+MK+b5Ohnu5Hyc7X5OS9X2DeC1HVr3ddzVtV7p
-	7FtZtYg3Hr2efNsJgcqOQapIkPMFHZcfN5F8El0osIlkG79FWG2nOXeplyS3DcVOAya0CuFVysc
-	HFYGHnARBpBSS2l1Mvb51VgDRH9MfAEVpWQ60lHqBK6O/ldA9lmXNbDAg96boLQ7GSg==;
-Message-Instance: m=1; h=sha256:BaOJiMXgbrse+JJLbmN+VlGxyPaJckEz37gdUQfi
-	geo=:UAoBpoHVs9yNExoTAVPsH4IMW009V7iQ3VOM+kJio84=;
-DKIM2-Signature: i=1; m=1; t=1796563855; d=mainlining.org; mf=PHNldG90YXVA
-	bWFpbmxpbmluZy5vcmc+; rt=PGRhdmVtQGRhdmVtbG9mdC5uZXQ+,PHN0ZXBoYW5AZ2VyaG9s
-	ZC5uZXQ+,PHJ5YXphbm92LnMuYUBnbWFpbC5jb20+,PGVkdW1hemV0QGtlcm5lbC5vcmc+,PEZy
-	YW5rLkxpQGtlcm5lbC5vcmc+,PGt1YmFAa2VybmVsLm9yZz4=,PHZrb3VsQGtlcm5lbC5vcmc+,
-	PHN0ZXBoYW4uZ2VyaG9sZEBsaW5hcm8ub3JnPg==,PGFuZHJldytuZXRkZXZAbHVubi5jaD4=,
-	PGRlZXBhay5zaW5naEBvc3MucXVhbGNvbW0uY29tPg==,PGxvaWMucG91bGFpbkBvc3MucXVh
-	bGNvbW0uY29tPg==,PHZpc2hudS5zYW50aG9zaEBvc3MucXVhbGNvbW0uY29tPg==,PHBhYmVu
-	aUByZWRoYXQuY29tPg==,PGpvaGFubmVzQHNpcHNvbHV0aW9ucy5uZXQ+,PGRtYWVuZ2luZUB2
-	Z2VyLmtlcm5lbC5vcmc+,PGxpbnV4LWFybS1tc21Admdlci5rZXJuZWwub3JnPg==,PGxpbnV4
-	LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+,PG5ldGRldkB2Z2VyLmtlcm5lbC5vcmc+; s=
-	v2-ed25519-20261206:ed25519-sha256:N7J20YJoWNDA0ZJI4yNOP7CxugLaMscGCQvp2ix1
-	7TwdH77VYKXs+Ew8/GuDwJZTCm4LYelgn4Vyq5qMu8FjAw==|v2-mldsa44-20261206:
-	mldsa44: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|
-	v2-rsa-20261206:rsa-sha256:oxnCUUr4CVf26FKuhtwNO1KPa14q9we6HO4g+UBJrM4UEUQu
-	BOwA625alorbJymNx+G+fCHFBqSjGfUHxEcJMNYQKsZHuXue1UTD7hrK1CNmdOtceSYM71eA
-	t1jdvO29ZcxXAfTVVsDc3M4oqW/n2cusjRKFzpUtVzTm0OaxZIf5NfAUwtL3D6mDLV5TU6d0
-	GMx+h2TfckySkLvs6LtQaH2GxgkOcntUzWcrIfYi5nBYWxLu0zuziPrPuuMVCwUpa2c/S8S1
-	ynlbu7oxlTt1ccyJ0zTgI4tgFF2InEkFbI0KE91nDTS4f1zH4RUaiJvhnjmQ9eZullIMws6S
-	oKz5+w==;
-Message-ID: <b817687b-c211-455d-bdd6-74b5741b84e1@mainlining.org>
-Date: Sun, 6 Dec 2026 16:30:54 +0300
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=jI2sq582
+Received: by mail-dy1-f198.google.com with SMTP id 5a478bee46e88-38751f8cc15so7442837eec.1
+        for <dmaengine@vger.kernel.org>; Sun, 06 Dec 2026 09:22:22 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796577741; x=1797182541; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=hZh04KKHsimWh9KJeu76+BuFQRCo4s7DmysGPn0RXg4=;
+        b=jI2sq582eXpQsMwMK3H4e8Etnc9n2Knzxc74wRhBN6oV5qoX2WSo3NDyalu2iqDQow
+         /TBKYcdoMpRphqX0lHzKmmm+1aNT+SWmc0hfgAUfs0WilSVozFfsS7UlzCT1A8Fx4/dH
+         i4K+4p3nQAV9LCn6iZfE37CNeL6i7rQ2vaKI9eI8VZeFW4HFG/ch390EbAymUrtt4Uzi
+         DAu7Ygz57waXx+6ztMiyKbm/4offPXqN5c9PpWgXU5Vplrs4SwCZbrnoBTjl0vIOR7lb
+         UmpYRf6OVCcQN8uQ0wFhq8UitWJyKOsovJwWGNqer2YzRKCwgxNsO0D2pnemofXPkxXA
+         XSCA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796577741; x=1797182541;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=hZh04KKHsimWh9KJeu76+BuFQRCo4s7DmysGPn0RXg4=;
+        b=Y4GseBwQCOxeVUuYEZmZXzRoln0oU55ofSsrawb1VLFVOA/viZ/aDTelAyJId5Xe8A
+         F7Iem03x3S888aXg77Sneu2DkhEC+J+WRko9ocpknZPPVPv0+eiZI63Rxr1luNINHkqx
+         +wlBw7BPyde+hxVbRV03ojzltOkDTJSV3fybwapiw0gngewg0urcQ9cc/KwbGD0Mu180
+         FuRBqf9UoB+fJgHjdKQ1CpT1ARFawLcRL88wAtv9QbimHWbhLEi8jDd96IdPsmEM1ChJ
+         Y64gn0oAgH+H7ujB6FiKJ3ZkW/0cY5H98UyJjqNXjTyw5+YvDavcgNtZv5l8VysnIsri
+         95Vg==
+X-Forwarded-Encrypted: i=1; AL+hErGRzvSbj8y4t7A+vtjVdmOlMXM088Znh4ChTV+0sELhpmFoEXR++8Hzkky3hMb4heefLisBDV+azmc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGbVDwUAxxdl1Mz1Ahh5xqj1qzEL17Pz+nNV2jW4neEy2X+vlmX
+	JjtmkxM7IFZTu8A0L7UTdo78ub2g1PLTMua8TJVZ/GEfkX1hEX52hv2G0gjsWC7+X108WOJnMiY
+	o3a8rNbaW7A==
+X-Received: from dybho21.prod.google.com ([2002:a05:7300:c695:b0:384:e0d0:f88e])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7301:1:b0:386:a554:1074
+ with SMTP id 5a478bee46e88-387521cecc3mr7762224eec.25.1796577741127; Sun, 06
+ Dec 2026 09:22:21 -0800 (PST)
+Date: Sun,  6 Dec 2026 09:21:57 -0800
 X-Mailing-List: dmaengine@vger.kernel.org
 List-Id: <dmaengine.vger.kernel.org>
 List-Post: <mailto:dmaengine@vger.kernel.org>
@@ -122,74 +75,140 @@ List-Subscribe: <mailto:dmaengine+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:dmaengine+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:dmaengine+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next 1/3] dmaengine: qcom: bam_dma: report residue for
- completed RX transfers
-From: Nickolay Goppen <setotau@mainlining.org>
-To: Stephan Gerhold <stephan.gerhold@linaro.org>,
- Vishnu Santhosh <vishnu.santhosh@oss.qualcomm.com>
-Cc: Vinod Koul <vkoul@kernel.org>, Frank Li <Frank.Li@kernel.org>,
- Stephan Gerhold <stephan@gerhold.net>,
- Loic Poulain <loic.poulain@oss.qualcomm.com>,
- Sergey Ryazanov <ryazanov.s.a@gmail.com>,
- Johannes Berg <johannes@sipsolutions.net>,
- Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
- <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- linux-arm-msm@vger.kernel.org, dmaengine@vger.kernel.org,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
- Deepak Kumar Singh <deepak.singh@oss.qualcomm.com>
-References: <20261203-qcom-bam-dmux-qmap-v1-0-abc2e80a03af@oss.qualcomm.com>
- <20261203-qcom-bam-dmux-qmap-v1-1-abc2e80a03af@oss.qualcomm.com>
- <axKRmSq4vQwAlrgM@linaro.org>
- <a5cf7ec4-95b9-474d-9000-dbf533f2ec31@mainlining.org>
-Content-Language: ru-RU, en-US
-In-Reply-To: <a5cf7ec4-95b9-474d-9000-dbf533f2ec31@mainlining.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
+Message-ID: <20261206172157.3910122-1-irogers@google.com>
+Subject: [PATCH] dmaengine: ioatdma: Wait for kobject release in ioat_ktype
+From: Ian Rogers <irogers@google.com>
+To: Vinod Koul <vkoul@kernel.org>
+Cc: Danilo Krummrich <dakr@kernel.org>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+	Frank Li <Frank.Li@kernel.org>, dmaengine@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, Ian Rogers <irogers@google.com>
+Content-Type: text/plain; charset="UTF-8"
 
+struct ioatdma_chan embeds a struct kobject whose ioat_ktype lacked a
+.release callback. During teardown ioat_kobject_del() calls
+kobject_put(&ioat_chan->kobj) and release_ioatdma() frees ioat_chan via
+kfree() without waiting for final kobject cleanup, causing a
+use-after-free if a sysfs reference is held or under
+CONFIG_DEBUG_KOBJECT_RELEASE=y.
 
-04.12.2026 14:31, Nickolay Goppen пишет:
->
-> 04.12.2026 13:10, Stephan Gerhold пишет:
->> On Thu, Dec 03, 2026 at 09:40:52PM +0530, Vishnu Santhosh wrote:
->>> For device-to-memory transfers, the BAM writes the number of bytes it
->>> transferred back into the size field of each completed descriptor in 
->>> the
->>> FIFO. The driver ignores this and always reports a residue of zero, so
->>> clients cannot tell how much data was received.
->>>
->>> BAM-DMUX needs this, because the modem can send packets whose length is
->>> only given by the size of the transfer.
->>>
->>> Read the written-back sizes when a transfer completes, and report the
->>> unused part of the buffers as residue through callback_result. If the
->>> BAM reports more bytes than were queued, mark the transfer as
->>> DMA_TRANS_WRITE_FAILED. If a descriptor other than the last one is
->>> short, the received data is not contiguous and cannot be described by a
->>> residue, so mark the transfer as DMA_TRANS_ABORTED.
->>>
->>> All existing users set the plain callback, which does not receive the
->>> result, so they are not affected.
->>>
->>> Co-developed-by: Deepak Kumar Singh <deepak.singh@oss.qualcomm.com>
->>> Signed-off-by: Deepak Kumar Singh <deepak.singh@oss.qualcomm.com>
->>> Signed-off-by: Vishnu Santhosh <vishnu.santhosh@oss.qualcomm.com>
->> I think you should coordinate this patch with Nickolay, there is a
->> similar patch already on the list. (I haven't checked if any of the
->> patches is preferable, I suggest you both cross-review/test and pick
->> your favorite for Vinod to apply). :-)
-> I need to test a patch from here
-Replaced my metadata patch with this residue patch and ipa2 still 
-working, so I'll use this patch
->> https://lore.kernel.org/r/20261116-qcom-bam-dma-metadata-v2-1-aade3a42fcb4@mainlining.org/ 
->>
->>
->> Thanks,
->> Stephan
->
+Add a completion-based release callback to ioat_ktype (the sole ktype
+passed to ioat_kobject_add()) and wait for it after kobject_put() in
+both ioat_kobject_add()'s error path and a second pass in
+ioat_kobject_del().
+
+Fixes: 5669e31c5a48 ("ioat: add 'ioat' sysfs attributes")
+Signed-off-by: Ian Rogers <irogers@google.com>
+---
+Context:
+  Following the Linux Plumbers Conference discussion [1], the __must_init
+  attribute (wrapping Clang's require_explicit_initialization) was queued
+  in driver-core-next for v7.5-rc1 via commit b8a53320a885 ("Compiler
+  Attributes: Add __must_init macro"), and commit 45eeed1f8094 ("kobject:
+  Require explicit initialization of struct kobj_type::release") annotated
+  struct kobj_type::release and marked remaining sites with broken kobject
+  lifetime using FIXME comments. This patch resolves one of those FIXME
+  sites.
+
+  [1] https://lpc.events/event/20/contributions/2392/
+
+Notes:
+  Based on driver-core-next (commit 45eeed1f8094, queued for v7.5-rc1).
+  If this looks good, please let us know whether you prefer to Ack it for
+  driver-core-next ahead of v7.5-rc1 or pick it up via the subsystem tree
+  after v7.5-rc1.
+
+  An AI coding assistant helped audit teardown/error paths and locking,
+  verify Fixes commits, and draft the changelog. Build-tested with
+  LLVM=1 (x86_64 allmodconfig) and checked with scripts/checkpatch.pl --strict;
+  not runtime-tested on hardware.
+
+ drivers/dma/ioat/dma.h   |  2 ++
+ drivers/dma/ioat/sysfs.c | 24 ++++++++++++++++--------
+ 2 files changed, 18 insertions(+), 8 deletions(-)
+
+diff --git a/drivers/dma/ioat/dma.h b/drivers/dma/ioat/dma.h
+index e8a880f338c6..1ca44d931e2f 100644
+--- a/drivers/dma/ioat/dma.h
++++ b/drivers/dma/ioat/dma.h
+@@ -6,6 +6,7 @@
+ #define IOATDMA_H
+ 
+ #include <linux/dmaengine.h>
++#include <linux/completion.h>
+ #include <linux/init.h>
+ #include <linux/dmapool.h>
+ #include <linux/cache.h>
+@@ -113,6 +114,7 @@ struct ioatdma_chan {
+ 	u64 *completion;
+ 	struct tasklet_struct cleanup_task;
+ 	struct kobject kobj;
++	struct completion kobj_unregister;
+ 
+ /* ioat v2 / v3 channel attributes
+  * @xfercap_log; log2 of channel max transfer length (for fast division)
+diff --git a/drivers/dma/ioat/sysfs.c b/drivers/dma/ioat/sysfs.c
+index ec5a90c7aded..5d648028a65d 100644
+--- a/drivers/dma/ioat/sysfs.c
++++ b/drivers/dma/ioat/sysfs.c
+@@ -88,12 +88,14 @@ void ioat_kobject_add(struct ioatdma_device *ioat_dma, const struct kobj_type *t
+ 		struct kobject *parent = &c->dev->device.kobj;
+ 		int err;
+ 
++		init_completion(&ioat_chan->kobj_unregister);
+ 		err = kobject_init_and_add(&ioat_chan->kobj, type,
+ 					   parent, "quickdata");
+ 		if (err) {
+ 			dev_warn(to_dev(ioat_chan),
+ 				 "sysfs init error (%d), continuing...\n", err);
+ 			kobject_put(&ioat_chan->kobj);
++			wait_for_completion(&ioat_chan->kobj_unregister);
+ 			set_bit(IOAT_KOBJ_INIT_FAIL, &ioat_chan->state);
+ 		}
+ 	}
+@@ -112,6 +114,12 @@ void ioat_kobject_del(struct ioatdma_device *ioat_dma)
+ 			kobject_put(&ioat_chan->kobj);
+ 		}
+ 	}
++	list_for_each_entry(c, &dma->channels, device_node) {
++		struct ioatdma_chan *ioat_chan = to_ioat_chan(c);
++
++		if (!test_bit(IOAT_KOBJ_INIT_FAIL, &ioat_chan->state))
++			wait_for_completion(&ioat_chan->kobj_unregister);
++	}
+ }
+ 
+ static ssize_t ring_size_show(struct dma_chan *c, char *page)
+@@ -166,15 +174,15 @@ static const struct attribute *const ioat_attrs[] = {
+ };
+ ATTRIBUTE_GROUPS(ioat);
+ 
++static void ioat_kobj_release(struct kobject *kobj)
++{
++	struct ioatdma_chan *ioat_chan = container_of(kobj, struct ioatdma_chan, kobj);
++
++	complete(&ioat_chan->kobj_unregister);
++}
++
+ const struct kobj_type ioat_ktype = {
+-	/*
+-	 * FIXME: Broken kobject lifetime (needs follow-up fix):
+-	 * ioat_kobject_del() calls kobject_put(&ioat_chan->kobj) and
+-	 * release_ioatdma() frees ioat_chan via kfree() without waiting for
+-	 * final kobject cleanup (use-after-free if a sysfs reference is held
+-	 * or under CONFIG_DEBUG_KOBJECT_RELEASE).
+-	 */
+-	.release = NULL,
++	.release = ioat_kobj_release,
+ 	.sysfs_ops = &ioat_sysfs_ops,
+ 	.default_groups = ioat_groups,
+ };
+
+base-commit: f62fba71a846ebe59423bfd057af023b418935a0
+prerequisite-patch-id: 0c92fd08a2376cb98bfbdcef5ba7bcb32075d477
+prerequisite-patch-id: 1e2cd2b77bef1c236921c67ffb4806ee7cded3b1
+prerequisite-patch-id: 88457d4b66de450f7202f3723fd8a53cf0b82f4e
 -- 
-Best regards,
-Nickolay
+2.56.1.915.g69d5ec7298-goog
 
