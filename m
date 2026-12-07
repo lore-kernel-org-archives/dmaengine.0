@@ -1,75 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.199
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796603659;
-	b=CNXpr5kYZlN902Iza6gb9i4eq8WWeJmq5OEPqlWqVE7maCQBW+YrLygX0SZ0TNWleAse
-	 m13TIfrsTReBVNCEnBR1s3e2dD51zHYjj+kyuhZNUQgUqJKV9eyNFP3D58URaZAtmKefV
-	 ZW1e1SrUFSSRrP5zdxOBk4cRztFRr2ouDtCeokngMxt0pWrGHHneaGRUD0QCK0OHtMmk7
-	 oeAsXbRxjQ4VnqQrM/Z0QLRwXDIgpGQ2ryt0CLLX4f290cd6j1pEH65J9A+gviBBRfXC6
-	 MF2BoBiC7Iv2XIFJWhft21Kftx1926ig4KrcQVZ2c+0sFmf0+ivRlfNd65Gn8FmeSbg==
+	t=1796604600;
+	b=S9/Q6DAFpWdFJYhC8NL4Zuxl4xMvS/C2FJxbAAQqm4M8lD7vfQqU6pkglShqLvBBe94i
+	 QjxkMNUXkd5vBC3LYf1YWPZw4MXpcIQzsl1vjdefC25Z8RurIcfVidcYqY7FHd+dTvcfS
+	 GvoPNhnkObVt0l53OB4r6yxcNUxYmpqtYIP2fJ7Sq3ayK8PEOumCErjLwXnTcJv61HZgj
+	 xAchEmM2moW9qCwfiC5dlOMsDmG46rXyNsnjxwnGhvPolmqpX7pAwU5MhA2mc9XF1UyZa
+	 XduJn/eQwMeOk2aoWuQqM473XPR9fuBNOHnng8vS+NRzEUfIvXJ0N2Thekpd26OYfSg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796603659;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=c51YeYCWe6y/qHgArU81drcCLkYpuF2PFICE+HPCXDY=;
-	b=qG113ebVyjValZrGSne7tcOnOm2gLdB1J3g0H79JhVy97IDc+4evjqJccyt3TQ8Ri1rC
-	 YzaD63sQV2iubWCARSHlOxs9qcAuhMPm2BKhg+bRV/wPzNhYc+2/ajSfVHuukFBMMYV5N
-	 oPrslFjCVQaLkk7MtzjgGAALO+sjs4TJrO1d1mIXBx0muGkMCB+e7/2/6P8ErylVOxp3Y
-	 I8uYSYdTTbYQbkundIa/xiqKu3Wr5cg4YED1ny4BlLInVmqEr45ChXdjPAckttY9qBXAc
-	 s4AVVL1npu/6cottvTBSJOGyeZgxivaKaHu2+hR52C3BTjsl1MJze+VcrJu+wmKnv+Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796604600;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=IifqsWfNOnENjh30oVY3+Li/3wfIc9EWej6HOcVMnJw=;
+	b=qxqKoMPk+bz4q8FMl3WXLhKnaXDslbmO0nHU3I3td8E0Pp0tllVAKgY3nzRATyXp7QoM
+	 XChhaArClev1H8ENh9iShyoTYQqosO1JC5D7FQWkwViGCPI0Ow8XWt45IRgbmrTcjLxQg
+	 Rw+cX7sRN31KD3YyOgNtjIYD5glVnDwJXuQDLyCh3dFmey9Ylugjurp+cnpDWb8gK0Pvp
+	 i1oWrGgSpPc+FCBYq7t4yAIFmBHItYFlSaLmQWWyTHQdvZAqS8BHf69fKO5WVpPnDXFnO
+	 jwSl1WkI3VzM3ZCJb4+/Ft5dtijUFwPQfXw+g9ykiTAbIQf3LF+BJ180eVe7hJFQtIA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=jX7Sw1ee;
-	arc=none smtp.remote-ip=74.125.82.199
-Received: from mail-dy1-f199.google.com (mail-dy1-f199.google.com [74.125.82.199])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bfvXHTm3;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3711606A321
-	for <dmaengine@vger.kernel.org>; Mon,  7 Dec 2026 00:34:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D3711606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4CE0C606A31F;
+	Mon,  7 Dec 2026 00:49:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=jX7Sw1ee
-Received: by mail-dy1-f199.google.com with SMTP id 5a478bee46e88-30bcb065bfdso3620031eec.0
-        for <dmaengine@vger.kernel.org>; Sun, 06 Dec 2026 16:34:18 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796603658; x=1797208458; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=c51YeYCWe6y/qHgArU81drcCLkYpuF2PFICE+HPCXDY=;
-        b=jX7Sw1eeu4JSJSI1pjpnAN3cxwd4RLltcWSNVzjnI3BHX0O3YGDfJOCBNKkDm9Bj0N
-         anyo1Rohg7lMcxqBsnjU5zzxqSyQoH7OQ6vpjdBmdRGtBCdQDKVTjCZRq3Wq6qtmVBJ2
-         p9zyTBjkgMk5t5LPgID/qG3CbFOof4x6zjp514IwnOB/0RPXKAmuqXDUug915RAGxuJ5
-         srijKmzPQH4U8sjOdGgV0w/y7sSxu41B+vMO9brDmgkTSWczgSUOI5XZz8CuzoBMMQaO
-         kqA5kPHhsouLlUeqLWkHVewQO7AKM1q8eJAve9Ljnx8VltmTzkBw3O4pVMrpg1l7HBgO
-         8FMQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796603658; x=1797208458;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=c51YeYCWe6y/qHgArU81drcCLkYpuF2PFICE+HPCXDY=;
-        b=XcpKrIInTlqIqTQ8Jk5fewy4KjNcIz1y6pf544kvIqoU96bs6N42VCcwwV4tstqrUm
-         6w+AXbYlZCc0/phMlhSuAqrF2RsMREgkHQwRCt4urJDjRmutSoh/yAyxLF50ZMJWVaIW
-         kV6eMiimyBAntzeU9NzC8Ozfh/ewpsjx48T4UbrOHDbSRmeM4RJcOVNxvhlo/bZvH0UN
-         YWjgviHJH9KzX9amDYQQ6tf0+5hq/tQwluGUQZe2E09LXUSzY5UEhEW0j41A88DH3tkM
-         PZ5UofieKq6JdYLB0WBub8terp+jKfPym8sXvYy/rEtjzSjcEcJyyek+/dFqsaP1UvEX
-         wZRw==
-X-Forwarded-Encrypted: i=1; AL+hErEe9NW6kY2YPWQDiO8bW8dEcfnJL9VM1U5m0FZDVbZKVNDcZBJcI9Cdx91flyQMMwCT2kalPWbtRo8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHmW31Ph4YM5xTwi7ySskJaEKIAkvp7nLsv5ZMqpMckCBHzWivi
-	0hM1wJko/ugfz3QOdeDKmdON5+R9MFeWFDrgI60hn1jg7UabPC/YaiN38u6lrF81T9yQGy4gk9Y
-	H6HmEnFYEGw==
-X-Received: from dycph6.prod.google.com ([2002:a05:7300:dd46:b0:384:71f1:1227])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:693c:808c:b0:37e:9a3b:76a3
- with SMTP id 5a478bee46e88-3875215e106mr8791172eec.11.1796603657550; Sun, 06
- Dec 2026 16:34:17 -0800 (PST)
-Date: Sun,  6 Dec 2026 16:34:16 -0800
-In-Reply-To: <2026120729-grooving-gesture-e2b1@gregkh>
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=bfvXHTm3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 20D401F00936;
+	Mon,  7 Dec 2026 00:49:58 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1796604599;
+	bh=IifqsWfNOnENjh30oVY3+Li/3wfIc9EWej6HOcVMnJw=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=bfvXHTm3be/h2N0BmII9OhTN2qXLt9ChmC02kJz0nPSg6kPufl4mICufoPiWWZOKS
+	 EnuQIgDhGq0mlEasiTUqWhPE1FrqeUIUgi0XwXjSF2rxAg+1br2auOosZ7eZRchtxz
+	 r7uTey5xlSCVzeGbjHZ0AZqnmW6oCzWY9tVRx61o=
+Date: Mon, 7 Dec 2026 09:49:57 +0900
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: Ian Rogers <irogers@google.com>
+Cc: Vinod Koul <vkoul@kernel.org>, Danilo Krummrich <dakr@kernel.org>,
+	Frank Li <Frank.Li@kernel.org>, dmaengine@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] dmaengine: ioatdma: Wait for kobject release in
+ ioat_ktype
+Message-ID: <2026120717-talon-wildfowl-0bbb@gregkh>
+References: <20261206172157.3910122-1-irogers@google.com>
+ <2026120729-grooving-gesture-e2b1@gregkh>
+ <20261207003416.550115-1-irogers@google.com>
 X-Mailing-List: dmaengine@vger.kernel.org
 List-Id: <dmaengine.vger.kernel.org>
 List-Post: <mailto:dmaengine@vger.kernel.org>
@@ -78,26 +56,29 @@ List-Subscribe: <mailto:dmaengine+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:dmaengine+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:dmaengine+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261206172157.3910122-1-irogers@google.com> <2026120729-grooving-gesture-e2b1@gregkh>
-X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
-Message-ID: <20261207003416.550115-1-irogers@google.com>
-Subject: Re: [PATCH] dmaengine: ioatdma: Wait for kobject release in ioat_ktype
-From: Ian Rogers <irogers@google.com>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: Vinod Koul <vkoul@kernel.org>, Danilo Krummrich <dakr@kernel.org>, Frank Li <Frank.Li@kernel.org>, 
-	dmaengine@vger.kernel.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261207003416.550115-1-irogers@google.com>
 
-Hi Greg,
+On Sun, Dec 06, 2026 at 04:34:16PM -0800, Ian Rogers wrote:
+> Hi Greg,
+> 
+> Fair point -- I should not have sent untested completion-based kobject
+> teardown patches, and you're right about the module-unload race after
+> complete() as well as the overly wordy changelogs.
+> 
+> I'm withdrawing this and the other completion-based kobj_type::release
+> patches and will leave the FIXME comments in place until they can be
+> properly reworked without completions and tested after v7.5-rc1.
 
-Fair point -- I should not have sent untested completion-based kobject
-teardown patches, and you're right about the module-unload race after
-complete() as well as the overly wordy changelogs.
+Again, no context?
 
-I'm withdrawing this and the other completion-based kobj_type::release
-patches and will leave the FIXME comments in place until they can be
-properly reworked without completions and tested after v7.5-rc1.
+I went back and looked.  Please send "Do not apply this patch" emails to
+all of the patches you sent based on this pattern.
 
-Thanks,
-Ian
+Even better, fix them to work properly after testing :)
+
+thanks,
+
+greg k-h
