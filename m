@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=5.75.144.95
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796647620;
-	b=EVHz2czEC2Fzw0WiUMzdOuGv252ePqyIBnEtpbtvdrCktfW/I28clGkVax/srCDGE0pp
-	 AXsFtiEN5Opnj/MUqfynkVCC3TPLBQ+mIShGC6J8KIoqAudlDaZ+Apwd8ZOa31rQWlPNJ
-	 qWSkmnJgjyryvO/dbsRJKGfwmjqRZY5O6FEPuvb2rsMJSQClIXEgfNzOcGiDPp42EHbuN
-	 nxoqmlmLznuD9ZnKMbKtOQRdftdyKwYGSNa3omnKxULbEa/HLH7YdS4L+TkY/Y1ZdRM7u
-	 0MTjO9nHqISpUya/nv5j8u31DvRmuOB+/Y4cTe7jvUSCQTZJt74bYfGu4E8KGJrhIcA==
+	b=BRSz3n5bowiWIpzRfVAXy4lP5DSWlg5YxcMWLWtyjLjy8ng+7DNOC/oLgWUG2VqkVedE
+	 Yk8snr2Ud/UBFy87dxE0m0QjiCppGTdEoR6kAkwNv4kGWSPmEGP0YLvYpX64hBuO4BS9Z
+	 iOI0XKw0VMA1JcyMX56DMZEiCltDKMNIOgsvkik4sG1BG9dbUOh5NQm/JUsba/ANI/ATr
+	 dahfktfpt7OwS/Hf+ac9gnAuf1TZ/Vu8crCmKJvdBDDDbRjbMfltE3SA2L4HnRAoNVTo8
+	 j2+JsvD9nT3enJ7+YmCNrJSFTjeH6idszJL+UrofS4CWHwMwU+U+lfTJAWcfLg6b1CA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796647620;
 	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Message-Instance:
 	 DKIM2-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=0FkV6GTNCZ8JXGuGLNPSKJK3ZLdsUYTakqi4aTGcDJg=;
-	b=3/I+9q7opAf066K1EM8Grja3D7kgvik+MyQYRduaPQzEB3VI2WvfQPyWuFsP/cYccWFR
-	 bGfe8BF5ZkX5Y8qhdbRElaVnaEsWXmu3IwFj0A3kDnyZsG/5wX3ZtIKqj6C+m6ABNNlkI
-	 TD739vtbizhPQwrWu3yOOw56UrfwXmHgwIuv+cfzARPZB0AV6iTO0UWegS7OO/Wl/sqDL
-	 pYOnh9fYaTTiWWxraCKd+Vx4kvY9B/I434Bangj2aIwatrgOnavUaOPWgDP5ZCm6ltv7I
-	 BAmfx/eErS7SJQ/DXRcGoQn+F933skOM2UASgpPPJhImy5+7fP781q2RtRr80bVg+og==
+	bh=DPtmgX6ea8rkOfzPRVnlZKi2pSAtrdGXJKIv3hms8yE=;
+	b=VEygGRB7TIrCHsfKDYef/np7kkOpLMOEAEqYUvuLxaCRhDSNp8j/4MVZZ8sOsulMcZbV
+	 An1RAEEIoM6zvxyVZBiIsZF0Qf9PMN0oySX/zMMpleX+cXinFd2b+5tuZCj/G9/AJWLFF
+	 +CGGZMQYACvfePIKXkYELrmT9f7yvqxuNEapxTCRdvzO2dNotGMFLhWf6F+bJss/0bH1K
+	 TXJEDgQPkWRNhZX7/NahiLCsnfbpOx7fxntfoTGCcAPzJk0mP9krvvOyHWft8VdxI6e+L
+	 BeK3R+YsESclOz9sO0rBPxORRMx3RmkbuhkXy7yAVf4AZL/EXQZdyOdRcDL0FGnKRLw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=mainlining.org;
 	spf=pass smtp.mailfrom=mainlining.org;
-	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=ed25519-sha256 header.s=v1-ed25519-20261206 header.b=nALsadwi;
-	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=rsa-sha256 header.s=v1-rsa-20261206 header.b=BaRdVh7Z;
+	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=ed25519-sha256 header.s=v1-ed25519-20261206 header.b="N//QV9Gd";
+	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=rsa-sha256 header.s=v1-rsa-20261206 header.b=q46BlTM7;
 	arc=none smtp.remote-ip=5.75.144.95
 Received: from mail.mainlining.org (mail.mainlining.org [5.75.144.95])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 611F160A6F62;
-	Mon,  7 Dec 2026 12:46:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 611F160A6F62
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10440606A339;
+	Mon,  7 Dec 2026 12:47:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 10440606A339
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mainlining.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mainlining.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=ed25519-sha256 header.s=v1-ed25519-20261206 header.b=nALsadwi;
-	dkim=pass (2048-bit key) header.d=mainlining.org header.i=@mainlining.org header.a=rsa-sha256 header.s=v1-rsa-20261206 header.b=BaRdVh7Z
+	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=ed25519-sha256 header.s=v1-ed25519-20261206 header.b=N//QV9Gd;
+	dkim=pass (2048-bit key) header.d=mainlining.org header.i=@mainlining.org header.a=rsa-sha256 header.s=v1-rsa-20261206 header.b=q46BlTM7
 DKIM-Signature: v=1; a=ed25519-sha256; s=v1-ed25519-20261206; d=mainlining.org; c=relaxed/relaxed; r=y;
-	h=To:Message-Id:Subject:Date:From; t=1796647611; bh=0FkV6GTNCZ8JXGuGLNPSKJK
-	3ZLdsUYTakqi4aTGcDJg=; b=nALsadwiSVaYZtKzgjf+06moSXjcY6y3xyZx5FyNWvzW660HuA
-	9X0XlS8Aqf4XcCPWDKZ2QlP8gtckdG6I6XDg==;
+	h=To:Message-Id:Subject:Date:From; t=1796647610; bh=DPtmgX6ea8rkOfzPRVnlZKi
+	2pSAtrdGXJKIv3hms8yE=; b=N//QV9GdtvtYLA8K6Sn/S/gbq0D1cMZwroPGJl98u+GsJD7GFq
+	PmD151hO4OMncsElBThIhIos1cp7TTRSiLAA==;
 DKIM-Signature: v=1; a=rsa-sha256; s=v1-rsa-20261206; d=mainlining.org; c=relaxed/relaxed; r=y;
-	h=To:Message-Id:Subject:Date:From; t=1796647611; bh=0FkV6GTNCZ8JXGuGLNPSKJK
-	3ZLdsUYTakqi4aTGcDJg=; b=BaRdVh7ZXga+p4emGu14TX6s6XEq1CyaIxrIgx8iQerCCZmyO3
-	xNAd9leGj34SppKxxFJs/Yx3B16MW3ETw7WCw1tpziRTSahKh6O6jv0eFlAJlieui2XaPKq/ymO
-	zI+WY+2YUbu828hO1o2u/ss66D72Y03VqvD+aWVDfDFYRJCzhSWKOYvVSH6aUBnm41oekEkOWOT
-	R48Z3Y6XL/86zBh4IFdb13xOLfzRR7FaZcxbwKewdtbIUUaMa8BZnkUtaXe12CpbHdURCRLoZNN
-	Tu3/U6OoZ4QkSqZbB1B9ZKxNFdIQvvvsknZb9gZo2sMAJlxPaDcwDPUSJfZUwP435aw==;
-Message-Instance: m=1; h=sha256:oaAEw/AnG6Wknsq/OPsXpNfijocVonVAgmmBhizy
-	Pd4=:WGRGAlX+E6hL5mGUSDyY5WIGc4isfPl6Be/yInPRnLM=;
-DKIM2-Signature: i=1; m=1; t=1796647611; d=mainlining.org; mf=PHNldG90YXVA
+	h=To:Message-Id:Subject:Date:From; t=1796647610; bh=DPtmgX6ea8rkOfzPRVnlZKi
+	2pSAtrdGXJKIv3hms8yE=; b=q46BlTM7MtlkzQnSGhtlvO/mhai7bqVa7zLqUPP6r8kybaA4BU
+	Rq+ooMTlUrFl9yMJtl95xkTX2LbkY1dYT+S4ac9IXdjbiDgd9+t+LZOWeKQwYHvEJYj3WgzTojT
+	z41spFvXvuqoRCDQeGBy1HS1ANbtvS40jjh8zPhi5Bb9U4VDKpyCuQZy9DsrwQQEAb5/YEZp0H2
+	gEeoVhIVwAanNdIctCj5/i75SZoKFOOP04dwQCNrFTLkIo0lrqWbNXZ0eKsd+By/IGic2O4zd8f
+	aJSzbIbpz3r1y6kBq3lOwcPfXwRyZ3DFMSOm62kycMXRd2hQLKaAW/mVzakU7IesUhg==;
+Message-Instance: m=1; h=sha256:T2busBsCbYMhrLaI1mcUnJVbIfX13wsnHJCxqkar
+	5Ns=:U6t4vgXfjS7Pqf4ZwJQDcPVxbSE/VHhP6fFx5/OKMJI=;
+DKIM2-Signature: i=1; m=1; t=1796647610; d=mainlining.org; mf=PHNldG90YXVA
 	bWFpbmxpbmluZy5vcmc+; rt=PGRhdmVtQGRhdmVtbG9mdC5uZXQ+,PHNpcmVlc2hrb2RhbGkx
 	QGdtYWlsLmNvbT4=,PGFiZWx2ZXNhQGtlcm5lbC5vcmc+,PGFncm9zc0BrZXJuZWwub3JnPg==,
 	PGFuZGVyc3NvbkBrZXJuZWwub3JnPg==,PGNvbm9yK2R0QGtlcm5lbC5vcmc+,PGVkdW1hemV0
@@ -59,62 +59,63 @@ DKIM2-Signature: i=1; m=1; t=1796647611; d=mainlining.org; mf=PHNldG90YXVA
 	ZXZAbHVubi5jaD4=,PHBhYmVuaUByZWRoYXQuY29tPg==,PGRldmljZXRyZWVAdmdlci5rZXJu
 	ZWwub3JnPg==,PGRtYWVuZ2luZUB2Z2VyLmtlcm5lbC5vcmc+,PGxpbnV4LWFybS1tc21Admdl
 	ci5rZXJuZWwub3JnPg==,PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+,PG5ldGRldkB2
-	Z2VyLmtlcm5lbC5vcmc+; s=v2-ed25519-20261206:ed25519-sha256:mN+m+8rjphmx7IKy
-	sFJaUbUYyUVkCZI6FmbF2heoOMk3HyqjpGaO05CA+PyrF5WkG8zMf7fV6oo1sztA6eyNAw==|
-	v2-mldsa44-20261206:mldsa44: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
-	AAAAAAAAABEcJTA=|v2-rsa-20261206:rsa-sha256:m199wY8yMaFK9emOHMV2WcQTTSBE
-	OJsm4FzvNDw9UncZAEMZATsgOrFiGytyuLfRqnWxh4ipXf619Sp2IHtgO71TUVhc/8wqnztb
-	nXj4ylehIYGl4eSD8b2axJ1Db2TVq2E0OmAbwi+7nmezHyQ6pD/+hWe0rbVkF6FmSz2kfRVb
-	8l9pJNCtDhdRg49Scsj9txo21U6vM8f18yI5pkh9R0vCApQhU2Ib6WVIp+2R4qnvLiC+n0Zs
-	OfsPahiCzGJkch0Jw9L0r82a4EQ6E4xbCNVouTtK8lcO5Q4f39zh8d8MeM7rmv6ysnNNYHiP
-	M+hkO8u2O2QHB4Xjc/Aj1Z9JZg==;
+	Z2VyLmtlcm5lbC5vcmc+; s=v2-ed25519-20261206:ed25519-sha256:Ehw9RcVHwIFX7MAy
+	/+lcpOmutQaWef79iAnqreeioiK51VJ5k7bteGETPY20nuWW2T1/MTXELUpAG8Wm9N2nDQ==|
+	v2-mldsa44-20261206:mldsa44:1aCeEfWTrNP0MWzFI+Qndsp0IyJTBplt7TKLBY35RVNQ
+	i6pivhAZY39fWSUkvHVkLaOIyoEEugXP8wKG1JKe+R4fBi/kD1AefwU96ecAPkLNzA45gLGc
+	MG/solTwSxdWhMEuSYhQmtrHofMWXp//P/GVZDFNDs5Fe7L4ehXWoXK7S/ipkYXPVY7oMPWd
+	MrXTfDDUcBSnTxRudK6M7nHD7CbOkxMa9Nx5b9fc7bTxK7ZAkA/SMI4zDM/S9g0cdse1L2i4
+	m2EPieQDkmSLj7mKKej5sM7ftpIti50f/wyxFdyQ/vqdGfMDzhVDtFgG65QYG6U10xKvZ+qc
+	KKtwxPTnqaAsTckjkSKG/e+ssNUfzNNGOo26js33bb7waKbxd4N99whvCGZWf7c5pJN79Aau
+	98QJ+U+CTTUJfbXXUcEDlVV82FZandkL4HkBJmcBrZWkvIhZC4HMlNGZkb1uals5p3VmCPtP
+	US4/yCFxisBRxaXXj3RJfWxDr8QbCeXBBIfOzOkFQ3fpfls29s8PfJKOVhF/ZwbnzjHiTFJP
+	zmojggoaVxGoErBrNvwlqM5Bt+p62gotnbtlNHI5tjnzj3ZkLajTaxEKRyJHiq2awiN2fhqQ
+	6nr7PEbgRa5MrQd7h76S7f4aLhhdGhNh5A8zar8jVZ63dI5EWrvq3ybDTJ4q1c0gv3d9ad6Y
+	JZtGl89jNhua7uXaUDAiTLZLSPNFYe4rY1TklnjTMxgr67MxWRq1Ai/3dSYibyw4L78+VjAy
+	+ydaj7RkZzD8VLW1imqEWgnMLCtlAKdB7GmEka9tbMl4Oir3eD0niXo/ZlFT0SiU7/lxK9fZ
+	+YcMxurFsAJzMaH27mKwq/MlsdqLL4zllLuA6OSmuQKBu0KGdky3cHX6f1rZqWseKEn2rZT/
+	nPI/OcmQGOZF70gSR8MQohfsqJltSHo/scRm7ruMCwboOajBic3LUPUqoxpMyVKDoO0VTMV0
+	4T3yoLWWfrSd7JXNXinwEJ4q1MrRDAvgBzFvgheS9u5PLd4y85txS+pcZBwyEL2cd6JnONUl
+	snt44o2r9qovImhQJIKZqyYadAVmucWkuvJCYRx/oo7NYto+MHgf1mHfc+QvoYPuS47aB2LE
+	lfPQx5jBjm5N8IfPlMrEKg8J8reOp9qnvGzZPK1+EH5P4ToPtZ9Wi68hrNerJ8Z1sJOfF8v8
+	OTF6GqIoTEaXG3QLxlosZjc2Plfu8VDgYz161pQ2oGJihcNDmsfe/m7aPn5d6XDviKz6tDVl
+	fTAb0j21igZTQBrIbmEl5bLv9kQd8e8rMQukpZcqc+LN3zA/mdJFl9eT3TDmF6xaY/NQ3xi0
+	gkX2oHTIr/XaGpa2L/F2c4nvHOmpyyFm7wrxe4SrMTXc4yR0lIQ5RzqlHcFiSB7YXuSbFdX7
+	1H91chmdNp8tpMA8/EfkwiDorPoykzXDUGL+YVvpqVrc3XBMpnfvKcMUxMe2h2mU7fYnm67Z
+	8lflgt3Qg6RYLA2YZn1n7+5a+cIuiipuHiH9VebzrrxG1n9Skcw9APi08clQAitQSN0Jd/Pa
+	JTSuIdc/OgGeKmacOkZVQ6p5M7E274LK84OrbqlJqb5G8J574ar1gEkcnWFklbTLnH4oBqMC
+	b2uLiejYOSHDB36Kv4qKB1XD1IQYpXNBqimhWIqpg1NvQzo7tpdotmQz1hcQFDsuciSMT2Xz
+	vEPRIQfVPCGSXr7f/xYK3Cp6DZ1x3cS7K7LCNvHopIXlXb3ooDEhkmY06eXjP3VaBMYEpoVy
+	/YWGywRxEgOKl9OxVaySJXo5YKRb8BT+yBjyhFuZthcHR2135J8kYTYvpD+mW740vRzqQ94V
+	r2Zzna+tPlcs9l14ehZ0krgvSWWuXudG2J6mwO8SBvMdUHZC4HdcXWTCcD4Te161eXBlzED7
+	bvpzs+hyxYC6CTwoGcUJV853LtDafL7zkLGM/kQyvuGWbxV4xhQqSWTby1u+96FTJMt96yy/
+	KXCu0ClYKSqb68H6Jv7LJ1J4Ty/pd6kVMymeyHY2Si0/4U4sd7g3T/m3yEx8kfI006JzhXSA
+	hXtUKJidLhiPHmaLjjBgCxgOHxrVZdoQl/TxEsooZUJFWk813Orwmwpu9aiib9My28QEJU34
+	DWyCOTJFUoJvrQIXfv3ufM9GBU/XP88CUJQRQLMZ7SAlzG/wm7N6pu7T6Vs4Vetaa5cEU8KT
+	PNI46d90HItdTXDKEydGGpw3zgff8mZVFVi4G2vinSa6/1uatX3WK+PNuFk2yGUyxXgCEQsQ
+	eMSkGIbH3ikmHprdrh/V6i+OUTfc1OgtyO6mMSO1Rm+Vy2QvwMuWfEXLj3TbKZxmmt1ExO0z
+	EwyOZjK9UdahSTxvkq6jGIkQF4tBw83pujvVzwXpKbAIqIeCWSO0nKE/gNESblVr4EzWo8ak
+	NByHQpCXFIe8dHFuQTUe+SP8UbYo4ravKzKmPKKy6c6kKKB50+62VC1Odg5ZhaIsGS2wIIab
+	QfDXhRHoFKnCVAADzDuFqnMmwJB6v86n3b3cjV2Rl7MHmqy6UmZyjnPDMgstRcK+DOZzbPEK
+	1SXeYyPww/EDJXDyPRj9tJw3XzKGj8rMEn4SV1/WsCBysL1pc6JPWRlQTnOstb6NeC5DFTqy
+	zGNTmqqi73xJRigc3hGVh+gsGl8LF3/vbCR93jZ+IXGxUBXcSDkN8Zu1okxLOiWp3GG8OzWK
+	CnqmkweF33ULiAtbA9KtjQIyVB614PnzT2GCFhBbNaT+ioj/FOMp/o9FKO+yMl67NMODsG5j
+	aD3gC3Aag5Sj1bh/KOjF1b9kWqIw9Oj/eJJ98LnpWuknL9qMY71jm/gZi4/TTyYiIZKkanjZ
+	gXCCJfsU3HLUItARZnEvUOJt3dReLQxBqpxEPzZ7Qlh796htMtYlD2YXY9phtaa2nrncXQLJ
+	KMeypxGJoqeLZGoWMNcNbstA/y+UO94UjtUA+1VXkQO0wssbUtRhoDmLttHp/S1DH0xw/A3Q
+	WuDxPr4jI5hZ+Vz+UIw6y4Zgsxpdaa8Z7f5pugtIRuUj7InIkMWyxOqsqeuzGVMSa+w5hsZS
+	N0qry1srhVsx/n1okhsvkNpXDSw914+RPDWmjMfXFE0VsPgFDBwmP0ZHcHV3eJiuuL2+6PX/
+	FRc+RE5TXGF9lJ6ipqy9v9Xh4/wDEhw0NnaBj7PM0fD1DxQfL2WCnaKxx9DbAAAAAAAAAAAA
+	AAAAAAAAABMnNEA=|v2-rsa-20261206:rsa-sha256:TxWOmoNQc2uz2l6XwjypFmivi1w+
+	bKMUDqQ3Q2ZshpBc+7KlbgUzAAPNFdoz6fYKWbpB2OmJ6YI48HE+fjQwoUkM+jeQzXDP/XuD
+	axBir9nRuVhyVglKCPO5eTCWXIGT5hq8P6VBkFdt/txQB05YRqAbI9+SPp/dk1NnCeRsKazZ
+	jMx9yJoE4+3bakbLO9qgEhxmqh/3szsXMw0m2YjmdO2wtRZwGsCIgHWDm4JSIvuNi0KOi+Na
+	g1I70BChklulLdqVj8I2wdUYvE5+PwjNG0WNeB3NzySihPePMDUz9afH/QkpnvoBDRAR1PGV
+	8fOt63wtnDZbFNoWr+7d6yTqAA==;
 From: Nickolay Goppen <setotau@mainlining.org>
-Date: Mon, 07 Dec 2026 15:46:44 +0300
-Subject: [PATCH 14/16] net: ipa: add hw config describing IPA v2.x hardware
+Date: Mon, 07 Dec 2026 15:46:43 +0300
+Subject: [PATCH 13/16] net: ipa: add IPA v2.6L initialization sequence
+ support
 X-Mailing-List: dmaengine@vger.kernel.org
 List-Id: <dmaengine.vger.kernel.org>
 List-Post: <mailto:dmaengine@vger.kernel.org>
@@ -126,7 +127,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261207-qcom-ipa2-support-v1-14-b8c03d7f69d2@mainlining.org>
+Message-Id: <20261207-qcom-ipa2-support-v1-13-b8c03d7f69d2@mainlining.org>
 References: <20261207-qcom-ipa2-support-v1-0-b8c03d7f69d2@mainlining.org>
 In-Reply-To: <20261207-qcom-ipa2-support-v1-0-b8c03d7f69d2@mainlining.org>
 To: Alex Elder <elder@kernel.org>, Andrew Lunn <andrew+netdev@lunn.ch>, 
@@ -142,11 +143,11 @@ Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
  devicetree@vger.kernel.org, Nickolay Goppen <setotau@mainlining.org>, 
  Sireesh Kodali <sireeshkodali1@gmail.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796647593; l=20353;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796647593; l=4436;
  i=setotau@mainlining.org; s=20250815; h=from:subject:message-id;
- bh=WGRGAlX+E6hL5mGUSDyY5WIGc4isfPl6Be/yInPRnLM=;
- b=Av9KjXfEnr9YP7AzdzNN7Zp3r9cyy5YMQGAQ0A0OeIRlv2ab9/CJvFgtYyjr3TVQXZtTR7soY
- /eF19eAIRVaCGUDbqg1Y/o8VREIFzyp5EfhzIqNap5H6K11JqWUh9tN
+ bh=U6t4vgXfjS7Pqf4ZwJQDcPVxbSE/VHhP6fFx5/OKMJI=;
+ b=I7dMzMUMPCYTsA/7Zmloi5ogAyYX2Zcggb3n9xFMhaFJWnNepxMi7U+kltJ4gcGepEbbXx6YR
+ mf7pnFb/IOEA8A8iFCtOZA5SLcTsHIzbQs6Y0ThF8F9kBD1CYR7vzmr
 X-Developer-Key: i=setotau@mainlining.org; a=ed25519;
  pk=Og7YO6LfW+M2QfcJfjaUaXc8oOr5zoK8+4AtX5ICr4o=
 
@@ -154,736 +155,135 @@ Co-developed-by: Sireesh Kodali <sireeshkodali1@gmail.com>
 Signed-off-by: Sireesh Kodali <sireeshkodali1@gmail.com>
 Signed-off-by: Nickolay Goppen <setotau@mainlining.org>
 ---
- drivers/net/ipa/Makefile              |   2 +-
- drivers/net/ipa/data/ipa_data-v2.5.c  | 257 ++++++++++++++++++++++++++++++++++
- drivers/net/ipa/data/ipa_data-v2.6L.c | 256 +++++++++++++++++++++++++++++++++
- drivers/net/ipa/ipa_interrupt.c       |   8 +-
- drivers/net/ipa/ipa_main.c            |  50 ++++++-
- drivers/net/ipa/ipa_sysfs.c           |  28 +++-
- 6 files changed, 592 insertions(+), 9 deletions(-)
+ drivers/net/ipa/ipa_main.c     | 34 +++++++++++++++++++++++++++++-----
+ drivers/net/ipa/ipa_resource.c |  4 ++++
+ drivers/net/ipa/ipa_smp2p.c    | 11 +++++++++--
+ 3 files changed, 42 insertions(+), 7 deletions(-)
 
-diff --git a/drivers/net/ipa/Makefile b/drivers/net/ipa/Makefile
-index 4e64dd9170f9..310d9a2ee7e9 100644
---- a/drivers/net/ipa/Makefile
-+++ b/drivers/net/ipa/Makefile
-@@ -7,7 +7,7 @@ IPA_REG_VERSIONS	:=	2.5 2.6L 3.1 3.5.1 4.2 4.5 4.7 4.9 4.11 5.0 5.5
- # Some IPA versions can reuse another set of GSI register definitions.
- GSI_REG_VERSIONS	:=	3.1 3.5.1 4.0 4.5 4.9 4.11 5.0
- 
--IPA_DATA_VERSIONS	:=	2.5 3.1 3.5.1 4.2 4.5 4.7 4.9 4.11 5.0 5.2 5.5
-+IPA_DATA_VERSIONS	:=	2.5 2.6L 3.1 3.5.1 4.2 4.5 4.7 4.9 4.11 5.0 5.2 5.5
- 
- obj-$(CONFIG_QCOM_IPA)	+=	ipa.o
- 
-diff --git a/drivers/net/ipa/data/ipa_data-v2.5.c b/drivers/net/ipa/data/ipa_data-v2.5.c
-new file mode 100644
-index 000000000000..a57851b2e6b3
---- /dev/null
-+++ b/drivers/net/ipa/data/ipa_data-v2.5.c
-@@ -0,0 +1,257 @@
-+// SPDX-License-Identifier: GPL-2.0
-+
-+/* Copyright (c) 2012-2018, The Linux Foundation. All rights reserved.
-+ * Copyright (C) 2019-2024 Linaro Ltd.
-+ */
-+
-+#include <linux/array_size.h>
-+#include <linux/log2.h>
-+
-+#include "../ipa_data.h"
-+#include "../ipa_endpoint.h"
-+#include "../ipa_mem.h"
-+#include "../ipa_version.h"
-+
-+/* Endpoint configuration for the IPA v2.x hardware. */
-+static const struct ipa_gsi_endpoint_data ipa_gsi_endpoint_data[] = {
-+	[IPA_ENDPOINT_AP_COMMAND_TX] = {
-+		.ee_id		= GSI_EE_AP,
-+		.channel_id	= 3,
-+		.endpoint_id	= 3,
-+		.channel_name	= "cmd_tx",
-+		.toward_ipa	= true,
-+		.channel = {
-+			.tre_count	= 256,
-+			.event_count	= 256,
-+			.tlv_count	= 20,
-+		},
-+		.endpoint = {
-+			.config = {
-+				.dma_mode	= true,
-+				.dma_endpoint	= IPA_ENDPOINT_AP_LAN_RX,
-+			},
-+		},
-+	},
-+	[IPA_ENDPOINT_AP_LAN_RX] = {
-+		.ee_id		= GSI_EE_AP,
-+		.channel_id	= 2,
-+		.endpoint_id	= 2,
-+		.channel_name	= "ap_lan_rx",
-+		.channel = {
-+			.tre_count	= 256,
-+			.event_count	= 256,
-+			.tlv_count	= 8,
-+		},
-+		.endpoint	= {
-+			.config	= {
-+				.aggregation	= true,
-+				.status_enable	= true,
-+				.rx = {
-+					.buffer_size	= 8192,
-+					.pad_align	= ilog2(sizeof(u32)),
-+					.aggr_time_limit = 500,
-+				},
-+			},
-+		},
-+	},
-+	[IPA_ENDPOINT_AP_MODEM_TX] = {
-+		.ee_id		= GSI_EE_AP,
-+		.channel_id	= 4,
-+		.endpoint_id	= 4,
-+		.channel_name	= "ap_modem_tx",
-+		.toward_ipa	= true,
-+		.channel = {
-+			.tre_count	= 256,
-+			.event_count	= 256,
-+			.tlv_count	= 8,
-+		},
-+		.endpoint	= {
-+			.config	= {
-+				/* Plain QMAP uplink: only the 4-byte MAP
-+				 * header, no checksum offload.  QMAPv3
-+				 * uplink is not validated on this hardware.
-+				 */
-+				.checksum	= false,
-+				.qmap		= true,
-+				.status_enable	= true,
-+				.tx = {
-+					.status_endpoint =
-+						IPA_ENDPOINT_AP_LAN_RX,
-+				},
-+			},
-+		},
-+	},
-+	[IPA_ENDPOINT_AP_MODEM_RX] = {
-+		.ee_id		= GSI_EE_AP,
-+		.channel_id	= 5,
-+		.endpoint_id	= 5,
-+		.channel_name	= "ap_modem_rx",
-+		.toward_ipa	= false,
-+		.channel = {
-+			.tre_count	= 256,
-+			.event_count	= 256,
-+			.tlv_count	= 8,
-+		},
-+		.endpoint	= {
-+			.config = {
-+				/* Plain QMAP downlink: no checksum trailer, so
-+				 * checksum offload stays off.  rmnet
-+				 * deaggregates the QMAP frames it receives.
-+				 */
-+				.checksum	= false,
-+				.qmap		= true,
-+				.aggregation	= false,
-+				/* Parse the packet statuses the IPA prepends
-+				 * on this endpoint.  This is also what lets
-+				 * the tag-process status packets (IPA_COOKIE)
-+				 * be recognized instead of being delivered as
-+				 * 4-byte data frames.
-+				 */
-+				.status_enable	= true,
-+				.rx = {
-+					/* Large enough for the modem's maximum
-+					 * aggregate (63 * 512 bytes).
-+					 */
-+					.buffer_size	= 32768,
-+				},
-+			},
-+		},
-+	},
-+	[IPA_ENDPOINT_MODEM_LAN_TX] = {
-+		.ee_id		= GSI_EE_MODEM,
-+		.channel_id	= 6,
-+		.endpoint_id	= 6,
-+		.toward_ipa	= true,
-+	},
-+	[IPA_ENDPOINT_MODEM_COMMAND_TX] = {
-+		.ee_id		= GSI_EE_MODEM,
-+		.channel_id	= 7,
-+		.endpoint_id	= 7,
-+		.toward_ipa	= true,
-+	},
-+	[IPA_ENDPOINT_MODEM_LAN_RX] = {
-+		.ee_id		= GSI_EE_MODEM,
-+		.channel_id	= 8,
-+		.endpoint_id	= 8,
-+		.toward_ipa	= false,
-+	},
-+	[IPA_ENDPOINT_MODEM_AP_RX] = {
-+		.ee_id		= GSI_EE_MODEM,
-+		.channel_id	= 9,
-+		.endpoint_id	= 9,
-+		.toward_ipa	= false,
-+	},
-+};
-+
-+/* Interconnect bandwidths are in 1000 byte/second units */
-+static const struct ipa_interconnect_data ipa_interconnect_data[] = {
-+	{
-+		.name			= "memory",
-+		.peak_bandwidth		= 1200000,	/* 1200 MBps */
-+		.average_bandwidth	= 100000,	/* 100 MBps */
-+	},
-+	{
-+		.name			= "imem",
-+		.peak_bandwidth		= 350000,	/* 350 MBps */
-+		.average_bandwidth	= 0,		/* unused */
-+	},
-+	{
-+		.name			= "config",
-+		.peak_bandwidth		= 40000,	/* 40 MBps */
-+		.average_bandwidth	= 0,		/* unused */
-+	},
-+};
-+
-+/* Clock and interconnect configuration data for IPA v2.x */
-+static const struct ipa_power_data ipa_power_data = {
-+	.core_clock_rate	= 200 * 1000 * 1000,	/* Hz */
-+	.interconnect_count	= ARRAY_SIZE(ipa_interconnect_data),
-+	.interconnect_data	= ipa_interconnect_data,
-+};
-+
-+/* IPA-resident memory region data for an SoC having IPA v2.5 */
-+static const struct ipa_mem ipa_mem_local_data_v2_5[] = {
-+	{
-+		.id		= IPA_MEM_UC_SHARED,
-+		.offset		= 0x0000,
-+		.size		= 0x0080,
-+		.canary_count	= 0,
-+	},
-+	{
-+		.id		= IPA_MEM_UC_INFO,
-+		.offset		= 0x0080,
-+		.size		= 0x0200,
-+		.canary_count	= 0,
-+	},
-+	{
-+		.id		= IPA_MEM_V4_FILTER,
-+		.offset		= 0x0288,
-+		.size		= 0x0058,
-+		.canary_count	= 2,
-+	},
-+	{
-+		.id		= IPA_MEM_V6_FILTER,
-+		.offset		= 0x02e8,
-+		.size		= 0x0058,
-+		.canary_count	= 2,
-+	},
-+	{
-+		.id		= IPA_MEM_V4_ROUTE,
-+		.offset		= 0x0348,
-+		.size		= 0x003c,
-+		.canary_count	= 2,
-+	},
-+	{
-+		.id		= IPA_MEM_V6_ROUTE,
-+		.offset		= 0x0388,
-+		.size		= 0x003c,
-+		.canary_count	= 1,
-+	},
-+	{
-+		.id		= IPA_MEM_MODEM_HEADER,
-+		.offset		= 0x03c8,
-+		.size		= 0x0140,
-+		.canary_count	= 1,
-+	},
-+	{
-+		.id		= IPA_MEM_MODEM_PROC_CTX,
-+		.offset		= 0x0510,
-+		.size		= 0x0200,
-+		.canary_count	= 2,
-+	},
-+	{
-+		.id		= IPA_MEM_AP_PROC_CTX,
-+		.offset		= 0x0710,
-+		.size		= 0x0200,
-+		.canary_count	= 0,
-+	},
-+	{
-+		.id		= IPA_MEM_MODEM,
-+		.offset		= 0x0914,
-+		.size		= 0x16a8,
-+		.canary_count	= 1,
-+	},
-+};
-+
-+/* Memory configuration data for an SoC having IPA v2.5 */
-+static const struct ipa_mem_data ipa_mem_data_v2_5 = {
-+	.local_count	= ARRAY_SIZE(ipa_mem_local_data_v2_5),
-+	.local		= ipa_mem_local_data_v2_5,
-+	.smem_size	= 0x00002000,
-+};
-+
-+/* Configuration data for an SoC having IPA v2.5 */
-+const struct ipa_data ipa_data_v2_5 = {
-+	.version		= IPA_VERSION_2_5,
-+	/* The vendor v2 stack applies this BCR value for all versions >= v2.5 */
-+	.backward_compat	= 0x1fff7f,
-+	/* The modem owns route entries 0..6, the AP owns 7..14.  This is
-+	 * IPA_MEM_v2_5_V4_MODEM_RT_INDEX_HI / V4_APPS_RT_INDEX_LO.
-+	 */
-+	.modem_route_count	= 7,
-+	.endpoint_count		= ARRAY_SIZE(ipa_gsi_endpoint_data),
-+	.endpoint_data		= ipa_gsi_endpoint_data,
-+	.mem_data		= &ipa_mem_data_v2_5,
-+	.power_data		= &ipa_power_data,
-+};
-+
-diff --git a/drivers/net/ipa/data/ipa_data-v2.6L.c b/drivers/net/ipa/data/ipa_data-v2.6L.c
-new file mode 100644
-index 000000000000..11eac98fb43f
---- /dev/null
-+++ b/drivers/net/ipa/data/ipa_data-v2.6L.c
-@@ -0,0 +1,256 @@
-+// SPDX-License-Identifier: GPL-2.0
-+
-+/* Copyright (c) 2012-2018, The Linux Foundation. All rights reserved.
-+ * Copyright (C) 2019-2024 Linaro Ltd.
-+ */
-+
-+#include <linux/array_size.h>
-+#include <linux/log2.h>
-+
-+#include "../ipa_data.h"
-+#include "../ipa_endpoint.h"
-+#include "../ipa_mem.h"
-+#include "../ipa_version.h"
-+
-+/* Endpoint configuration for the IPA v2.x hardware. */
-+static const struct ipa_gsi_endpoint_data ipa_gsi_endpoint_data[] = {
-+	[IPA_ENDPOINT_AP_COMMAND_TX] = {
-+		.ee_id		= GSI_EE_AP,
-+		.channel_id	= 3,
-+		.endpoint_id	= 3,
-+		.channel_name	= "cmd_tx",
-+		.toward_ipa	= true,
-+		.channel = {
-+			.tre_count	= 256,
-+			.event_count	= 256,
-+			.tlv_count	= 20,
-+		},
-+		.endpoint = {
-+			.config = {
-+				.dma_mode	= true,
-+				.dma_endpoint	= IPA_ENDPOINT_AP_LAN_RX,
-+			},
-+		},
-+	},
-+	[IPA_ENDPOINT_AP_LAN_RX] = {
-+		.ee_id		= GSI_EE_AP,
-+		.channel_id	= 2,
-+		.endpoint_id	= 2,
-+		.channel_name	= "ap_lan_rx",
-+		.channel = {
-+			.tre_count	= 256,
-+			.event_count	= 256,
-+			.tlv_count	= 8,
-+		},
-+		.endpoint	= {
-+			.config	= {
-+				.aggregation	= true,
-+				.status_enable	= true,
-+				.rx = {
-+					.buffer_size	= 8192,
-+					.pad_align	= ilog2(sizeof(u32)),
-+					.aggr_time_limit = 500,
-+				},
-+			},
-+		},
-+	},
-+	[IPA_ENDPOINT_AP_MODEM_TX] = {
-+		.ee_id		= GSI_EE_AP,
-+		.channel_id	= 4,
-+		.endpoint_id	= 4,
-+		.channel_name	= "ap_modem_tx",
-+		.toward_ipa	= true,
-+		.channel = {
-+			.tre_count	= 256,
-+			.event_count	= 256,
-+			.tlv_count	= 8,
-+		},
-+		.endpoint	= {
-+			.config	= {
-+				/* Plain QMAP uplink: only the 4-byte MAP
-+				 * header, no checksum offload.  QMAPv3
-+				 * uplink is not validated on this hardware.
-+				 */
-+				.checksum	= false,
-+				.qmap		= true,
-+				.status_enable	= true,
-+				.tx = {
-+					.status_endpoint =
-+						IPA_ENDPOINT_AP_LAN_RX,
-+				},
-+			},
-+		},
-+	},
-+	[IPA_ENDPOINT_AP_MODEM_RX] = {
-+		.ee_id		= GSI_EE_AP,
-+		.channel_id	= 5,
-+		.endpoint_id	= 5,
-+		.channel_name	= "ap_modem_rx",
-+		.toward_ipa	= false,
-+		.channel = {
-+			.tre_count	= 256,
-+			.event_count	= 256,
-+			.tlv_count	= 8,
-+		},
-+		.endpoint	= {
-+			.config = {
-+				/* Plain QMAP downlink: no checksum trailer, so
-+				 * checksum offload stays off.  rmnet
-+				 * deaggregates the QMAP frames it receives.
-+				 */
-+				.checksum	= false,
-+				.qmap		= true,
-+				.aggregation	= false,
-+				/* Parse the packet statuses the IPA prepends
-+				 * on this endpoint.  This is also what lets
-+				 * the tag-process status packets (IPA_COOKIE)
-+				 * be recognized instead of being delivered as
-+				 * 4-byte data frames.
-+				 */
-+				.status_enable	= true,
-+				.rx = {
-+					/* Large enough for the modem's maximum
-+					 * aggregate (63 * 512 bytes).
-+					 */
-+					.buffer_size	= 32768,
-+				},
-+			},
-+		},
-+	},
-+	[IPA_ENDPOINT_MODEM_LAN_TX] = {
-+		.ee_id		= GSI_EE_MODEM,
-+		.channel_id	= 6,
-+		.endpoint_id	= 6,
-+		.toward_ipa	= true,
-+	},
-+	[IPA_ENDPOINT_MODEM_COMMAND_TX] = {
-+		.ee_id		= GSI_EE_MODEM,
-+		.channel_id	= 7,
-+		.endpoint_id	= 7,
-+		.toward_ipa	= true,
-+	},
-+	[IPA_ENDPOINT_MODEM_LAN_RX] = {
-+		.ee_id		= GSI_EE_MODEM,
-+		.channel_id	= 8,
-+		.endpoint_id	= 8,
-+		.toward_ipa	= false,
-+	},
-+	[IPA_ENDPOINT_MODEM_AP_RX] = {
-+		.ee_id		= GSI_EE_MODEM,
-+		.channel_id	= 9,
-+		.endpoint_id	= 9,
-+		.toward_ipa	= false,
-+	},
-+};
-+
-+/* Interconnect bandwidths are in 1000 byte/second units */
-+static const struct ipa_interconnect_data ipa_interconnect_data[] = {
-+	{
-+		.name			= "memory",
-+		.peak_bandwidth		= 1200000,	/* 1200 MBps */
-+		.average_bandwidth	= 100000,	/* 100 MBps */
-+	},
-+	{
-+		.name			= "imem",
-+		.peak_bandwidth		= 350000,	/* 350 MBps */
-+		.average_bandwidth	= 0,		/* unused */
-+	},
-+	{
-+		.name			= "config",
-+		.peak_bandwidth		= 40000,	/* 40 MBps */
-+		.average_bandwidth	= 0,		/* unused */
-+	},
-+};
-+
-+/* Clock and interconnect configuration data for IPA v2.x */
-+static const struct ipa_power_data ipa_power_data = {
-+	.core_clock_rate	= 200 * 1000 * 1000,	/* Hz */
-+	.interconnect_count	= ARRAY_SIZE(ipa_interconnect_data),
-+	.interconnect_data	= ipa_interconnect_data,
-+};
-+
-+/* IPA-resident memory region data for an SoC having IPA v2.6L */
-+static const struct ipa_mem ipa_mem_local_data_v2_6L[] = {
-+	{
-+		.id		= IPA_MEM_UC_SHARED,
-+		.offset		= 0x0000,
-+		.size		= 0x0080,
-+		.canary_count	= 0,
-+	},
-+	{
-+		.id		= IPA_MEM_UC_INFO,
-+		.offset		= 0x0080,
-+		.size		= 0x0200,
-+		.canary_count	= 0,
-+	},
-+	{
-+		.id		= IPA_MEM_V4_FILTER,
-+		.offset		= 0x0288,
-+		.size		= 0x0058,
-+		.canary_count	= 2,
-+	},
-+	{
-+		.id		= IPA_MEM_V6_FILTER,
-+		.offset		= 0x02e8,
-+		.size		= 0x0058,
-+		.canary_count	= 2,
-+	},
-+	{
-+		.id		= IPA_MEM_V4_ROUTE,
-+		.offset		= 0x0348,
-+		.size		= 0x003c,
-+		.canary_count	= 2,
-+	},
-+	{
-+		.id		= IPA_MEM_V6_ROUTE,
-+		.offset		= 0x0388,
-+		.size		= 0x003c,
-+		.canary_count	= 1,
-+	},
-+	{
-+		.id		= IPA_MEM_MODEM_HEADER,
-+		.offset		= 0x03c8,
-+		.size		= 0x0140,
-+		.canary_count	= 1,
-+	},
-+	{
-+		.id		= IPA_MEM_ZIP,
-+		.offset		= 0x0510,
-+		.size		= 0x0200,
-+		.canary_count	= 2,
-+	},
-+	{
-+		.id		= IPA_MEM_MODEM,
-+		.offset		= 0x0714,
-+		.size		= 0x18e8,
-+		.canary_count	= 1,
-+	},
-+	{
-+		.id		= IPA_MEM_END_MARKER,
-+		.offset		= 0x2000,
-+		.size		= 0,
-+		.canary_count	= 1,
-+	},
-+};
-+
-+/* Memory configuration data for an SoC having IPA v2.6L */
-+static const struct ipa_mem_data ipa_mem_data_v2_6L = {
-+	.local_count	= ARRAY_SIZE(ipa_mem_local_data_v2_6L),
-+	.local		= ipa_mem_local_data_v2_6L,
-+	.smem_size	= 0x00002000,
-+};
-+
-+/* Configuration data for an SoC having IPA v2.6L */
-+const struct ipa_data ipa_data_v2_6L = {
-+	.version		= IPA_VERSION_2_6L,
-+	/* Unfortunately we don't know what this BCR value corresponds to */
-+	.backward_compat	= 0x1fff7f,
-+	/* The modem owns route entries 0..6, the AP owns 7..14.  This is
-+	 * IPA_MEM_v2_6L_V4_MODEM_RT_INDEX_HI / V4_APPS_RT_INDEX_LO.
-+	 */
-+	.modem_route_count	= 7,
-+	.endpoint_count		= ARRAY_SIZE(ipa_gsi_endpoint_data),
-+	.endpoint_data		= ipa_gsi_endpoint_data,
-+	.mem_data		= &ipa_mem_data_v2_6L,
-+	.power_data		= &ipa_power_data,
-+};
-diff --git a/drivers/net/ipa/ipa_interrupt.c b/drivers/net/ipa/ipa_interrupt.c
-index 7a2d94367ec6..6da27f888c0b 100644
---- a/drivers/net/ipa/ipa_interrupt.c
-+++ b/drivers/net/ipa/ipa_interrupt.c
-@@ -61,8 +61,8 @@ static void ipa_interrupt_suspend_clear_all(struct ipa_interrupt *interrupt)
- 		reg = ipa_reg(ipa, IRQ_SUSPEND_INFO);
- 		val = ioread32(ipa->reg_virt + reg_n_offset(reg, unit));
- 
--		/* SUSPEND interrupt status isn't cleared on IPA version 3.0 */
--		if (!val || ipa->version == IPA_VERSION_3_0)
-+		/* SUSPEND interrupt status isn't cleared on IPA version <=3.0 */
-+		if (!val || ipa->version <= IPA_VERSION_3_0)
- 			continue;
- 
- 		reg = ipa_reg(ipa, IRQ_SUSPEND_CLR);
-@@ -215,8 +215,8 @@ static void ipa_interrupt_suspend_control(struct ipa_interrupt *interrupt,
- 
- 	WARN_ON(!test_bit(endpoint_id, ipa->available));
- 
--	/* IPA version 3.0 does not support TX_SUSPEND interrupt control */
--	if (ipa->version == IPA_VERSION_3_0)
-+	/* IPA version <=3.0 does not support TX_SUSPEND interrupt control */
-+	if (ipa->version <= IPA_VERSION_3_0)
- 		return;
- 
- 	weight = bitmap_weight(interrupt->suspend_enabled, ipa->endpoint_count);
 diff --git a/drivers/net/ipa/ipa_main.c b/drivers/net/ipa/ipa_main.c
-index 5cee1b2bf4d4..9b02d70ff2a3 100644
+index 3c05fadbd452..5cee1b2bf4d4 100644
 --- a/drivers/net/ipa/ipa_main.c
 +++ b/drivers/net/ipa/ipa_main.c
-@@ -4,6 +4,7 @@
-  * Copyright (C) 2018-2024 Linaro Ltd.
+@@ -509,6 +509,22 @@ static void ipa_hardware_dcd_deconfig(struct ipa *ipa)
   */
- 
-+#include <linux/bitmap.h>
- #include <linux/bug.h>
- #include <linux/firmware.h>
- #include <linux/io.h>
-@@ -510,6 +511,7 @@ static void ipa_hardware_dcd_deconfig(struct ipa *ipa)
  static void ipa_hardware_config(struct ipa *ipa, const struct ipa_data *data)
  {
- 	const struct reg *reg;
-+	u32 val;
- 
- 	/* IPA v2.x requires a software reset and the core clock enabled */
- 	if (ipa->version <= IPA_VERSION_2_6L) {
-@@ -517,8 +519,13 @@ static void ipa_hardware_config(struct ipa *ipa, const struct ipa_data *data)
- 		iowrite32(1, ipa->reg_virt + reg_offset(reg));
- 		iowrite32(0, ipa->reg_virt + reg_offset(reg));
- 
-+		/* The vendor stack enables both the core and the 2x DCMP
-+		 * clock here, i.e. it writes 0x11 rather than 0x01.
-+		 */
- 		reg = ipa_reg(ipa, COMP_CFG);
--		iowrite32(1, ipa->reg_virt + reg_offset(reg));
-+		val = reg_encode(reg, COMP_CFG_ENABLE, 1);
-+		val |= reg_encode(reg, IPA_DCMP_FAST_CLK_EN, 1);
-+		iowrite32(val, ipa->reg_virt + reg_offset(reg));
- 
- 		ipa_hardware_config_bcr(ipa, data);
- 
-@@ -548,6 +555,38 @@ static void ipa_hardware_deconfig(struct ipa *ipa)
- 		ipa_hardware_dcd_deconfig(ipa);
- }
- 
-+/* On IPA v2.6L the V2_ENABLED_PIPES register reports the number of IPA
-+ * pipes implemented in hardware; the vendor stack reads it to obtain its
-+ * ipa_num_pipes value.  Validate the channel IDs from configuration data
-+ * against it instead of trusting them blindly.
-+ */
-+static void ipa_v2_pipe_count_check(struct ipa *ipa)
-+{
 +	const struct reg *reg;
-+	u32 endpoint_id;
-+	u32 pipe_count;
-+	u32 channel_id = 0;
 +
-+	if (ipa->version != IPA_VERSION_2_6L)
++	/* IPA v2.x requires a software reset and the core clock enabled */
++	if (ipa->version <= IPA_VERSION_2_6L) {
++		reg = ipa_reg(ipa, COMP_SW_RESET);
++		iowrite32(1, ipa->reg_virt + reg_offset(reg));
++		iowrite32(0, ipa->reg_virt + reg_offset(reg));
++
++		reg = ipa_reg(ipa, COMP_CFG);
++		iowrite32(1, ipa->reg_virt + reg_offset(reg));
++
++		ipa_hardware_config_bcr(ipa, data);
++
 +		return;
-+
-+	reg = ipa_reg(ipa, V2_ENABLED_PIPES);
-+	pipe_count = ioread32(ipa->reg_virt + reg_offset(reg));
-+	if (!pipe_count)
-+		return;
-+
-+	for_each_set_bit(endpoint_id, ipa->defined, ipa->endpoint_count) {
-+		u32 id = ipa->endpoint[endpoint_id].channel_id;
-+
-+		if (id > channel_id)
-+			channel_id = id;
 +	}
 +
-+	if (channel_id >= pipe_count)
-+		dev_warn(ipa->dev, "channel %u out of range (hardware has %u pipes)\n",
-+			 channel_id, pipe_count);
-+}
-+
+ 	ipa_hardware_config_bcr(ipa, data);
+ 	ipa_hardware_config_tx(ipa);
+ 	ipa_hardware_config_clkon(ipa);
+@@ -528,7 +544,8 @@ static void ipa_hardware_config(struct ipa *ipa, const struct ipa_data *data)
+ static void ipa_hardware_deconfig(struct ipa *ipa)
+ {
+ 	/* Mostly we just leave things as we set them. */
+-	ipa_hardware_dcd_deconfig(ipa);
++	if (ipa->version > IPA_VERSION_2_6L)
++		ipa_hardware_dcd_deconfig(ipa);
+ }
+ 
  /**
-  * ipa_config() - Configure IPA hardware
-  * @ipa:	IPA pointer
-@@ -560,6 +599,7 @@ static int ipa_config(struct ipa *ipa, const struct ipa_data *data)
+@@ -878,8 +895,12 @@ static int ipa_probe(struct platform_device *pdev)
+ 	if (ret)
+ 		goto err_mem_exit;
+ 
+-	ret = gsi_init(&ipa->dma_subsys, pdev, ipa->version, data->endpoint_count,
+-		       data->endpoint_data);
++	if (IPA_HAS_GSI(ipa->version))
++		ret = gsi_init(&ipa->dma_subsys, pdev, ipa->version,
++			       data->endpoint_count, data->endpoint_data);
++	else
++		ret = bam_init(&ipa->dma_subsys, pdev, ipa->version,
++			       data->endpoint_count, data->endpoint_data);
+ 	if (ret)
+ 		goto err_mem_exit;
+ 
+@@ -914,8 +935,11 @@ static int ipa_probe(struct platform_device *pdev)
+ 		goto done;
+ 
+ 	if (loader == IPA_LOADER_SELF) {
+-		/* The AP is loading GSI firmware; do so now */
+-		ret = ipa_firmware_load(dev);
++		/* The AP is loading GSI firmware; do so now.  IPA v2.x
++		 * (BAM) has no GSI firmware to load.
++		 */
++		if (ipa->version > IPA_VERSION_2_6L)
++			ret = ipa_firmware_load(dev);
+ 		if (ret)
+ 			goto err_deconfig;
+ 	} /* Otherwise loader == IPA_LOADER_SKIP */
+diff --git a/drivers/net/ipa/ipa_resource.c b/drivers/net/ipa/ipa_resource.c
+index 1b0c4695c32a..8ff5d63b4dce 100644
+--- a/drivers/net/ipa/ipa_resource.c
++++ b/drivers/net/ipa/ipa_resource.c
+@@ -164,6 +164,10 @@ int ipa_resource_config(struct ipa *ipa, const struct ipa_resource_data *data)
+ {
+ 	u32 i;
+ 
++	/* IPA v2.x has no resource groups to configure */
++	if (ipa->version <= IPA_VERSION_2_6L)
++		return 0;
++
+ 	if (!ipa_resource_limits_valid(ipa, data))
+ 		return -EINVAL;
+ 
+diff --git a/drivers/net/ipa/ipa_smp2p.c b/drivers/net/ipa/ipa_smp2p.c
+index 331c00ad02c0..ebec1ef6cf73 100644
+--- a/drivers/net/ipa/ipa_smp2p.c
++++ b/drivers/net/ipa/ipa_smp2p.c
+@@ -228,6 +228,10 @@ ipa_smp2p_init(struct ipa *ipa, struct platform_device *pdev, bool modem_init)
+ 	u32 valid_bit;
  	int ret;
  
- 	ipa_hardware_config(ipa, data);
-+	ipa_v2_pipe_count_check(ipa);
- 
- 	ret = ipa_mem_config(ipa);
- 	if (ret)
-@@ -672,6 +712,14 @@ static int ipa_firmware_load(struct device *dev)
- }
- 
- static const struct of_device_id ipa_match[] = {
-+	{
-+		.compatible	= "qcom,msm8996-ipa",
-+		.data		= &ipa_data_v2_5,
-+	},
-+	{
-+		.compatible	= "qcom,msm8953-ipa",
-+		.data		= &ipa_data_v2_6L,
-+	},
- 	{
- 		.compatible	= "qcom,msm8998-ipa",
- 		.data		= &ipa_data_v3_1,
-diff --git a/drivers/net/ipa/ipa_sysfs.c b/drivers/net/ipa/ipa_sysfs.c
-index 8b805a9d49e6..b78683777f23 100644
---- a/drivers/net/ipa/ipa_sysfs.c
-+++ b/drivers/net/ipa/ipa_sysfs.c
-@@ -13,6 +13,12 @@
- static const char *ipa_version_string(struct ipa *ipa)
- {
- 	switch (ipa->version) {
-+	case IPA_VERSION_2_0:
-+		return "2.0";
-+	case IPA_VERSION_2_5:
-+		return "2.5";
-+	case IPA_VERSION_2_6L:
-+		return "2.6L";
- 	case IPA_VERSION_3_0:
- 		return "3.0";
- 	case IPA_VERSION_3_1:
-@@ -67,8 +73,24 @@ const struct attribute_group ipa_attribute_group = {
- 	.attrs		= ipa_attrs,
- };
- 
--static const char *ipa_offload_string(struct ipa *ipa)
-+static const char *ipa_offload_string(struct ipa *ipa, bool rx)
- {
-+	struct ipa_endpoint *endpoint;
-+	enum ipa_endpoint_name name;
++	/* IPA v2.x uses plain IPA interrupts instead of SMP2P */
++	if (ipa->version <= IPA_VERSION_2_6L)
++		return 0;
 +
-+	/* Report the offload mode each modem endpoint is actually
-+	 * configured for.  With checksum offload disabled the hardware uses
-+	 * the plain (legacy) MAP header, and reporting MAPv4 would make the
-+	 * modem stack build an rmnet link that does not match the modem's
-+	 * data format.
-+	 */
-+	name = rx ? IPA_ENDPOINT_AP_MODEM_RX : IPA_ENDPOINT_AP_MODEM_TX;
-+	endpoint = ipa->name_map[name];
-+
-+	if (!endpoint ||
-+	    (ipa->version <= IPA_VERSION_2_6L && !endpoint->config.checksum))
-+		return "MAP";
-+
- 	return ipa->version < IPA_VERSION_4_5 ? "MAPv4" : "MAPv5";
- }
- 
-@@ -77,7 +99,7 @@ static ssize_t rx_offload_show(struct device *dev,
+ 	valid_state = qcom_smem_state_get(dev, "ipa-clock-enabled-valid",
+ 					  &valid_bit);
+ 	if (IS_ERR(valid_state))
+@@ -309,6 +313,9 @@ void ipa_smp2p_exit(struct ipa *ipa)
  {
- 	struct ipa *ipa = dev_get_drvdata(dev);
+ 	struct ipa_smp2p *smp2p = ipa->smp2p;
  
--	return sysfs_emit(buf, "%s\n", ipa_offload_string(ipa));
-+	return sysfs_emit(buf, "%s\n", ipa_offload_string(ipa, true));
- }
- 
- static DEVICE_ATTR_RO(rx_offload);
-@@ -87,7 +109,7 @@ static ssize_t tx_offload_show(struct device *dev,
++	if (!smp2p)
++		return;
++
+ 	if (smp2p->setup_ready_irq)
+ 		ipa_smp2p_irq_exit(smp2p, smp2p->setup_ready_irq);
+ 	ipa_smp2p_panic_notifier_unregister(smp2p);
+@@ -326,7 +333,7 @@ void ipa_smp2p_irq_disable_setup(struct ipa *ipa)
  {
- 	struct ipa *ipa = dev_get_drvdata(dev);
+ 	struct ipa_smp2p *smp2p = ipa->smp2p;
  
--	return sysfs_emit(buf, "%s\n", ipa_offload_string(ipa));
-+	return sysfs_emit(buf, "%s\n", ipa_offload_string(ipa, false));
- }
+-	if (!smp2p->setup_ready_irq)
++	if (!smp2p || !smp2p->setup_ready_irq)
+ 		return;
  
- static DEVICE_ATTR_RO(tx_offload);
+ 	mutex_lock(&smp2p->mutex);
+@@ -345,7 +352,7 @@ void ipa_smp2p_notify_reset(struct ipa *ipa)
+ 	struct ipa_smp2p *smp2p = ipa->smp2p;
+ 	u32 mask;
+ 
+-	if (!smp2p->notified)
++	if (!smp2p || !smp2p->notified)
+ 		return;
+ 
+ 	ipa_smp2p_power_release(ipa);
 
 -- 
 2.56.1
