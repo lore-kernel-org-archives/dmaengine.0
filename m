@@ -1,66 +1,66 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.10
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796631155;
-	b=kMJ6XgSEd1gI4lNnfmCIDEX2oPp3Wj+l7Ck8HZoOpwXVyUXwy2LE/VOmbH17GJpjBM+6
-	 ubUGoQmZwYlAghIwVU+Ja/4sB/s5J+NbGLCIQlxYrtzhCyGnU6LOw6Re2mju02fk1Ba0x
-	 PokHy3XODBltegnT1BXuNlmz0W0qDPlPVqnVVD8iMgzKxznYy0w0bXdu3Z2Q8878TKCvN
-	 Ts+W2rcyfmCoUzPX4Zua9Iub2PJ7PmHRS1qLGCGnglnVK73mEztg3x+XOi5oSjaFxXJ89
-	 rtLVgZSDX4EcoS5ZkO5jWdQWtfr+9Ine9fBieeeoZebleuwvLD/wooJ8o/O8fflELbw==
+	t=1796631157;
+	b=Hl6ggXeDfTfqk+xEx6jGM9NZVYxJfKxNd+tDNfSDAJXDe92mAGqsPodTCSIyIA5TX+0r
+	 rxK8dsutqdO14Wl23Ykq/EFy6+vTQ7RlyRG/zFo4NuABMWWBL1uz1JBozTt5SdaECQeRB
+	 pw/Aa0h8YslljK4v9MEabHC0p4g07Mun0yW3hFuGVvDCCPUY/3dCrfQXiiSHQ9XZal8lC
+	 IyL6zE3C6DWrX16Pd1cFQOvQurdtYgL2sdTMi3cDSy06sku0jcqesudFefa0bRdloQE29
+	 wKhfgHNFWglwzIEH+HCkpj5T98JF9kX/185Ro0bRJpWiBCA+9biH0BMHPydAfQAu4OA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796631155;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796631157;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=3FlLxzb3AhRX8pxskDLf+kouJ6hwfcP6FOtMCIUtehk=;
-	b=eYSnxc7e6nEojm9UyNZlFIRtnaQRlzDNT/CcFsvBZc+m6KvinTYntJ+x0smirJpoA5/H
-	 9Y0TdB+YWiXxw39UhwvLb25f3FWki9Oq458qsVvbdFbd9/XGsqvBcgFKCx05lwO9Ay5R8
-	 ZNZDpXKYSGcm0LFWHao/jdVfQZR9nsn454cb6LoaxCvBp4i2RUIPl3+2I2xZ56r6PXMtg
-	 ESIGJzTTa22zpMZzcbXF6KNABMh80hJJALkPNVQSP/DeoIaPFOjLnBdHwSTHW8JmtGnZm
-	 V40yRtzJI8YUCC1Q9BghCE+3G8B/+DWtiuDDnYN0NlqGy3Zp1dT+z5WvRcNtnphhFhg==
+	bh=ZtlqJEDGRtQN5OkJuuqfFHef06GEGKFotFOtbegtulg=;
+	b=TdA2FY6fjOO2Hix586rKOz9GWi4pMc8VicKG0F/aHVVq41dWMTUBFhsiCeIxP10Ydc3b
+	 UsbdCowDmwILjQ4YX2mUP9O0cGCImJW4BkgLDJiPylpY5G5eY4YDQbcpK6Y1IEWbJs+zT
+	 eTN+8JWGhp6LAqLq0FPfG/F5c1ZRTSDnAmRfLw9u5mM0yTJBq6HzwAKy5CbIOEQrq/y/O
+	 mwgnFN9HX1DPqHcM/RH6AuZUyMxPa3s1FJN6bFgv7SGZL1/sOV7DpAONAqot4CkHrJDcQ
+	 /VlcEueMZkNWMLdmEmCGVxacsVOwgtoadygV3XrWWkiaDRN0fbUPg5DFkXa4TLiSS6Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=YaLcxEfq;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ZzOnax5K;
 	arc=none smtp.remote-ip=198.175.65.10
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5EC07606A333;
-	Mon,  7 Dec 2026 08:12:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5EC07606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C5E0606A68A;
+	Mon,  7 Dec 2026 08:12:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2C5E0606A68A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=YaLcxEfq
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ZzOnax5K
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796631155; x=1828167155;
+  t=1796631157; x=1828167157;
   h=from:to:cc:subject:date:message-id:in-reply-to:
    references:mime-version:content-transfer-encoding;
-  bh=3FlLxzb3AhRX8pxskDLf+kouJ6hwfcP6FOtMCIUtehk=;
-  b=YaLcxEfqTXR0WNGYfX33DMA5ZO9gPUBZ0d7FKr3uW4otYVKWYyjW6W84
-   wBXob8m1kdF0aHBPa2zjTe7n9Gka00E0WNzPvwI+lIRywHytE/YVJH7Uh
-   kPeKbwprwj+iFmoFtUevoPE3cxJ5MsubpnlIdU+qnLGKaSPnh21ABSQUR
-   rnVe4xwEje8uDRaJ9PIaxGifTXDb7oEg4oOcCavsR9UvizFzfg/f0hnOe
-   Gm0EJlZeVzMLfbTTe32mQPwibBtDVvrfxtcgwrDFt6i5l+M/6EeDUgR61
-   GJYtJfhWrcrKupUrrBUeL3ZV8FhuY2j+VfZ4FI7EDiZngarRl/pg+/Duq
+  bh=ZtlqJEDGRtQN5OkJuuqfFHef06GEGKFotFOtbegtulg=;
+  b=ZzOnax5K4QZkoAevMkJGd90kgFpkxOkJHzV+Jh3U/7L+E1VvCbZDjKED
+   qBmXwUSafprEnl/dNX+ut9EQ3HSIEZsNvVEuSMAJ2cJ8XYSc1hXL9Wy8s
+   /kd9gV8Ii5sHIJrkBjPubfuFUKgT44bj49cTm4KG9aiwFcxcW5MkZWj0K
+   VxGgpkDrRv57kOB61GF/ibB7F11yTn3+bL/3BsxZTR9yFzFWVFOoRVQRb
+   VRBs+ZKdLTxAZ7ObcPJ/V3wgutm9HlMwKF1bog8JFQAxu+6bPSPMMviHb
+   dfukbyvO85vXZpEtSX6gGq23g3R/BtgADXyjljCF4kOHoAVkpkQG5oyMi
    w==;
-X-CSE-ConnectionGUID: mdab7/P7SGOTtJoeQoZt4g==
-X-CSE-MsgGUID: s07c9rSyQfWaYa83OjHaRA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11988"; a="5473248"
+X-CSE-ConnectionGUID: Kxu13LKERA6OMOSySRFC/A==
+X-CSE-MsgGUID: XUGUOI4uQE6T/X1C1ODwJg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11988"; a="5473256"
 X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
-   d="scan'208";a="5473248"
+   d="scan'208";a="5473256"
 Received: from fmviesa013.fm.intel.com ([10.60.135.153])
-  by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 00:12:35 -0800
-X-CSE-ConnectionGUID: vk4AM1aYSLSwHZqS1p+J8g==
-X-CSE-MsgGUID: Tq/b7j2FTPinlCx+gr8wfw==
+  by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 00:12:37 -0800
+X-CSE-ConnectionGUID: 5mWBK+cERyugdIBgN2arEw==
+X-CSE-MsgGUID: obLDFE/mSDiw37J1I7KhGA==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,83,1794902400"; 
-   d="scan'208";a="16644107"
+   d="scan'208";a="16644123"
 Received: from yufei-super-server.sh.intel.com ([10.239.92.104])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 00:12:33 -0800
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 07 Dec 2026 00:12:35 -0800
 From: Fei Yu <fei.yu@intel.com>
 To: Vinod Koul <vkoul@kernel.org>,
 	dmaengine@vger.kernel.org
@@ -69,9 +69,9 @@ Cc: Vinicius Costa Gomes <vinicius.gomes@intel.com>,
 	Frank Li <Frank.Li@kernel.org>,
 	Andy Shevchenko <andriy.shevchenko@intel.com>,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v2 1/3] dmaengine: idxd: Check shared wq support per device in idxd_wqs_setup()
-Date: Mon,  7 Dec 2026 16:18:17 +0800
-Message-ID: <20261207081819.550247-2-fei.yu@intel.com>
+Subject: [PATCH v2 2/3] dmaengine: idxd: Keep wqs dedicated without shared wq support
+Date: Mon,  7 Dec 2026 16:18:18 +0800
+Message-ID: <20261207081819.550247-3-fei.yu@intel.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261207081819.550247-1-fei.yu@intel.com>
 References: <20261207081819.550247-1-fei.yu@intel.com>
@@ -86,85 +86,91 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-idxd_wqs_setup() checks every wq that has a group, including wqs that
-are not enabled. Such a wq often has no type: the type is set before
-the wq is bound to a driver, and is reset to none when the driver
-releases the wq, while the wq keeps its group since commit 0f225705cf65
-("dmaengine: idxd: fix wq settings post wq disable").
+A wq is shared unless WQ_FLAG_DEDICATED is set, and wq->flags starts
+out as 0, so every wq is shared by default. That is also the case on
+devices without shared wq support (no ENQCMD, or PASID not enabled),
+where a shared wq is not a valid configuration.
 
-Since commit 42a1b73852c4 ("dmaengine: idxd: Separate user and kernel
-pasid enabling"), the check uses wq_shared_supported(), which looks at
-the wq type and is false for a wq without one. A shared wq that has a
-group but no type thus fails every following device configuration,
-also on devices that support shared wqs. A released wq is such a wq,
-as disabling a wq also clears its flags, which makes it shared.
+Since commit 0f225705cf65 ("dmaengine: idxd: fix wq settings post wq
+disable"), disabling a wq keeps its size and group, because they can
+only change while the device is disabled, but idxd_wq_disable_cleanup()
+still clears wq->flags. The wq thus turns into a shared wq that is
+still part of the device configuration. On a device without shared wq
+support, the next device configuration, e.g. the restore after an FLR,
+is rejected by idxd_wqs_setup() and the device halts. On the Nova Lake
+IAA, after iaa_crypto releases its wq:
 
-On a Sapphire Rapids DSA (ENQCMD, PASID enabled), with dedicated user
-wqs wq0.0 and wq0.1 enabled, releasing wq0.1 makes the next wq enable
-fail with -EINVAL:
+  idxd 0000:00:0c.0: No shared wq support but configured.
+  idxd 0000:00:0c.0: HALT: iax0 config fails
 
-  idxd 0000:6a:01.0: No shared wq support but configured.
+On such devices, make dedicated the mode of a wq when it is set up and
+after it is disabled, with a new helper idxd_wq_set_default_mode(): it
+is the only mode the wq can have there. The check is device wide, as
+the wq type, which tells whether kernel or user PASID applies, is not
+known at these points. Devices with shared wq support keep the current
+behavior; there, a shared wq without a type no longer fails the device
+configuration since the previous patch.
 
-Enabling the device fails the same way while a wq that has a group but
-no type is still in the default shared mode.
-
-Check whether the device supports shared wqs at all, as before that
-commit, with a new helper device_shared_wq_supported(). Whether a wq
-can be shared with its type is still checked when the wq is enabled,
-in idxd_drv_enable_wq(), before the device is configured.
-
-Fixes: 42a1b73852c4 ("dmaengine: idxd: Separate user and kernel pasid enabling")
+Fixes: 0f225705cf65 ("dmaengine: idxd: fix wq settings post wq disable")
 Cc: stable@vger.kernel.org
+Suggested-by: Vinicius Costa Gomes <vinicius.gomes@intel.com>
 Signed-off-by: Fei Yu <fei.yu@intel.com>
 ---
- drivers/dma/idxd/device.c |  9 ++++++++-
- drivers/dma/idxd/idxd.h   | 13 +++++++++++++
- 2 files changed, 21 insertions(+), 1 deletion(-)
+ drivers/dma/idxd/device.c |  6 ++++++
+ drivers/dma/idxd/idxd.h   | 10 ++++++++++
+ drivers/dma/idxd/init.c   |  1 +
+ 3 files changed, 17 insertions(+)
 
 diff --git a/drivers/dma/idxd/device.c b/drivers/dma/idxd/device.c
-index 131138483b87..8d30c0510c2e 100644
+index 8d30c0510c2e..66b13860f5f1 100644
 --- a/drivers/dma/idxd/device.c
 +++ b/drivers/dma/idxd/device.c
-@@ -1102,7 +1102,14 @@ static int idxd_wqs_setup(struct idxd_device *idxd)
- 		if (!wq->group)
- 			continue;
- 
--		if (wq_shared(wq) && !wq_shared_supported(wq)) {
-+		/*
-+		 * Every wq with a group is checked here, also the ones that
-+		 * are not enabled and have no type (a released wq keeps its
-+		 * group but loses its type), so the check can not depend on
-+		 * the wq type. The type specific check is done when a wq is
-+		 * enabled, see idxd_drv_enable_wq().
-+		 */
-+		if (wq_shared(wq) && !device_shared_wq_supported(idxd)) {
- 			idxd->cmd_status = IDXD_SCMD_WQ_NO_SWQ_SUPPORT;
- 			dev_warn(dev, "No shared wq support but configured.\n");
- 			return -EINVAL;
+@@ -387,6 +387,12 @@ static void idxd_wq_disable_cleanup(struct idxd_wq *wq)
+ 	wq->priority = 0;
+ 	wq->enqcmds_retries = IDXD_ENQCMDS_RETRIES;
+ 	wq->flags = 0;
++	/*
++	 * The wq keeps its size and group (see idxd_wq_device_reset_cleanup()),
++	 * so it stays part of the device configuration, where a shared wq is
++	 * invalid without shared wq support.
++	 */
++	idxd_wq_set_default_mode(wq);
+ 	memset(wq->name, 0, WQ_NAME_SIZE);
+ 	wq->max_xfer_bytes = WQ_DEFAULT_MAX_XFER;
+ 	idxd_wq_set_max_batch_size(idxd->data->type, wq, WQ_DEFAULT_MAX_BATCH);
 diff --git a/drivers/dma/idxd/idxd.h b/drivers/dma/idxd/idxd.h
-index ce78b9a7c641..0c3ab804931d 100644
+index 0c3ab804931d..499feb1d38f9 100644
 --- a/drivers/dma/idxd/idxd.h
 +++ b/drivers/dma/idxd/idxd.h
-@@ -607,6 +607,19 @@ static inline bool wq_shared_supported(struct idxd_wq *wq)
- 	return (support_enqcmd && wq_pasid_enabled(wq));
+@@ -620,6 +620,16 @@ static inline bool device_shared_wq_supported(struct idxd_device *idxd)
+ 	return support_enqcmd;
  }
  
 +/*
-+ * Can any wq of the device, kernel or user, be a shared wq? Unlike
-+ * wq_shared_supported(), this does not depend on the wq type, so it also
-+ * answers for a wq whose type is not set.
++ * A wq is shared unless WQ_FLAG_DEDICATED is set. Without shared wq support,
++ * dedicated is the only valid mode, so make it the default there.
 + */
-+static inline bool device_shared_wq_supported(struct idxd_device *idxd)
++static inline void idxd_wq_set_default_mode(struct idxd_wq *wq)
 +{
-+	if (!(device_pasid_enabled(idxd) || device_user_pasid_enabled(idxd)))
-+		return false;
-+
-+	return support_enqcmd;
++	if (!device_shared_wq_supported(wq->idxd))
++		set_bit(WQ_FLAG_DEDICATED, &wq->flags);
 +}
 +
  enum idxd_portal_prot {
  	IDXD_PORTAL_UNLIMITED = 0,
  	IDXD_PORTAL_LIMITED,
+diff --git a/drivers/dma/idxd/init.c b/drivers/dma/idxd/init.c
+index 4b827a329756..d7084196dd46 100644
+--- a/drivers/dma/idxd/init.c
++++ b/drivers/dma/idxd/init.c
+@@ -217,6 +217,7 @@ static int idxd_setup_wqs(struct idxd_device *idxd)
+ 		idxd_wq_set_max_batch_size(idxd->data->type, wq, WQ_DEFAULT_MAX_BATCH);
+ 		idxd_wq_set_init_max_sgl_size(idxd, wq);
+ 		wq->enqcmds_retries = IDXD_ENQCMDS_RETRIES;
++		idxd_wq_set_default_mode(wq);
+ 		wq->wqcfg = kzalloc_node(idxd->wqcfg_size, GFP_KERNEL, dev_to_node(dev));
+ 		if (!wq->wqcfg) {
+ 			put_device(conf_dev);
 -- 
 2.53.0
 
