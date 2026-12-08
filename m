@@ -1,94 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796751656;
-	b=QgfdH71DboiFr9PAZ2e0yNOzL3kYsjZZDJDLT8/M4MnQQjJPUZChtJaBNYylxRxZBPql
-	 w8BJ/qFY/H02FwOEcoKncJaexyoFaOokOx9QgpJ6PDjxYBGGoaouLZ0YWy2eAdmYeg1hq
-	 0+X5BDFvNJPA16U6BR7/LkDvTYcOUtkHLBFYoumbx/y1y1wjLlZV8ju58PtRAmTqp3yjn
-	 7nsr6HFl1AAoz8CZUrU7Etz59+aWnWJMHomSwMB3ThmITUFkHT5VKXCkURttg9f15ffDz
-	 gHNj7ANsnE1A8yHFAaV5R4RCDgijztN4yUciUvNGqZ578VEh7TSfb1qNj9zGnX0fd1w==
+	t=1796751660;
+	b=fRg9cQ/AZlLuCb6ZE4y/1eKXed249JcmX/SJWDrH5yJiX3m/CcGOSrJyhEJOTP6zTV/f
+	 sBgFJD9P0jX5lxL4zksM1hANFJVGgeIVcTxxSxkImw+kRgp2Sv0Uwv9m9UXJ2dRANZaZ3
+	 KCsgLgRk/jB7ssT9TGYONnkjC3mSaCbW8AhPekV20A5orjxbHwlwezdFuMtLhXe9a/40S
+	 Fyu6BY9NtBMFqVbPwc0HwZzwlq+YmmsdbQ6goFReWksGqUi2SS2g+fOcblVrZAibdjbSq
+	 r860vkRPnMwK/quXu/3LnsWJF/M7gdQIUfneos3asFX2lInvNuRu3mdeOPTKhJNJSrw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796751656;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796751660;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=U+6eMo3y/GZoPEDAMwACA6lIedbFRC8n504HHMJscC8=;
-	b=xH1hZIstyJSGCvDltzJraG+wovVkq8uL9OsvzQ5UcbEeIfk1eBJnVNtcjxW7nUdd6NOf
-	 Xyapnve/FroPtmKnreCTV6DJFEG5erp96cLFMqeFsRB+HW4EnDDYajNW6eceakyjG8pG1
-	 umkDpnOCDG158UNEY/uk+TVuXWA9WUEh4XJxTlFP6ghkYOxVtaxjL6YgYhXZYvjiZBqe8
-	 w1+aW+9BfosLdSWUpbJ9wlRloReOU3oCvP0sGkeH1P70Rw4gnWlOWynRnddgeRlY+pAsU
-	 EoX/WLQsePj0D2dZczC1o/WZQgMl9lt4oLlA8bEEYUhfYGuLz159ZTZjhDVIvtVWk2Q==
+	bh=3QxXaCo2JFAC+ZJpB0t460oineWQ/0maGRlsApMAxZ0=;
+	b=WaqCrbO5+5V3NzaFa5Ekn1yv2bzPYiyID8sKnjX/8Fu50HItzqPNQzNyPpaBQ+8R08op
+	 XxHFRh3EXPbp1054+qW9g+lxJGCu55c03g6wXBlktTJSRy9MCr/Yl52O/iN1YoPxGiunb
+	 UufZo+8SbFv+B9UyTnofCJnDNHrmp2y5iZsWjz8WDBi1xw3ejzSzg+rQuU7dn455e77d2
+	 aIQNu2cwwz4H396nKYHVcrQDKQICf3Jx+KdF/OTZ21JuDvqbFP2f92hlHygOZGlOlTu/k
+	 PfGDgs2L/Ix1ShJxf/r2xDNB4gg1xNja0yfl7mvJacTts4F/FcqrFVLBtrDsat6G3jQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ylhOHs1H;
-	arc=none smtp.remote-ip=209.85.214.169
-Received: from mail-pl1-f169.google.com (mail-pl1-f169.google.com [209.85.214.169])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UPTitPum;
+	arc=none smtp.remote-ip=209.85.214.178
+Received: from mail-pl1-f178.google.com (mail-pl1-f178.google.com [209.85.214.178])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FC5A606A687
-	for <dmaengine@vger.kernel.org>; Tue,  8 Dec 2026 17:40:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7FC5A606A687
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB871606A6A3
+	for <dmaengine@vger.kernel.org>; Tue,  8 Dec 2026 17:40:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CB871606A6A3
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ylhOHs1H
-Received: by mail-pl1-f169.google.com with SMTP id d9443c01a7336-2f04e3bf46dso820675ad.2
-        for <dmaengine@vger.kernel.org>; Tue, 08 Dec 2026 09:40:56 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UPTitPum
+Received: by mail-pl1-f178.google.com with SMTP id d9443c01a7336-2f1d18fbb98so655685ad.3
+        for <dmaengine@vger.kernel.org>; Tue, 08 Dec 2026 09:40:59 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796751656; x=1797356456; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796751659; x=1797356459; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=U+6eMo3y/GZoPEDAMwACA6lIedbFRC8n504HHMJscC8=;
-        b=ylhOHs1HY1iOkGJV8IPniu3he+zJH2059RKPjKB4L1TxDuc6tVVR9Ob9hoU/0NrkmE
-         EQJ2jkVJ3FecDla08++TWwOGxr6IDdD9rPx1k27DKQWWYScIDo35PlVHJZET2oRzMxyu
-         efdsg49JI7+jT2szLKXtqDbzgqIXTAot7B6fDwSjzChm9u9H26nfHTICVVNTCX0Nvb4S
-         e8iKJlEffDlf3lx4N/wRVYCSQHl4fEFlw4UwpEJ1/H247i2sW5MCoP1Uzadh1IE2pL9l
-         35gs9E1LdML+vPTIZ+jQScGELPEWWdAsJZF165pKw5ES6BZqdwoYJ6RBUKVTHvc/ZJAk
-         jftw==
+        bh=3QxXaCo2JFAC+ZJpB0t460oineWQ/0maGRlsApMAxZ0=;
+        b=UPTitPumJ8gtaqi0oJsRihKHbJhxxynIQEWQG5LVniSGB4io49Ya6TuOJZ2NAZgnMJ
+         feo2j+WTxXViSEO/YgTFXzvv19uvXuH4VFvGQocjGp91J1RbYQmd7aQKEeAEKOsFrGVA
+         6clk7TfmZ5nFP10Yu+rsAfINbs2LnTfZcmh1oUQwcMxfBCcv2vKy7MI986oLtHjqFLmo
+         7XwDWTyUnGZ9wVyX4OWzuom5I1Xb6ip0HJeTLdUuAnbQbkSS9/cusJNK5+eJcbq3xXw9
+         KG6/bxHAvMjh/hgQTsLrOVgaiPVeLDhbQMcBdiBGtNEJ98C+SbJb/fgbV0wxbNcifZ83
+         hydg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796751656; x=1797356456;
+        d=1e100.net; s=20260707; t=1796751659; x=1797356459;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=U+6eMo3y/GZoPEDAMwACA6lIedbFRC8n504HHMJscC8=;
-        b=qIQlG6k3bwEIieyG0HQY+LC6rEE4fnWteKSFJiZy1Vlpk1PKy7s98ipnAD/qn9gD4G
-         lk20TiE9m+PYlFf7trBraPPVb+wdlR9d4uNQnlxTdwjREARQkLKSJ6VpKIWE7cvP5TDW
-         ABhEKa+j4O02loLYALm3IfkYm2UtorEk05me2icj/6AlI8mpFf8RAcDtSH+d/I26h9HK
-         QO31WwjZXC8LNRKxdEokxW4OMk/fDlnCZrim4HOgQJ+2A2FJpVIeAoTG3GNo2J04Uioq
-         lJzz4Ihokpdl9wPNg2eO5Qkj2FIGoetBG/38zSTiUPGsWjn1qg2fcFk6DeGp5DMyy0j6
-         iXPA==
-X-Forwarded-Encrypted: i=1; AL+hErEP+zahVK80PNnppAlRbMst1uBonKjeYTzeK+MPAGS4Aiy6XyjMtt7GQ7fNxnwla/A0cM+91joFBX0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFI1k9RCkucJe7V/pTwGQ6uqtSKda1rdh0GX/Gw1ArT+8uao1O6
-	oCjQCQSbN+wHidg50/gfJshguHVRMdb6tVH45YoZJIqOaz4VTw/aGhklN/ds
-X-Gm-Gg: AZFdTZfLlTuRxsRvNjkJSMCL1kXQBbwb7tzuC9aawxFUsfq6LoyyfrFKn9Pz5G/AKls
-	M/KfapgGsSlR/ntGhGxHGT2e9cMdSyBGpI3DH0ufWLqdW2m9olzjtHObnHa5raM8AoOv+OPCBmv
-	Jpf19pJeERAg0v0xu2PcokYd5cQiSY1Tm0altnvMDEl4XqFxtZchb/YhGuFGLawNqaU41iKaIB2
-	lChHXNLy5/EL0KnHbYpYX9wejtMcEjc8erOfBknzEu2+bysOdD16vBj9Kyfm8/vpbPT4xta+MLp
-	+myk/qtP1aVYSX4NBZ3ll1LHa6xLy81VWxWyYxrjenSO/ihl9iASpmrDeVVNC413KrTDOfRIuIH
-	hkOiMpo9xgg03fE7dFKh9vOJpjYQS2O+Kjto6cPXzvoCZFMk3BghVmqztMPZMTSJA+cYnh8TEFL
-	nBMYoADXVgmwpEZfv08hhJPhsoWj0F7P5RBakd6EeE19j2kbY51CQVZcyKjZcgm/ewiP8rA5Z5Q
-	TCtlrryUR7DRWT36DtUARcjYdjrRJkHH56sMYFXoGxL5Qdawvd30W8MUWxMugFaSQeC2w2ZrzrX
-	Ssc/OBQIS80SzdWVlqI+tD+o8m/QC/PA/piMczLczR4oe3u0yc0Tw+Qu2WTZ06gNT8sb
-X-Received: by 2002:a17:90b:3a48:b0:3b3:c930:35c7 with SMTP id 98e67ed59e1d1-3b86f38ca9emr309229a91.27.1796751655730;
-        Tue, 08 Dec 2026 09:40:55 -0800 (PST)
+        bh=3QxXaCo2JFAC+ZJpB0t460oineWQ/0maGRlsApMAxZ0=;
+        b=CRD3Ixwvf0w6wxy14I4hZT2Gr5BhRo0tyBVY1qBfzLooyJfHkxo9BIBzWe3Ufli/pe
+         vZE+I+OWRSrpN/fsVlr9Kvkuk9/Ct9u/7ZetaJnKjwLBRFInoE0c/FJLtUeHoLHNcShj
+         vKY3/lsVSdMSSK+4XZB/K7X9ghVEDeMc6hZlKowRJXLA9VWbvzpro3hgtt+Lqx2a8Gsy
+         aU6r7CDxEMxPjEAyam6InbiVBCrhJjAR6MA6qDH9PBIFsS2YyldQI5jigaFmsOhzDTyN
+         KysVGiKS1yro4C3t7Zsqrd8uxhNWdXivolT6ZdnHQW29Q3+yO6qJNgf3TY98GzpIE00q
+         PM+A==
+X-Forwarded-Encrypted: i=1; AL+hErHWMj23VoCbBuQ6wb3jr2I9imT+ofZ6VBJfKPPhG4VgO7sPQeiZNkyp9KWDYRphwXBQSfvBzBquCRQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGnSnRp6/ZWqMfwHACRBib6VgBk3r6/1nCq6n7WxFieTdQH/+GU
+	mLcmy9LRxdxWt2YScfdcyEREhF+ulT/PnFQQnDCwRSO9LOHRXRrdbeg=
+X-Gm-Gg: AZFdTZfiWmRGc6gXNcOG80HuLJsdhrWdXekPy62dkJ5amOcFPmjyxoSfEkvP2qm4gb1
+	ERYyNGgrb4IeM4+HZCiK1W4ULZnvAGMa7RmVtNq91Nga1uKrRCdPUc8Ym9D9WpcTkyj1NT6ijtd
+	QIM4UjG+t5NK1b/zD2b15Qf1/9t3OHwheLWIMlcYz4psK17k9egHxsxuD3mGx3Zl6meDRUVP8bP
+	TowlSwvB2SGkFpV2ECGDtHmiOxe+Ue9g/FJ34yHXkpWjlehYV+3aCN0KlPVpI4MlTQ5zY04xSMO
+	JveIdL16k9ltIOTcw8zI979vtqOW+ogu46gPwTsHo7yDEN5fxOjZ4qLE9xGQN+e/Qi0mv4XNL6b
+	+X9fcggTAAHDWn7IlV2f7ictc+RkYNNfV0VcpTwd8Qd0kecimhhY+kktiy6QtwLyggLcjkqiAxC
+	RdkMgPtl3Eb8jC9FrWoooMnZjjlkkBCdnbm8M0GNmKbG0EP97ZlMnTPHBOd/fH/jBv1Scbrcicd
+	LH6NlQrMQ1uRoYFZ+lzQ2c9f3+5um24aa/WoJqkaMhrdeYVhGvTzkGWXwjUSGhPsuzo3acbYKbJ
+	fdJ4zrJk3NGUusmXXj/QAEsdJAAYq2uOML+sLoQAVabwl82LcEI1TOaLbhStUYEVLtHl
+X-Received: by 2002:a17:903:2286:b0:2cc:6018:f030 with SMTP id d9443c01a7336-2f1ba139d5fmr180223315ad.14.1796751658979;
+        Tue, 08 Dec 2026 09:40:58 -0800 (PST)
 Received: from localhost.localdomain ([2406:3003:2002:639c:b5bd:c7a6:ab1c:a204])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b79904d6sm70903155ad.76.2026.12.08.09.40.53
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b79904d6sm70903155ad.76.2026.12.08.09.40.56
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Tue, 08 Dec 2026 09:40:55 -0800 (PST)
+        Tue, 08 Dec 2026 09:40:58 -0800 (PST)
 From: Yige Jiang <yigejiang86@gmail.com>
-To: Vignesh Raghavendra <vigneshr@ti.com>,
-	Vinod Koul <vkoul@kernel.org>
+To: Sean Wang <sean.wang@mediatek.com>,
+	Vinod Koul <vkoul@kernel.org>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
 Cc: Yige Jiang <yigejiang86@gmail.com>,
 	Frank Li <Frank.Li@kernel.org>,
 	dmaengine@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH 2/3] dmaengine: ti: edma: Clean up channels after dma_async_device_unregister()
-Date: Wed,  9 Dec 2026 01:40:46 +0800
-Message-ID: <20261209.dma.179674684729.76181.9303558247913646915.2@gmail.com>
+Subject: [PATCH 3/3] dmaengine: mediatek: hsdma: Fix channel unregistration on remove
+Date: Wed,  9 Dec 2026 01:40:47 +0800
+Message-ID: <20261209.dma.179674684729.76181.9303558247913646915.3@gmail.com>
 X-Mailer: git-send-email 2.50.1
 In-Reply-To: <20261209.dma.179674684729.76181.9303558247913646915.0@gmail.com>
 References: <20261209.dma.179674684729.76181.9303558247913646915.0@gmail.com>
@@ -103,55 +107,59 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-edma_remove() calls edma_cleanupp_vchan(), which takes every slave
-channel off ecc->dma_slave.channels, before it calls
-dma_async_device_unregister(&ecc->dma_slave). The unregister finds the
-channels only through that list, so none of the slave channel devices
-is unregistered: the dma<N>chan<M> class devices stay in sysfs, their
-chan_dev->chan still points into ecc->slave_chans, which devres frees
-after remove, and their per-CPU counters leak. Once root unbinds the
-driver, any local user who reads the in_use, memcpy_count or
-bytes_transferred attribute of such a channel reads freed memory, and
-a rebind fails because the new channel devices get the same names.
+mtk_hsdma_remove() deletes every virtual channel from hsdma->ddev.channels
+and then calls dma_async_device_unregister(), which finds the channels
+only by walking that list. The dma<N>chan<M> devices are therefore never
+unregistered and their chan_dev->chan pointers are never cleared. After
+root unbinds the driver or removes the module, devres frees the channel
+array while those devices stay in sysfs, so any local user who reads
+their in_use, memcpy_count or bytes_transferred attribute reads freed
+memory. The channel devices and their per-CPU counters also leak, and a
+later bind that gets the same dma_ida id fails with -EEXIST.
 
-Call edma_cleanupp_vchan() after the DMA devices have been
-unregistered, as commit c9c59da76ce9 ("dmaengine: fsl-edma: cleanup
-chan after dma_async_device_unregister") did for fsl-edma.
+Leave the channels on the list, so that dma_async_device_unregister()
+unregisters them before devres frees the array, and free the OF DMA
+controller before that, as the probe error path does, so that no DT
+lookup can reach a channel that is already unregistered.
 
 Static refcount analysis identified the problem. An LLM assisted with
 code review and patch drafting.
 
-Fixes: f4e0628ba37a ("dmaengine: edma: kill the tasklets upon exit")
+Fixes: 548c4597e984 ("dmaengine: mediatek: Add MediaTek High-Speed DMA controller for MT7622 and MT7623 SoC")
 Cc: stable@vger.kernel.org
 Signed-off-by: Yige Jiang <yigejiang86@gmail.com>
 ---
-Compile-tested: arm64, GCC 14.2, W=1, CONFIG_COMPILE_TEST=y, CONFIG_OF=y, CONFIG_DMADEVICES=y, CONFIG_DMA_ENGINE=y, CONFIG_DMA_VIRTUAL_CHANNELS=y, CONFIG_TI_EDMA=y (object only, no new warnings).
+Compile-tested: arm64, GCC 14.2, W=1, CONFIG_COMPILE_TEST=y, CONFIG_ARCH_MEDIATEK=y, CONFIG_DMA_ENGINE=y, CONFIG_DMA_OF=y, CONFIG_MTK_HSDMA=y (object only, no new warnings).
 Not runtime-tested.
-Trigger: root unbinds the edma device through sysfs (or removes the module); after that any local user can read the 0444 channel attributes.
+Trigger: on MT7622/MT7623, root unbinds mtk-hsdma through sysfs or removes the module; after that any local user can read the stale dma<N>chan<M> attributes.
 Allen's DMA bottom-half conversion also touches this driver. It changes
 how bottom halves are stopped and leaves channel unregistration order
 unchanged.
 https://lore.kernel.org/r/89d317d0b1fbdcdc7e7b8683f607e59759f09ecb.1796741955.git.allen.lkml@gmail.com
 
- drivers/dma/ti/edma.c | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ drivers/dma/mediatek/mtk-hsdma.c | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
 
-diff --git a/drivers/dma/ti/edma.c b/drivers/dma/ti/edma.c
-index b44af93f912c..cd457b33c965 100644
---- a/drivers/dma/ti/edma.c
-+++ b/drivers/dma/ti/edma.c
-@@ -2569,13 +2569,12 @@ static void edma_remove(struct platform_device *pdev)
- 	devm_free_irq(dev, ecc->ccint, ecc);
- 	devm_free_irq(dev, ecc->ccerrint, ecc);
- 
--	edma_cleanupp_vchan(&ecc->dma_slave);
+diff --git a/drivers/dma/mediatek/mtk-hsdma.c b/drivers/dma/mediatek/mtk-hsdma.c
+index ad5883cf6165..a75b37db5cb8 100644
+--- a/drivers/dma/mediatek/mtk-hsdma.c
++++ b/drivers/dma/mediatek/mtk-hsdma.c
+@@ -1030,8 +1030,6 @@ static void mtk_hsdma_remove(struct platform_device *pdev)
+ 	/* Kill VC task */
+ 	for (i = 0; i < hsdma->dma_requests; i++) {
+ 		vc = &hsdma->vc[i];
 -
- 	if (dev->of_node)
- 		of_dma_controller_free(dev->of_node);
- 	dma_async_device_unregister(&ecc->dma_slave);
- 	if (ecc->dma_memcpy)
- 		dma_async_device_unregister(ecc->dma_memcpy);
-+	edma_cleanupp_vchan(&ecc->dma_slave);
- 	edma_free_slot(ecc, ecc->dummy_slot);
- 	pm_runtime_put_sync(dev);
- 	pm_runtime_disable(dev);
+-		list_del(&vc->vc.chan.device_node);
+ 		tasklet_kill(&vc->vc.task);
+ 	}
+ 
+@@ -1044,8 +1042,8 @@ static void mtk_hsdma_remove(struct platform_device *pdev)
+ 	/* Disable hardware */
+ 	mtk_hsdma_hw_deinit(hsdma);
+ 
+-	dma_async_device_unregister(&hsdma->ddev);
+ 	of_dma_controller_free(pdev->dev.of_node);
++	dma_async_device_unregister(&hsdma->ddev);
+ }
+ 
+ static struct platform_driver mtk_hsdma_driver = {
