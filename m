@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796734019;
-	b=TETuwwSaN9C5QGASSHB+uIJjxoYNwgfzW2S5x8ooVXh2mxeiLinKkdsufCCbjL1foUxi
-	 Q8bkPnfPPECr2B5LTpGqhAaMoi3QfBYYxsAjrB9T4DzXicUE6l5ylygUfP6UvvjEqRKoK
-	 Ix4hPMkfNqyvGrzZDyQ0T0IetjITCxwTCLCbGMcWFq98ylu9zwzhV1Oh7vA/XzbJpjRd+
-	 WNKqE+FRuYhupwa+vokIdFxQPT38FBvzY2FWvc0QqrZ3BUQ91+uvBJozYyeUEGPKNLCsX
-	 yeIkat5lyN9kcT40MMRATqykaicFpDi4j26qm2uWNaSX7XhkaQGdOzxAtSY6bQjANKQ==
+	t=1796734020;
+	b=naECDTRmczPvx+6R9eMyiOrM9k15my4DxChLz9Y2btmziBsPJIvn2Dfw5hpuTWQr8Kx5
+	 2egDcXJ9BD2go3sPN96tc7DSyCfyC78EYBMdnVWjChxkHq6+KnbWXyIgenlhPQ6WoS71B
+	 32HlDuo38GKZmNoqOfMiaC5TZ7KjSaRZwmLbkng2P2SVjZnVkLU3LdP4u8QSzoJVLl22F
+	 JCo5itgQIAfC/gZykwVfIuY4El+wNNfNyTO6n5He5lFeJAHq93qhzR8nz56u1jbRfnPwW
+	 2627GhndMDoT3QaQVI6HgI6YGlNZbmpzQCdW3J9LnviHYOxsxIp7A3JB/DwlkOpyZsw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796734019;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796734020;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=hUVkqpUf+ny4grwyF0TcM203bWKkmTe16R9PvO5ZYfU=;
-	b=qxNzLVVkGV/1kVM7VTw9XAH2Str9TeuOIqhk247V2zGaiNRmC+3F+k5C9EePsRXioKoC
-	 0JGRK/bajMIhNx66yVkNPOhRmNTomGkCQYz/yQSE7gySj23sy8fECiNugf/KlRUFw2ShQ
-	 32VCkIFNW3elgy0vHzZIFajQ/IxH3ENPSecZY4Iw7XLKAST72YlQAuVr8XC+eD6f9TVat
-	 iTAcgF/TnjvTJo+PbQr/iCh7U2zjQk4Kuug161NQVaxFmqgSH76E0wHvJEfFAdYaN+XTu
-	 rgx2KO0lbn4ep7YTVo7IDdjm0g6axHNRLsy5DnPBsEmrgSSuOF9Iw6K7DYK4Ea+w0+Q==
+	bh=qdab+JF2GemwnbLoLCBBu6YbQL8hlktMMUk4SS5zIAE=;
+	b=dzS8O/FDeyoA203ZHRRx/oo6oyLv/WDRIIO4QvZY89YVmFnNnFyZao8rfiH6P3btl3Cz
+	 5QC/mXgrnzPI4IriALAZ4DFkH/aRw+slB8MIAQa3THE5ZIRyVijyTO05tNqqRMruCOi2K
+	 xDyCYgcPFbldWrL65CAEPJj0NmkDKF0p9K7Pd913Q6j62vDmarZZgKEVOoQhA0Ni0SnZ5
+	 lk/O4NQ0DWxn5VSUKf7n2gucCGM8dHDFs3fWhIdq6o5GgaCEQAXNzR4M09ES5dIM8sun+
+	 dGhmLFQ0/mW6S3tnNxc65RML53wVC7iAEmXPAaPuJY6uq7znY7OYbbLX1C6cAB+05CA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Nm3QuNFP;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h2c4BC9u;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1126F606A6B9;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10C23606A6AC;
 	Tue,  8 Dec 2026 12:46:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Nm3QuNFP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9D0C51F00936;
-	Tue,  8 Dec 2026 12:46:58 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h2c4BC9u
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 64FC91F00A10;
+	Tue,  8 Dec 2026 12:46:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796734018;
-	bh=hUVkqpUf+ny4grwyF0TcM203bWKkmTe16R9PvO5ZYfU=;
+	s=k20260515; t=1796734019;
+	bh=qdab+JF2GemwnbLoLCBBu6YbQL8hlktMMUk4SS5zIAE=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Nm3QuNFPV6ZuSihQQasCVTOyaHTUY0ZHEgbffi7fOj/o4RALkcJt8pm94vm2dmTPv
-	 Uox/kXcR6IRdK0DPwym//YAik9ENP+8H2KQu8B7L/QTSUdEQnSyWZsa70jq03eAsnK
-	 wJsxiv4+ChJj+A7f4MY8yxzYAazuBZgPAy6ObWOF187o+1KFd+hA6YhHEOBCNLYngi
-	 4NF6CYd2tctu4DVNfUM82Dp+wR4kklN4AC1CyWRnPhVVfvtyRUon7BFp2REuljdCYX
-	 iN3DYgfhTqNhHHPoKuVpIlha21pCL6KlVRvtBMwBE+A3CllYkEz7tuFbmd+Rd6J3le
-	 65i9P5hcTlLcA==
-Message-ID: <sashiko-outbox-256503@kernel.org>
+	b=h2c4BC9uxI1uahuWzShhB53iNB59LcIua0d4kzYFziRj4kso6dXyIghNc6C6M/Qdn
+	 6jABuY7GHxembX4qD1dY8obfy3V2t8cI0z+TJ6CM21wTy4f1rOiB1BmLzig9T4MzFz
+	 N4vlzUW4fiZqsp0efwAue2yTpGEFaIXn4EL43cjBTk7C1+bB7wv79FLhO9Ez1uOTd0
+	 W8TzooUBqYVLskpNTAJijX8N7TZqZ1fpPdL5GHO5uSvh+hgu1uBRwrMYuvtHuDT65a
+	 qX/utZqHL8pwmRts6Lxcel5RejEqrmHrFdMFB6kQiuUqEkFpetGYAdeXu6TTwtAgWh
+	 L4ZCzqNOVgO5g==
+Message-ID: <sashiko-outbox-256504@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 02/16] net: ipa: refactor GSI code
+Subject: Re: [PATCH 03/16] net: ipa: add IPA v2.x register definitions
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Nickolay Goppen" <setotau@mainlining.org>
 Cc: dmaengine@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, vkoul@kernel.org, Frank.Li@kernel.org
-In-Reply-To: <20261207-qcom-ipa2-support-v1-2-b8c03d7f69d2@mainlining.org>
+In-Reply-To: <20261207-qcom-ipa2-support-v1-3-b8c03d7f69d2@mainlining.org>
 References: <20261207-qcom-ipa2-support-v1-0-b8c03d7f69d2@mainlining.org>
- <20261207-qcom-ipa2-support-v1-2-b8c03d7f69d2@mainlining.org>
+ <20261207-qcom-ipa2-support-v1-3-b8c03d7f69d2@mainlining.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: dmaengine@vger.kernel.org
@@ -60,184 +60,244 @@ List-Unsubscribe: <mailto:dmaengine+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:dmaengine+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 12:46:58 +0000
+Date: Tue, 08 Dec 2026 12:46:59 +0000
 
-Thank you for your contribution! Sashiko AI review found 4 potential
+Thank you for your contribution! Sashiko AI review found 6 potential
 issues to consider:
-- [High] net: ipa: NULL dereference of channel_tre_max in gsi_init()
-  before ops setup
-- [Medium] net: ipa: ipa_trans_commit_wait() swallows 100 ms command
-  timeouts
-- [Low] net: ipa: empty commit body and duplicate
-  ipa_trans_move_pending() prototype
-- [Low] net: ipa: mutable ops pointers in struct ipa_dma and header
-  hygiene issues
+- [High] net: ipa: Makefile references nonexistent bam.o and
+  ipa_data-v2.5.o
+- [High] net: ipa: v2.x STATE_AGGR_ACTIVE/AGGR_FORCE_CLOSE collide with
+  ENDP_INIT regs
+- [Medium] net: ipa: ipa_reg_id_valid() accepts undefined v3.0+ regs on
+  IPA v2.x
+- [Low] net: ipa: undocumented channel_name in struct
+  ipa_gsi_endpoint_data
+- [Low] net: ipa: empty commit log and unrelated Makefile/ipa_data.h
+  edits
+- [Low] net: ipa: duplicate v2.5/v2.6L reg tables and dead v2.5
+  V2_ENABLED_PIPES
 --
 
-commit da3b3ef5cf83f8a015c2da18f89bdb2b9e3d695f
+commit 1902262abe59bd8cc5bbbefe57ae50b95b34ad16
 Author: Nickolay Goppen <setotau@mainlining.org>
 
-> net: ipa: refactor GSI code
+> net: ipa: add IPA v2.x register definitions
 >
-> Co-developed-by: Vladimir Lypak <vladimir.lypak@gmail.com>
-> Signed-off-by: Vladimir Lypak <vladimir.lypak@gmail.com>
 > Co-developed-by: Sireesh Kodali <sireeshkodali1@gmail.com>
 > Signed-off-by: Sireesh Kodali <sireeshkodali1@gmail.com>
 > Signed-off-by: Nickolay Goppen <setotau@mainlining.org>
 
 [Severity: Low]
-The commit message body is empty.  It should explain why GSI is being
-abstracted behind struct ipa_dma callbacks, summarize the renames and
-BAM-oriented additions, and justify the behavioral change in
-ipa_trans_commit_wait() (switching from an unbounded wait to a 100 ms
-timeout).
+The commit message has no body explaining the IPA v2.x register layout or
+why COMP_SW_RESET, V2_ENABLED_PIPES, and the IPA v3.0+ checks are added to
+ipa_reg_id_valid().  The diff also bundles Makefile and ipa_data.h changes
+for BAM and hardware data that do not match the subject line.
 
-Also, ipa_trans_move_pending() is declared identically in both
-drivers/net/ipa/ipa_dma_private.h and drivers/net/ipa/ipa_trans.h.
-
-> diff --git a/drivers/net/ipa/gsi.c b/drivers/net/ipa/gsi.c
-> index 624649484d627..cf6a1881ec837 100644
-> --- a/drivers/net/ipa/gsi.c
-> +++ b/drivers/net/ipa/gsi.c
-
-[ ... ]
-
-> @@ -2387,6 +2390,20 @@ int gsi_init(struct gsi *gsi, struct platform_devi=
-ce *pdev,
+> diff --git a/drivers/net/ipa/Makefile b/drivers/net/ipa/Makefile
+> index 7bfab02b27b9b..4e64dd9170f92 100644
+> --- a/drivers/net/ipa/Makefile
+> +++ b/drivers/net/ipa/Makefile
+> @@ -2,19 +2,19 @@
+>  #
+>  # Makefile for the Qualcomm IPA driver.
 > =20
->  	mutex_init(&gsi->mutex);
+> -IPA_REG_VERSIONS	:=3D	3.1 3.5.1 4.2 4.5 4.7 4.9 4.11 5.0 5.5
+> +IPA_REG_VERSIONS	:=3D	2.5 2.6L 3.1 3.5.1 4.2 4.5 4.7 4.9 4.11 5.0 5.5
 > =20
-> +	gsi->setup =3D gsi_setup;
-> +	gsi->teardown =3D gsi_teardown;
-> +	gsi->exit =3D gsi_exit;
-> +	gsi->suspend =3D gsi_suspend;
-> +	gsi->resume =3D gsi_resume;
-> +	gsi->channel_tre_max =3D gsi_channel_tre_max;
-> +	gsi->channel_start =3D gsi_channel_start;
-> +	gsi->channel_stop =3D gsi_channel_stop;
-> +	gsi->channel_reset =3D gsi_channel_reset;
-> +	gsi->channel_suspend =3D gsi_channel_suspend;
-> +	gsi->channel_resume =3D gsi_channel_resume;
-> +	gsi->channel_update =3D gsi_channel_update;
-> +	gsi->trans_commit =3D gsi_trans_commit;
-> +
->  	return 0;
+>  # Some IPA versions can reuse another set of GSI register definitions.
+>  GSI_REG_VERSIONS	:=3D	3.1 3.5.1 4.0 4.5 4.9 4.11 5.0
+> =20
+> -IPA_DATA_VERSIONS	:=3D	3.1 3.5.1 4.2 4.5 4.7 4.9 4.11 5.0 5.2 5.5
+> +IPA_DATA_VERSIONS	:=3D	2.5 3.1 3.5.1 4.2 4.5 4.7 4.9 4.11 5.0 5.2 5.5
+> =20
+>  obj-$(CONFIG_QCOM_IPA)	+=3D	ipa.o
+> =20
+>  ipa-y			:=3D	ipa_main.o ipa_power.o ipa_reg.o ipa_mem.o \
+>  				ipa_table.o ipa_interrupt.o gsi.o gsi_reg.o \
+>  				ipa_trans.o ipa_gsi.o ipa_smp2p.o ipa_uc.o \
+> -				ipa_endpoint.o ipa_cmd.o ipa_modem.o \
+> +				ipa_endpoint.o ipa_cmd.o ipa_modem.o bam.o \
+>  				ipa_resource.o ipa_qmi.o ipa_qmi_msg.o \
+>  				ipa_sysfs.o
 
 [Severity: High]
-Does gsi_channel_init() dereference a NULL gsi->channel_tre_max pointer
-here?
+Does this break compilation whenever CONFIG_QCOM_IPA is enabled?
 
-ipa_probe() zero-allocates struct ipa with kzalloc_obj(*ipa), and
-gsi_init() calls gsi_channel_init() before assigning the callbacks above.
-gsi_channel_init() -> gsi_channel_init_one() -> ipa_channel_trans_init()
-calls ipa_channel_tre_max(), which now invokes
-dma_subsys->channel_tre_max(), causing a NULL pointer dereference on every
-GSI probe.  The callbacks need to be assigned before gsi_channel_init().
+Adding 2.5 to IPA_DATA_VERSIONS causes ipa-y to require
+data/ipa_data-v2.5.o, and bam.o is added directly to ipa-y, while neither
+drivers/net/ipa/bam.c nor drivers/net/ipa/data/ipa_data-v2.5.c exists at
+this commit.  Those source files are added later in commit "net: ipa: add
+support for using BAM as a DMA transport" and commit "net: ipa: add hw
+config describing IPA v2.x hardware", so adding them here breaks
+bisectability.
 
-> diff --git a/drivers/net/ipa/gsi.h b/drivers/net/ipa/ipa_dma.h
-> similarity index 55%
-> rename from drivers/net/ipa/gsi.h
-> rename to drivers/net/ipa/ipa_dma.h
-> index 9d8e05d950e34..1d56e61c22b5d 100644
-> --- a/drivers/net/ipa/gsi.h
-> +++ b/drivers/net/ipa/ipa_dma.h
-
-[ ... ]
-
-> @@ -149,67 +153,102 @@ struct gsi {
->  	int result;			/* Negative errno (generic commands) */
->  	struct completion completion;	/* Signals GSI command completion */
->  	struct mutex mutex;		/* protects commands, programming */
-> -	struct gsi_channel channel[GSI_CHANNEL_COUNT_MAX];
-> +
-> +	int (*setup)(struct ipa_dma *dma_subsys);
-> +	void (*teardown)(struct ipa_dma *dma_subsys);
-> +	void (*exit)(struct ipa_dma *dma_subsys);
-> +	void (*suspend)(struct ipa_dma *dma_subsys);
-> +	void (*resume)(struct ipa_dma *dma_subsys);
-> +	u32 (*channel_tre_max)(struct ipa_dma *dma_subsys, u32 channel_id);
-> +	int (*channel_start)(struct ipa_dma *dma_subsys, u32 channel_id);
-> +	int (*channel_stop)(struct ipa_dma *dma_subsys, u32 channel_id);
-> +	void (*channel_reset)(struct ipa_dma *dma_subsys, u32 channel_id,
-> +			      bool doorbell);
-> +	int (*channel_suspend)(struct ipa_dma *dma_subsys, u32 channel_id);
-> +	int (*channel_resume)(struct ipa_dma *dma_subsys, u32 channel_id);
-> +	void (*channel_update)(struct ipa_channel *channel);
-> +	void (*trans_commit)(struct ipa_trans *trans, bool ring_db);
-> +
-> +	struct ipa_channel channel[GSI_CHANNEL_COUNT_MAX];
+> diff --git a/drivers/net/ipa/ipa_data.h b/drivers/net/ipa/ipa_data.h
+> index 3eb9dc2ce3398..15121d07e2c37 100644
+> --- a/drivers/net/ipa/ipa_data.h
+> +++ b/drivers/net/ipa/ipa_data.h
+> @@ -128,6 +128,7 @@ struct ipa_gsi_endpoint_data {
+>  	u8 channel_id;
+>  	u8 endpoint_id;
+>  	bool toward_ipa;
+> +	const char *channel_name;	/* used only for BAM DMA channels */
+> =20
+>  	struct gsi_channel_data channel;
+>  	struct ipa_endpoint_data endpoint;
+> @@ -245,6 +246,8 @@ struct ipa_data {
+>  	const struct ipa_power_data *power_data;
+>  };
+> =20
+> +extern const struct ipa_data ipa_data_v2_5;
+> +extern const struct ipa_data ipa_data_v2_6L;
+>  extern const struct ipa_data ipa_data_v3_1;
 
 [Severity: Low]
-This isn't a bug, but embedding 13 writable function pointers directly in
-the heap-allocated struct ipa_dma increases writable function-pointer
-surface and duplicates the assignments per backend.  A single pointer to a
-static const struct ipa_dma_ops table would keep the ops in read-only
-memory.
+Is @channel_name missing from the kernel-doc comment for struct
+ipa_gsi_endpoint_data?  Building with W=3D1 will warn about the undocumented
+struct member, and both channel_name and the ipa_data_v2_5 /
+ipa_data_v2_6L declarations belong in the commits that introduce BAM
+support and v2.x hardware data.
 
-A few minor header hygiene items as well: ipa_trans_move_pending() is
-declared in both ipa_dma_private.h and ipa_trans.h; gsi_channel_update()
-is only referenced inside gsi.c and can be made static (dropping its
-prototype from ipa_dma_private.h); and the renamed headers ipa_dma.h,
-ipa_dma_private.h, and ipa_trans.h still use the old _GSI_H_,
-_GSI_PRIVATE_H_, and _GSI_TRANS_H_ include guards.
-
-> diff --git a/drivers/net/ipa/gsi_trans.c b/drivers/net/ipa/ipa_trans.c
-> similarity index 79%
-> rename from drivers/net/ipa/gsi_trans.c
-> rename to drivers/net/ipa/ipa_trans.c
-> index ecd9a3b8754f6..ee4e611f5c341 100644
-> --- a/drivers/net/ipa/gsi_trans.c
-> +++ b/drivers/net/ipa/ipa_trans.c
-
-[ ... ]
-
-> @@ -595,58 +596,64 @@ static void __gsi_trans_commit(struct gsi_trans *tr=
-ans, bool ring_db)
-
-[ ... ]
-
->  /* Commit a GSI transaction and wait for it to complete */
-> -void gsi_trans_commit_wait(struct gsi_trans *trans)
-> +void ipa_trans_commit_wait(struct ipa_trans *trans)
->  {
-> +	struct device *dev =3D trans->dma_subsys->dev;
+> diff --git a/drivers/net/ipa/ipa_reg.c b/drivers/net/ipa/ipa_reg.c
+> index 30bd69f4c147c..ef937fd09f02e 100644
+> --- a/drivers/net/ipa/ipa_reg.c
+> +++ b/drivers/net/ipa/ipa_reg.c
+> @@ -16,6 +16,25 @@ static bool ipa_reg_id_valid(struct ipa *ipa, enum ipa=
+_reg_id reg_id)
+>  	enum ipa_version version =3D ipa->version;
+> =20
+>  	switch (reg_id) {
+> +	case COMP_SW_RESET:
+> +		return version <=3D IPA_VERSION_2_6L;
 > +
->  	if (!trans->used_count)
->  		goto out_trans_free;
-> =20
->  	refcount_inc(&trans->refcount);
-> =20
-> -	__gsi_trans_commit(trans, true);
-> +	trans->dma_subsys->trans_commit(trans, true);
-> =20
-> -	wait_for_completion(&trans->completion);
-> +	if (!wait_for_completion_timeout(&trans->completion,
-> +					 msecs_to_jiffies(100)))
-> +		dev_err(dev, "transaction timeout (ch%u, %u TREs)\n",
-> +			trans->channel_id, trans->used_count);
-> =20
->  out_trans_free:
-> -	gsi_trans_free(trans);
-> +	ipa_trans_free(trans);
->  }
+> +	/* The vendor register header lists this under 2.6/2.6L only */
+> +	case V2_ENABLED_PIPES:
+> +		return version =3D=3D IPA_VERSION_2_6L;
+> +
+> +	case CLKON_CFG:
+> +	case QSB_MAX_WRITES:
+> +	case QSB_MAX_READS:
+> +	case SRC_RSRC_GRP_01_RSRC_TYPE:
+> +	case SRC_RSRC_GRP_23_RSRC_TYPE:
+> +	case DST_RSRC_GRP_01_RSRC_TYPE:
+> +	case DST_RSRC_GRP_23_RSRC_TYPE:
+> +	case ENDP_INIT_NAT:
+> +	case ENDP_INIT_RSRC_GRP:
+> +	case ENDP_INIT_SEQ:
+> +		return version >=3D IPA_VERSION_3_0;
+> +
+>  	case FILT_ROUT_HASH_EN:
+>  		return version =3D=3D IPA_VERSION_4_2;
 
 [Severity: Medium]
-Can ipa_trans_commit_wait() return silently after 100 ms while the command
-transaction is still in flight?
+Does ipa_reg_id_valid() still return true on IPA v2.x for six v3.0+
+registers that are absent from ipa_regs_v2_5 and ipa_regs_v2_6L?
 
-On timeout, ipa_trans_commit_wait() logs an error, drops only the caller's
-extra reference via ipa_trans_free(), and returns void without cancelling
-the transaction or propagating an error.  Callers assume synchronous
-completion: for example, ipa_mem_setup() immediately writes
-LOCAL_PKT_PROC_CNTXT and returns 0 while header initialization and memory
-zeroing commands may still be pending, and
-ipa_endpoint_modem_exception_reset_all() proceeds straight into an
-unbounded ipa_cmd_pipeline_clear_wait().
+FILT_ROUT_HASH_FLUSH, SRC_RSRC_GRP_45_RSRC_TYPE,
+DST_RSRC_GRP_45_RSRC_TYPE, SRC_RSRC_GRP_67_RSRC_TYPE,
+DST_RSRC_GRP_67_RSRC_TYPE, and ENDP_FILTER_ROUTER_HSH_CFG all lack a
+version >=3D IPA_VERSION_3_0 lower bound:
 
-If a command genuinely stalls, its TRE reservation stays pinned at
-refcount 1 and gsi_channel_trans_quiesce() will still block indefinitely
-in wait_for_completion() when the channel is stopped.
+drivers/net/ipa/ipa_reg.c:ipa_reg_id_valid() {
+	...
+	case FILT_ROUT_HASH_FLUSH:
+		return version < IPA_VERSION_5_0 && version !=3D IPA_VERSION_4_2;
+	...
+	case SRC_RSRC_GRP_45_RSRC_TYPE:
+	case DST_RSRC_GRP_45_RSRC_TYPE:
+		return version <=3D IPA_VERSION_3_1 ||
+		       version =3D=3D IPA_VERSION_4_5 ||
+		       version >=3D IPA_VERSION_5_0;
+
+	case SRC_RSRC_GRP_67_RSRC_TYPE:
+	case DST_RSRC_GRP_67_RSRC_TYPE:
+		return version <=3D IPA_VERSION_3_1 ||
+		       version >=3D IPA_VERSION_5_0;
+
+	case ENDP_FILTER_ROUTER_HSH_CFG:
+		return version < IPA_VERSION_5_0 &&
+			version !=3D IPA_VERSION_4_2;
+	...
+}
+
+Because reg_array[] in the v2.x tables extends up to IRQ_SUSPEND_INFO,
+ipa_reg() passes both validity checks without warning and silently returns
+NULL for these IDs, which reg_offset() turns into MMIO accesses at offset
+0x0.  In addition, V2_ENABLED_PIPES is restricted to IPA_VERSION_2_6L here
+even though ipa_reg-v2.5.c still defines it.
+
+[ ... ]
+
+> diff --git a/drivers/net/ipa/reg/ipa_reg-v2.5.c b/drivers/net/ipa/reg/ipa=
+_reg-v2.5.c
+> new file mode 100644
+> index 0000000000000..2f5518766d77d
+> --- /dev/null
+> +++ b/drivers/net/ipa/reg/ipa_reg-v2.5.c
+
+[ ... ]
+
+> +/* Valid bits defined by ipa->available */
+> +REG_STRIDE(STATE_AGGR_ACTIVE, state_aggr_active, 0x0000010c, 0x0004);
+
+[ ... ]
+
+> +/* Valid bits defined by ipa->available */
+> +REG_STRIDE(AGGR_FORCE_CLOSE, aggr_force_close, 0x000001ec, 0x0004);
+
+[ ... ]
+
+> +REG_STRIDE_FIELDS(ENDP_INIT_CFG, endp_init_cfg, 0x000000c0, 0x0004);
+
+[ ... ]
+
+> +REG_STRIDE_FIELDS(ENDP_INIT_HDR_EXT, endp_init_hdr_ext, 0x000001c0, 0x00=
+04);
+
+[Severity: High]
+Do the STATE_AGGR_ACTIVE and AGGR_FORCE_CLOSE offsets in both
+ipa_reg-v2.5.c and ipa_reg-v2.6L.c collide with the per-endpoint ENDP_INIT
+register ranges?
+
+These two offsets appear to be carried over from ipa_reg-v3.1.c, where
+per-endpoint registers start at 0x0800.  On IPA v2.x, per-endpoint
+registers sit in 0x0070..0x050c with stride 0x0004 across 20 endpoints:
+ENDP_INIT_CFG[19] is at 0x00c0 + 19 * 0x04 =3D 0x010c (STATE_AGGR_ACTIVE)
+and ENDP_INIT_HDR_EXT[11] is at 0x01c0 + 11 * 0x04 =3D 0x01ec
+(AGGR_FORCE_CLOSE).
+
+During suspend of an aggregated RX endpoint (ipa_runtime_suspend() ->
+ipa_endpoint_suspend_one() -> ipa_endpoint_suspend_aggr()),
+ipa_endpoint_aggr_active() reads ENDP_INIT_CFG[19] instead of aggregation
+state, and ipa_endpoint_force_close() writes to ENDP_INIT_HDR_EXT[11],
+corrupting that endpoint's header configuration.
+
+[ ... ]
+
+> diff --git a/drivers/net/ipa/reg/ipa_reg-v2.6L.c b/drivers/net/ipa/reg/ip=
+a_reg-v2.6L.c
+> new file mode 100644
+> index 0000000000000..f3635acdf1c7b
+> --- /dev/null
+> +++ b/drivers/net/ipa/reg/ipa_reg-v2.6L.c
+
+[ ... ]
+
+> +const struct regs ipa_regs_v2_6L =3D {
+> +	.reg_count	=3D ARRAY_SIZE(reg_array),
+> +	.reg		=3D reg_array,
+> +};
+
+[Severity: Low]
+Can IPA v2.5 and v2.6L share a single register table, the way
+IPA_VERSION_5_0 and IPA_VERSION_5_2 share ipa_regs_v5_0?
+
+ipa_reg-v2.5.c and ipa_reg-v2.6L.c are identical except for the exported
+struct name.  Sharing one table avoids duplicating the file and removes
+the dead V2_ENABLED_PIPES entry from a v2.5-specific table (where
+ipa_reg_id_valid() rejects it, though the comment in ipa_reg.h also says
+IPA v2.x instead of IPA v2.6L).
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-qcom-ipa2-=
-support-v1-0-b8c03d7f69d2@mainlining.org?part=3D2
+support-v1-0-b8c03d7f69d2@mainlining.org?part=3D3
