@@ -1,99 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.175
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796744187;
-	b=lSqOEBEEe3br0OS0+PoST8RJ8YyEtaPqWs/l7IwrymuyijY5+Be5I6njrfG6bZIhRMOB
-	 JXyXCRt3zq3rBlk+W95/pBEwfAm8Av4Q4kBxirIUHyPYQpoVoUgYjOy5Ize41HzgzNTPn
-	 2h89VVpwpZirqnwNibxlJBk32o+/grhvPuf8g1K9WoCjnbXsybla5kNJ1Ym4FD4kOMsEm
-	 TZug55WpUSvwTKdp7UglYoqA9c2DCGhPRH1FYZPDJQ+OpQBmZg4AUAQNP+u2wBzsknFDk
-	 FuaZxFhKstd80qJ0b/qeQxWXwXchcI+uKTWO0DdpR51ucssWD3RBusM0PvHYZ7yBD9Q==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796744187;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=e1+QkID5N5c/pPTyO0688jViSubQaFhTNE9NfYZKEdE=;
-	b=kCQnsaE8k39/XdiOXvPoF5cB6oq0epcX7erhCSxQg+4qB/uF+lNK6XKYKm0qN49P/Pxi
-	 aYJ0ybo4oh4eJ4jZyHMlWhOOQABrY/bOUO60ZDJj43cHyNMdzAhUZsILS66YapHBN+rz6
-	 JEa5uTTtdk00ZNp7k2J6p0miTx6eJAJ9rg8CJyfM5Rr7pOUEzfBKEaptM56FgBevZ42YR
-	 urSl80wnWzX/s5lUdqZ36nE4e1SPmbFQiM4MvwGhOdtWWaQl87dNwCQOUJn/APuo8cuHq
-	 4nWp2DlfHYTUatXoR0GnXRKZ9o4tdYylhfU6UdhwASE0IrbHZu3jcqfH07j5yaqPahg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dCrd4KEY;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.175
-Received: from mail-pf1-f175.google.com (mail-pf1-f175.google.com [209.85.210.175])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796744536;
+	b=asd5L/KmfLiphrutyGu5s1ZF0H+vEtmx8+nmy3AqZRPUD0jB0oW99kUfh6REtmaaySYw
+	 11a6o8i8AiRtj//zNDjE7V7qHV53x80eNgl0TpU9sXE06q1F5gznupAlei9s+z7H7ZUn3
+	 dyKv9iJl525jTB2ECzPvFmAxjEJy/qvdTtaZ9gcfDAcDr1LdQGttVhfybb9sHJfFq0SRx
+	 y3XrGeAhDWT0HHaFHPvbjplSq4Gpo2RwWjY9USgFObk20UzjxfGwTp59p73K3NFcRp343
+	 2MPWDtl0MvLxDu/HFNEsXlJhB/eAUoOOxHL2dbQqqCs6t4zWytwSscZdiVMa1soqltg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796744536;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=dldIrl1FTTGAdjTf/YFusivb/eZZ1a7RYW8lztw7yPo=;
+	b=czJFe7bxWbxiwse4efxFkyeSWflE9Q/JUpmsibPpU3ulESsO6FvBphwEXduUmetlbHzI
+	 yECjeiO1GExNnuP5uKnm58c1MNJWKWn51Wo4+UK+nAbPLjIyTEY7HsHaNVBvQYwV9DL7y
+	 bNam7QvYMGglzuagRHZ9ixYMJPuKuWDvrDLpdw/wEIuaFudWYMqZWfMStxIjL4S1uOXEC
+	 zwxkROvTGkSgul5TN/D89qk8PVcgtw7dhSyoRIsm4l31SBBvSAdklZa2Xrqv0l8t8IiLl
+	 bT1VZQbhqqUR687x6M3iPGDMHtchTDe6b2XJ/RHDiRCSqU6sOrtRrsTzs+Rk2YLK5hA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Uns7+Qhg;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4176606A339
-	for <dmaengine@vger.kernel.org>; Tue,  8 Dec 2026 15:36:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D4176606A339
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED784606A330
+	for <dmaengine@vger.kernel.org>; Tue,  8 Dec 2026 15:42:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dCrd4KEY
-Received: by mail-pf1-f175.google.com with SMTP id d2e1a72fcca58-8e1a4dbdabfso1497500b3a.2
-        for <dmaengine@vger.kernel.org>; Tue, 08 Dec 2026 07:36:26 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796744186; cv=none;
-        d=google.com; s=arc-20260327;
-        b=d3iU6g/8dPj0EJaG7ImimmTNY5QdLWzS9fEcPnsUSAGOvAJPR7Mv5OIfG78NFzJdw9
-         mCx3N8U1K0zyO/KRFY+NCkbjUJtlmwBzxuvYbloIASjzTEX3m+KMOc3hPUUrQCHDTp89
-         n7QWUkE9W9Ivq205SjNZnm/izDQYJblt3CzPOniDHBhLkREUyRnNliKRzM/I+RU56f9A
-         iVT3u0E8PwDOUg+7qRi6YdE1n0UhWP/B5rrVNuEwc9aQqKleLBUyfi6oX4nb6RP6km8g
-         ZJq5JYIXVuMDFCqyp8DiVyLLm/bQRQZGmeRjgeVGg7Y7uLfgQ+LJKkqbqVbmcnDPolfv
-         2ndg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=e1+QkID5N5c/pPTyO0688jViSubQaFhTNE9NfYZKEdE=;
-        fh=hC+tK1vqKEiJ+nb/vf01VDG/ag8GdIpyhHW3R6AgYbQ=;
-        b=AZAENWxQAOlG74SB/GNWfgIQ5ckM+ByL5VayeRBpIAMgV89GLeo4PFZeNR/wvXHt92
-         Ji9tKd/f9TvLxNF0vSrhA8ZfDyTkH6ejzEe/TA4wE9/lgkFejUQqBngaDwWGSMo7cYC0
-         fo415dZN9ec9DW3hJnNg6wIJ9Z3u9HrRbo5pyp9yRVPBJx8n1ixkrUFy1mVuVlcNJ86W
-         9TW/yA7MaBmCkbMmVtUDgtLIET83Sfm2bLMRXw19AuOpQTrBgkPJ8qhx0Ec5NVtUEyJY
-         zX/FE0aYNbQ2xIoEFPKlDGYAp1Et7g/+G4yXk7yFZ3HmKk9e4LcmzBFEZnBfX7VQx39O
-         X+Gg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796744186; x=1797348986; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=e1+QkID5N5c/pPTyO0688jViSubQaFhTNE9NfYZKEdE=;
-        b=dCrd4KEYuQnc/IN6eS+HessgG9ewsYXbLVbQYq8LmaTxCPmXzKz+1nYP9F5pojGr4S
-         hUVMRMrV46n+vyERyxwZQxRqcwaUKEJ7ingNd67vV290w87wbptoukXgM66+OEfTqU0I
-         mUxrP9dEnc5rN1dhxfSX248GvGHlQw894QrWTjW3fvcmuTPndMm4ap2T8T6EK9IEwD9T
-         5+eKBwpQEtoJ5qaGaP3SvbDNzG/Oc78sjQdT4/YJEE5TKQOjGdsqFRA8yXHk45ZkY6NN
-         1Js8OwZy0Qhy/uOaKa8qUIIV2M0EUkGiYJJKT2XUC7eyn7CWnDDGjFFfhcJzc4mXs0q5
-         TgKQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796744186; x=1797348986;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=e1+QkID5N5c/pPTyO0688jViSubQaFhTNE9NfYZKEdE=;
-        b=SqP9ynFmbYN68CQfVIJ7TqtYjgfpGHHGdFMbiZRdJ1lPT8esAfpnPXPfa7l981xJ7L
-         U3YoGiKDaz7okHahhc87hGcefcVa0XuYIl53hKQ9TFKAhLn1xSpxrKkv8RSo+wk8m38x
-         JXjMJWxWn8B5Z4FWPScxoIes0GQLLpQaZ7uoeSNBjfzdizyOSYDe8Lly+fXMIWz9/aus
-         rC3KI1WvoA7m5UzZWmGnTgbqvAE1g1L11wgOot/0101n06eC1WIvRWP0cpz+x3jjoGaN
-         mTWqhpq9AIsmUbApFBJgij9iOXNHQd3+1BUZ4xO/tWpF36kuuFR+9b2eRVWWzpQRBK7l
-         ClBQ==
-X-Forwarded-Encrypted: i=1; AL+hErGvS22xi97V9ARH/nO18YouJgYcnFbBfRfLkLCPe2KybM7bBTpATrG/depZ0keV5vOGzzKelJtsV90=@vger.kernel.org
-X-Gm-Message-State: APuU4Z86Qa6QuUDma5M86q7+w8EEOFptgR2eAqu1G2VWHzijHevAxJ5w
-	ByzMxWih4E7OYK+uR6CoPHpxE0hyr3LjBMp9bCVSRpNalBW4yJE+xA53r0AjyszXTx14HJS+HWE
-	8y5bMDbWTL1K86VpCK0CHyWKKutW5kVs=
-X-Gm-Gg: AZFdTZeNId0H0VNK/ZGs7OiCK5c8stOpMemh5PP/PSx0cQQf0q9SYQRKN+mtqBHz1UV
-	DHHUqZ+29kbbxxduzh6GvDhI44apCsiv1wNcm6OrC59QePZIpx0jXFjx5gxO+hLJscbytXXMyab
-	9fYfRsTpL0G1YUDyE1aEUer9JR4wucWgPmaIgdZ46jDnJEAc6JM3N3J0Bkp6I0qRqR6VTwtQs6Y
-	6Zi7dosDyiPvjedfNRp021sdp/KVMEqzPxBK9eJBmyuY2qYPE/EVX4XFnvRsxOYhZm+Zcu0fdzX
-	uK2HGvVpoBS/Pk4DVC+J9UBEo0pmJsGCJdupjOD8vfZ3ViXE1GDWruAab5RbaDqLsEs7fGaq/y1
-	bA/UGmsJJ0GXyFvpoif2DNTQhEx5mAipns8tgyObnduKcV6bQlmnUI/jeQ3YFUH0IDCg9E4E=
-X-Received: by 2002:a05:6a00:909b:b0:8a0:3ed7:93a3 with SMTP id
- d2e1a72fcca58-8de2d32fc75mr13590191b3a.29.1796744186156; Tue, 08 Dec 2026
- 07:36:26 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Uns7+Qhg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A086A1F0092B;
+	Tue,  8 Dec 2026 15:42:15 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796744535;
+	bh=dldIrl1FTTGAdjTf/YFusivb/eZZ1a7RYW8lztw7yPo=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=Uns7+Qhg3qMO8yzlDSIctIYBeY3A4kA6QR3zcSWarKSGbhQwGU+VklnifkNy7xoiJ
+	 b74qG9bGTGD/p2yvAKG3Bk1OJrMUVwHGVLALWorXvBAIa08OZdvFMdWIfq07Ds20lp
+	 yDT/KIWrGLhGoPWCpfnnJMRLolzRIaJU0mZ8XHZPFur8lNGFht2fV5J/7cD74GXljT
+	 xvV7FRpGVcQqlc67jw1vdM8ea0JKdiyHLhO1i86CUFEcDtMuabLFD43lMEfZru421M
+	 yJz0M0+TZ1r1+6BBoeYNP2gRJLE4yi56TA/lCgqu25Xhd50VUdJy4HfShPquc2lgGH
+	 MTKBaaL9MOrRA==
+Message-ID: <sashiko-outbox-256929@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v5 02/30] dmaengine: back channel BH helpers with WQ_BH
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Allen Pais" <allen.lkml@gmail.com>
+Cc: dmaengine@vger.kernel.org, vkoul@kernel.org, Frank.Li@kernel.org
+In-Reply-To: <cf2659637c56253aff8afb6cbf2c7e33143aa3a3.1796741955.git.allen.lkml@gmail.com>
+References: <cover.1796741955.git.allen.lkml@gmail.com>
+ <cf2659637c56253aff8afb6cbf2c7e33143aa3a3.1796741955.git.allen.lkml@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: dmaengine@vger.kernel.org
 List-Id: <dmaengine.vger.kernel.org>
 List-Post: <mailto:dmaengine@vger.kernel.org>
@@ -103,64 +60,90 @@ List-Unsubscribe: <mailto:dmaengine+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:dmaengine+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <cover.1794315350.git.allen.lkml@gmail.com> <717bb0b82658f1dd800f6b1bc06b9cf283f77361.1794315350.git.allen.lkml@gmail.com>
- <sashiko-outbox-207180@kernel.org> <avt4PU04jy8a4e_i@SMW015318>
- <CAOMdWS++nM+r8G+YUj-hk48KKvYH23yv2f-4X9C5F6n+KZqJ+w@mail.gmail.com> <awALJBGCtHvZuJnh@parshuram>
-In-Reply-To: <awALJBGCtHvZuJnh@parshuram>
-From: Allen <allen.lkml@gmail.com>
-Date: Tue, 8 Dec 2026 08:36:10 -0700
-X-Gm-Features: Aa3M54qnqU2GXvxTmiA_nbwvMWbCRrosU61gwXvJEOe77wpgZptQlpZfdY5G19Q
-Message-ID: <CAOMdWSKeZf3kJh_7nYmSWEPn1gei=5z0SC+_54eWHO8=twvwyg@mail.gmail.com>
-Subject: Re: [PATCH v4 02/33] dmaengine: back channel BH helpers with WQ_BH
-To: Vinod Koul <vkoul@kernel.org>
-Cc: Frank Li <Frank.li@oss.nxp.com>, sashiko-reviews@lists.linux.dev, 
-	dmaengine@vger.kernel.org, Frank.Li@kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Date: Tue, 08 Dec 2026 15:42:15 +0000
 
-> > > > Can dmaengine_kill_bh() return with chan->bh_work still queued on the
-> > > > workqueue?
-> > > >
-> > > > Unlike tasklet_kill(), which holds TASKLET_STATE_SCHED while waiting for a
-> > > > running tasklet to finish so concurrent tasklet_schedule() calls cannot
-> > > > re-queue it, process_one_work() clears WORK_STRUCT_PENDING_BIT before
-> > > > invoking dma_chan_bh_entry().  When flush_work() runs while chan->bh_work is
-> > > > executing, insert_wq_barrier() places the flush barrier on worker->scheduled,
-> > > > ahead of pool->worklist:
-> > > >
-> > >
-> > > Can you check this one?
-> >
-> >   I have a fix which I am validating, and will post it in a day.
->
-> Thanks, I would like to pick it for this cycle...
->
-> There are few more sashiko issues on drivers, can you look at these as
-> well please
->
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [High] dmaengine: concurrent dmaengine_kill_bh() returns before inline
+  BH finishes
+--
 
-Sorry this took longer than a day. v5 is out:
-https://lore.kernel.org/all/cover.1796741955.git.allen.lkml@gmail.com/
+commit 0e69b14d33ef18662318773c8bade09c52a0a9f7
+Author: Allen Pais <allen.lkml@gmail.com>
 
-dmaengine_kill_bh() now uses disable_work_sync() instead of
-flush_work(), runs a callback that was still queued, and enables the
-work again, so a self re-schedule can no longer outlive it and the
-WQ_MEM_RECLAIM flush warning is gone as well.
+dmaengine: back channel BH helpers with WQ_BH
 
-For the driver reports: xilinx-dma keeps its HI_SOFTIRQ priority through
-a new dmaengine_schedule_bh_hi(), and I dropped timb_dma, mpc512x,
-sf-pdma and hidma from the series. Those kept their controller tasklets
-and only added a second deferral, which is what the reports were about;
-they will come back converted as a whole in the follow-up series.
+This commit replaces the per-channel tasklet in the dmaengine BH helpers
+with a dedicated WQ_BH | WQ_PERCPU workqueue and implements
+dmaengine_kill_bh() using disable_work_sync() with an inline fallback.
 
-Thanks,
-Allen
+> diff --git a/drivers/dma/dmaengine.c b/drivers/dma/dmaengine.c
+> index cbc1c9192e282..316112560a897 100644
+> --- a/drivers/dma/dmaengine.c
+> +++ b/drivers/dma/dmaengine.c
 
+[ ... ]
 
->
-> --
-> ~Vinod
+> @@ -1504,7 +1526,24 @@ void dmaengine_kill_bh(struct dma_chan *chan)
+>  	if (!chan->bh_work_initialized)
+>  		return;
+> =20
+> -	tasklet_kill(&chan->bh_tasklet);
+> +	/*
+> +	 * Keep the tasklet_kill() semantics: wait for a running instance,
+> +	 * run an instance that is still queued, and drop any re-schedule
+> +	 * made meanwhile, including one from the callback itself.
+> +	 *
+> +	 * flush_work() is not enough here: a callback that re-schedules
+> +	 * itself queues the work behind the flush barrier, so the work can
+> +	 * still run after this function returns. Disabling the work makes
+> +	 * dmaengine_schedule_bh() a no-op until it is enabled again, and
+> +	 * also keeps flush dependency checks quiet for callers running on
+> +	 * WQ_MEM_RECLAIM workqueues.
+> +	 */
+> +	if (disable_work_sync(&chan->bh_work)) {
+> +		local_bh_disable();
+> +		dma_chan_bh_run(chan);
+> +		local_bh_enable();
+> +	}
+> +	enable_work(&chan->bh_work);
+>  }
 
+[Severity: High]
+Can a concurrent dmaengine_kill_bh() return while dma_chan_bh_run(chan) is
+still executing inline on another CPU?
 
+When chan->bh_work is pending, the first caller's disable_work_sync()
+cancels it and runs dma_chan_bh_run(chan) on its own stack.  A second
+caller's disable_work_sync() only waits for workqueue workers in
+start_flush_work(), so it returns false immediately without waiting.
 
--- 
-       - Allen
+CPU0                                CPU1
+vchan_synchronize()
+  dmaengine_kill_bh(&vc->chan)
+    disable_work_sync() -> true
+    dma_chan_bh_run()
+      vchan_complete()
+                                    vchan_synchronize()
+                                      dmaengine_kill_bh(&vc->chan)
+                                        disable_work_sync() -> false
+                                        enable_work()
+                                      vchan_dma_desc_free_list()
+        dmaengine_desc_callback_invoke(..., &vd->tx_result)
+                                        <-- use-after-free
+
+This can happen when the inline completion callback wakes a waiter that
+immediately calls dmaengine_terminate_sync() or dma_release_channel().
+Unlike tasklet_kill(), which serialized callers on TASKLET_STATE_SCHED,
+the second caller can free descriptors or chan while CPU0 is still running.
+
+Until CPU0 finishes dma_chan_bh_run() and calls enable_work(), the disable
+count also stays at 1, so any dmaengine_schedule_bh() on a reused channel
+is silently dropped.
+
+Serializing dmaengine_kill_bh() per channel around the disable, inline run,
+and enable sequence would restore the tasklet_kill() guarantee.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796741955.gi=
+t.allen.lkml@gmail.com?part=3D2
