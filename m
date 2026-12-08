@@ -1,96 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796737862;
-	b=1yIPoKkvt+SgXWc45fh2FanysvCiXtohYL1O91iFEHC0zbal3qc8DS7bmT6opY14FRpr
-	 935DfmeamM+lhZeN7nrHSMQis74NxKkZbmXi9RWgyuWbzYHa0SAmXzGI5ZmXVhUbP+Agj
-	 sw2+F/bkf2UHjeqC+pkoGwDpot/AhYvOheqA3D88TEcKb5WxbvbTSfRF0myuZssKtpTYz
-	 cw6uJ0vpMUvRtaqSmo+ovycMdpIx8E15YcjMNcdQMH7G+u9wQUmJXbbj8QtgDvPhMUWHC
-	 8eQtdPk2JnMQssUXkaum65tXvOiKRWPxN457sBP01zurBNcdueQkePqxvJYoNPkitsg==
+	t=1796742493;
+	b=dD0+KzYyd2pS3rq1VpnbIdvfSqfRT47VLKJCdmGSfnmvtjSyjd/WyB7enHWx17BZKrZJ
+	 L9ti1cwyPBOT297q6AhanIMxoHLOLU8lhBAPJblU0xxR3/y9Y8EbDqRr/o7k+UW9Q5qaG
+	 8qEI2En/8XwGfUaxRZjVQyFG6LDU8TraqU50xODrUFc61ViFjgqu5KK95uzqokq7+eoMS
+	 V/sI9/NWQbjV73mD3GPTxgSzGQHLo+XR4d/hZJsl4rsucsAPBFqqW4l6xbN25XFGzuU/S
+	 bUMoVOkAa+3IsY/Rgv+SkTg8Oy9Z5uw9R7pA3H0wiy5Ps4aHbMbaNY0TK6ERmhLLplw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796737862;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=CS4NhcxvRRpgSYQhjIpNXYPlaV0XSBpgjjdoRT6MFrg=;
-	b=IVMrJv10zXhC0JyCWdGkuYlHfPKMSZD+FWDrzv06WTOjKYxtvWlEiqmfE44ThVqTLVBN
-	 SBbcrqs1TAiyII9iq1YFWpRL987g7Q66AxC3M59Ev47K8RVXkma2Y7XxX2Ug+EmEpcbZo
-	 j/gJOaGru75x0hSdQjJjFugHRwyVPH6QkINR0ab8ihB+25wUO178Aer/AwqxVWJ+ukt8M
-	 CFmrtNObYrbqn1qgMbB5ukzHDRE/nEH99LZlGTj0xFsE5qTBt4xV+eOsV8MTzXKlTV6ay
-	 UlGkoIbQVCbOZHgnDmUZrIHWRwsU49p+fjJrn58qv1Vn4Dr852WOW57frOr/3ANIwLQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796742493;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
+	bh=D6C2xaBxJzT8WR1SXV9Rhp+nJyaZ+MJSv5ayDvhfK9A=;
+	b=kJ2YwxKF+UydDq5RxnLHfwJDMiWpIpOI9UnFY9zXyxNldIaZlPkgDKXeo6nMh2iM/3oA
+	 psgB0oXGpCWokkQ3Q+om9q/Fej75oQI0q7xDAqTc97cPfMMLqoSktP/0IXVmrTY3G6Se8
+	 WDS51bdMn+8uPI41uH9X4S+McaO3oOVoUkhO1JiNEJrt0o/Jh4STNsefXKvIVEK1FbwpG
+	 yRJVRcAdRL78YtHfY3aU9AqFBPQJxTiPM+FjBmrvdr6oJIur1AQI0kkS8Ec/3ZsokznEW
+	 EiP8/aO7FdFVXvobNUQCVfa37DDmigHzQb+yOOuA0szGqPGALO2Y5jmfppF1/7Jv6dg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=baylibre.com;
-	spf=pass smtp.mailfrom=baylibre.com;
-	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=M67qBV4+;
-	arc=none smtp.remote-ip=209.85.221.42
-Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=kgQHTcz+;
+	arc=none smtp.remote-ip=220.197.31.4
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEEA2606A32D
-	for <dmaengine@vger.kernel.org>; Tue,  8 Dec 2026 13:51:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BEEA2606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F191606A31D;
+	Tue,  8 Dec 2026 15:08:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3F191606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=M67qBV4+
-Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-48dfc0421d9so3828690f8f.1
-        for <dmaengine@vger.kernel.org>; Tue, 08 Dec 2026 05:51:01 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1796737860; x=1797342660; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=CS4NhcxvRRpgSYQhjIpNXYPlaV0XSBpgjjdoRT6MFrg=;
-        b=M67qBV4+ZzZUlc/vNZiyN7ggOEz5izsw4vrja9qC5mHDDaIrfLGrGdC4ffaHLJNLf0
-         uEj5A1g8pyuVgKhSITb2YLn7qPJCxb1dcpg8JGnOY1HrSUOaCTOYxrm7DMdQ1wRYhSp0
-         srgQe5PcuQmybKFpovZnubreKKy/Az9W2ObRwjy3YAGXTVZnfxFXWyyZzupDo6h+1JKS
-         fXbKvBFcQZXY3s8oDzoK9hFFZ3j+UCxByW0v9+8jFANqElUsE5+fFtkumqPUSihFqtVT
-         tSZ64Xo1R4RssRpJDAnzZCj9mgUjIxqESttinm78KdC9WPMPcfS4gzF9hYh7jiLA3xPp
-         6hpQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796737860; x=1797342660;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=CS4NhcxvRRpgSYQhjIpNXYPlaV0XSBpgjjdoRT6MFrg=;
-        b=qcMeqpdaGAfVuz21jVB2KeI5Hru68qnC6hCVnkzmSkqEhN12vTvJa5zstdsG7PLnPK
-         cmBy0+c5KZfNROh+PZMAWXAS6j6TizFAoZrxpeu/QzRmTj/ZwkzmbRM9gMeta6ADz8Y/
-         UOsqmqCAU8/jDRGBsxHhEaqIUWOkyPEJvwpjum08rNbO3uFjffpZ6kUKfynoFaq4zo/3
-         P01gJu3NyqZMNFfWfkInil3svMHUt8Iq8tK0Ct/M0xWVxtnthBMhr2AHnIkmG6fSUdMr
-         7/97d+JL9tfhRjx+NXsAiLTP6o3C95OlJSfuN0osjjZq0yvqtVcHGo2ZqG8RQUsHuJU+
-         AtHQ==
-X-Forwarded-Encrypted: i=1; AL+hErHewhBrDnkmEtzhTCmeMrD4WFrM+yvSEsJ3yKw34qf8inSCQcZKg3sobyNPXlQZ6DDAlogcN5gjV4w=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH7sLNphX7qzS8C6MQH4W2n9Zwz/I+lEz71sy0mpqSL+P4rFLA9
-	hyKGPHHQutVi4ib3h2ON3V58ZIzq4mjXsF2CWeeukzUkZoM5DkxjZKf/Jzyw+/B6rJo=
-X-Gm-Gg: AZFdTZcWVT9NXasJ1wut189dMt3E1jl38Z8Xofz/aPp0fv5P+jIxkB6VWTqdqUPKyi+
-	oCQnsTiLWr3WHC1eU+kduRpc9edzCk7IASqT2rNpsM8GnTtgWpsupgolCH4zTEPWpYHpKGsCENS
-	iiKoviM4FARdyLaoZWhNiJ9D+WJ6BpmSUcsQOxKoajc85Bt/OwgEkm4+v/aBKGQl9u55y6sQFg2
-	hYGIGEHce+l8rDMQr6WGGDdap6xufr1BS3n1Vprxzwg+aUK3qkM4gK9w8Cjsd2O3G27VzKFinuB
-	JNFoMoo6PwoDHAgqGeGC8yV9b7T3c8dvv0LLVBMf52xVXtESVMDYe9ui7YjKuK1mpq6IAYasjR8
-	fR0LfNaHvomzQdAO6hl27FbGwBwLEqdOMNeAhGCU3DRGHAifxk4eWbT1LpbuXtS+GUv9PUThvmt
-	/+ZYj+5qZuhuqdlqgarv/z9uH8tuM+1GHZ8500LBpE3VH1qqkaMYjhiB0UJIkkStj8E30++HOly
-	OZfOQibqFH+rB+O8FqzHVc/3peaa3nwMC/P0miBqks4CQongrlMzozNI/e1C3LV5aZYwpb2K1f6
-	F7fn6pu3FPdNXa0EJeH1BFmilYwkdTcd0mv7polvQJ7XfI1ZP4PavnpjxLIpzCA4zvsQn2DcVfk
-	=
-X-Received: by 2002:adf:e010:0:10b0:48c:58d5:30fb with SMTP id ffacd0b85a97d-4d1e2a13060mr20444846f8f.5.1796737859694;
-        Tue, 08 Dec 2026 05:50:59 -0800 (PST)
-Received: from localhost (ip-005-146-085-079.um05.pools.vodafone-ip.de. [5.146.85.79])
-        by smtp.gmail.com with UTF8SMTPSA id ffacd0b85a97d-4d1723b8ac3sm29735125f8f.13.2026.12.08.05.50.58
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 08 Dec 2026 05:50:58 -0800 (PST)
-Date: Tue, 8 Dec 2026 14:50:57 +0100
-From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig_=28The_Capable_Hub=29?= <u.kleine-koenig@baylibre.com>
-To: Vinod Koul <vkoul@kernel.org>
-Cc: Andy Shevchenko <andy@kernel.org>, Frank Li <Frank.Li@kernel.org>, 
-	linux-kernel@vger.kernel.org, dmaengine@vger.kernel.org, 
-	Basavaraj Natikar <Basavaraj.Natikar@amd.com>, Manivannan Sadhasivam <mani@kernel.org>, 
-	Viresh Kumar <vireshk@kernel.org>, Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-Subject: Re: [PATCH v3 0/2] dmaengine: Use named initializers for arrays of
- pci_device_id
-Message-ID: <axgKZ5jYOFO-jxwi@monoceros>
-References: <cover.1784547700.git.u.kleine-koenig@baylibre.com>
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=kgQHTcz+
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=D6
+	C2xaBxJzT8WR1SXV9Rhp+nJyaZ+MJSv5ayDvhfK9A=; b=kgQHTcz+lZLVfIrdCp
+	KEgfQfRK3Ljq1pTEfIl4cvHlzBXsJ3PQn4Ih88LWzUeAw1MB46YItx+see7sDlKP
+	2I8lhrGNj4UCeGE41Ndxg2UM9UhD0zqf2nRPwvnJCvsOnq0jE3YzhNr90z19uWqF
+	KSNUhGF6Sx12bX6VhKMMJmIjs=
+Received: from asif-Lenovo-Legion-Y7000-1060.taile08325.ts.net (unknown [])
+	by gzga-smtp-mtada-g0-1 (Coremail) with SMTP id _____wD3nyVFHRhrpvQnNQ--.6279S2;
+	Tue, 08 Dec 2026 23:07:50 +0800 (CST)
+From: Wanhui Fu <fuwh1120@163.com>
+To: ldewangan@nvidia.com,
+	vkoul@kernel.org,
+	Frank.Li@kernel.org,
+	thierry.reding@kernel.org,
+	rgumasta@nvidia.com,
+	pkunapuli@nvidia.com,
+	akhilrajeev@nvidia.com
+Cc: dmaengine@vger.kernel.org,
+	linux-tegra@vger.kernel.org,
+	Wanhui Fu <fuwh1120@163.com>
+Subject: [PATCH] dmaengine: tegra186: Reserve cyclic DMA slave ID after descriptor allocation
+Date: Tue,  8 Dec 2026 23:07:36 +0800
+Message-Id: <20261208150736.1068614-1-fuwh1120@163.com>
+X-Mailer: git-send-email 2.25.1
 X-Mailing-List: dmaengine@vger.kernel.org
 List-Id: <dmaengine.vger.kernel.org>
 List-Post: <mailto:dmaengine@vger.kernel.org>
@@ -100,81 +66,57 @@ List-Unsubscribe: <mailto:dmaengine+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:dmaengine+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="vm6jsgpksmpxasct"
-Content-Disposition: inline
-In-Reply-To: <cover.1784547700.git.u.kleine-koenig@baylibre.com>
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wD3nyVFHRhrpvQnNQ--.6279S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7ZFW7WrWDWF4xAry7JF1rCrg_yoW8XFyrpF
+	ZxJ347u34FvF1xA3Z8G3W7ZF15Wa1fKrW29ayfZwnI9rs8ZrySyr18KFy8KFs8JFZYyF1f
+	Za1Dta43Z3WUXFUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0ziMGQfUUUUU=
+X-CM-SenderInfo: xixzxiqrsqqiywtou0bp/xtbC7Qc52GsYHUcRoQAA3S
 
+The cyclic DMA preparation path reserves a slave ID before validating
+the request and allocating the descriptor. Any of those failures leaves
+the ID reserved and prevents another preparation using it.
 
---vm6jsgpksmpxasct
-Content-Type: text/plain; protected-headers=v1; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-Subject: Re: [PATCH v3 0/2] dmaengine: Use named initializers for arrays of
- pci_device_id
-MIME-Version: 1.0
+Reserve the ID after allocation succeeds and free the descriptor if the
+reservation fails.
 
-On Mon, Jul 20, 2026 at 02:03:47PM +0200, Uwe Kleine-K=F6nig (The Capable H=
-ub) wrote:
-> Hello,
->=20
-> the objective of this patch series is to prepare drivers/dma for a
-> change of pci_device_id that requires all users to initialize
-> .driver_data by name. See
-> https://lore.kernel.org/all/cover.1780048925.git.u.kleine-koenig@baylibre=
-=2Ecom/
-> for more details. (This is about platform_device_id, but I intend to do
-> that for pci_device_id in the same manner.)
->=20
-> v2 is available at
-> https://lore.kernel.org/dmaengine/cover.1781161455.git.ukleinek@kernel.org
-> .
->=20
-> Changes since then:
->=20
->  - Rebase to current next
->  - Add review tags by Frank Li and Andy Shevchenko
->  - Fix commit log to talk about the right device_id type (i.e.
->    pci_device_id and neither pnp nor platform) (partly found by Sashiko)
->=20
-> Note that Andy prefers the use of PCI_DEVICE_DATA() over PCI_VDEVICE() +
-> explicit .driver_data because the former is more compact and the
-> follow-up change to struct pci_device_id could be handled in the
-> definition of that macro. I disagree here, as the compactness is bought
-> with quite some magic in the #define once it handles the union, and
-> being explicit (and thus less compact) has its merits, too. Additionally
-> the affected drivers need an adaption anyhow in their probe function,
-> and switching both .probe() and the .id_table in a single patch seems
-> right to me. Because from my POV my subjective opinion is obviously the
-> right one, I didn't follow Andy's request.
->=20
-> Best regards
-> Uwe
->=20
-> Uwe Kleine-K=F6nig (The Capable Hub) (2):
->   dmaengine: hsu: Drop unused pci driver data
->   dmaengine: Consistently define pci_device_ids using named initializers
+Found it by self-developed static analysis tool and compile-test passed.
 
-There is some disagreement about style between Andy and me that we won't
-be able to sort out. Can we please get a maintainer decision here to
-allow me progressing with the quest this is a part of?
+Fixes: ee17028009d4 ("dmaengine: tegra: Add tegra gpcdma driver")
+Signed-off-by: Wanhui Fu <fuwh1120@163.com>
+---
+ drivers/dma/tegra186-gpc-dma.c | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
-Best regards
-Uwe
+diff --git a/drivers/dma/tegra186-gpc-dma.c b/drivers/dma/tegra186-gpc-dma.c
+index ec12b7288b43..a90f3ffce69f 100644
+--- a/drivers/dma/tegra186-gpc-dma.c
++++ b/drivers/dma/tegra186-gpc-dma.c
+@@ -1156,10 +1156,6 @@ tegra_dma_prep_dma_cyclic(struct dma_chan *dc, dma_addr_t buf_addr, size_t buf_l
+ 		return NULL;
+ 	}
+ 
+-	ret = tegra_dma_sid_reserve(tdc, direction);
+-	if (ret)
+-		return NULL;
+-
+ 	/*
+ 	 * We only support cycle transfer when buf_len is multiple of
+ 	 * period_len.
+@@ -1223,6 +1219,12 @@ tegra_dma_prep_dma_cyclic(struct dma_chan *dc, dma_addr_t buf_addr, size_t buf_l
+ 	dma_desc->sg_count = period_count;
+ 	sg_req = dma_desc->sg_req;
+ 
++	ret = tegra_dma_sid_reserve(tdc, direction);
++	if (ret) {
++		kfree(dma_desc);
++		return NULL;
++	}
++
+ 	/* Split transfer equal to period size */
+ 	for (i = 0; i < period_count; i++) {
+ 		mmio_seq |= get_burst_size(tdc, burst_size, slave_bw, len);
+-- 
+2.25.1
 
---vm6jsgpksmpxasct
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmsYCz4ACgkQj4D7WH0S
-/k7yWQgAi4IcO0XGkAQCSomRyVNRwMk39JGIujAMR5vN6TObpYPf7JKQUJwB/qYF
-2mybhxaVJ6tkgNWrFvGbgKO9+ZaD2W+CGtrZdz8dk1/Ol9ZrF/6xmVwEAIRLoISa
-wdzklsiwaDeBdeaebZeqWHpXOKw0JGubqpx4dRg36VrIB+3c+5QBWfChOE6Tb+47
-EpY6sJgCs3OYaN4WUmhkuINyfn6kVin7C5l7avWc1HrjM2gCRYZRkuNImiZBxIDM
-B91CEezwJx9uhjLbpOhtrJMcaO7hbSq/v2GFTgH6TVAkNUksgyEatK7OwC0frudM
-iBzvUc5zfSus3and11+erCrcAI//VQ==
-=ERTj
------END PGP SIGNATURE-----
-
---vm6jsgpksmpxasct--
