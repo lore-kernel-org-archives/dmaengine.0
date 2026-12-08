@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796734025;
-	b=rCaFrCS2kwL/am5isJkkmjCkg11BQnQD7LnW2QX9dbsB2225xheF+POiMqt3AQQB5yDq
-	 LXnqEHDBLfJoncahy9kXSI898lq+fnJFz60yQDryadqajSgfvdTbP4FyzEfLTIwLW+dqb
-	 AV/kBNF5zz5htsgCsSaBslckSB6YG2PWhNwmHgIr4wx9TwA1BWf+An+4qOnHTS5/VRxC7
-	 yqsJLwieJrv3JMCjozqrEHyX4Z995fiPVYrq8tIevHeThpYGMlE0hJOuAQ8dBsiucnBZs
-	 WveRsBeH3JdtobqLLyIjl17TEPXPoXbZ1Bi+PTdvvi7jx8x1MZ59ZKMRdWK1J6YybDw==
+	t=1796734021;
+	b=E7DHzoxwynoxTJkNelbau/6OR7vD/gcvvbqmMKvkBPFYPcxwvy33cNTA5SyKCqluZj+w
+	 jwGoeSnZnRruM/R1TSdOPa3CNrANQ98GiEtUAmg2PvLN62E6c1FSXt9HB7gjvlLSOtPec
+	 OStPjfDNXbu2gQT8IKaW/0qtirgnDL8UIRC8kOeiMD3DBXzPgxhemZLm866PUwRU99DHi
+	 fW9risaOvn41zgT7BFBmOtX1BpuH9OqSgT/tUMNb5tLy8Mjer/BVUc5WbI4DmVXqg8Odj
+	 egNhm/jJI5gUnC/tlJACkzqvz403fXl2rIMo5+Di/wnOgzIaU9Gl40RAV3ylBzlcQCg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796734025;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796734021;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=RrMh3yjTRKllXg8ccJ7h09Qwpgwiz0JNYcATz+gm4oo=;
-	b=4zqzTBvEABu4RpEmTNSbWqp3gjrETm0ZUup/SMy1bcf6qThAAdhPVgw+e3fWvuE83zOf
-	 vcaCSE9XpGN7uq4zaJ7sDpN44yAqpNpbFVnqW47Da42nq/uA6KpzQ/WPaH1H/YVTwsLCM
-	 O4xhMsjAyC50pg4/lndwHFSykDhLZznffGJHC9l/WqQ6UOGuqGQODLkp+e8NXq/I2VWbI
-	 CYcv2YWjmkao+X89PCHpNd8iY8fF8Ns141CsJlRRfaPmDkOtx74IXGcXZ3JCzy0Lf9vvz
-	 Ekux8b7Xdph537nVwqgGLJGvYLZ5xqrVk4jHg6KEmGsyKEqlzvX8isCvwnxBhuG4Org==
+	bh=/a02Dt0XTZ5pnenZ4nVRLCCAwWXW1cigmnZ0nTzTFVY=;
+	b=bDENMI2FBV0+hMnDepam3d8O9/rzutCqdTNBJ6VcHI/lbjY+JZGdoHDE1hf0USpSMxjv
+	 SstTb6Fjw+KHiV5pHCjjg4fec1wBxZKLl3g422j6ptcpTfsxge7glX2G7WkW644Ksc/rk
+	 VK4+ncFrbhAeUuG6RVNVa4A8Nvhf4PiVgAIz4NzX4ab6VUUBo8xOCVVxH/z9P8TUhGfRr
+	 Nz+qLkCVjyiIGQ4y7r8Y+SNx57f6joFZP9jOVbY5eRLvXM1AKtpeHwJiTxZBy+hNRJqUJ
+	 /1biG/F6RiijH8vuA7WteIUmxATYO+rD4fV/Tp2nJYPG5o3kFfAp0h7SRG75Ju8wMYg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AsOHuQs9;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LfKCUMmg;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8489606A69F;
-	Tue,  8 Dec 2026 12:47:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB98D606A696;
+	Tue,  8 Dec 2026 12:47:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AsOHuQs9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1FF8F1F00A12;
-	Tue,  8 Dec 2026 12:47:05 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LfKCUMmg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 47CD71F0092B;
+	Tue,  8 Dec 2026 12:47:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796734025;
-	bh=RrMh3yjTRKllXg8ccJ7h09Qwpgwiz0JNYcATz+gm4oo=;
+	s=k20260515; t=1796734020;
+	bh=/a02Dt0XTZ5pnenZ4nVRLCCAwWXW1cigmnZ0nTzTFVY=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=AsOHuQs9o//fqG9bFFpb2DZQNOcNAgvjtMoOAD2A1y2NXaRtFqQWO2ckEXXhHuEPF
-	 F8jJeMtz8lLb2EQqrES4uHDGHyVIKPauj5PHKu0obKAnUcOCTLZeWD0XELxvtEIagR
-	 /8yfTxhGOuMBfKOKIJ/cOFlYTLSW2EgwKxd3a+cfbWVqkbZQlqGpElchG7ER+15TsR
-	 JW61LLQCV8qPoTuABysRBWyYs5gSl7hO9+TRwJEEYRCfxtz9+sjbEg/QQ33l3FWnw/
-	 AyWxBQ1egUlo/ua7ClrFEJUavaDpxo0Vh62uOqP8uyV9tq49PAWHKnLvHaPtjYoYjU
-	 0r2R1KCaxKJQQ==
-Message-ID: <sashiko-outbox-256509@kernel.org>
+	b=LfKCUMmgSzK+OQfPVBIXvIOMfO+RY5u3ufVuG+e0GMRH3hPsJXjJYLf1FGdxbXWyW
+	 bdXNbO/EdamFrh0vR9hTdKH0lz1oSq53Y/m5UC9FP1FRnAbSc4IgoaA4Mwj/1hZazM
+	 GcD275usNoaks0jn8L+3Ytkb0jt4vznbQh7+HCe87d8vkSqDOVH5kcKaBJytAfYywP
+	 Aw/1XeB9k6oMR3mBye1lUbsuhNjmy54U5dZysxxmbmftOI39yL4p52pZtb1WFBMIBK
+	 DqFpTIdGmcBqhcvM+u9sgTxhqsgUZRJ91wV9AYf1M6rUERKTm/C/bpCSh59/TTrr8Z
+	 smqNwrD+3ev9Q==
+Message-ID: <sashiko-outbox-256505@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 08/16] net: ipa: add support for IPA v2.x endpoints
+Subject: Re: [PATCH 04/16] dmaengine: qcom: bam_dma: add the IPA BAM
+ configuration
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Nickolay Goppen" <setotau@mainlining.org>
 Cc: dmaengine@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, vkoul@kernel.org, Frank.Li@kernel.org
-In-Reply-To: <20261207-qcom-ipa2-support-v1-8-b8c03d7f69d2@mainlining.org>
+In-Reply-To: <20261207-qcom-ipa2-support-v1-4-b8c03d7f69d2@mainlining.org>
 References: <20261207-qcom-ipa2-support-v1-0-b8c03d7f69d2@mainlining.org>
- <20261207-qcom-ipa2-support-v1-8-b8c03d7f69d2@mainlining.org>
+ <20261207-qcom-ipa2-support-v1-4-b8c03d7f69d2@mainlining.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: dmaengine@vger.kernel.org
@@ -60,181 +61,229 @@ List-Unsubscribe: <mailto:dmaengine+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:dmaengine+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 12:47:04 +0000
+Date: Tue, 08 Dec 2026 12:46:59 +0000
 
-Thank you for your contribution! Sashiko AI review found 5 potential
+Thank you for your contribution! Sashiko AI review found 6 potential
 issues to consider:
-- [High] net: ipa: missing v2.x tag decoding in ipa_status_extract()
-- [Medium] net: ipa: wrong ENDP_STATUS write in
-  ipa_endpoint_modem_exception_reset_all()
-- [Medium] net: ipa: unscoped DEST_PIPE_INDEX write in
-  ipa_endpoint_init_mode()
-- [Medium] net: ipa: hardcoded ROUTE_FRAG_DEF_PIPE in
-  ipa_endpoint_default_route_set()
-- [Low] net: ipa: empty commit message body for IPA v2.x endpoint
-  changes
+- [High] dmaengine: qcom: bam_dma: bam_dma_poll() stalls queued or split
+  transfers
+- [Medium] dmaengine: qcom: bam_dma: runtime PM leak on error in
+  bam_dma_poll()
+- [Medium] dmaengine: qcom: bam_dma: unlocked init check and MMIO in
+  bam_dma_poll()
+- [Medium] dmaengine: qcom: bam_dma: bam_dma_poll() defeats autosuspend
+  on idle pipes
+- [Medium] dmaengine: qcom: bam_dma: missing IS_REACHABLE stub for
+  bam_dma_poll()
+- [Low] dmaengine: bam_apply_new_config() clobbers DT desc-threshold on
+  non-IPA BAM
 --
 
-commit 2025f3db8d2939a350d31756526d7501bb115f43
+commit f61d0479594aae81c12edb1692397bbb0c9402db
 Author: Nickolay Goppen <setotau@mainlining.org>
 
-> net: ipa: add support for IPA v2.x endpoints
->
-> Co-developed-by: Sireesh Kodali <sireeshkodali1@gmail.com>
-> Signed-off-by: Sireesh Kodali <sireeshkodali1@gmail.com>
-> Signed-off-by: Nickolay Goppen <setotau@mainlining.org>
+dmaengine: qcom: bam_dma: add the IPA BAM configuration
 
-[Severity: Low]
-The commit message body is empty for a patch that makes substantial
-changes across drivers/net/ipa/ipa_endpoint.c, including IPA v2.x status
-decoding, tag filtering, and register programming differences.
+This commit adds IPA v2.x BAM configuration options via device tree
+properties and exports bam_dma_poll() so clients on BAM instances without
+completion interrupts can poll for finished descriptors.
 
-It also bundles an unrelated fix in ipa_endpoint_init() for when
-ipa_endpoint_max() returns 0.  Could a changelog be added explaining why
-these changes are needed, and should the ipa_endpoint_init() fix be
-split into its own patch?
-
-> diff --git a/drivers/net/ipa/ipa_endpoint.c b/drivers/net/ipa/ipa_endpoin=
-t.c
-> index c07dbbc60366f..8b7c0707792cf 100644
-> --- a/drivers/net/ipa/ipa_endpoint.c
-> +++ b/drivers/net/ipa/ipa_endpoint.c
+> diff --git a/drivers/dma/qcom/bam_dma.c b/drivers/dma/qcom/bam_dma.c
+> index b273808864a7e..77bc657c22ccb 100644
+> --- a/drivers/dma/qcom/bam_dma.c
+> +++ b/drivers/dma/qcom/bam_dma.c
 
 [ ... ]
 
-> @@ -194,8 +225,12 @@ static u32 ipa_status_extract(struct ipa *ipa, const=
- void *data,
->  	case STATUS_TAG_HIGH16:
->  		return le32_get_bits(word[5], GENMASK(31, 16));
->  	case STATUS_SEQUENCE:
-> +		if (version <=3D IPA_VERSION_2_6L)
-> +			return 0;	/* Not present on IPA v2.x */
->  		return le32_get_bits(word[6], GENMASK(7, 0));
->  	case STATUS_TIME_OF_DAY:
-> +		if (version <=3D IPA_VERSION_2_6L)
-> +			return le32_to_cpu(word[5]);
->  		return le32_get_bits(word[6], GENMASK(31, 8));
+> @@ -890,75 +925,106 @@ static void bam_update_rx_result(struct bam_chan *=
+bchan,
+>  }
+> =20
+>  /**
+> - * process_channel_irqs - processes the channel interrupts
+> - * @bdev: bam controller
+> - *
+> - * This function processes the channel interrupts
+> - *
+> + * bam_chan_process_done - retire descriptors the hardware has finished =
+with
+> + * @bchan: BAM channel to process
+>   */
+> -static u32 process_channel_irqs(struct bam_device *bdev)
+> +static void bam_chan_process_done(struct bam_chan *bchan)
+>  {
+> -	u32 i, srcs, pipe_stts, offset, avail;
+> +	struct bam_device *bdev =3D bchan->bdev;
+> +	u32 pipe_stts, offset, avail;
+>  	struct bam_async_desc *async_desc, *tmp;
+> +	u32 i =3D bchan->id;
+> =20
+> -	srcs =3D readl_relaxed(bam_addr(bdev, 0, BAM_IRQ_SRCS_EE));
+> +	/* clear pipe irq */
+> +	pipe_stts =3D readl_relaxed(bam_addr(bdev, i, BAM_P_IRQ_STTS));
+> =20
+> -	/* return early if no pipe/channel interrupts are present */
+> -	if (!(srcs & P_IRQ))
+> -		return srcs;
+> +	writel_relaxed(pipe_stts, bam_addr(bdev, i, BAM_P_IRQ_CLR));
+> =20
+> -	for (i =3D 0; i < bdev->num_channels; i++) {
+> -		struct bam_chan *bchan =3D &bdev->channels[i];
+> +	guard(spinlock_irqsave)(&bchan->vc.lock);
+
+[ ... ]
+
+> +void bam_dma_poll(struct dma_chan *chan)
+> +{
+> +	struct bam_chan *bchan =3D to_bam_chan(chan);
+> +	struct bam_device *bdev =3D bchan->bdev;
+> +	int ret;
+> +
+> +	if (!bchan->initialized)
+> +		return;
+
+[Severity: Medium]
+Can bam_dma_poll() race with pipe reset and initialization on
+bchan->initialized and the per-pipe IRQ registers?
+
+Every other access to bchan->initialized is serialized by bchan->vc.lock
+(including bam_reset_channel() and bam_chan_init_hw()).  Here
+bchan->initialized is read without the lock, and bam_chan_process_done()
+accesses BAM_P_IRQ_STTS and BAM_P_IRQ_CLR before taking bchan->vc.lock
+and never rechecks bchan->initialized under it:
+
+CPU0                              CPU1
+bam_dma_poll()
+  if (!bchan->initialized) // 1
+                                  bam_dma_terminate_all()
+                                    lock(&bchan->vc.lock)
+                                    bam_reset_channel()
+                                      writel_relaxed(1, ...BAM_P_RST)
+  bam_chan_process_done()
+    readl_relaxed(...IRQ_STTS)    <-- races with pipe reset
+    writel_relaxed(...IRQ_CLR)
+                                      bchan->initialized =3D 0
+                                    unlock(&bchan->vc.lock)
+    lock(&bchan->vc.lock)
+    readl_relaxed(...SW_OFSTS)    <-- bchan->initialized not rechecked
+
+Taking bchan->vc.lock before checking bchan->initialized and accessing
+the pipe IRQ registers would serialize polling with pipe reset and
+reinitialization.
+
+> +
+> +	/* Register access requires the BAM clock, held via runtime PM */
+> +	ret =3D pm_runtime_get_sync(bdev->dev);
+> +	if (ret < 0)
+> +		return;
+
+[Severity: Medium]
+Does returning directly on a pm_runtime_get_sync() error leak the runtime
+PM usage count on bdev->dev?
+
+pm_runtime_get_sync() leaves dev->power.usage_count incremented even when
+it returns an error, so a failed call (for example during system suspend)
+permanently prevents BAM from runtime-autosuspending and keeps
+bdev->bamclk enabled.  Using pm_runtime_resume_and_get() instead avoids
+the leak.
+
+> +
+> +	bam_chan_process_done(bchan);
 
 [Severity: High]
-Are STATUS_TAG_LOW32 and STATUS_TAG_HIGH16 missing IPA v2.x branches?
+Can bam_dma_poll() stall queued or split transfers on bchan->vc.desc_issued?
 
-On IPA v2.x, STATUS_TIME_OF_DAY occupies all 32 bits of word[5], leaving
-word[3][31:16] and word[4][31:0] for the 48-bit tag.  Without v2.x
-branches, STATUS_TAG_LOW32 and STATUS_TAG_HIGH16 still read word[5].
+When a transfer is split across FIFO batches, bam_chan_process_done()
+pushes the remaining descriptors back onto bchan->vc.desc_issued, and
+subsequent transfers issued while the channel is busy also wait there.
+In the interrupt path, bam_dma_irq() schedules bdev->task so
+dma_tasklet() calls bam_start_dma() to submit them:
 
-In ipa_endpoint_status_tag_valid(), the IPA_COOKIE check on tag_high16
-and tag_low32 >> 16 then compares STATUS_TIME_OF_DAY instead of word[4].
-Pipeline sync markers will fail the check and be delivered to the modem
-netdev as corrupt RX data, and matching timestamps will drop real data.
+drivers/dma/qcom/bam_dma.c:bam_dma_irq() {
+	...
+	/* kick off tasklet to start next dma transfer */
+	if (srcs & P_IRQ)
+		tasklet_schedule(&bdev->task);
+	...
+}
+
+Because bam_dma_poll() returns without scheduling bdev->task or calling
+bam_start_dma(), those descriptors stay stranded on bchan->vc.desc_issued
+on polled channels that never raise completion interrupts.
+
+> +
+> +	pm_runtime_mark_last_busy(bdev->dev);
+> +	pm_runtime_put_autosuspend(bdev->dev);
+> +}
+
+[Severity: Medium]
+Does bam_dma_poll() prevent BAM from runtime-autosuspending whenever an
+initialized channel is idle?
+
+Even when bchan->desc_list is empty, every poll resumes bdev->dev,
+performs pipe MMIO, and re-arms the 100 ms autosuspend timer.  If a
+client polls more often than BAM_DMA_AUTOSUSPEND_DELAY, any initialized
+idle channel keeps bdev->bamclk enabled continuously.  Returning early
+when bchan->desc_list is empty before acquiring runtime PM would avoid
+waking the device for idle channels.
+
+Also, pm_runtime_put_autosuspend() already calls
+pm_runtime_mark_last_busy(), so the explicit call right before it is
+redundant.
 
 [ ... ]
 
-> @@ -614,6 +655,14 @@ int ipa_endpoint_modem_exception_reset_all(struct ip=
-a *ipa)
->  		return -EBUSY;
->  	}
+> @@ -1065,7 +1131,12 @@ static void bam_apply_new_config(struct bam_chan *=
+bchan,
+>  	struct bam_device *bdev =3D bchan->bdev;
+>  	u32 maxburst;
 > =20
-> +	/* On IPA v2.x, the endpoint status register's low-order bit forces
-> +	 * aggregation closed rather than enabling status.
+> -	if (!bdev->controlled_remotely) {
+> +	/*
+> +	 * The descriptor-count threshold is a global BAM setting.  The IPA
+> +	 * BAM has a fixed value from its device tree configuration, so do
+> +	 * not let the per-channel slave maxburst overwrite it.
 > +	 */
-> +	if (ipa->version <=3D IPA_VERSION_2_6L) {
-> +		value =3D 1;
-> +		value_mask =3D 1;
-> +	}
-> +
->  	for_each_set_bit(endpoint_id, ipa->defined, ipa->endpoint_count) {
->  		struct ipa_endpoint *endpoint;
->  		const struct reg *reg;
-> @@ -627,11 +676,12 @@ int ipa_endpoint_modem_exception_reset_all(struct i=
-pa *ipa)
->  		reg =3D ipa_reg(ipa, ENDP_STATUS);
->  		offset =3D reg_n_offset(reg, endpoint_id);
+> +	if (!bdev->controlled_remotely && !bdev->ipa_bam) {
+
+[Severity: Low]
+Can bam_apply_new_config() clobber a device tree qcom,desc-threshold on a
+non-IPA BAM instance?
+
+bam_dma_probe() parses qcom,desc-threshold unconditionally and bam_reset()
+writes it to BAM_DESC_CNT_TRSHLD, but bam_apply_new_config() still
+overwrites BAM_DESC_CNT_TRSHLD with per-channel slave maxburst whenever
+bdev->ipa_bam is false.  Tracking whether qcom,desc-threshold was set in
+device tree (or restricting it to qcom,ipa-bam nodes) would keep the
+driver consistent with the property.
+
+[ ... ]
+
+> diff --git a/include/linux/dma/qcom_bam_dma.h b/include/linux/dma/qcom_ba=
+m_dma.h
+> index 0f76b04c75846..0d99c2e436f1d 100644
+> --- a/include/linux/dma/qcom_bam_dma.h
+> +++ b/include/linux/dma/qcom_bam_dma.h
+> @@ -9,6 +9,10 @@
+>  #include <asm/byteorder.h>
+>  #include <linux/bits.h>
 > =20
-> -		/* Value written is 0, and all bits are updated.  That
-> -		 * means status is disabled on the endpoint, and as a
-> -		 * result all other fields in the register are ignored.
-> +		/* Value written is 0 (force close on IPA v2.x), and all bits
-> +		 * are updated.  That means status is disabled on the endpoint,
-> +		 * and as a result all other fields in the register are ignored.
->  		 */
-> -		ipa_cmd_register_write_add(trans, offset, 0, ~0, false);
-> +		ipa_cmd_register_write_add(trans, offset, value, value_mask,
-> +					   false);
->  	}
-
-[Severity: Medium]
-Does this write enable STATUS_EN instead of disabling status on IPA v2.x?
-
-Both reg_endp_status_fmask tables in drivers/net/ipa/reg/ipa_reg-v2.5.c
-and ipa_reg-v2.6L.c define ENDP_STATUS bit 0 as STATUS_EN (matching
-ipa_endpoint_status()), while aggregation force-close is in separate
-registers.
-
-During modem crash recovery, writing value =3D 1 with value_mask =3D 1 sets
-STATUS_EN and leaves stale STATUS_ENDP and STATUS_LOCATION bits intact
-on modem TX endpoints, the opposite of resetting exception routing.  The
-comment above ipa_cmd_register_write_add() also contradicts value_mask.
-
-[ ... ]
-
-> @@ -917,7 +967,15 @@ static void ipa_endpoint_init_mode(struct ipa_endpoi=
-nt *endpoint)
->  		val =3D reg_encode(reg, ENDP_MODE, IPA_DMA);
->  		val |=3D reg_encode(reg, DEST_PIPE_INDEX, dma_endpoint_id);
->  	} else {
-> +		/* In BASIC mode DEST_PIPE_INDEX is the fallback destination
-> +		 * used when no filter or routing rule matches.  Stock routes
-> +		 * these to the AP LAN consumer (endpoint 2); see ipa2-lite's
-> +		 * REG_IPA_EP_MODE and downstream ipa2_cfg_ep_mode().
-> +		 */
-> +		u32 lan_rx_id =3D ipa->name_map[IPA_ENDPOINT_AP_LAN_RX]->endpoint_id;
+> +struct dma_chan;
 > +
->  		val =3D reg_encode(reg, ENDP_MODE, IPA_BASIC);
-> +		val |=3D reg_encode(reg, DEST_PIPE_INDEX, lan_rx_id);
->  	}
+> +void bam_dma_poll(struct dma_chan *chan);
+> +
 
 [Severity: Medium]
-Should programming DEST_PIPE_INDEX in IPA_BASIC mode be gated on
-ipa->version <=3D IPA_VERSION_2_6L?
+Can an unconditional declaration of bam_dma_poll() break builds when
+CONFIG_QCOM_BAM_DMA is disabled or built as a module?
 
-All IPA v3.1 through v5.5 register tables define DEST_PIPE_INDEX in
-ENDP_INIT_MODE, so this unconditionally changes ENDP_INIT_MODE for
-IPA_BASIC TX endpoints (such as IPA_ENDPOINT_AP_MODEM_TX) from 0 to
-AP_LAN_RX on all existing IPA v3.1+ platforms.
-
-[ ... ]
-
-> @@ -1646,8 +1773,15 @@ void ipa_endpoint_default_route_set(struct ipa *ip=
-a, u32 endpoint_id)
->  	val =3D reg_encode(reg, ROUTE_DEF_PIPE, endpoint_id);
->  	val |=3D reg_bit(reg, ROUTE_DEF_HDR_TABLE);
->  	/* ROUTE_DEF_HDR_OFST is 0 */
-> -	val |=3D reg_encode(reg, ROUTE_FRAG_DEF_PIPE, endpoint_id);
-> -	val |=3D reg_bit(reg, ROUTE_DEF_RETAIN_HDR);
-> +	if (ipa->version <=3D IPA_VERSION_2_6L) {
-> +		/* Stock v2.5/2.6L: fragments go to the AP's modem TX pipe
-> +		 * (4) and the default route does not retain the header.
-> +		 */
-> +		val |=3D reg_encode(reg, ROUTE_FRAG_DEF_PIPE, 4);
-> +	} else {
-> +		val |=3D reg_encode(reg, ROUTE_FRAG_DEF_PIPE, endpoint_id);
-> +		val |=3D reg_bit(reg, ROUTE_DEF_RETAIN_HDR);
-> +	}
-
-[Severity: Medium]
-Does hardcoding 4 for ROUTE_FRAG_DEF_PIPE break
-ipa_endpoint_default_route_clear() and route fragments to a TX pipe?
-
-ipa_endpoint_default_route_clear() calls
-ipa_endpoint_default_route_set(ipa, 0) during teardown and ipa_setup()
-error unwind, so ignoring endpoint_id leaves ROUTE_FRAG_DEF_PIPE set to
-4 instead of clearing it to 0.
-
-In ipa_data-v2.5.c and ipa_data-v2.6L.c, endpoint 4 is
-IPA_ENDPOINT_AP_MODEM_TX (toward_ipa =3D true), which is a producer pipe
-rather than an RX consumer pipe, and hardcoding a literal pipe ID
-bypasses ipa->name_map across IPA v2.x SoCs.
+CONFIG_QCOM_BAM_DMA is tristate and depends on ARCH_QCOM || (COMPILE_TEST
+&& OF && ARM), whereas clients like CONFIG_QCOM_IPA can be built-in with
+QCOM_BAM_DMA=3Dm or built under non-ARM COMPILE_TEST where QCOM_BAM_DMA is
+unavailable, resulting in an undefined reference to bam_dma_poll.
+Guarding this declaration with IS_REACHABLE(CONFIG_QCOM_BAM_DMA) and
+providing a static inline no-op stub would prevent those link failures.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-qcom-ipa2-=
-support-v1-0-b8c03d7f69d2@mainlining.org?part=3D8
+support-v1-0-b8c03d7f69d2@mainlining.org?part=3D4
