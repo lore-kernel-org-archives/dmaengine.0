@@ -1,56 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796703779;
-	b=LuTsXHEc/PhsmLyzkjtdz+YTLd4s2CepdmeaBzPHyNErKPxluD0BMXJnDw7MWJtEp2TX
-	 6boCddyotV2752yuOuPQU1y7sz9sulMoAQyZ3SYJASaY+RVLzPm/Ff81qXTuabuI9cWcQ
-	 Zk5OgaMR6rf/uYWIDehX4CvrzdLmp6c4Qm4kkatx9Vc118XMJqukxIJVbsV6/6JvmQ63u
-	 FG0HMYBZgrP5fs3RQE2Kl9zVIK7sfBEcv25vCNPeTWLco6HAWmee04pBlJRH4EXhl5em3
-	 AfPip7zA6eIEEp1IXCjAnM8/pmuokjlwRcADpFAtBF7hPAfYREG2Aowh0zUNnV4SzLQ==
+	t=1796718944;
+	b=xAE/2jANZ3t4e13c4HP9DjYizCX4KFG/OilEFBZjuY0Thi97DseqwM1cq8apIjNg/x1F
+	 8ZcZEahW3O2VZs1pKqewfU2zV3YbmbKFoKoxzHzXAPmQCT/wL/5H8zUr3TgvBJZStiP9u
+	 alns3cggVKWdiyul0Suiw6Eqsl4fr7fQM83PgDTV53rYeBMB4gdoZD1EE6luoC1Ft7+OB
+	 bI+4f3zG6n1yUkudHvG7YXwRw39Ryccm3YhO4EpeTamskYHfh5PFXdYacmHTiOWbMUmWH
+	 +u+b+U1xt8VjlVW75NWK9lfsMcm9uQqOuJrkoT5VjRYDj7jyOFBQ7n6TAEkcc5Yaz3Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796703779;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=pUMFuBpqnJHnFY1789PFDBZOKxExWul0EO9hrRpI8+o=;
-	b=Z5/JFsnWAKi2HXNX74KISlTDewQdbW3iT8VXoUBKuosI+eZVf6o/iyDkXXhfc1l+UpN3
-	 4/5Os86rXeROpmrCm1XYDysLgKUkvXjrfYjPEER7nDcutJExU81oA40tSEb2yRpA6RIlk
-	 Vj7hx7rv0wNriOi+80VNv1L53qw4oyoAv/Qm+zspMmt6PL7BaSlsJyZkrlcQ/9XgGd1Z9
-	 xi9wb48AyhC7mpZFWBphEM6MGDPfgjZA/xGhh0wZSRSa31f/nmxqBiyUWuRoyLik+z5GY
-	 eltXvcCWrovovv7qsKw8STsSxXELGpqAtB9JQgRYf5ZAIKzh/8k2EvSADGV8K4g7jUg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796718944;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
+	 Subject:In-Reply-To:References:User-Agent:Date:Message-ID:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Last-TLS-Session-Version;
+	bh=WmECYV1g1O1+meplEOoHBxmHPaQQ8WFc9vpHagLpSmc=;
+	b=iGP3+ZkcxTu+OCyHqPgxF9rUhOwqhBVTNMpli48mTrGUX8gs0Puc8CNbsHDE5li74zDq
+	 ZjPK197a6xzwX0rjrENSgWXZSNId/5XHyRxVADs5C3H8Y7W1BGfLrSzvdUhb6VK3Zjd1g
+	 l4BpRAjdUZTOuqm+sDGDNssm7EWGSkhBYro5Was5pTwfurAMGxANS8toXNgGbk7Wsh7ZD
+	 Lgj86noT4ha9+aTFwvRUq83YogGl93yx4fDeKM/eNnylAlGrLKVI9pd71UWsDr5BLTlpC
+	 bHv67kV7OEgF5vPjPA/rMJd0r3T481sVlhZKPKV42QWUHavT8/YNbL9lRlwJm8XV3sg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DwJu0rqe;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=Yc78EOvB;
+	arc=none smtp.remote-ip=185.171.202.116
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1E12606A32D;
-	Tue,  8 Dec 2026 04:22:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AAD51606A69A;
+	Tue,  8 Dec 2026 08:35:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AAD51606A69A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DwJu0rqe
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6D9371F0092B;
-	Tue,  8 Dec 2026 04:22:58 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796703778;
-	bh=pUMFuBpqnJHnFY1789PFDBZOKxExWul0EO9hrRpI8+o=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=DwJu0rqeoMFX7V9Je8c1kiMnuIOC7DT9NmUZ/DRPK1mQDDMXvFusOgw7ANDQ5yjEW
-	 kHS8lU64FIHf8pD4PbCTbWTgzOfSpV2S3Yk2ek3EAzZkbh9cjAG9DkeIwgh9x5Juvm
-	 wRVGZBdZixPAnZUoI3g+REdgrc+4V9Ev2xiiDRgOlnPNnmoBhTDb8IpxHj4y5oZ5O1
-	 CHBcSFEupVBCtVmrorxvSi1XOrXc0+zLvp43AF3laymLZnsNVyPJ4F80mM+Qf27qKM
-	 RIJY0k/jbtp3OxdLfbmgsxMKZjl255dyAnKkfmh+nL1xEaiz1Fy/MKl4aJwQQ/rn0c
-	 GWjsM1yGq/vfA==
-Message-ID: <sashiko-outbox-255725@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] dmaengine: dw-axi-dmac: configure memcpy outstanding
- requests via DT
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Baineng Shou" <shoubaineng@gmail.com>
-Cc: dmaengine@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, vkoul@kernel.org, Frank.Li@kernel.org
-In-Reply-To: <20261208035416.771349-1-shoubaineng@gmail.com>
-References: <20261208035416.771349-1-shoubaineng@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=Yc78EOvB
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-04.galae.net (Postfix) with ESMTPS id 561B9C08C92;
+	Tue,  8 Dec 2026 08:35:55 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id BD2D460259;
+	Tue,  8 Dec 2026 08:35:41 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 19AA111EA0A2C;
+	Tue, 08 Dec 2026 09:35:36 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796718940; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=WmECYV1g1O1+meplEOoHBxmHPaQQ8WFc9vpHagLpSmc=;
+	b=Yc78EOvBvYs6DUKzXAQ61Udi7gQ7uF5yHRG67Ul7aC0qsohZ4kURAonBMHGv+yzGSx+Kxg
+	46pqwChOPSrXiYxWMPMnYMoG1wAOJ/vCmgjJAj0wFS1lC4VXDYBZV4/ak5l7GPSf+8nx+Y
+	ufvhfRWJ6dxRrkOCzbPngP98fed6dkd6AxhKk7S1QpVYYnTFbVZJyLnW0DHtIH2WMhxxB8
+	JtMPB7PbiWhctguItOLL7I8504j/qRfkw//2OIUph2VxRPXgIhDslL6feGhj4o517zOycm
+	ScdwZydxJFb2BKfRoR3rl3tCaeLs21eMeJHYAeEZjV/5iSgWOdJBiFiRrVnAbQ==
+From: Miquel Raynal <miquel.raynal@bootlin.com>
+To: Nickolay Goppen <setotau@mainlining.org>
+Cc: Vinod Koul <vkoul@kernel.org>,  Frank Li <Frank.Li@kernel.org>,
+  Jonathan Corbet <corbet@lwn.net>,  Shuah Khan
+ <skhan@linuxfoundation.org>,  Randy Dunlap <rdunlap@infradead.org>,
+  Richard Weinberger <richard@nod.at>,  Vignesh Raghavendra
+ <vigneshr@ti.com>,  dmaengine@vger.kernel.org,  linux-doc@vger.kernel.org,
+  linux-kernel@vger.kernel.org,  linux-arm-msm@vger.kernel.org,
+  linux-mtd@lists.infradead.org
+Subject: Re: [PATCH v2 1/2] dmaengine: bam_dma: Move control-word flags out
+ of the generic API
+In-Reply-To: <20261207-qcom-bam-dma-immediate-v2-1-a34c1063100f@mainlining.org>
+	(Nickolay Goppen's message of "Mon, 07 Dec 2026 14:27:50 +0300")
+References: <20261207-qcom-bam-dma-immediate-v2-0-a34c1063100f@mainlining.org>
+	<20261207-qcom-bam-dma-immediate-v2-1-a34c1063100f@mainlining.org>
+User-Agent: mu4e 1.12.12; emacs 30.2
+Date: Tue, 08 Dec 2026 09:35:36 +0100
+Message-ID: <87bj6w9nl3.fsf@bootlin.com>
 X-Mailing-List: dmaengine@vger.kernel.org
 List-Id: <dmaengine.vger.kernel.org>
 List-Post: <mailto:dmaengine@vger.kernel.org>
@@ -60,63 +78,17 @@ List-Unsubscribe: <mailto:dmaengine+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:dmaengine+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 04:22:58 +0000
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+X-Last-TLS-Session-Version: TLSv1.3
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Low] dt-bindings: dma: snps,axi-max-outstanding-requests encodes
-  driver policy
-- [Low] dt-bindings: dma: binding change bundled with driver code in one
-  commit
---
+Hello,
 
-commit b7717ba74826ad705ed0d46fe047238b925acce3
-Author: Baineng Shou <shoubaineng@gmail.com>
+>  drivers/mtd/nand/qpic_common.c                  |  5 +++--
 
-dmaengine: dw-axi-dmac: configure memcpy outstanding requests via DT
+The driver has received quite a few changes this cycle already, can you
+please split the commit so that the mtd changes come in one release
+later?
 
-This commit adds the snps,axi-max-outstanding-requests Devicetree property
-and uses it in the dw-axi-dmac driver to configure the AXI read and write
-outstanding request limits for memory-to-memory transfers.
-
-> diff --git a/Documentation/devicetree/bindings/dma/snps,dw-axi-dmac.yaml =
-b/Documentation/devicetree/bindings/dma/snps,dw-axi-dmac.yaml
-> index bfd6d67a98e62..2bfe7f3041d32 100644
-> --- a/Documentation/devicetree/bindings/dma/snps,dw-axi-dmac.yaml
-> +++ b/Documentation/devicetree/bindings/dma/snps,dw-axi-dmac.yaml
-
-[Severity: Low]
-Should this binding change be split into a separate preceding patch with a
-dt-bindings: dma: subject prefix?  Devicetree binding updates should be
-submitted separately from the driver changes that implement them, per
-Documentation/devicetree/bindings/submitting-patches.rst.
-
-> @@ -134,6 +134,16 @@ properties:
->      minimum: 1
->      maximum: 256
-> =20
-> +  snps,axi-max-outstanding-requests:
-> +    description:
-> +      Maximum number of outstanding AXI read requests and write requests=
- per
-> +      channel for memory-to-memory transfers. The same limit applies to =
-both
-> +      directions and all channels. Peripheral transfers retain a limit o=
-f one.
-> +    $ref: /schemas/types.yaml#/definitions/uint32
-> +    minimum: 1
-> +    maximum: 16
-> +    default: 1
-
-[Severity: Low]
-Should the description of snps,axi-max-outstanding-requests describe the
-hardware capability rather than the Linux driver's current policy?
-
-In hardware, CH_CFG_H_SRC_OSR_LMT and CH_CFG_H_DST_OSR_LMT apply to any
-transfer type, not just memory-to-memory copies.  Baking the memcpy-only
-restriction from axi_chan_config_write() into the Devicetree binding
-constrains other operating systems and future driver changes.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261208035416.7713=
-49-1-shoubaineng@gmail.com?part=3D1
+Thanks,
+Miqu=C3=A8l
