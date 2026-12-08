@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796689216;
-	b=ds8bjN0bzPpA1acmvNLiIzNmULSwsGe/+kpn0S0aXVi7p3/ZBUWvLBFetscKCSpkxRM+
-	 iyvBgIZ0xtmo0zOMXVk6bn3eoayOGvbl8xHeixYY7+PZeXCRVBRwt/quXv02y/0f8+oUl
-	 8wlDprKEVTvn3Eeux5fUNUEZQbuBlyO8gEYIReoxyMDr6BPrmjtKnKe7DtLl5D2PoO6UN
-	 vXW/vG16UNxv/8iPBXf9w89bLhV0kdNMq5vRdEz6h5IKYhrvI9m2P8200PWArtoxHd51s
-	 PY6+eodcPyvYl6mn2K5k7svlrvMSO7JfCWdhcRJ4PdWIC9hgsMRjckhe30LpUetqoyQ==
+	t=1796689332;
+	b=O0bonSM40bTRAolV1BwGwX05Dv95xAnttvvKrXiQlpVNyUnEXCt+jII9cw0LiFsdQog0
+	 +xj1WzbxFLb9vshYyiocaiEd90vNIo4q2WHMilApz/FIu7vXCV0UcFoxyXd0uJ/taKXZ/
+	 SJwrmWhxG/1oZep48/f2AM9fHKZuYrH6eCiGatjFv4yfB0eiobmVJ+I0XoKBA8br0nwm3
+	 ZZAkgdXRXFTv1/8Fly1TdSzxR2kl9tfV36DA8icVJCwJYTR4gIPGPqb2DgSVZOlHkoKIq
+	 SZp6+RMQH8orgYmYGeKQ1VGuiZ0bQYyJskya0SS8MDrB2FaKzLuCj00oLD707FFjlSA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796689216;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796689332;
 	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
 	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
 	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=zoQxGy2wa4/zcRX88wUHop5jZ6XJx2ZtfqJ7CFZw32c=;
-	b=qavJ/TleZNy9GJ7pLonZLtlVDKOj8LhHYAd9bN+WcVsFA5hjhnP+TlGwhvA9pPEMcphd
-	 pTHGM81GIg9wJGYV9HYp0UrX2o9tNRAL7gPN4uOxDs6dJV4nViFsmusHax4M5gRfwq5tP
-	 1/LVoGrqJmPBg1HUGBDCJpzehJJxOF+bWU2q6lYRmydn5obaXdvMdj+GeVYuCv27QHueu
-	 cp7Bu3VehnglvVdq4GlaZMRWtL6qOqY49ZKrqFDPsjhXy8Yi1/7r0F7NiOI5By6FSiFpb
-	 BB+9z5ml+NvfUGQ+DKsqNE7QDQTjd1sU1zE+JRGqk0FXZdOW/+hjMETBYhpq7iIP4Cw==
+	bh=dsHK1hLr4UpHW7NHc1xgq5S/IzzWmdh4lIDd2Hg9BVw=;
+	b=AtHEuVvdA//d3+LOzUEysd6Sp5Or0luydNMg00ct24yw651MPIsfaxdYOmAezJxNFVyP
+	 TzzaaXn+JJJNtYbEgQRMgNPP1bRrcIiviuGSDYgSE54NbgI+1p2r3kaTcrDh8jeVZvIfZ
+	 Xncgqq6HiD3QL8aYZ1E+4cThBXh/ak/CEyaiC24kyceb1lVJbruYzDdTcdqREN7Lz1nR8
+	 vqC/dLiAWigP9FS36U7yzaHbtdgrFw8fMHNlkK7Ii1tNa4+S8x37uWNquvikkOtBxT9Co
+	 yZH4YXQ5OWrGb6/ojAe8nLTv1my4KRVZL8Goy+L9mH4tSK58YG0flqbRf1MbULpyL8A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mNMNimaw;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=opRdnHEB;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CC3E606A31D
-	for <dmaengine@vger.kernel.org>; Tue,  8 Dec 2026 00:20:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4D11606A32F
+	for <dmaengine@vger.kernel.org>; Tue,  8 Dec 2026 00:22:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mNMNimaw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 388121F00A07
-	for <dmaengine@vger.kernel.org>; Tue,  8 Dec 2026 00:20:16 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=opRdnHEB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9D7911F00A10
+	for <dmaengine@vger.kernel.org>; Tue,  8 Dec 2026 00:22:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796689216;
-	bh=zoQxGy2wa4/zcRX88wUHop5jZ6XJx2ZtfqJ7CFZw32c=;
+	s=k20260515; t=1796689332;
+	bh=dsHK1hLr4UpHW7NHc1xgq5S/IzzWmdh4lIDd2Hg9BVw=;
 	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=mNMNimaw6EX6qO7IAetbNRRr1XFURN/Th3Cbz2K4GtycMxX+QV5K1LmPC+Us2VgY3
-	 jMxzDaSxlsNlKtYCaeiwviwX7miuzMNST1XPf6j6hWxkQzLZiH7ImV6kQZh29d3kNE
-	 +zibTzqJqbeHebO5tQQKGKLLybJHudD7nw11jAJeQV150Bj0ObimAuCLU+bj7kBMCg
-	 ObP4yFLGfP0JfEXIwuaqBmWGy3Jrf4/LO3vHoS1w88uDoHb8zSofceQzVicoheExT1
-	 ntiq5YsvYigXyrsf92qBZzbQfuRlmM+lWihOxsTVHcdH9KUUTB8/im0Ew6MLadpeDt
-	 v776iIUD7BYAw==
-Received: by mail-lj1-f175.google.com with SMTP id 38308e7fff4ca-3aff83e1c17so34057231fa.1
-        for <dmaengine@vger.kernel.org>; Mon, 07 Dec 2026 16:20:16 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErG7r3HVgpU61SMsf/mvJDnJrPJ/HrzNSssaZcp67tHz0jMuZP3+uirbTVORFa2eLICJbsquQY7+W28=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHfXf++5soB5Vy3vCwsV/kyBs8tq8IWAEZlJ92LLT9BMKM02+Ni
-	2NgrCRYnu65O/xnsQC4CWpynFnxZaqqaY1fHj8dXhxR/hrdHcr+39+hfmwYudoTtjFkBwisPMt9
-	eJnNDAbf2MlhKzidrFIsK7lsOF4lseRA=
-X-Received: by 2002:a05:651c:a14e:b0:3af:acfe:6ca6 with SMTP id
- 38308e7fff4ca-3b0044ab3a6mr27776321fa.23.1796689215000; Mon, 07 Dec 2026
- 16:20:15 -0800 (PST)
+	b=opRdnHEBr2+xGr3I4Hiw21FhII3nrgWCZkJetGNjB3NFReUQmYrsD8NJ+KUQiL1xd
+	 IqRmK7DskLCzfo05t2F6teLbkZzgK7nxwewSxrePFR6CnEOUx7jiYLm5dSx4pfjg21
+	 UFli/yhI3dRvWmSQUEqvaLDMyJp1BNxBtYy0pZg0LT6outlgxjlkAYtDY1bzr2JLOK
+	 tiKjz6RjrTmBdkOnzHI19Zh4MRBjhxSAnVCth7OzUc2ovTXLJpyAbCLUPjmqEyDcxe
+	 6wpRLKzkCOb+MwPBZNOF/tyE2NqdEcZsGgtZRKryOjEEjHtWvxwbltyxo8KM23LMG2
+	 wkZPZOECNhpgw==
+Received: by mail-lj1-f169.google.com with SMTP id 38308e7fff4ca-3aff917a861so35370731fa.2
+        for <dmaengine@vger.kernel.org>; Mon, 07 Dec 2026 16:22:12 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErH3k7gZWnRA4E6dME5WT/75hX8xd4aqupk+sX5Hun7LzJ+gGa6RrkCh9CsHsLNsGm0jVLVbz2BxMP4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE/HyAUJs3tzEA1dDHjMq6ihlH5cTrJqSy1my98QNPQE+nOWup/
+	1xUFk7TzxTuenPW79HWGYFr7Io2I7yx9N6rINhjv5gTEaM+4COR8kMWgSEnm8yygovhID8cJhyk
+	PKbGdsL3nRCh+3fIa3QVL050rzioBtV0=
+X-Received: by 2002:a05:6512:6384:b0:5c3:97bf:f3b8 with SMTP id
+ 2adb3069b0e04-5c397bff57emr1323099e87.47.1796689331421; Mon, 07 Dec 2026
+ 16:22:11 -0800 (PST)
 X-Mailing-List: dmaengine@vger.kernel.org
 List-Id: <dmaengine.vger.kernel.org>
 List-Post: <mailto:dmaengine@vger.kernel.org>
@@ -59,49 +59,56 @@ List-Unsubscribe: <mailto:dmaengine+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:dmaengine+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261104-dma40-fixes-v1-1-48c5180f5210@kernel.org>
-In-Reply-To: <20261104-dma40-fixes-v1-1-48c5180f5210@kernel.org>
+References: <20261123-ux500-dma40-powerdomain-v3-1-823bd3879d2c@kernel.org>
+In-Reply-To: <20261123-ux500-dma40-powerdomain-v3-1-823bd3879d2c@kernel.org>
 From: Linus Walleij <linusw@kernel.org>
-Date: Tue, 8 Dec 2026 01:20:02 +0100
-X-Gmail-Original-Message-ID: <CAD++jLmuWeOp3mBGtbJsXpiD8cMgBSw6fVzuhF7-KVs-D8Gf6g@mail.gmail.com>
-X-Gm-Features: Aa3M54pnzpzLMg_94FrKELyZCtFTDlzztlYjQ5G3NK65hCBmzxHGp6l8PbPH-K0
-Message-ID: <CAD++jLmuWeOp3mBGtbJsXpiD8cMgBSw6fVzuhF7-KVs-D8Gf6g@mail.gmail.com>
-Subject: Re: [PATCH] dmaengine: ste_dma40: Keep prepared descriptors across termination
+Date: Tue, 8 Dec 2026 01:21:59 +0100
+X-Gmail-Original-Message-ID: <CAD++jLkPQotzvBkEgGxVBqr+teffF0ZA+ugcugSuFAQSEK-LxQ@mail.gmail.com>
+X-Gm-Features: Aa3M54pugRaMy8HPGko9kYGJTX5Ga0PaD6D6bLHO4jfedcwRhRbqLcrHJtCTWMk
+Message-ID: <CAD++jLkPQotzvBkEgGxVBqr+teffF0ZA+ugcugSuFAQSEK-LxQ@mail.gmail.com>
+Subject: Re: [PATCH v3] dmaengine: ste_dma40: Use power domain for LCLA SRAM
 To: Vinod Koul <vkoul@kernel.org>, Frank Li <Frank.Li@kernel.org>
 Cc: linux-arm-kernel@lists.infradead.org, dmaengine@vger.kernel.org, 
-	Ulf Hansson <ulfh@kernel.org>
+	linux-kernel@vger.kernel.org, Ulf Hansson <ulfh@kernel.org>, linux-pm@vger.kernel.org, 
+	Frank Li <Frank.li@oss.nxp.com>
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
 Hi Vinod,
 
-On Wed, Nov 4, 2026 at 10:28=E2=80=AFPM Linus Walleij <linusw@kernel.org> w=
+On Mon, Nov 23, 2026 at 1:02=E2=80=AFAM Linus Walleij <linusw@kernel.org> w=
 rote:
 
-> MMCI can prepare the next request while the current DMA transfer is
-> running. If the current request fails, its error handler terminates the
-> channel before the next descriptor has been submitted.
+> Replace the LCLA ESRAM regulator with runtime PM of the SRAM device
+> owning the ESRAM34 power domain.
 >
-> d40_term_all() frees that descriptor from prepare_queue, although MMCI
-> still holds its pointer. Submitting it later accesses freed memory in
-> d40_tx_submit(). A reported crash writes to 0x104 through a list pointer
-> containing LIST_POISON1, which is consistent with this sequence.
+> Use the existing LCLA SRAM phandle instead of the never-set
+> use_esram_lcla flag and the obsolete named memory resource.
+> The bool indicating if we use LCLA SRAM seems pointless, let's just
+> check if it's NULL or not. Simpler.
 >
-> Termination only cancels transfers that have been submitted. Leave
-> prepared descriptors on prepare_queue so the client can still submit
-> them, and release any remaining prepared descriptors when the channel
-> resources are freed. Keep tracking them so abandoned descriptors are
-> reclaimed at channel teardown.
+> The old use_esram_lcla path was not used by any device tree, so removing
+> it does not break compatibility with existing DTBs.
 >
-> Fixes: 82babbb361f2 ("dmaengine/ste_dma40: fix memory leak due to prepare=
-d descriptors")
+> Acquire the SRAM runtime PM reference when allocating a DMA channel,
+> before taking its spinlock, and release it when the channel is freed.
+> Descriptor preparation can run under a client's spinlock, so it cannot
+> synchronously resume the SRAM.
+>
+> Acquiring a handle to the SRAM can fail and then we defer probe.
+>
+> Since we can defer probe(), probe() and friends can't be tagged as
+> __init anymore, and it's better like this anyway.
+>
+> Keep a stateless device link for system-sleep ordering without adding
+> a runtime PM dependency to the IRQ-safe DMA controller.
+>
+> Suggested-by: Frank Li <Frank.li@oss.nxp.com>
 > Signed-off-by: Linus Walleij <linusw@kernel.org>
 
-Could you apply this patch?
+Could you apply this patch for v7.5?
 
-It's not necessary to put into fixes at this point, it should just
-go in before the other patch I have floating,
-"[PATCH v3] dmaengine: ste_dma40: Use power domain for LCLA SRAM"
+All runtime prerequisites are merged in other trees.
 
 Yours,
 Linus Walleij
