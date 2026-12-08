@@ -1,47 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796736554;
-	b=OFAfGuGNmZAkrdM9tgzXEdyxzsPn7Ds6Hpojx4z3c4suEvBRKN/htcJcW9mE8CIDrYHU
-	 u2qwCdoQCwQ5FBnggZkPXq2jBn33hWbYzHKiQd+NWDh7iFJhb3OlZLlPcql2tfjYPrwHO
-	 iKNBfGmo7k0YtI10eQ4nO1g6KnA4GkZ3DLPiWn8bXDogJxca+8fVuWkBXUSB/J6tQo7ZV
-	 W03qeN6s8p8/yqNs4TOr84JHH3zO+/agA9QQDxOA2a22EE9qHTquI5z1lkoKsyyoici8T
-	 bWmvBJe2lLDnNiXXBY2tJr/1KhWlPHiOSDunrUdU77zateWyX7JTsQ4lCNY+3IN0lxA==
+	t=1796737862;
+	b=1yIPoKkvt+SgXWc45fh2FanysvCiXtohYL1O91iFEHC0zbal3qc8DS7bmT6opY14FRpr
+	 935DfmeamM+lhZeN7nrHSMQis74NxKkZbmXi9RWgyuWbzYHa0SAmXzGI5ZmXVhUbP+Agj
+	 sw2+F/bkf2UHjeqC+pkoGwDpot/AhYvOheqA3D88TEcKb5WxbvbTSfRF0myuZssKtpTYz
+	 cw6uJ0vpMUvRtaqSmo+ovycMdpIx8E15YcjMNcdQMH7G+u9wQUmJXbbj8QtgDvPhMUWHC
+	 8eQtdPk2JnMQssUXkaum65tXvOiKRWPxN457sBP01zurBNcdueQkePqxvJYoNPkitsg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796736554;
-	h=Received:DKIM-Signature:Date:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:From:Cc:To:In-Reply-To:References:Message-Id:Subject;
-	bh=j15oV9v0CNHmAlwa8K9lwhuGi9JPaFpz2rlo1Gna28g=;
-	b=ReJs+5y700uu1/xIZiOQyNAZ7flddMss1XfFf2SsUVAfed/9qb6pkMGKbcx5SeJYwkw5
-	 fwZjzsp5U0Qn5996wUuHZZnQR0JGicxm8aWx9SyTJY41IFRGwm0TZQ1RFpR3gAOSPmFry
-	 wgFKx3tsAo1t2Or9uQuwaDTeB/OdLcmUmquq2snGlE9k9KCSOLLtJOH7uAUPSqnUfGRQC
-	 eUeIxCZzVlY7UMcdt9Vz6Fmn1xd5CsoDFfAQSNAVTqWuHyMqWAPe8ZmuSzeMFt3y3W/Mp
-	 haoYLxI3bOj969yXBQ6x/TMuxLEExoc47N9TZnekiI2YVllqznyI8hzoCrLamDVlP+w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796737862;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=CS4NhcxvRRpgSYQhjIpNXYPlaV0XSBpgjjdoRT6MFrg=;
+	b=IVMrJv10zXhC0JyCWdGkuYlHfPKMSZD+FWDrzv06WTOjKYxtvWlEiqmfE44ThVqTLVBN
+	 SBbcrqs1TAiyII9iq1YFWpRL987g7Q66AxC3M59Ev47K8RVXkma2Y7XxX2Ug+EmEpcbZo
+	 j/gJOaGru75x0hSdQjJjFugHRwyVPH6QkINR0ab8ihB+25wUO178Aer/AwqxVWJ+ukt8M
+	 CFmrtNObYrbqn1qgMbB5ukzHDRE/nEH99LZlGTj0xFsE5qTBt4xV+eOsV8MTzXKlTV6ay
+	 UlGkoIbQVCbOZHgnDmUZrIHWRwsU49p+fjJrn58qv1Vn4Dr852WOW57frOr/3ANIwLQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KF8aBoiG;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=baylibre.com;
+	spf=pass smtp.mailfrom=baylibre.com;
+	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=M67qBV4+;
+	arc=none smtp.remote-ip=209.85.221.42
+Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6453606A31D;
-	Tue,  8 Dec 2026 13:29:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEEA2606A32D
+	for <dmaengine@vger.kernel.org>; Tue,  8 Dec 2026 13:51:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BEEA2606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KF8aBoiG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 598D51F0092B;
-	Tue,  8 Dec 2026 13:29:13 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796736553;
-	bh=j15oV9v0CNHmAlwa8K9lwhuGi9JPaFpz2rlo1Gna28g=;
-	h=Date:From:Cc:To:In-Reply-To:References:Subject;
-	b=KF8aBoiGeD9mzBbvRTxD7pYpJLzVgCYmkrUyhyPOHoYsdxOWiJ8lfheSN0oLa6agw
-	 1RMF5/nYJD0QCFcjoOVxnCAJjk/eX7c2xSmgqf3LPCLog9UNzIawsYYjwdH1V8eLpL
-	 VCAtK+FMz/ouxV1rekKszKz6YxcIUBIzirfEOrT3jB1YkHNHJxCbK5Ci2/rlEMI9I1
-	 WvOfovoYQDpebkozYHD3iZmeaTeyiT6mEDTxub4oU+I/2STGLZSx2/uZ7qYM0qZFfk
-	 x/lHqry31uMr3YGsz4rlag5r49xd60IGgntuX7h0sJdpcnCk3z6IPeoO4TteagpiP/
-	 y4ynY8QPKodvw==
-Date: Tue, 08 Dec 2026 07:29:11 -0600
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=M67qBV4+
+Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-48dfc0421d9so3828690f8f.1
+        for <dmaengine@vger.kernel.org>; Tue, 08 Dec 2026 05:51:01 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=baylibre.com; s=google; t=1796737860; x=1797342660; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=CS4NhcxvRRpgSYQhjIpNXYPlaV0XSBpgjjdoRT6MFrg=;
+        b=M67qBV4+ZzZUlc/vNZiyN7ggOEz5izsw4vrja9qC5mHDDaIrfLGrGdC4ffaHLJNLf0
+         uEj5A1g8pyuVgKhSITb2YLn7qPJCxb1dcpg8JGnOY1HrSUOaCTOYxrm7DMdQ1wRYhSp0
+         srgQe5PcuQmybKFpovZnubreKKy/Az9W2ObRwjy3YAGXTVZnfxFXWyyZzupDo6h+1JKS
+         fXbKvBFcQZXY3s8oDzoK9hFFZ3j+UCxByW0v9+8jFANqElUsE5+fFtkumqPUSihFqtVT
+         tSZ64Xo1R4RssRpJDAnzZCj9mgUjIxqESttinm78KdC9WPMPcfS4gzF9hYh7jiLA3xPp
+         6hpQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796737860; x=1797342660;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=CS4NhcxvRRpgSYQhjIpNXYPlaV0XSBpgjjdoRT6MFrg=;
+        b=qcMeqpdaGAfVuz21jVB2KeI5Hru68qnC6hCVnkzmSkqEhN12vTvJa5zstdsG7PLnPK
+         cmBy0+c5KZfNROh+PZMAWXAS6j6TizFAoZrxpeu/QzRmTj/ZwkzmbRM9gMeta6ADz8Y/
+         UOsqmqCAU8/jDRGBsxHhEaqIUWOkyPEJvwpjum08rNbO3uFjffpZ6kUKfynoFaq4zo/3
+         P01gJu3NyqZMNFfWfkInil3svMHUt8Iq8tK0Ct/M0xWVxtnthBMhr2AHnIkmG6fSUdMr
+         7/97d+JL9tfhRjx+NXsAiLTP6o3C95OlJSfuN0osjjZq0yvqtVcHGo2ZqG8RQUsHuJU+
+         AtHQ==
+X-Forwarded-Encrypted: i=1; AL+hErHewhBrDnkmEtzhTCmeMrD4WFrM+yvSEsJ3yKw34qf8inSCQcZKg3sobyNPXlQZ6DDAlogcN5gjV4w=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH7sLNphX7qzS8C6MQH4W2n9Zwz/I+lEz71sy0mpqSL+P4rFLA9
+	hyKGPHHQutVi4ib3h2ON3V58ZIzq4mjXsF2CWeeukzUkZoM5DkxjZKf/Jzyw+/B6rJo=
+X-Gm-Gg: AZFdTZcWVT9NXasJ1wut189dMt3E1jl38Z8Xofz/aPp0fv5P+jIxkB6VWTqdqUPKyi+
+	oCQnsTiLWr3WHC1eU+kduRpc9edzCk7IASqT2rNpsM8GnTtgWpsupgolCH4zTEPWpYHpKGsCENS
+	iiKoviM4FARdyLaoZWhNiJ9D+WJ6BpmSUcsQOxKoajc85Bt/OwgEkm4+v/aBKGQl9u55y6sQFg2
+	hYGIGEHce+l8rDMQr6WGGDdap6xufr1BS3n1Vprxzwg+aUK3qkM4gK9w8Cjsd2O3G27VzKFinuB
+	JNFoMoo6PwoDHAgqGeGC8yV9b7T3c8dvv0LLVBMf52xVXtESVMDYe9ui7YjKuK1mpq6IAYasjR8
+	fR0LfNaHvomzQdAO6hl27FbGwBwLEqdOMNeAhGCU3DRGHAifxk4eWbT1LpbuXtS+GUv9PUThvmt
+	/+ZYj+5qZuhuqdlqgarv/z9uH8tuM+1GHZ8500LBpE3VH1qqkaMYjhiB0UJIkkStj8E30++HOly
+	OZfOQibqFH+rB+O8FqzHVc/3peaa3nwMC/P0miBqks4CQongrlMzozNI/e1C3LV5aZYwpb2K1f6
+	F7fn6pu3FPdNXa0EJeH1BFmilYwkdTcd0mv7polvQJ7XfI1ZP4PavnpjxLIpzCA4zvsQn2DcVfk
+	=
+X-Received: by 2002:adf:e010:0:10b0:48c:58d5:30fb with SMTP id ffacd0b85a97d-4d1e2a13060mr20444846f8f.5.1796737859694;
+        Tue, 08 Dec 2026 05:50:59 -0800 (PST)
+Received: from localhost (ip-005-146-085-079.um05.pools.vodafone-ip.de. [5.146.85.79])
+        by smtp.gmail.com with UTF8SMTPSA id ffacd0b85a97d-4d1723b8ac3sm29735125f8f.13.2026.12.08.05.50.58
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 05:50:58 -0800 (PST)
+Date: Tue, 8 Dec 2026 14:50:57 +0100
+From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig_=28The_Capable_Hub=29?= <u.kleine-koenig@baylibre.com>
+To: Vinod Koul <vkoul@kernel.org>
+Cc: Andy Shevchenko <andy@kernel.org>, Frank Li <Frank.Li@kernel.org>, 
+	linux-kernel@vger.kernel.org, dmaengine@vger.kernel.org, 
+	Basavaraj Natikar <Basavaraj.Natikar@amd.com>, Manivannan Sadhasivam <mani@kernel.org>, 
+	Viresh Kumar <vireshk@kernel.org>, Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+Subject: Re: [PATCH v3 0/2] dmaengine: Use named initializers for arrays of
+ pci_device_id
+Message-ID: <axgKZ5jYOFO-jxwi@monoceros>
+References: <cover.1784547700.git.u.kleine-koenig@baylibre.com>
 X-Mailing-List: dmaengine@vger.kernel.org
 List-Id: <dmaengine.vger.kernel.org>
 List-Post: <mailto:dmaengine@vger.kernel.org>
@@ -51,64 +100,81 @@ List-Unsubscribe: <mailto:dmaengine+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:dmaengine+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: "Rob Herring (Arm)" <robh@kernel.org>
-Cc: Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Andy Gross <agross@kernel.org>, linux-arm-msm@vger.kernel.org, 
- Bjorn Andersson <andersson@kernel.org>, linux-kernel@vger.kernel.org, 
- Frank Li <Frank.Li@kernel.org>, devicetree@vger.kernel.org, 
- Sireesh Kodali <sireeshkodali1@gmail.com>, Paolo Abeni <pabeni@redhat.com>, 
- Konrad Dybcio <konradybcio@kernel.org>, Andrew Lunn <andrew+netdev@lunn.ch>, 
- Alex Elder <elder@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
- netdev@vger.kernel.org, Jakub Kicinski <kuba@kernel.org>, 
- "David S. Miller" <davem@davemloft.net>, dmaengine@vger.kernel.org, 
- Eric Dumazet <edumazet@kernel.org>, Vinod Koul <vkoul@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>
-To: Nickolay Goppen <setotau@mainlining.org>
-In-Reply-To: <20261207-qcom-ipa2-support-v1-15-b8c03d7f69d2@mainlining.org>
-References: <20261207-qcom-ipa2-support-v1-0-b8c03d7f69d2@mainlining.org>
- <20261207-qcom-ipa2-support-v1-15-b8c03d7f69d2@mainlining.org>
-Message-Id: <179673530542.3526487.10568862583682388397.robh@kernel.org>
-Subject: Re: [PATCH 15/16] dt-bindings: net: qcom,ipa: add support for
- MSM8953 and MSM8996 IPA
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="vm6jsgpksmpxasct"
+Content-Disposition: inline
+In-Reply-To: <cover.1784547700.git.u.kleine-koenig@baylibre.com>
 
 
-On Mon, 07 Dec 2026 15:46:45 +0300, Nickolay Goppen wrote:
-> Co-developed-by: Sireesh Kodali <sireeshkodali1@gmail.com>
-> Signed-off-by: Sireesh Kodali <sireeshkodali1@gmail.com>
-> Signed-off-by: Nickolay Goppen <setotau@mainlining.org>
-> ---
->  .../devicetree/bindings/net/qcom,ipa.yaml          | 41 +++++++++++++++++++---
->  1 file changed, 37 insertions(+), 4 deletions(-)
-> 
+--vm6jsgpksmpxasct
+Content-Type: text/plain; protected-headers=v1; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+Subject: Re: [PATCH v3 0/2] dmaengine: Use named initializers for arrays of
+ pci_device_id
+MIME-Version: 1.0
 
-My bot found errors running 'make dt_binding_check' on your patch:
+On Mon, Jul 20, 2026 at 02:03:47PM +0200, Uwe Kleine-K=F6nig (The Capable H=
+ub) wrote:
+> Hello,
+>=20
+> the objective of this patch series is to prepare drivers/dma for a
+> change of pci_device_id that requires all users to initialize
+> .driver_data by name. See
+> https://lore.kernel.org/all/cover.1780048925.git.u.kleine-koenig@baylibre=
+=2Ecom/
+> for more details. (This is about platform_device_id, but I intend to do
+> that for pci_device_id in the same manner.)
+>=20
+> v2 is available at
+> https://lore.kernel.org/dmaengine/cover.1781161455.git.ukleinek@kernel.org
+> .
+>=20
+> Changes since then:
+>=20
+>  - Rebase to current next
+>  - Add review tags by Frank Li and Andy Shevchenko
+>  - Fix commit log to talk about the right device_id type (i.e.
+>    pci_device_id and neither pnp nor platform) (partly found by Sashiko)
+>=20
+> Note that Andy prefers the use of PCI_DEVICE_DATA() over PCI_VDEVICE() +
+> explicit .driver_data because the former is more compact and the
+> follow-up change to struct pci_device_id could be handled in the
+> definition of that macro. I disagree here, as the compactness is bought
+> with quite some magic in the #define once it handles the union, and
+> being explicit (and thus less compact) has its merits, too. Additionally
+> the affected drivers need an adaption anyhow in their probe function,
+> and switching both .probe() and the .id_table in a single patch seems
+> right to me. Because from my POV my subjective opinion is obviously the
+> right one, I didn't follow Andy's request.
+>=20
+> Best regards
+> Uwe
+>=20
+> Uwe Kleine-K=F6nig (The Capable Hub) (2):
+>   dmaengine: hsu: Drop unused pci driver data
+>   dmaengine: Consistently define pci_device_ids using named initializers
 
-yamllint warnings/errors:
+There is some disagreement about style between Andy and me that we won't
+be able to sort out. Can we please get a maintainer decision here to
+allow me progressing with the quest this is a part of?
 
-dtschema/dtc warnings/errors:
-/builds/robherring/linux-dt-review/Documentation/devicetree/bindings/net/qcom,ipa.yaml: properties:interrupt-names: {"required":["maxItems"]} is not allowed for {"minItems":2,"maxItems":4,"items":[{"const":"ipa"},{"enum":["gsi","dma"]},{"const":"ipa-clock-query"},{"const":"ipa-setup-ready"}]}
-	hint: "maxItems" is not needed with an "items" list
-/builds/robherring/linux-dt-review/Documentation/devicetree/bindings/net/qcom,ipa.yaml: properties:interrupts: {"required":["maxItems"]} is not allowed for {"minItems":2,"maxItems":4,"items":[{"description":"IPA interrupt (hardware IRQ)"},{"description":"GSI or BAM DMA interrupt (hardware IRQ)"},{"description":"Modem clock query interrupt (smp2p interrupt)"},{"description":"Modem setup ready interrupt (smp2p interrupt)"}]}
-	hint: "maxItems" is not needed with an "items" list
-/builds/robherring/linux-dt-review/Documentation/devicetree/bindings/net/qcom,ipa.yaml: properties:reg-names: {"required":["maxItems"]} is not allowed for {"minItems":2,"maxItems":3,"items":[{"const":"ipa-reg"},{"const":"ipa-shared"},{"const":"gsi"}]}
-	hint: "maxItems" is not needed with an "items" list
-/builds/robherring/linux-dt-review/Documentation/devicetree/bindings/net/qcom,ipa.yaml: properties:reg: {"required":["maxItems"]} is not allowed for {"minItems":2,"maxItems":3,"items":[{"description":"IPA registers"},{"description":"IPA shared memory"},{"description":"GSI registers (not present on IPA v2.x)"}]}
-	hint: "maxItems" is not needed with an "items" list
+Best regards
+Uwe
 
-doc reference errors (make refcheckdocs):
+--vm6jsgpksmpxasct
+Content-Type: application/pgp-signature; name="signature.asc"
 
-See https://patchwork.kernel.org/project/devicetree/patch/20261207-qcom-ipa2-support-v1-15-b8c03d7f69d2@mainlining.org
+-----BEGIN PGP SIGNATURE-----
 
-The base for the series is generally the latest rc1. A different dependency
-should be noted in *this* patch.
+iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmsYCz4ACgkQj4D7WH0S
+/k7yWQgAi4IcO0XGkAQCSomRyVNRwMk39JGIujAMR5vN6TObpYPf7JKQUJwB/qYF
+2mybhxaVJ6tkgNWrFvGbgKO9+ZaD2W+CGtrZdz8dk1/Ol9ZrF/6xmVwEAIRLoISa
+wdzklsiwaDeBdeaebZeqWHpXOKw0JGubqpx4dRg36VrIB+3c+5QBWfChOE6Tb+47
+EpY6sJgCs3OYaN4WUmhkuINyfn6kVin7C5l7avWc1HrjM2gCRYZRkuNImiZBxIDM
+B91CEezwJx9uhjLbpOhtrJMcaO7hbSq/v2GFTgH6TVAkNUksgyEatK7OwC0frudM
+iBzvUc5zfSus3and11+erCrcAI//VQ==
+=ERTj
+-----END PGP SIGNATURE-----
 
-If you already ran 'make dt_binding_check' and didn't see the above
-error(s), then make sure 'yamllint' is installed and dt-schema is up to
-date:
-
-pip3 install dtschema --upgrade
-
-Please check and re-submit after running the above command yourself. Note
-that DT_SCHEMA_FILES can be set to your schema file to speed up checking
-your schema. However, it must be unset to test all examples with your schema.
-
+--vm6jsgpksmpxasct--
