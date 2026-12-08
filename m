@@ -1,100 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=209.85.208.54
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1796758937;
-	b=brob1t5g6wrQ8wJMMwCz7/qz0H+QKLBxXpVmuPKhp1vtzE/CVtpZAk347K2OFvkrihVE
-	 8oB8PaqyaLnZmFo9/msmHqdE3VZfGKnYA/yvGLD9eZU7l3p6Z9KStkj2C3IlRe332j2K6
-	 r5A+fEIjZtc2eCIcl8L4kP8RvU5ELDdYu7FWKBNxkVUwpBWCiNVumh9MgXT3ICP2lUCFz
-	 10hlfsOSZRL2ZM51zu9FUOnqv/HKQJmj23cizhED+3ACCf7RU8u8/4gQ/yULLxwxQ/4OI
-	 6cWUaPJpcDAgXDHP6V31yora3q5z3voiv7Eb3oK2JjFtZ4Ays6W2BV43pUj7lPBKJVA==
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.162.69
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796759667;
+	b=gcy9D1EKQLqg4Mynho97ecbHN58y8HE5tnplsKjANwWlqqm0mc+Bona1zJSeYR4EzCrN
+	 Jw4e5oXwkrngDkcM3GwaVymdnc5ZSK1P+vbaOns8RkKNW3SIPwlp627Q/qdlKDEzE486C
+	 ZbdBujBTJhbCBJw69DxdE/sXazeBCteT1VnG5UXgtwhFeOabjebpiH2YX0FasqOqVeCgC
+	 hFuCLb0HqJQ8byJludUII6ZigydIuiShFt1sFYCn6lqIWeWcpeR9+B9XxhZyjOOl5m66K
+	 kW0qukjavq9ZkXCHo3UgzCmSXDNIEglheYvsOSZY6+fbKg7mcLH6bdMHOpboPEOI/CQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796758937;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=Q8UWdm/5wQbsBnfwUPx5T8xeLtcmAGQM8U69T8xkLWI=;
-	b=ISugKyINXBL1y+7dN+fCo81V6/dO1h1xx2yIwsA2jC+hlzbbdEp55lStCGjN1K7ofeMB
-	 SPKWDdYESmOfltGX2jiHLktBfiF9W5NK9SkW1qd9kcDW601s2nFihJKC1owGz6d/mV+5n
-	 UqyTnH0UPDtRqZ8vJfK4zlrv0bBtZHM5vnVP2PrQxD22nGQjZrU4ra8K7Xs6ua86565if
-	 oFb9lb5hHcmRQrRr/a2kKA3C1J31LqQhlvGwCntYVpnQLy1DkRbfjk1X9vBVJqQw9oHMI
-	 3Kx4KbMXb/lZi1dlOtM9tFcxGpscjmj7kGQnKR0EIqag2lGojoIIIckVhMjZMkTiifg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796759667;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:Content-Type:Content-Disposition:
+	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
+	 X-MS-PublicTrafficType:client-request-id:request-id:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=ZhjE0uZykN5AcGuapipeGnLLV011xdA/yCcjTyD4jnQ=;
+	b=Jsl2n81AW2zOizLj9sA0lfSjXfDKoUWEFv8L/hI1xRrzCqomKUB/uAT7WhJSVLCcjIml
+	 7GeKBrR9F4eW+3kS4ZDisfWltYkx3CGQolM+ZZ5QjqxvgmPJIsmuKoSdObXvQ4TDZXOaK
+	 8qdQjSgxTWpalv0WVIxzFtW81eRi/jUR994Mw1JjTBUo2Lysz1X4hzbplxObJ0ztzL54x
+	 5M+6sMKT36ZWisTAlqZk5qnB4YwJeWPSakRuUdK+urzo09BHOrJ2d4rQG+a3wYpkkTq4s
+	 j6a0QS4Hs5A4mLo9o1QrnEO4fF1lxMVavxa5ZDQZr3D4Cog3INpOSrM0OQ27JY9MQiA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LwZ5L+GN;
-	arc=fail smtp.remote-ip=209.85.208.54
-Received: from mail-ed1-f54.google.com (mail-ed1-f54.google.com [209.85.208.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=oss.nxp.com;
+	spf=pass smtp.mailfrom=oss.nxp.com;
+	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=ky3mmZuU;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.162.69
+Received: from PA4PR04CU001.outbound.protection.outlook.com (mail-francecentralazon11013069.outbound.protection.outlook.com [40.107.162.69])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3244606A32F
-	for <dmaengine@vger.kernel.org>; Tue,  8 Dec 2026 19:42:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E3244606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CEDBD606A31D;
+	Tue,  8 Dec 2026 19:54:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CEDBD606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LwZ5L+GN
-Received: by mail-ed1-f54.google.com with SMTP id 4fb4d7f45d1cf-6b87a1a2babso2303459a12.0
-        for <dmaengine@vger.kernel.org>; Tue, 08 Dec 2026 11:42:16 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796758935; cv=none;
-        d=google.com; s=arc-20260327;
-        b=hKOTxGpDw2RWtDRrTHSdjDpDyfFdI30/rfvVl+4Utykn0da6y28O7EajpmXs5TA9+y
-         FKpTumjcH/u3H1B6KXVooNpGz/2YcJh1ztNg8EzfLOKPyOuXX3SOrQd5ARGXW+xNqiOS
-         GzQcflheMRT5xlVGUS6/EAgTKN0LTDqnML6IOE3rfXMMwZdPVFiM42roslp//Y4Dvf9L
-         Li7Wo+/Wyy2DvnV4S5H20o7UHQND8X3DA5mHKvU45bHCOHHUOcFaQqHuQ5i8xEVTpa0p
-         7Dbj17bdWseOOAniNIp479+sbvABCGeLlK0nL0CxBtC6RFcUgfpdV0BegB5JtgMcDW3z
-         gTkw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=Q8UWdm/5wQbsBnfwUPx5T8xeLtcmAGQM8U69T8xkLWI=;
-        fh=eL9heSFVLgJfXOLRIhgijo8FMZjg0jMVL2As0hKdBRo=;
-        b=mflv0OVTIL1zWLpdCuPTtHLOnXrp4el7ouY1D1AAw7iJJtyMOcIJoo1/undYYaTn7m
-         1fAIXoAeLyfltylufH5z+5Y07v++glVuM73JSuZPtdWuW1JZZcBrpt8/a+OpHWcHeFdD
-         JxSdlPnXh5UXzk8g7pUilEmS7NObtDcEIe+ZCKu6J7eePv7edCnmoae6bpjco8OBGa+0
-         b55GIkGG2Titk0wtmQcQreYjdbqT3wK0Fu1U/8TdTuL28apwgNsuaBZlK+gWDgjMM3TJ
-         AkXTGfrZsGItaeMPnmTozqvVyBXA5nk3NkIA0x8nQBHvTG7CiRzWjichCCmryY8l1Qfz
-         C/aw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796758935; x=1797363735; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=Q8UWdm/5wQbsBnfwUPx5T8xeLtcmAGQM8U69T8xkLWI=;
-        b=LwZ5L+GNWFhO28eTMayYww3GtBJjlWlShfkmbynU/ZaMnNoL4n/PSRzUdu6rS2eOxd
-         EUAdXLyz5h6EAxCmBw6WdY1sEuKs6jVxM06P8Glw2p0dxQT7TqrUv4SSLPDrdPDtKOUV
-         9K0Y7JtnnZ+n9OYCs+0gT4rbXWJR/S4VSATG62zu5s+6hUr5T/CZpqP3bbbpAeBiUAEn
-         l0x9OPK+mnHowxqVaHzwH+zSTM+jwVpS4wdA89oNkKLm1SQoNQe/0Q+bQHkMgJTgf4Du
-         BS+UaN5x7a8cAFIOaLwT/MHpKBIfXtLanV8mLQLFESAYC1v2FQnjWb69gefgMZjJj/QA
-         SYCg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796758935; x=1797363735;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Q8UWdm/5wQbsBnfwUPx5T8xeLtcmAGQM8U69T8xkLWI=;
-        b=XaV20JFqZZgxdArEwfDeYqnLBxF8r5RhViRgDv0mzZoDDoxKVd8sG61qtTjlTJbMtt
-         5pPaoEcKdp/fSKcpT0OoPDnt+PwzmchmpCAbPG73iSzc2MZXXM+B9BqkEj4F3T6ysTLj
-         8Vrh3NmOVmFPwbplXtHBg2qKMOhgukffnAdVTkoPGwCfsARgqwvm91VTAqvm5J3kNzuO
-         cZ9Aw3FzwXZ/oukfUQ/BXpMHZa0C+KauEgTNcFrv8mCPyGLzCWp5g+BvNv1Ki+5YSq1Q
-         Wfo6HBb2Oz8RJTjEvmlAkEAr37twdX+y4RkVIrP/TbCeRwBvvOpdec+VY5J3Pb3u7LIW
-         GJBw==
-X-Forwarded-Encrypted: i=1; AL+hErHIoxnGXmgT2C4G2frkJPDX1v7K5kEA9DxC4/tOdyfFGPhLS8DV4m3EGNnlyN7rR2L2TlKDsqwxP8s=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF8BfI3Z6tjfoV+WZi0dl+lZCixZZf+RJYGL0vEg6hfmD6AzG0F
-	1epHgYDFUvjHjIWZV2CM+DKlqmP/BIcaWDbj6sM7RP3/urN1nCuiXij1vK7T6oUgag4HnF4JNwB
-	AqFdklY9nS0+Mc89hh1f4iqQnCKP6HWU=
-X-Gm-Gg: AZFdTZf4lCtqIU7/tFzrQmEmwPSBiL6c0RhbuFf21U5Pknn2oFYVTkjhqU1FoDn9T4I
-	wSdaxbwhxVu0zaJii82dt0SOKGG3C2Gbzr5Buxkwg784NpsdBuDE5HT3uvss1W5DUm1dUxII6PF
-	ApUyzc62p3GlyYFxmqK7wYHmBSOGvX2lCmLqyMSSUdHUBMnZCf1YPdA3QcUqsGWJjGLW0FgDaZP
-	64NFaElGj2tpEkJjpEQAy0TSCxY5+IomYHNDpvED0EP7s7s6xhzilKohLSoB2R7cy/Pko01Grbu
-	y0SoJ486BK8GV0gWymgqut+1SYQT4agCnkxTccbrAn4xFLJDvsjlcdWekM2hG2TB8zuT+PWSVfb
-	Pk5jqSNjVCakmGeiUseRkH0664wxBVTOOrRIi9IGs1ct1+haEmXE+E6BDezc2pOH+ZGt54w==
-X-Received: by 2002:a05:6402:e8b:b0:6bd:37e2:d068 with SMTP id
- 4fb4d7f45d1cf-6be65de827fmr136258a12.8.1796758935010; Tue, 08 Dec 2026
- 11:42:15 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=ky3mmZuU
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=MTLZCXH5RC0phW4iwBllISBedmdemeZCGiXy4+SDOtN2yQj5k+Hd9H8mb6pxMHUE+vxhzci9x2IIQSCLoALPqogIdg1q1sbHr4wGtX9t7dAQQW5yeC3+pZSR9mDwrnZomXfFxMPJr9uTDW8/PY71rzrChayDUqqlyiZt0zNBe533RwXTmxgX+a4g1bHOGNKF5CXmEh2t8XUSF6OjU9/5V58cypvThU7QFfLLH22+I6ZfGQDAVITeUOnO9g3TFdm3zfSnu06Xq6u8XMLhCSz6RqyuAsBTKvk5zhgI0AJg7a4PsOk7DaSgW6JHSQb1B22OIU7wOjMNAWGjdfaqA19YOw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=ZhjE0uZykN5AcGuapipeGnLLV011xdA/yCcjTyD4jnQ=;
+ b=KcmguYDUMQqsbVoharWIpKNlhNTvCCuwH6eUIffg7jMOkTOuOg4ppojyelLLF4CoBaKfcM162DsIFdEoWak19Ffdhrv5gNSU0TTCDmgbpOwqXgwcIFdgZIWrKmUeXNFFGej45rP42Z6fT+CZ64pR1gI5Kre3gvJkNpWkWIxlXdIbHkOw61r/VGr6W5mxLr5bivE7nRlplqUI/3puBawwq+wSGqpxHmSnCibhBy+YJXIIZ4l+/xq2T2XwE9hfWe8TRWsyCNg2mC/Pi/FHOwCvcItfcY5ThYMa7t2y6PKtQIBWWHRWhDXBcGkq7hpmgv1vds1NAmwEoAehDOm9zPHIXQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
+ dkim=pass header.d=oss.nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
+ s=selector1-NXP1-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=ZhjE0uZykN5AcGuapipeGnLLV011xdA/yCcjTyD4jnQ=;
+ b=ky3mmZuUx/R7HwgBkAYj3zzztltBNncUU5yBKVXCc6dCmv5XUcgFUTPyJkj2c3m3hLgOXH5yqy83vGT8eLH2T/veSfK8e2n3c1JKIaZUTf2KG1TbWVrmVSuzfMWyPQTeCX4MQpHSOG4W5TRNycE5VTde9iPKMrHe14IlE/KmTncqN8UhPczm/F6z6AQUhUtpgbqNevoqG/7IJZMf/DMv7W5ADNOygieYXcHF/GVUaI6b1Krme4SWpurq6c4alcUwVYYgcpVN6+aRurhXr+v0lj3vuZwb424AG85gCPkb4P254688ppDwb8Db49sqxBSHN/4vkdnqOAWEkQo+jXulnA==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=oss.nxp.com;
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
+ by AM9PR04MB7585.eurprd04.prod.outlook.com with HTTP via P2P; Tue, 8 Dec 2026
+ 19:54:23 +0000
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0688.013; Tue, 8 Dec 2026
+ 19:54:23 +0000
+Date: Tue, 8 Dec 2026 13:54:14 -0600
+From: Frank Li <Frank.li@oss.nxp.com>
+To: Yige Jiang <yigejiang86@gmail.com>
+Cc: Sean Wang <sean.wang@mediatek.com>, Vinod Koul <vkoul@kernel.org>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	Frank Li <Frank.Li@kernel.org>, dmaengine@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org, linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH 3/3] dmaengine: mediatek: hsdma: Fix channel
+ unregistration on remove
+Message-ID: <axhgZqq4X4_oYNF6@SMW015318>
+References: <20261209.dma.179674684729.76181.9303558247913646915.0@gmail.com>
+ <20261209.dma.179674684729.76181.9303558247913646915.3@gmail.com>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261209.dma.179674684729.76181.9303558247913646915.3@gmail.com>
+X-ClientProxiedBy: PH7P222CA0023.NAMP222.PROD.OUTLOOK.COM
+ (2603:10b6:510:33a::30) To MI3PR04MB12438.eurprd04.prod.outlook.com
+ (2603:10a6:290:76::14)
 X-Mailing-List: dmaengine@vger.kernel.org
 List-Id: <dmaengine.vger.kernel.org>
 List-Post: <mailto:dmaengine@vger.kernel.org>
@@ -104,110 +100,122 @@ List-Unsubscribe: <mailto:dmaengine+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:dmaengine+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <aYNHeqYYa9ixrksM@smile.fi.intel.com> <e7a0d992-ed5c-4435-b567-e0b873360a48@app.fastmail.com>
- <72c71247-8b54-4820-b25d-34f659e7f957@app.fastmail.com> <20260204153402.GR2275908@black.igk.intel.com>
- <0d13a547-5f4c-4d5b-83e2-3530469d36c1@app.fastmail.com> <20260205103129.GT2275908@black.igk.intel.com>
- <1654dd48-c86b-4756-82cf-d1fec5732d60@app.fastmail.com> <179648820320.14288.1822100622136732138@gmail.com>
- <axZ9L7RaWLgN6yt8@ashevche-desk.local> <179675379010.7778.4448134525128150564@gmail.com>
- <axhU0upicWj833pC@ashevche-desk.local>
-In-Reply-To: <axhU0upicWj833pC@ashevche-desk.local>
-From: Javier MV <javiermv@gmail.com>
-Date: Tue, 8 Dec 2026 16:41:38 -0300
-X-Gm-Features: Aa3M54pvfyVowm7g93H4h500mf_BlQIBUskvhG93WM6W18_Fzbip12QNXl2FV0o
-Message-ID: <CAG6q6aXQvkFjXvVHjy6ZfNCBjqOWKzB6hOx8WD31AoBcqm5S5g@mail.gmail.com>
-Subject: Re: [REGRESSION][BISECTED] Lenovo IdeaPad touchpad does not work when
- idma64 is present in initramfs
-To: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-Cc: correctmost <cmlists@sent.com>, Mika Westerberg <mika.westerberg@linux.intel.com>, 
-	dmaengine@vger.kernel.org, regressions@lists.linux.dev, vkoul@kernel.org, 
-	linux-i2c@vger.kernel.org, linux-gpio@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|AM9PR04MB7585:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: 3b663058-28de-4c06-85e4-8562914c4fd9
+request-id: 07968d41-9f5a-4815-7498-08df55650ea6
+X-MS-Office365-Filtering-Correlation-Id: 07968d41-9f5a-4815-7498-08df55650ea6
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|19092799006|23010399003|366016|7416014|376014|1800799024|4143699003|11063799006|6133799003|261009223027099003|261021121427099003|261021130227099003|261021133027099003|261021135927099003|261021123027099003|22082099003|18002099003|56012099006|260925021311599003|260925022911599003|260925021911599003|261102123227099003|261026130827099003|261026140227099003|261026135527099003|261022113327099003|261022115727099003|261026121527099003|261028144727099003|261022075727099003|261022105027099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	BBL9gZ+SACOM+C4LbDkl0oAh8SRpGr5sB8+MtF7grdrSBoGtMXRY50EdWK9/GrbHYeJq4UF3FnxpFDS7RqDie3xZMQbN4Weyl4x9YZFA9niNAHj9LKNh0lFD/yDJ+hMNuNEblsGZY9Tmp1zRxo0oCJOdEkROcZb/Yw6R7NvXH56BCVlsgPfTN2eyi9pfpJU/vPoqSrP7rl26ErheKRHrGywnpF+ZtCsHE67Mj3avocCyABNzOMYFWt4arRS83PVGThyE6+uUtHX0d2u+bXTizN1ub09KOPR8QuYdcUN3tZjU3JSedaBj9M4qLAvKtx65F/h3LthBiJVIC1pohkr9zmXuW/Mo4DetBCqqjKn6hkATlI8sA0iWh/0riMUlXiGsOaFiKWXMKb0MyqwqEftcHg2hgV5LLcV3LRhhy4tiu6kcEYrAed5f9l+sepGHXlu5iTZwjQ78OwLSEddPoSVKROg2UtfKhAFdgxPpvpwai0ndAdTzTU+RCe/TZ5Hg30p19ZKnGBvbq8gUrus2mM/1iAvN/J+vupJZnst1zRW6Q2tWfpwGR0524UG9Yvuv0ksn94MLjuyhwN5Fndpg0IDBe3NibysUYr1wSV0UXDI24G+1rpRk5rb2hJr2BgrWfr8X
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(19092799006)(23010399003)(366016)(7416014)(376014)(1800799024)(4143699003)(11063799006)(6133799003)(261009223027099003)(261021121427099003)(261021130227099003)(261021133027099003)(261021135927099003)(261021123027099003)(22082099003)(18002099003)(56012099006)(260925021311599003)(260925022911599003)(260925021911599003)(261102123227099003)(261026130827099003)(261026140227099003)(261026135527099003)(261022113327099003)(261022115727099003)(261026121527099003)(261028144727099003)(261022075727099003)(261022105027099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?ViPfoC7k9JPw1K11Hg50ffvnIj2pVuVfEbn7OyeadnFVK7kuOjLKUmyj2xaT?=
+ =?us-ascii?Q?wTOBdUPjZxt0JFYPK1dk0/X746qNh1+NqsVxnKF7kw17SUk2kjKNjwRRc72f?=
+ =?us-ascii?Q?p6qUSkvQ37RuGYKskK+RRQAmEjRd85DP0lWiF9UnALzx3YFFTmF0PsE7FZqx?=
+ =?us-ascii?Q?Ed4F4Tp/lnhwVAk51hPcoZnaLv7ly+pCoy9OaWTS+3eaSXbcHriQ1jI/JaQs?=
+ =?us-ascii?Q?QauTwcMWS12pXqbxPbwQVfF5wCcYqEHzWmuKowSnn84uIDOL+lrblM9mIz7r?=
+ =?us-ascii?Q?ke/4rhYjXa6/CoUDAciY1wtPuBSd7r1wXuBz7ks5Eo5jezTG6p3ZFiN/mByh?=
+ =?us-ascii?Q?tMYHbQJWsgYl7RsM5WwZ1lUxcGdDYsl7gbMuS6yR/a5vFBhSayxmgdTghNcr?=
+ =?us-ascii?Q?Q5nPLeiHr77T3p4aksDQQy8mXxgWmlK+yMzksT6fh8/1wYpZzppDDx3caiUn?=
+ =?us-ascii?Q?C7XivS37Yi3RAbU3oyUAYKWttDQvRY9O3wgwdGia8kW73m3jpYkCdL+0P1rE?=
+ =?us-ascii?Q?/v6X0pVFA21X8exskFhadGVtjK9Wj8o6rXjis4Jfjz/a0dWdD7ZwviJrjVHg?=
+ =?us-ascii?Q?k56gElEQ/JJ0iNDPSg6j99HU65kcEMQsnkYpCTDamYFFnikH0jgXcLnCemfx?=
+ =?us-ascii?Q?0BlZkn1fB7UacCv42HtHv6+Wua2YIIdPjy9YaO41O6EEF8SRYS6at6GKsE2y?=
+ =?us-ascii?Q?mW+W402kgzP93pDPwI7T6t0XiiCun4bOia0cWG4W2HeTiY6sWxiUi/1Jsc/s?=
+ =?us-ascii?Q?mcZi+eUkZP3zHNZWYP1N544iVl/f+N0uJ+0J3g+A+xf03jazPMdUv7VsGJkR?=
+ =?us-ascii?Q?QD5WgyWWneAXeBIKVgjSoFiYt+krIp5kKgtqhTHZj3l8McZXmYKKJyqXuW6x?=
+ =?us-ascii?Q?1+W2B5ITczr2rs9E9M7Dpe9RlXUN5LJ02KJdyGOtcturq4NCYsckc+5PFpih?=
+ =?us-ascii?Q?WgyKfcmPWoTovQ3ow3RLQhq7BqbVpMfZUlNQnhAVgwOFf8Ymy5jdKv352NBZ?=
+ =?us-ascii?Q?un9BXQMdU9MZ/ehFiwxcMAiYCSIQpizDCvRur/fZhuh7DDN3h8zAjQhU4Ag3?=
+ =?us-ascii?Q?nC91uJs/3PpCj8K9azCXuMUhhQLRMOnlMnjH5yLWyHfEGKgtSpzxUu/pC2e2?=
+ =?us-ascii?Q?PokX18PyzKhKLTfQw5xJBlpMtf55r3cuNVAdmF1aWYOulMO6/v1dOPIshR4t?=
+ =?us-ascii?Q?8hCob35InA2oOLMqv/JXPmrxRAUS6dJ3Uc/4VaXTe98ShkVUSTdtSsMCNI+g?=
+ =?us-ascii?Q?OhaFt5Mnnx87uqAQbm8fBo1xlK7MHE1khhRDeT9ZjVLbpyo5F3kQeQLRJSxW?=
+ =?us-ascii?Q?PTEH8gNIzLmd/7GLUi1Z5nDFtBnmWiveoE5wAXzkmQhlJTNiNnSFJlAjI6AN?=
+ =?us-ascii?Q?V9EUuNd9e3CqzHszk5c/f6qVstDR9dR9HrTauADs6OTd6iOC+ro/TpWb0PZ4?=
+ =?us-ascii?Q?x5xPop555GAcKSlGsWOJ1zdL/boUlMKih2I51NPwe58xvxQ/v9y1B67QVbeZ?=
+ =?us-ascii?Q?JLQ3znvv5qmu8v7ScO2cfxW/R3fOJv7ydh5XpzCUGsq+8aQYB1QYX+P28eWD?=
+ =?us-ascii?Q?CajEpUlBIc/ntIBHSt/zEFPo2yimO1ZmhsTQHhsxngnSwwq0ftDqrpTgTOEv?=
+ =?us-ascii?Q?NgKuuke1KN4wy0aeHjfSd6VRxvBKBdjZUeGLNO8PBiFYSazC/npfu69+piXU?=
+ =?us-ascii?Q?ak5mWojkLkLQNYtPB8RH0B5y3hxhUAjJ6SuSIirTTaZZ5LiklLxU9kxRRicJ?=
+ =?us-ascii?Q?kso6zCbniH5c/HrzbYJ80uB11JYwZcNXveUo0fCeFdQCwoQaaD1S?=
+X-OriginatorOrg: oss.nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 07968d41-9f5a-4815-7498-08df55650ea6
+X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 19:54:23.7950
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: NtoezhgNdRrZHHMD3IQiliElDlCF+BOgnXcilsmEQbisqDosE5+mchGZNdhnd983HaPc89S1Ha3N/++CliSZXzEhw2SQt3ajamS90ePrcWd5v9wPFn5g1XUhWYN5MiWb
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: AM9PR04MB7585
 
-No problem
---
-Javier MV
+On Wed, Dec 09, 2026 at 01:40:47AM +0800, Yige Jiang wrote:
+> mtk_hsdma_remove() deletes every virtual channel from hsdma->ddev.channels
+> and then calls dma_async_device_unregister(), which finds the channels
+> only by walking that list. The dma<N>chan<M> devices are therefore never
+> unregistered and their chan_dev->chan pointers are never cleared. After
+> root unbinds the driver or removes the module, devres frees the channel
+> array while those devices stay in sysfs, so any local user who reads
+> their in_use, memcpy_count or bytes_transferred attribute reads freed
+> memory. The channel devices and their per-CPU counters also leak, and a
+> later bind that gets the same dma_ida id fails with -EEXIST.
+>
+> Leave the channels on the list, so that dma_async_device_unregister()
+> unregisters them before devres frees the array, and free the OF DMA
+> controller before that, as the probe error path does, so that no DT
+> lookup can reach a channel that is already unregistered.
+>
+> Static refcount analysis identified the problem. An LLM assisted with
+> code review and patch drafting.
+>
+> Fixes: 548c4597e984 ("dmaengine: mediatek: Add MediaTek High-Speed DMA controller for MT7622 and MT7623 SoC")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Yige Jiang <yigejiang86@gmail.com>
+> ---
+> Compile-tested: arm64, GCC 14.2, W=1, CONFIG_COMPILE_TEST=y, CONFIG_ARCH_MEDIATEK=y, CONFIG_DMA_ENGINE=y, CONFIG_DMA_OF=y, CONFIG_MTK_HSDMA=y (object only, no new warnings).
+> Not runtime-tested.
+> Trigger: on MT7622/MT7623, root unbinds mtk-hsdma through sysfs or removes the module; after that any local user can read the stale dma<N>chan<M> attributes.
+> Allen's DMA bottom-half conversion also touches this driver. It changes
+> how bottom halves are stopped and leaves channel unregistration order
+> unchanged.
+> https://lore.kernel.org/r/89d317d0b1fbdcdc7e7b8683f607e59759f09ecb.1796741955.git.allen.lkml@gmail.com
+>
+>  drivers/dma/mediatek/mtk-hsdma.c | 4 +---
+>  1 file changed, 1 insertion(+), 3 deletions(-)
+>
+> diff --git a/drivers/dma/mediatek/mtk-hsdma.c b/drivers/dma/mediatek/mtk-hsdma.c
+> index ad5883cf6165..a75b37db5cb8 100644
+> --- a/drivers/dma/mediatek/mtk-hsdma.c
+> +++ b/drivers/dma/mediatek/mtk-hsdma.c
+> @@ -1030,8 +1030,6 @@ static void mtk_hsdma_remove(struct platform_device *pdev)
+>  	/* Kill VC task */
+>  	for (i = 0; i < hsdma->dma_requests; i++) {
+>  		vc = &hsdma->vc[i];
+> -
+> -		list_del(&vc->vc.chan.device_node);
+>  		tasklet_kill(&vc->vc.task);
+>  	}
+>
+> @@ -1044,8 +1042,8 @@ static void mtk_hsdma_remove(struct platform_device *pdev)
+>  	/* Disable hardware */
+>  	mtk_hsdma_hw_deinit(hsdma);
+>
+> -	dma_async_device_unregister(&hsdma->ddev);
+>  	of_dma_controller_free(pdev->dev.of_node);
+> +	dma_async_device_unregister(&hsdma->ddev);
 
+This two problem.  and use manage API to fix this one
 
-On Tue, Dec 8, 2026 at 4:04=E2=80=AFPM Andy Shevchenko
-<andriy.shevchenko@linux.intel.com> wrote:
+Frank
+
+>  }
 >
-> On Tue, Dec 08, 2026 at 03:16:30PM -0300, Javier MV wrote:
-> > On Mon, Dec 07, 2026 at 11:32:31AM +0200, Andy Shevchenko wrote:
-> > > On Sat, Dec 05, 2026 at 01:30:03PM -0300, Javier MV wrote:
-> > > > Two things I couldn't verify, in case someone knows or can find out=
-:
-> > > > whether the ITSS inverts IRQ 27, which would make the idle line rea=
-d
-> > > > as asserted, and whether the firmware routes pad 82 to the IO-APIC =
-on
-> > > > purpose.
-> > >
-> > > You can add apic=3Ddebug to the kernel command line and check the fla=
-gs.
-> >
-> > Thanks, I did:
-> >
-> >   IOAPIC[0]: Preconfigured routing entry (2-27 -> IRQ 27 Level:1 Active=
-Low:1)
-> >
-> > The IO-APIC treats a low line 27 as asserted. With RXINV =3D 0 on pad 8=
-2
-> > and the touchpad's line idle high, the line can only read as asserted
-> > if the ITSS inverts it, so that step is consistent, even though I still
-> > can't read the ITSS bit itself.
-> >
-> > > A missed one:
-> > >
-> > >  - Push OEM to fix the BIOS (unrealistic, I think)
-> >
-> > I gave it a try anyway. So far I know of three Lenovo product lines
-> > with this storm on IRQ 27, each with its own BIOS:
-> >
-> >   - ThinkBook 14 G4 IAP (21DH), BIOS JFCN51WW, Alder Lake-P, FocalTech
-> >   - IdeaPad Slim 5 16IRU9 (83FW), BIOS PFCN14WW, Raptor Lake, ELAN
-> >     (correctmost's)
-> >   - XiaoXin 14 IAH8 (83BF), BIOS LACN42WW, Alder Lake-P, ELAN
-> >     (runzi.wang's report in this thread, 2026-06-27)
-> >
-> > The changelogs of the later releases (up to JFCN51WW, PFCN19WW and
-> > LACN44WW) don't mention the touchpad, I2C or GPIO. I asked Lenovo on
-> > their forum to clear GPIROUTIOXAPIC on the touchpad's interrupt pad,
-> > and asked affected users to post their model and BIOS version there:
-> >
-> > https://forums.lenovo.com/t5/Other-Linux-Discussions/I2C-touchpad-fails=
--on-Linux-irq-27-nobody-cared/m-p/10056794
-> >
-> > runzi.wang reported that acpi_osi=3DLinux fixes it on the XiaoXin. On
-> > the ThinkBook it changes nothing: pad 82 still reads 0x80100102 at boot
-> > and IRQ 27 is still disabled.
-> >
-> > > >   - The same, limited by DMI to affected models, if a general chang=
-e is
-> > > >     too risky.
-> > >
-> > > Maybe. But it's already quite a long list of the machines and in some
-> > > cases the IOxAPIC RTE is not #27.
-> >
-> > If Lenovo doesn't act, would a DMI quirk be acceptable as a stopgap? If
-> > so, where would you want it, and what data per machine should I collect
-> > from the people who report?
-> >
-> > One caveat on any fix in pinctrl-intel at probe time: on Arch-based
-> > distributions pinctrl_tigerlake is a module loaded from disk. In my
-> > failing boot it probed at 2.917 s and IRQ 27 was disabled at 2.980 s,
-> > so the routing would be cleared only ~60 ms before the line is
-> > disabled. It would only beat the storm reliably with the pinctrl driver
-> > in the initramfs or built in.
->
-> Hmm... This doesn't sound like a nice solution, but it might be the last =
-resort.
-> Nevertheless, I have one idea to test. Would you able to build a custom k=
-ernel
-> with some patches I cook and give a try in different scenarios?
->
-> --
-> With Best Regards,
-> Andy Shevchenko
->
->
+>  static struct platform_driver mtk_hsdma_driver = {
