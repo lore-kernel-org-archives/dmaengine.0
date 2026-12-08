@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796734033;
-	b=bUwngijimwULQh9RWq36Wh0i+0ETX8R4FAcgg3TLr/Y671wmnEW9/DuSan/mtDG3/JYu
-	 Hzsrh8bfUmHfvue55ZtAvugeJZPF0cJ22Ju3l2pA/PNqfwnc+Riga96pQHAhuqjqCxUR9
-	 xaMATP2USnmW0CkbB9ADcOLLjUH4eyqtdW2WYoNEMXf5cCEzBjAylLOJuRcgA9/qDfhD9
-	 MPg/IvLm3621Zug+EwOc5o8hKrirgaf633qewBoTynkYw9Gw7+GLiICKUa7KRIsrlSBd6
-	 /MFj1+Ue7MkqVpszZ7+3QxUAu2ovoG2pLB9yv2O2loj2mJ7YIscu3oUDPFYUzubUUSA==
+	t=1796734034;
+	b=42IXJ6rUx/pqfZFmF+P0FNwwM5awJPuqQk3en4wROvgW4Kh0dHZOyeVBifRapsY5ypSY
+	 yYxsuG6ljYGs6KLQ3yZZjuSKDUhYeKqUhJ7bW9HutFRdbPRl6lY5c2lBeyY/d3y8tpdJe
+	 E41iceSLdTGXwIXn209X9wpcvQBq5MKe6fSzuu/IzyAof81DqTpXLhmRBrVcCKVhAGDu/
+	 nmHM19SGLK3/o0wqt2Gz0jty5/T1hlERqg36+Zfsam3Az7zO+0XL/4Ha0sAQYRYSshBIm
+	 0Ah3UWvJHdf2+Kb/cS0IlN7SCrFCWKI6AW53BmrhO9t2CziwexD7EqcBqNnk08SCz8A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796734033;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796734034;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=0AteybnBuRCzyzraDiXnJksj/MeeVFSyfG1Igx/ljxI=;
-	b=t3kmovgU+HPBJ3MiXYTA4T3h+DbVBQt+Mh42QaSglE34t1XHVwftECJ1W8wiu0TFHu9u
-	 Cgz6I9DTTg0exphvTDv3eZ8lza4NQy2QZ21z2/lY/N9ahQSUfmav8v4/Yj30zF8qkkAQe
-	 AS/qS0at3paC57kSgZQyPs/H6AzU+vqaI37zbj/9cto0Onq9QTQoCYEKOsKQSdWDHMc4s
-	 p3BtOE0xMj/H0FU9LyXQlzKdcDa+SpswZNWg/FwZMP9vSWaUhyfnjcDcT4ftQncd/jMuV
-	 uxbQp6RAJ9Ea9ICp/u1ZT2GRXPKJhI1LdREbtZ4nGnp9dVMn7mgnfa4RFhjHFPL8kGA==
+	bh=+zPuLOrwDAFz/tHvVevT8MNZWZ/NtAtWqg+Dw6llAjQ=;
+	b=uiMBwpY8dyxRxWn2O+37BaQKEKUSnwxhUfcCGPC0xZ5kItYmxdqAKNoYtX5ic9waWExP
+	 jsyN6K1iQPoRMXrjkxAhKHHrVtA1vFqGW06zZrBHBNvQLvjJ0LSf4Pen7txE7h7IwatAF
+	 o1SOcl7QtE1AZdl+dSOm/dGerEaSw939KAmap4g6Tphfl6j8kA4OFFIjfQVesR30/tBfu
+	 abRrQbSdbEfw287lyF+iTX4kCdeTbuQH1tHBE29QP6TiJTmUTjyIXdb4kSaMXLK9WmdQ/
+	 vqoi6YmVF5AzmBtlACWgX2/CAdGz2JWQTBFWaAiiNX2Vpc6xz2aDLIuTZLtO5N+9+uQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q0H06Bjc;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SlftIszg;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0948606A6B0;
-	Tue,  8 Dec 2026 12:47:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F872606A688;
+	Tue,  8 Dec 2026 12:47:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Q0H06Bjc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 663731F00936;
-	Tue,  8 Dec 2026 12:47:13 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SlftIszg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 288371F00A10;
+	Tue,  8 Dec 2026 12:47:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796734033;
-	bh=0AteybnBuRCzyzraDiXnJksj/MeeVFSyfG1Igx/ljxI=;
+	s=k20260515; t=1796734034;
+	bh=+zPuLOrwDAFz/tHvVevT8MNZWZ/NtAtWqg+Dw6llAjQ=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Q0H06BjcP04IZbdd+LvwOq3YfZZRC66QaaemC1miSme7VGtSk9EDqbxde7ar9umJN
-	 GUMDEgm5G3beFsJFkRlUcPgVVyv91Ppm3Uz4zlc3JNL+e3eZh6X5/2ZzDaYFwpfQ82
-	 HjnEwKYqKj14YfhvKnPTfG/XBgKIENzd/lSbMLEYJ2V67lIik+DcVloMXwSbs16NJt
-	 HvtBRDIOJx2yJgGNvVnXQd2sb/Be8tyOBYr4B6IZe/mYgqJEzDSDfcSLk06HSxpcMV
-	 yF9Rarqpmm5l0+YUfPGFdzGlQEodhQJ9Ry5/NPLTLDc05ZltqElVtho29f2iuoBjBB
-	 XNCbEp7uf8iWg==
-Message-ID: <sashiko-outbox-256516@kernel.org>
+	b=SlftIszgYvnvq5EDRK1ErVn7AKcIK7yLNze9/IxqAuxVnPO3pcuFPiRtFt8Ali3ED
+	 ZrBk5vSOlyynKhHnWGorMWEj5SyCxrZ0D26t1JIC1TdeYddesx0VOr84+gq81IiJpG
+	 YebrB+AzTrR6GLEnjP/OkJ6XNPZgPGNVtcd3bfksuGhWWlY0tDY4aXGrHUOo2r1Xit
+	 FBCTP6hfsJWMOYqwGbZ7UWrmEwa99DzYBZuhz/fCr3jyGgl3kFu7013KGVSPulO2KJ
+	 nrxp6NFXqVhcZVvxmCZ9Z/NKPWN1u31mzIGMiGVBH8Jni25YW2MxF+fGhq8DhBbOxV
+	 m+V1P2C0tlWow==
+Message-ID: <sashiko-outbox-256517@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 15/16] dt-bindings: net: qcom,ipa: add support for
- MSM8953 and MSM8996 IPA
+Subject: Re: [PATCH 16/16] arm64: dts: qcom: sdm630: add IPA node
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Nickolay Goppen" <setotau@mainlining.org>
 Cc: dmaengine@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, vkoul@kernel.org, Frank.Li@kernel.org
-In-Reply-To: <20261207-qcom-ipa2-support-v1-15-b8c03d7f69d2@mainlining.org>
+In-Reply-To: <20261207-qcom-ipa2-support-v1-16-b8c03d7f69d2@mainlining.org>
 References: <20261207-qcom-ipa2-support-v1-0-b8c03d7f69d2@mainlining.org>
- <20261207-qcom-ipa2-support-v1-15-b8c03d7f69d2@mainlining.org>
+ <20261207-qcom-ipa2-support-v1-16-b8c03d7f69d2@mainlining.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: dmaengine@vger.kernel.org
@@ -63,158 +62,222 @@ Precedence: list
 MIME-Version: 1.0
 Date: Tue, 08 Dec 2026 12:47:13 +0000
 
-Thank you for your contribution! Sashiko AI review found 6 potential
+Thank you for your contribution! Sashiko AI review found 8 potential
 issues to consider:
-- [Medium] dt-bindings: net: qcom,ipa: missing dmas and dma-names for
-  IPA v2.x
-- [Medium] dt-bindings: net: qcom,ipa: bogus dma interrupt required for
-  IPA v2.x
-- [Medium] dt-bindings: net: qcom,ipa: incomplete allOf reg and
-  interrupt constraints
-- [Medium] dt-bindings: net: qcom,ipa: GSI firmware allOf rule breaks
-  IPA v2.x
-- [Medium] dt-bindings: net: qcom,ipa: required iommus rejects
-  IOMMU-less IPA v2.x
-- [Low] dt-bindings: net: qcom,ipa: empty commit message body for schema
-  changes
+- [High] arm64: dts: qcom: sdm630 unconditionally enables ipa and
+  ipa_bam
+- [High] arm64: dts: qcom: sdm630 IPA/BAM order and asymmetric SMMU SIDs
+- [High] net: ipa: unreserved IPA_V2_SYSTEM_WINDOW collides with
+  iommu-dma IOVAs
+- [Medium] arm64: dts: qcom: sdm630 IPA dmas properties violate
+  qcom,ipa.yaml
+- [Medium] arm64: dts: qcom: sdm630 IPA uses unverified illustrative reg
+  map
+- [Medium] net: ipa: ipa_mem_init() leaks system_window_page and IOMMU
+  map on error
+- [Low] arm64: dts: qcom: sdm630 IPA omits SoC-specific compatible
+  string
+- [Low] arm64: dts: qcom: sdm630: duplicate exclusive ipa_bam IRQ on ipa
+  node
 --
 
-commit 04f12dfaff6b75dd6661a82e3ee1de1e8c94da5f
+commit cc6e01f5176c28e3d2910af23a3e5e529cf1a8c3
 Author: Nickolay Goppen <setotau@mainlining.org>
 
-> dt-bindings: net: qcom,ipa: add support for MSM8953 and MSM8996 IPA
->
-> Co-developed-by: Sireesh Kodali <sireeshkodali1@gmail.com>
-> Signed-off-by: Sireesh Kodali <sireeshkodali1@gmail.com>
-> Signed-off-by: Nickolay Goppen <setotau@mainlining.org>
+arm64: dts: qcom: sdm630: add IPA node
+
+This commit adds the IPA v2.6L and IPA BAM device tree nodes to
+sdm630.dtsi.
+
+> diff --git a/arch/arm64/boot/dts/qcom/sdm630.dtsi b/arch/arm64/boot/dts/q=
+com/sdm630.dtsi
+> index 327a8049f7072..62444d06acbae 100644
+> --- a/arch/arm64/boot/dts/qcom/sdm630.dtsi
+> +++ b/arch/arm64/boot/dts/qcom/sdm630.dtsi
+> @@ -2324,6 +2324,73 @@ mmss_smmu: iommu@cd00000 {
+>  			status =3D "disabled";
+>  		};
+> =20
+> +		ipa: ipa@147c0000 {
+> +			compatible =3D "qcom,msm8953-ipa";	/* v2.6L (SDM630/636/660/632) */
+> +								/* or "qcom,msm8996-ipa" for v2.5 */
 
 [Severity: Low]
-Could the commit message explain the IPA v2.x hardware differences (no GSI
-or SMP2P, BAM DMA instead) that motivate the reg, interrupt,
-qcom,smem-states, and allOf schema changes?
+Should this compatible list include an SDM630-specific string first, such as
+"qcom,sdm630-ipa", "qcom,msm8953-ipa"?
 
-> diff --git a/Documentation/devicetree/bindings/net/qcom,ipa.yaml b/Docume=
-ntation/devicetree/bindings/net/qcom,ipa.yaml
-> index 38e3830512feb..49ab9daa85d48 100644
-> --- a/Documentation/devicetree/bindings/net/qcom,ipa.yaml
-> +++ b/Documentation/devicetree/bindings/net/qcom,ipa.yaml
+Using only "qcom,msm8953-ipa" prevents the driver from distinguishing
+SDM630-specific IPA quirks or clock differences later without breaking DT
+backwards compatibility, and Documentation/devicetree/bindings/net/qcom,ipa=
+.yaml
+already follows the SoC-specific plus fallback pattern for other SoCs.
+
+> +			/*
+> +			 * v2.x has no GSI, so only the IPA register and shared-memory
+> +			 * regions are needed.  Split of the 0x47000-byte IPA block at
+> +			 * 0x14780000 is illustrative -- verify against the SoC memory map.
+> +			 */
+> +			reg =3D <0x147c0000 0x2000>,	/* "ipa-reg"  : IPA registers */
+> +			      <0x147c5000 0x2000>;	/* "ipa-shared": IPA SRAM */
+> +			reg-names =3D "ipa-reg", "ipa-shared";
+
+[Severity: Medium]
+Have the 0x147c0000 and 0x147c5000 register and SRAM offsets been verified
+against the SDM630 memory map?
+
+The comment directly above states that this split is illustrative and still
+needs verification.  Because ipa_probe() ioremaps ipa-reg, memremaps
+ipa-shared, resets hardware registers, and writes SRAM canary patterns, an
+unverified split risks invalid MMIO accesses or bus faults at boot.
+
+Several other comments in this node also look like draft template leftovers,
+such as "or qcom,msm8996-ipa for v2.5", "The endpoint phandles/macros are
+SoC-specific", and the reference to data/ipa_data-v2.5.c even though
+qcom,msm8953-ipa binds to ipa_data_v2_6L in data/ipa_data-v2.6L.c.
+
+> +			/* IPA interrupt only; no "gsi" and no SMP2P interrupts on v2.x */
+> +			interrupts =3D <GIC_SPI 333 IRQ_TYPE_EDGE_RISING>,
+> +				     <GIC_SPI 432 IRQ_TYPE_LEVEL_HIGH>;
+> +			interrupt-names =3D "ipa", "dma";
+
+[Severity: Low]
+Why is GIC_SPI 432 ("dma") listed on the ipa node when it is also assigned =
+to
+ipa_bam below?
+
+bam_dma_probe() requests GIC_SPI 432 exclusively without IRQF_SHARED, while
+drivers/net/ipa/ never requests a "dma" interrupt and the comment above even
+says "IPA interrupt only".  Assigning an exclusive BAM interrupt to both
+nodes misdescribes hardware ownership and would fail with -EBUSY if the IPA
+driver ever requested it.
+
+Commit "dt-bindings: net: qcom,ipa: add support for MSM8953 and MSM8996 IPA"
+in this series currently requires two interrupts ("ipa" and "dma"); relaxing
+the binding to a single "ipa" interrupt for v2.x would allow dropping the
+duplicate entry here.
 
 [ ... ]
 
-> @@ -86,16 +92,22 @@ properties:
->      const: core
-> =20
->    interrupts:
-> +    minItems: 2
-> +    maxItems: 4
->      items:
->        - description: IPA interrupt (hardware IRQ)
-> -      - description: GSI interrupt (hardware IRQ)
-> +      - description: GSI or BAM DMA interrupt (hardware IRQ)
->        - description: Modem clock query interrupt (smp2p interrupt)
->        - description: Modem setup ready interrupt (smp2p interrupt)
-> =20
->    interrupt-names:
-> +    minItems: 2
-> +    maxItems: 4
->      items:
->        - const: ipa
-> -      - const: gsi
-> +      - enum:
-> +          - gsi
-> +          - dma
->        - const: ipa-clock-query
->        - const: ipa-setup-ready
+> +			dmas =3D <&ipa_bam 2>, <&ipa_bam 3>, <&ipa_bam 4>, <&ipa_bam 5>;
+> +			dma-names =3D "ap_lan_rx", "cmd_tx", "ap_modem_tx", "ap_modem_rx";
 
 [Severity: Medium]
-Should IPA v2.x nodes declare a dma interrupt here?
+Will make dtbs_check fail on this node?
 
-On IPA v2.x, BAM DMA is modeled as a separate qcom,bam-dma node whose
-driver claims the BAM IRQ in bam_dma_probe().  In drivers/net/ipa/,
-ipa_interrupt_init() only requests the "ipa" interrupt on IPA v2.x (bam.c
-never requests an IRQ and ipa_smp2p_init() returns early), so requiring a
-second "dma" interrupt forces DT nodes to duplicate an unused IRQ.  IPA
-v2.x should have a single "ipa" interrupt (minItems: 1 at top level,
-maxItems: 1 and const: ipa in the IPA v2.x branch).
+Documentation/devicetree/bindings/net/qcom,ipa.yaml enforces
+additionalProperties: false and does not define dmas or dma-names, so
+dtbs_check will reject sdm630.dtsi and every derived board DTB until the
+binding declares them for IPA v2.x.
 
-> @@ -196,9 +208,30 @@ required:
->    - clocks
->    - interrupts
->    - interconnects
-> -  - qcom,smem-states
+[ ... ]
 
-[Severity: Medium]
-Should iommus also be moved out of top-level required into the IPA v3.x+
-else branch?
+> +			/* Keep if IPA sits behind the SMMU (SDM630 does). */
+> +			iommus =3D <&anoc2_smmu 0x19c0>, <&anoc2_smmu 0x19c2>;
 
-ipa_smem_init() explicitly supports IPA v2.x without an IOMMU domain and
-only requires one for IPA versions above v2.6L.  Leaving iommus
-unconditionally required causes dtbs_check to reject valid IOMMU-less IPA
-v2.x nodes such as MSM8996.
+[Severity: High]
+Can attaching IPA v2.6L to anoc2_smmu cause IOVA collisions with iommu-dma
+mappings under network traffic?
 
->  allOf:
-> +  # IPA v2.x has no GSI and no SMP2P interrupts
-> +  - if:
-> +      properties:
-> +        compatible:
-> +          contains:
-> +            enum:
-> +              - qcom,msm8953-ipa
-> +              - qcom,msm8996-ipa
-> +    then:
-> +      properties:
-> +        reg:
-> +          maxItems: 2
-> +        interrupts:
-> +          maxItems: 2
-> +        interrupt-names:
-> +          items:
-> +            - const: ipa
-> +            - const: dma
+In commit "net: ipa: add support for IPA v2.x memory map", ipa_mem_init()
+sets a 32-bit DMA mask and calls iommu_map() directly on the default
+iommu-dma domain at fixed address IPA_V2_SYSTEM_WINDOW (0xfd900000, 1 MiB)
+without reserving that range in the IOVA allocator.  Because iommu-dma
+allocates 32-bit IOVAs top-down from 0xffffffff, normal RX/TX buffer
+allocations and per-CPU rcaches traverse the 39 MiB down to 0xfd900000 and
+collide with the existing leaf PTEs.
+
+When that happens, arm_lpae_init_pte() triggers WARN_ON and returns -EEXIST,
+causing DMA_MAPPING_ERROR and returning the colliding IOVA to the per-CPU
+rcache so subsequent DMA mappings on that CPU keep failing.
 
 [Severity: Medium]
-Should this schema declare and require dmas and dma-names for IPA v2.x?
+Does ipa_mem_init() leak ipa->system_window_page and its IOMMU mapping if
+initialization fails or defers after mapping IPA_V2_SYSTEM_WINDOW?
 
-For IPA v2.x, bam_channel_init_one() unconditionally calls
-dma_request_chan() for cmd_tx, ap_lan_rx, ap_modem_tx, and ap_modem_rx,
-which requires dmas and dma-names on the DT node.  Because neither
-property is defined and the schema has additionalProperties: false, any
-IPA v2.x node that passes dtbs_check fails probe with -ENODEV, while
-working DT nodes fail validation.  Declaring dmas and dma-names, requiring
-them in the IPA v2.x branch, and disallowing them in the else branch would
-match the driver.
+Once IPA is attached to anoc2_smmu, ipa_mem_init() allocates 1 MiB of
+GFP_DMA32 pages and maps IPA_V2_SYSTEM_WINDOW before calling
+ipa_smem_init() -> qcom_smem_alloc().  If qcom_smem has not probed yet and
+returns -EPROBE_DEFER, ipa_mem_init() unwinds without unmapping
+IPA_V2_SYSTEM_WINDOW or freeing system_window_page, and ipa_probe() skips
+ipa_mem_exit().
 
-> +    else:
-> +      required:
-> +        - qcom,smem-states
+That leaks 1 MiB and leaves 0xfd900000 mapped in the persistent IOMMU domai=
+n,
+so the deferred probe retry fails at iommu_map() with -EEXIST and aborts
+with -ENOMEM.
 
-[Severity: Medium]
-Does relaxing top-level reg, reg-names, interrupts, and interrupt-names to
-minItems: 2 regress validation for all existing IPA v3.x+ GSI SoCs?
+> +			status =3D "okay";
+> +		};
 
-The else branch only requires qcom,smem-states, so GSI DT nodes missing
-the mandatory gsi register space or SMP2P interrupts (or naming the second
-interrupt "dma") now pass dtbs_check even though gsi_reg_init(),
-gsi_irq_init(), and ipa_smp2p_init() require them.  In the IPA v2.x then
-branch, reg-names also lacks maxItems: 2, and qcom,smem-states and
-qcom,smem-state-names are not disallowed with false.
+[Severity: High]
+Should both ipa and ipa_bam default to status =3D "disabled" in sdm630.dtsi?
 
->    # If qcom,gsi-loader is present, modem-init must not be present
->    - if:
->        required:
+Every other Qualcomm SoC dtsi disables IPA by default, and sdm630.dtsi
+disables remoteproc_mss and its other optional nodes.  Leaving ipa enabled
+with qcom,gsi-loader =3D "skip" causes ipa_probe() -> ipa_setup() ->
+bam_setup() to arm bam_poll_work() every 2 ms indefinitely, which keeps
+resetting ipa_bam's runtime autosuspend timer and waking CPUs 500 times per
+second even on boards with no modem.
 
-[Severity: Medium]
-Does this GSI firmware loader rule break IPA v2.x nodes?
+Even if CONFIG_QCOM_IPA is disabled, ipa_bam probing unconditionally holds
+RPM_SMD_IPA_CLK active and sleep votes permanently, because
+bam_dma_runtime_suspend() calls clk_disable() without clk_unprepare() and
+clk_smd_rpm_ops only implements .prepare and .unprepare.
 
-Because it applies to all compatibles, an IPA v2.x node that omits
-qcom,gsi-loader and modem-init is forced to specify memory-region even
-though ipa_probe() skips ipa_firmware_load() for IPA v2.x.  At the same
-time, setting qcom,gsi-loader =3D "modem" or modem-init is still permitted
-on IPA v2.x, which causes ipa_probe() to skip ipa_setup() waiting for an
-SMP2P interrupt that ipa_smp2p_init() never registers.  Scoping this rule
-to IPA v3.x+ and disallowing GSI-only properties (qcom,gsi-loader,
-modem-init, memory-region, firmware-name) on IPA v2.x avoids both.
+> +		ipa_bam: dma-controller@14784000 {
+> +			compatible =3D "qcom,bam-v1.7.0";
+> +			reg =3D <0x14784000 0x27000>;
+> +			interrupts =3D <GIC_SPI 432 IRQ_TYPE_LEVEL_HIGH>;
+> +			clocks =3D <&rpmcc RPM_SMD_IPA_CLK>;
+> +			clock-names =3D "bam_clk";
+> +			#dma-cells =3D <1>;
+> +			qcom,ee =3D <0>;
+> +
+> +			/*
+> +			 * The IPA BAM fetches its descriptor FIFO through the same
+> +			 * SMMU context as the IPA core.
+> +			 */
+> +			iommus =3D <&anoc2_smmu 0x19c0>;
+
+[Severity: High]
+Can the asymmetric SMMU stream IDs between ipa and ipa_bam break SMMU
+translation when ipa_bam probes before ipa?
+
+First, dma-controller@14784000 is placed after ipa@147c0000, violating
+ascending unit-address order.  Second, ipa declares stream IDs 0x19c0 and
+0x19c2 while ipa_bam declares only 0x19c0, which only happens to share an
+IOMMU group today because ipa is ordered first.
+
+In arm_smmu_device_group():
+
+drivers/iommu/arm/arm-smmu/arm-smmu.c:arm_smmu_device_group() {
+	...
+	for_each_cfg_sme(cfg, fwspec, i, idx) {
+		if (group && smmu->s2crs[idx].group &&
+		    group !=3D smmu->s2crs[idx].group) {
+			mutex_unlock(&smmu->stream_map_mutex);
+			return ERR_PTR(-EINVAL);
+		}
+
+		group =3D smmu->s2crs[idx].group;
+	}
+	...
+}
+
+Once dma-controller@14784000 is sorted before ipa@147c0000 (or otherwise ge=
+ts
+its IOMMU group first), ipa_bam creates a group on 0x19c0; when ipa runs
+arm_smmu_device_group(), the second iteration (0x19c2, NULL group) overwrit=
+es
+group with NULL.  ipa then allocates a separate group and context bank and
+overwrites the S2CR for 0x19c0, so ipa_bam's descriptor FIFO mappings in its
+original domain fail with SMMU translation faults.
+
+Sorting dma-controller@14784000 before ipa@147c0000 and giving both nodes
+matching stream IDs (or fixing arm_smmu_device_group()) would avoid splitti=
+ng
+the shared stream ID across domains.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-qcom-ipa2-=
-support-v1-0-b8c03d7f69d2@mainlining.org?part=3D15
+support-v1-0-b8c03d7f69d2@mainlining.org?part=3D16
