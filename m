@@ -1,56 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796747764;
-	b=HsAcSSO3tGdnLPs/yuyat5r6My/jeZssIfHiCFmGVpBvAcWoBeJF+2fMtMHHP/qXuAXi
-	 J4BYYQsltuEeT48aWy4+esLhofCkil2qZyKrXEjK2lnFmYgwsnDv8rrxs583kkN9cInrr
-	 dzZ/1fiPuLYY8K7mMa0RfQuYDq5BUo6uxQBfHB1Vbtg/LC2u1rZ4SuS3FbbS5xIQYtys5
-	 BZ2TsqjBly3ZYzNSOlfacetYvgrJ3YQK6z5IlpDwngcf9J5FZh8X0u1elkl+H5HsqoliS
-	 t4Bt29RhECJs5TE+ZHH2c5OvuaE4Wdi7YOnP0LWS18iaHoZb0varYZkSNo1RkAq4UNw==
+	t=1796751650;
+	b=C9GWdG0p6XkRFRG4yvg3QeIuKPqGN5MbywIpIf6y6LTg+V/kMV7IfHK04+iUXX6yzLzE
+	 UV0xA9dduxJsRoRHWLrk0tUZhHNTafqCmiL3GXd0W92TyxxSSQ81FLrTBfEFYwsZ9qEAd
+	 +Dqy4FiqPx+8Fu7P2s1Tpou/BXg4C6KQtYyxYX/bF0nTSiZkrG0LpupExarYSnDtwZV49
+	 WIhHIIf/1k0I0RXECz1EhfpaxS+j81KcLYn6TkiWrLf3gP9D64BEO6OstZ5W7p+ojm4Gf
+	 B9M+QaSC3AUU9WhWvNA3Z7F5B/cWgQXrpbiLbmezRX86Zkxgbe+8PiaJEgZuHFNNxLQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796747764;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=d+UfuEEwZAkQHkDAwmEM+VIATtHqAsV4S9v7SoTtxRY=;
-	b=u8fbTQlRs1cmSQgHb77zNqJDl8/wPVr+MAh1zzf7CvPh2SYdYfdTml82UQrpsBUL/yYN
-	 zQitKUGVeM2rCnr8LnQ0XIhwCf3RMF1F5bT5VF+7VZawXk3/Vy+/FYqftJFSH95hJyHPl
-	 UJJV33/e0fFen9G0jdQwfDTYRYtNj8f8hVLgbJ0BNAdzOZvfXf8pv3pgLi2oq5qKi3dpQ
-	 +8NFelQfGKENloam+Y8jrf+y6GtzrhI8TG+C8JFV9QKKpyWx4QlBE3FeSwZEVfvA9RoZg
-	 PSPo28PNSVWss/hWX2Kigl+RIN1hUexBhdZ0wIKYzkxu3vBJlyLTk8g6zUY9TZ5+SMA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796751650;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=99CMwpHO0BVQYz25xLWvXp3oCNhdg15D7K2JOfLwzvc=;
+	b=rOxrZGynXz+H4NRHBbFvtUO3OxzHRXC6OqlOBpQtu4KR6FQrvaiokwnSd0+3jQedlgQO
+	 J2E7UnhGIYarNFz1kwpIO+ePcni8EajMMEIMPABQRU7asCCwm1YKcz4TLedFKylCCmIjz
+	 InVcIloM6e1Nef4ckqyxeWHyWysybx1Dy5iNd9rroZYS5IVrorGET23N+uRwaa52uJtrC
+	 I1T1+WypucTJdXQ9m3EZxm8KeWlP8W+pv4Q9bF0aMBGkYYLbmCSvuv1sWxyJCSfc0Ts4u
+	 Rrm7tlk9AK/LFaphjyUNVpKDo2gliUhg8Xw5Di1Ggd40l8AjxPSfpJw04vIv+DR0ndA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kE42NGLm;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="dF/DxbPD";
+	arc=none smtp.remote-ip=209.85.214.171
+Received: from mail-pl1-f171.google.com (mail-pl1-f171.google.com [209.85.214.171])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE9B4606A33F
-	for <dmaengine@vger.kernel.org>; Tue,  8 Dec 2026 16:36:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92B19606A32D
+	for <dmaengine@vger.kernel.org>; Tue,  8 Dec 2026 17:40:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 92B19606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kE42NGLm
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 85A7D1F00936;
-	Tue,  8 Dec 2026 16:36:04 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796747764;
-	bh=d+UfuEEwZAkQHkDAwmEM+VIATtHqAsV4S9v7SoTtxRY=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=kE42NGLmNGHHG+uf7zLqdOXIlpz/tp6Vzyje9TLkHVjhDZZFJOaokWh4n6FL2Q59d
-	 oNS8i890J7YjLwaPIkL95LazF8P2HdSRPw40LUqlFsHVs95K7X6QWVAGwBFslVXDfg
-	 7GIRYpf80dcq21avZx/4rQXvC7tH+HNk8sbi9fhSaXxb0IpqeH6hei9+66pghUzl+S
-	 NxtJIhIzq++D4fgbonLIPGsdHCB27rOsR4APsPoQtQMFQa5Oiu+8UZviJNc5tUvdA2
-	 eSh2PrlAZiCWaUhLiER7NLLIIRAQE/GspXSZ6rQIqsYQO3slKd3Y25ObKSG4k1dbwp
-	 yFu1kGTLaF8tA==
-Message-ID: <sashiko-outbox-257044@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v5 29/30] dmaengine: qcom-gpi: defer callbacks via vchan
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Allen Pais" <allen.lkml@gmail.com>
-Cc: dmaengine@vger.kernel.org, vkoul@kernel.org, Frank.Li@kernel.org
-In-Reply-To: <f3b6a62918a0ceebf29ac0fb33ed2356134407c4.1796741956.git.allen.lkml@gmail.com>
-References: <cover.1796741955.git.allen.lkml@gmail.com>
- <f3b6a62918a0ceebf29ac0fb33ed2356134407c4.1796741956.git.allen.lkml@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dF/DxbPD
+Received: by mail-pl1-f171.google.com with SMTP id d9443c01a7336-2f11330e550so821825ad.0
+        for <dmaengine@vger.kernel.org>; Tue, 08 Dec 2026 09:40:50 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796751650; x=1797356450; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=99CMwpHO0BVQYz25xLWvXp3oCNhdg15D7K2JOfLwzvc=;
+        b=dF/DxbPDLa61tjL6pse5I3N+R88xetAsy3gV+51C5ezVPWPQodGBiA/Wa50uEj4JR8
+         eXCSUbMV5ydC1CxRIL1IDeiArhg6LhAJhY2tSpQ4wJTvEwY915H1WlukJbRsI9QP0Hnw
+         7rVGTiwjG4lPrjv3hcbPO7dcjicaKU2xu6wYrT6Rj6/BIkdQ1ODEqh5Qd/oduua4RgLV
+         NKR2PTKu9F0DKd6Pt4g7hh/q/pkZ5Tv4fKnFC9uqzeUQZoppARfCxegH626gey5Daw5b
+         NL0V3YMhN81TGHpJF/CwRAAtiHZduEotrxs+7F+YfQ+QphLb8RBaiqT/fk0o6+J6v0MD
+         JNcA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796751650; x=1797356450;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=99CMwpHO0BVQYz25xLWvXp3oCNhdg15D7K2JOfLwzvc=;
+        b=mNMUeMG296cTl0PJ3RoFBKITB1/zyEykNfvklUiQGktIQcLszy0c7bAbcKWl6kcWzK
+         wJVpTL+dh+zw9mcrBhoIu+iPA3zt5LALS6ZPjV8NCekGs0OLm2uKzujfI/1pKBqSiwyt
+         6ltZA+Zr/EG1AjeM8M9aXp+qRnpR0YkXRozLj/v8V7WelFbD0LMe4MjISxpCMYe+YVH6
+         +aC3AFLy6wV+FvJPMX1etpamJjXFRdwZhFHTw7I5W+X69wOhodIokkEmFn0LuGfi4fQw
+         P31mlnAnGIJdsNCWkDGiYFJ3r1zr05NQAv6VIEmftJvlqFrtHF0TtxR6jzP1aicqyDOo
+         XbJQ==
+X-Forwarded-Encrypted: i=1; AL+hErFkSA2lhi8IidtR7FA+lHZ/j/iYEyBmvGMuRnR6wyMNOwK6MICCYIcw4ll8ohQuAHqgnlnstnEf8bE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG05fOhc99+T9ZnyPMDyjDPAWxPiSGaSCSl9SZsgz1w1ql7lk/G
+	PTBpVMKBwxsjrCxqtXyrfzISfUPbmdwAAPEyLhVD/8MKQiyMhwiCBPY=
+X-Gm-Gg: AZFdTZemxyh0shHwfp5aV4TAMOL1v/NEwEBqTkAtxBQnULrycWtEQ1evQyPjSb/jVMX
+	Y0Gf6w0Ejf0zbzG8PH/yLPWNDSV1GA9tCcPH/4GPLZpraFB92XXn6RT4RKtJyEOrrUxNYmlj8/Z
+	uM+i5S6UQRsaVyyy5powe/icCqTUwD2u6QxaZhJ3WxP3Ld8Ewi3gb+O/4BfMrgBG0UAG4IYt6Er
+	z8PPr2GUwNLSickB+ouKuZbd8DNxFdkVQ545Gt6znjpl/8b08ilhf3czAh5xzz+xudM2gip7T4B
+	NUg6NVTkhRUTAUC7kiwZaBb9ldujxvKnvd2qO2zla388d+zbPRjAvh4MJgjyPcE4LSeP0j3b1fu
+	TMK1nxN4GnMTngOsGg/9adL5kveZ/vwGmw0csEYknMuHrDoFSUFDe10TVAfUqLm5Xyb7FLdbhC0
+	XlSxPmtEmLLhTNB3y2p2uCLcgP08g+3B9eWK+tS+tyHLFcGvoIJv+t9YZAjO6l4/QQ+TJzsS3Ni
+	vIaqJeLfEhGM5TSDViXCvVJYtJkygS2WOlyOdGnG9n7RGhMTRUal3VFijgZdxpZ+KR6V8b1PMI2
+	fuG4ELrDJHik9tBxyvN7KBPpWopstRS9S7tSnajomjK0/s4MylMdTWd4xb5GsrsFzW0M
+X-Received: by 2002:a17:903:2391:b0:2db:3b35:1ac6 with SMTP id d9443c01a7336-2f1b9ec745amr152372835ad.5.1796751649755;
+        Tue, 08 Dec 2026 09:40:49 -0800 (PST)
+Received: from localhost.localdomain ([2406:3003:2002:639c:b5bd:c7a6:ab1c:a204])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f1b79904d6sm70903155ad.76.2026.12.08.09.40.45
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Tue, 08 Dec 2026 09:40:49 -0800 (PST)
+From: Yige Jiang <yigejiang86@gmail.com>
+To: Sean Wang <sean.wang@mediatek.com>,
+	Vinod Koul <vkoul@kernel.org>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	Vignesh Raghavendra <vigneshr@ti.com>
+Cc: Yige Jiang <yigejiang86@gmail.com>,
+	Frank Li <Frank.Li@kernel.org>,
+	dmaengine@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH 0/3] dmaengine: Fix channel unregistration in three DMA drivers
+Date: Wed,  9 Dec 2026 01:40:44 +0800
+Message-ID: <20261209.dma.179674684729.76181.9303558247913646915.0@gmail.com>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: dmaengine@vger.kernel.org
 List-Id: <dmaengine.vger.kernel.org>
 List-Post: <mailto:dmaengine@vger.kernel.org>
@@ -60,101 +102,21 @@ List-Unsubscribe: <mailto:dmaengine+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:dmaengine+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 16:36:04 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] dmaengine: qcom-gpi: HI_SOFTIRQ demotion and double BH
-  dispatch via vchan
-- [Low] dmaengine: qcom-gpi: misplaced comment above gpi_synchronize()
---
+The DMA core unregisters channel devices by walking the channel list.
+These three drivers remove the list entries too early during teardown.
+This series keeps the entries available until the core has finished.
 
-commit eff42ded2b352da71fc2210d01c465eec809d4ea
-Author: Allen Pais <allen.lkml@gmail.com>
+The first patch reorders teardown for MediaTek UART APDMA. The second
+moves TI EDMA slave-channel cleanup after DMA device unregistration.
+The third preserves the MediaTek HSDMA channel list and withdraws the
+OF DMA controller before unregistering the DMA device.
 
-dmaengine: qcom-gpi: defer callbacks via vchan
+The affected driver objects were compile-tested on arm64 with GCC 14.2
+and W=1 against next-20261130. Not runtime-tested.
 
-This commit converts qcom-gpi to complete descriptors through virt-dma
-rather than invoking callbacks directly during event processing, and adds
-vchan synchronization in gpi_free_chan_resources() and a
-device_synchronize() callback.
+Static refcount analysis identified the problems. An LLM assisted with
+code review and patch drafting.
 
-> diff --git a/drivers/dma/qcom/gpi.c b/drivers/dma/qcom/gpi.c
-> index 665d8a0bbaf89..196c1971e5634 100644
-> --- a/drivers/dma/qcom/gpi.c
-> +++ b/drivers/dma/qcom/gpi.c
-> @@ -981,8 +981,12 @@ static void gpi_process_imed_data_event(struct gchan=
- *gchan,
->  		result.result =3D DMA_TRANS_NOERROR;
->  	result.residue =3D gpi_desc->len - imed_event->length;
-> =20
-> -	dma_cookie_complete(&vd->tx);
-> -	dmaengine_desc_get_callback_invoke(&vd->tx, &result);
-> +	spin_lock_irqsave(&gchan->vc.lock, flags);
-> +	list_del(&vd->node);
-> +	vd->tx_result =3D result;
-> +	vchan_cookie_complete(vd);
-> +	spin_unlock_irqrestore(&gchan->vc.lock, flags);
-> +	return;
-> =20
->  gpi_free_desc:
->  	spin_lock_irqsave(&gchan->vc.lock, flags);
-> @@ -1067,8 +1071,12 @@ static void gpi_process_xfer_compl_event(struct gc=
-han *gchan,
->  	result.residue =3D gpi_desc->len - compl_event->length;
->  	dev_dbg(gpii->gpi_dev->dev, "Residue %d\n", result.residue);
-> =20
-> -	dma_cookie_complete(&vd->tx);
-> -	dmaengine_desc_get_callback_invoke(&vd->tx, &result);
-> +	spin_lock_irqsave(&gchan->vc.lock, flags);
-> +	list_del(&vd->node);
-> +	vd->tx_result =3D result;
-> +	vchan_cookie_complete(vd);
-> +	spin_unlock_irqrestore(&gchan->vc.lock, flags);
-> +	return;
-> =20
->  gpi_free_desc:
->  	spin_lock_irqsave(&gchan->vc.lock, flags);
-
-[Severity: Medium]
-Does calling vchan_cookie_complete() here demote GPI completion callbacks
-from HI_SOFTIRQ to TASKLET_SOFTIRQ and add a second bottom-half dispatch on
-every transfer?
-
-gpi_process_ieob() still runs gpii->ev_task via tasklet_hi_schedule(), while
-vchan_cookie_complete() uses dmaengine_schedule_bh() on the non-WQ_HIGHPRI
-dmaengine_bh_wq.  Earlier commit "dmaengine: add high-priority channel BH
-scheduling" added dmaengine_schedule_bh_hi() to avoid this demotion.
-
-Keeping gpii->ev_task in HI_SOFTIRQ while deferring completions to
-TASKLET_SOFTIRQ also adds a second softirq dispatch, a WQ_BH hop, and a
-third vc.lock acquisition in vchan_complete().  SPI RX descriptors in
-setup_gsi_xfer() have no callback yet still schedule a BH run to free them.
-
-Synchronous clients such as geni_i2c_gpi_xfer() and setup_gsi_xfer() wait on
-each completion and cannot coalesce across descriptors, so every I2C or SPI
-transaction pays this priority demotion and double-dispatch latency.
-
-> @@ -1992,6 +2000,13 @@ static int gpi_ch_init(struct gchan *gchan)
->  }
-> =20
->  /* release all channel resources */
-> +static void gpi_synchronize(struct dma_chan *chan)
-> +{
-> +	struct gchan *gchan =3D to_gchan(chan);
-> +
-> +	vchan_synchronize(&gchan->vc);
-> +}
-> +
->  static void gpi_free_chan_resources(struct dma_chan *chan)
->  {
->  	struct gchan *gchan =3D to_gchan(chan);
-
-[Severity: Low]
-The "release all channel resources" comment now sits above gpi_synchronize()
-instead of gpi_free_chan_resources(), even though gpi_synchronize() only
-drains deferred completions.  Should gpi_synchronize() go above the comment?
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1796741955.gi=
-t.allen.lkml@gmail.com?part=3D29
+base-commit: 253f86660c1f882fbf554db5eaa34bc5d66dc7e8
