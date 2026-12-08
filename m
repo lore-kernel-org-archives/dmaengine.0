@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796734023;
-	b=FxKcqoR8DWIbfUWg++xZdjgr0DgpfX0fxdkrtlug+lSGsViY762t7HYxEGC8DstpfwC3
-	 lLO1F+vJWodKzwtn9vpJlsW4vMuut17xOjYN/ODJyrLdRgl6woDqcD8W0yrcG6qZu7qtp
-	 N9+tqTXM0xGvjJXgiVZkd5ICs2IBQ9I4S7U3ROnsEyzvVI5JCyAgubESltJMdsTRvyfuH
-	 cbCM44B5GTpCHs7YsGE3ztS5z8aF+bcRHNdoj/8cxDHh/QXBB+UxonePL7GehikQvConS
-	 zxVkcuZ6gxiRb+swQY1t2kBJtlp1Qlx9fO72/l3lJQBt6mKppfGULAVvAx5a+hNe9uQ==
+	t=1796734028;
+	b=b9NtJOoMXCA+4dHDxygxGo42fD3cSMQCnaWVxzcfCw9RWZGF5RJJAiJSu4KYg/kO/Y81
+	 WFcf3k4hEFIHUiCRgmTntNy7jpQapNPZD6U72xeGdUPwT7taM3rigrGFXUIyp+CI1Vo3r
+	 DjtUzNxdrMwRVKrTc6x0DeWS7iWQNTwL6wK+Qw0qaILVjJSFgPtEgzBGAOhs2J2Cb7HYi
+	 fDFPB8gi92XXbcIylti/96Qhfrw+mWhszYXI/hRblfoIncGEA9Xyv0gfXelsFi918MIhn
+	 Vgfdom2V3Bv0j2QGPQCfCoH8fY4d6wJiJSvEq6dMxVhiXJdCMhSdx1OSZjFs9wTRUBA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796734023;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796734028;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=GLAOaa/2Kvv8C7xARXETS1EOGAet1ugRLzPwctkkQN8=;
-	b=pGLLZekfhuOWTR/fL0fkFwL7lPob6gLpBND59WkRLBxD4Ce7cuhYOjdh9zWWZ4K5pl52
-	 XRDPh6OWCa7jmJX42YHbH/Sk2UZehraXMvAidNxVLufETJtdAlTvsMk4ovHtpfH1UEvAi
-	 PouJ+RY9TU5MEAIxK+M31/B0xdgJ+HGh5W18kk3XJjp1nx54yqVxnZ/OKmSMlOII3cOJz
-	 eWB8VDhN43XQWqvS1QsIwtgxRESdW+hixPR8pnuzF/ik7r+JEbc09ZdMYep413YNJuf5u
-	 uk+djBozuZT4G+e8gTj1rK2b+uh+c7Pkivx8DxGmV4mEPEYGczAMIQ44HZlbXnrpkHg==
+	bh=u0+IpMpwFrwfNOMFAgRisi4bk2vbaF95y6WDeSaK+xo=;
+	b=jQ1hDn3qQlP4KMXmwycTP7Xe6QRT8mcen74A1IvSEYa4vIBkNi+BY6rG9uiQYjHGvK9k
+	 Nz7kqOPlwRiWGKJoc42NEaIoI8Y+Zje5xiqKeK3RrfTtsxGSH+KoPfioCAeIZeBC+OXBd
+	 7BpkV2/XHzK913b8uFk5LHUPCc3vPHhKI7jkcJnzFsqON7reMrQL651RZVE7FVh+fDSAp
+	 r1qTkyPvfmlWd+O1CIGJaVnHSNEsDBBHCkb4ZO0CdQQsmKdrzzZCAftKJZf91OJbYrPze
+	 M/Lh5xh4YtaCUEVoEdZmy2SmnUUc0IVr8VR2XDXaWElZQ19QWJsyQ0WwHzxqiSZTqmQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="gV/AxQSp";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MVOkLa09;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5EB9360A2600;
-	Tue,  8 Dec 2026 12:47:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C09E606A687;
+	Tue,  8 Dec 2026 12:47:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gV/AxQSp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B16081F0092B;
-	Tue,  8 Dec 2026 12:47:02 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MVOkLa09
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AFFA31F00A12;
+	Tue,  8 Dec 2026 12:47:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796734023;
-	bh=GLAOaa/2Kvv8C7xARXETS1EOGAet1ugRLzPwctkkQN8=;
+	s=k20260515; t=1796734028;
+	bh=u0+IpMpwFrwfNOMFAgRisi4bk2vbaF95y6WDeSaK+xo=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=gV/AxQSpIuCSz9rMs7aC8oh+Jrg4KlPXuZXbE2xZa1F4bzrjeiWXBaOPerz7D9Ref
-	 uShOaThRkSSGrLqPEvoX828bOepFt9veYWt6roFuIVtHrFEn9PbY3iSIxY05MvPoUQ
-	 RouOkzn6j5jX726zvGdMFmDIkmSAE6ithybpfDTHv5gDdU6kh0ZqE5CCjL5hJMgpv8
-	 M2dLQ8DmF6OIgmyWVHlaj/96C3VmWYQnGjdLWHM5ZOR9W/tVyVJNwWDT51yP5L+h2e
-	 ZYa9CTWPzfeVK/JjH9gnSUHzcATKa8Esj+uX161DkuX7MgbGo2H5ngDNFVNS03sgGM
-	 t5JjEwtPPRkmA==
-Message-ID: <sashiko-outbox-256506@kernel.org>
+	b=MVOkLa09TdmRh085VgHarwZOd39h3jSG5Nh+i8dAM1cVZZb3EnOwf96wW8mW4GLdS
+	 KnLNXL/yOoBznB7syxUP63HsbXpr59VSqm4qQTMFTqC2rcY7GTSaWbKU3FvHJJTAVk
+	 ZCs1bDCvRVsaPAWXlBbIRftbdMv6QM25FDHoJSsVN0esO3XtwAp315QBb9TNZHGght
+	 TP7VPdIvKZjK3JKatATehTwE9ocUeY6h0h72Ecmp5vihZVqA09MZSCzK4jxACrRvaQ
+	 udEBk1eCDXZAy0T7bOTkZEuhKWpK4o3j0FcHZ2kqog6y2fNdDMo9G2H14PnYcwsCl+
+	 DF6ZQFSnwCwgQ==
+Message-ID: <sashiko-outbox-256511@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 05/16] dt-bindings: dma: qcom,bam-dma: add IPA v2.x
- options
+Subject: Re: [PATCH 10/16] net: ipa: add support for IPA v2.x in the
+ driver's QMI interface
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Nickolay Goppen" <setotau@mainlining.org>
 Cc: dmaengine@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, vkoul@kernel.org, Frank.Li@kernel.org
-In-Reply-To: <20261207-qcom-ipa2-support-v1-5-b8c03d7f69d2@mainlining.org>
+In-Reply-To: <20261207-qcom-ipa2-support-v1-10-b8c03d7f69d2@mainlining.org>
 References: <20261207-qcom-ipa2-support-v1-0-b8c03d7f69d2@mainlining.org>
- <20261207-qcom-ipa2-support-v1-5-b8c03d7f69d2@mainlining.org>
+ <20261207-qcom-ipa2-support-v1-10-b8c03d7f69d2@mainlining.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: dmaengine@vger.kernel.org
@@ -61,127 +61,125 @@ List-Unsubscribe: <mailto:dmaengine+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:dmaengine+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 08 Dec 2026 12:47:00 +0000
+Date: Tue, 08 Dec 2026 12:47:06 +0000
 
-Thank you for your contribution! Sashiko AI review found 5 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [Medium] dt-bindings: dma: qcom,ipa-bam refers to downstream driver
-  instead of hardware
-- [Medium] dt-bindings: dma: threshold properties lack units, defaults,
-  and IPA semantics
-- [Low] dt-bindings: dma: qcom,event-threshold allows 0 skipped by
-  bam_chan_init_hw()
-- [Low] dt-bindings: dma: binding patch ordered after bam_dma driver
-  commit
-- [Low] dt-bindings: dma: commit message lacks hardware rationale for
-  new properties
+- [Medium] net: ipa: ipa_qmi_signal_uc_loaded() races with
+  ipa_modem_stop() on remove
+- [Medium] net: ipa: unsynchronized QMI handshake state in
+  ipa_qmi_signal_uc_loaded()
+- [Low] net: ipa: empty commit message body for IPA v2.x QMI changes
 --
 
-commit f8ed6c949a102150993058700d076490dc1aa7b4
+commit f01add961592c3a1f822523a6fe2585653706de5
 Author: Nickolay Goppen <setotau@mainlining.org>
 
-> dt-bindings: dma: qcom,bam-dma: add IPA v2.x options
+> net: ipa: add support for IPA v2.x in the driver's QMI interface
 >
-> Add the IPA BAM properties used by the v2.x IPA driver: the
-> qcom,ipa-bam flag and the event and descriptor thresholds.
->
+> Co-developed-by: Sireesh Kodali <sireeshkodali1@gmail.com>
+> Signed-off-by: Sireesh Kodali <sireeshkodali1@gmail.com>
+> Co-developed-by: Vladimir Lypak <vladimir.lypak@gmail.com>
+> Signed-off-by: Vladimir Lypak <vladimir.lypak@gmail.com>
 > Signed-off-by: Nickolay Goppen <setotau@mainlining.org>
 
 [Severity: Low]
-Can the commit message explain the hardware rationale for adding these
-properties instead of framing them around the v2.x IPA driver?
+The commit message body is empty.  It would help reviewers and future
+readers to explain why IPA v2.x populates zip_tbl_info in
+init_modem_driver_req() and why ipa_qmi_signal_uc_loaded() is added
+(including that its caller is wired up in a later patch).
 
-It would help reviewers to know what hardware differences distinguish IPA
-v2.x BAM instances, why a specific compatible string cannot imply them, and
-why the event and descriptor thresholds belong in DT.
+> diff --git a/drivers/net/ipa/ipa_qmi.c b/drivers/net/ipa/ipa_qmi.c
+> index d771f3a71f94f..57f15a25e4aef 100644
+> --- a/drivers/net/ipa/ipa_qmi.c
+> +++ b/drivers/net/ipa/ipa_qmi.c
 
-[Severity: Low]
-Should this binding patch come before commit "dmaengine: qcom: bam_dma: add
-the IPA BAM configuration" in the series?
+[ ... ]
 
-Documentation/devicetree/bindings/submitting-patches.rst requires the
-Documentation/ binding patch to precede the driver code implementing it,
-while bam_dma_probe() already parses these three properties in the earlier
-commit.
-
-> diff --git a/Documentation/devicetree/bindings/dma/qcom,bam-dma.yaml b/Do=
-cumentation/devicetree/bindings/dma/qcom,bam-dma.yaml
-> index e72adc172af10..7179816d3a9d2 100644
-> --- a/Documentation/devicetree/bindings/dma/qcom,bam-dma.yaml
-> +++ b/Documentation/devicetree/bindings/dma/qcom,bam-dma.yaml
-> @@ -69,6 +69,28 @@ properties:
->        Indicates the active Execution Environment identifier (0-7) used i=
-n the
->        secure world.
->=20
-> +  qcom,ipa-bam:
-> +    type: boolean
-> +    description:
-> +      Indicates that this BAM is the IPA's DMA transport.  The IPA BAM
-> +      needs the same global workaround configuration and thresholds the
-> +      downstream SPS driver uses.
-
-[Severity: Medium]
-Does qcom,ipa-bam violate DT binding rules by naming a consumer block and
-referring to the downstream SPS driver instead of describing hardware?
-
-Documentation/devicetree/bindings/writing-bindings.rst advises against
-referencing device drivers or adding boolean quirks instead of a specific
-compatible.
-
-In drivers/dma/qcom/bam_dma.c, bdev->ipa_bam bundles hardware reset
-configuration in bam_reset() with client transfer policy in
-bam_prep_slave_sg() (selecting DESC_FLAG_INT over DESC_FLAG_EOT for
-DMA_DEV_TO_MEM).
-
-Hardware differences of an IPA BAM variant should be expressed via a
-specific compatible string or self-contained hardware properties, while
-per-transfer descriptor policy belongs in the dmaengine client interface.
-
-> +  qcom,event-threshold:
-> +    $ref: /schemas/types.yaml#/definitions/uint32
-> +    maximum: 65535
-> +    description:
-> +      Event generation threshold programmed into each BAM pipe.  Used by
-> +      the IPA BAM (typically 0x10).
-
-[Severity: Low]
-Is 0 valid for qcom,event-threshold when bam_chan_init_hw() treats 0 as
-unset and skips writing BAM_P_EVNT_GEN_TRSHLD?
-
-A DT setting qcom,event-threshold =3D <0> passes schema validation but leav=
-es
-the hardware reset default unchanged.  Adding minimum: 1 like
-qcom,desc-threshold, or documenting that 0 keeps the hardware default, would
-keep the schema and driver in sync.
-
-> +  qcom,desc-threshold:
-> +    $ref: /schemas/types.yaml#/definitions/uint32
-> +    minimum: 1
-> +    maximum: 65535
-> +    description:
-> +      Descriptor count threshold programmed into the BAM.  Used by the
-> +      IPA BAM (typically 0x10).
+> @@ -520,6 +525,22 @@ int ipa_qmi_setup(struct ipa *ipa)
+>  	return ret;
+>  }
+> =20
+> +/* With IPA v2.x the modem is not required to send a DRIVER_INIT_COMPLETE
+> + * request to the AP.  We start operation as soon as the
+> + * IPA_UC_RESPONSE_INIT_COMPLETED interrupt is triggered.
+> + */
+> +void ipa_qmi_signal_uc_loaded(struct ipa *ipa)
+> +{
+> +	struct ipa_qmi *ipa_qmi =3D &ipa->qmi;
+> +
+> +	/* This is needed only on IPA v2.x */
+> +	if (ipa->version > IPA_VERSION_2_6L)
+> +		return;
+> +
+> +	ipa_qmi->uc_ready =3D true;
+> +	ipa_qmi_ready(ipa_qmi);
+> +}
+> +
+>  /* Tear down IPA QMI handles */
+>  void ipa_qmi_teardown(struct ipa *ipa)
+>  {
 
 [Severity: Medium]
-Should qcom,event-threshold and qcom,desc-threshold be in DT at all when
-BAM_P_EVNT_GEN_TRSHLD is a per-pipe register and BAM_DESC_CNT_TRSHLD is
-already programmed dynamically from dmaengine slave maxburst for non-IPA
-BAMs?
+Can ipa_qmi_signal_uc_loaded() race with ipa_remove() and leave a
+registered net_device pointing at freed struct ipa?
 
-Neither property specifies its unit.  Describing qcom,desc-threshold as a
-descriptor count threshold also conflicts with bam_dma.c, which treats
-DEFAULT_CNT_THRSHLD and the slave maxburst values written to
-BAM_DESC_CNT_TRSHLD as bytes, inviting unit confusion.
+In ipa_remove(), ipa_modem_stop() runs before ipa_teardown(), where
+commit "net: ipa: add support for IPA v2 microcontroller" places
+ipa_interrupt_uc_quiesce().  Because ipa_modem_stop() leaves
+ipa->modem_state at IPA_MODEM_STATE_STOPPED, an in-flight UC interrupt
+can still call ipa_modem_start() before quiescing finishes:
 
-qcom,desc-threshold omits default: 4 even though bam_dma_probe() falls back
-to DEFAULT_CNT_THRSHLD (4) when the property is absent.
+CPU0 (ipa_remove)                   CPU1 (ipa_isr_thread)
+ipa_modem_stop(ipa)
+  state =3D=3D IPA_MODEM_STATE_STOPPED
+ipa_teardown(ipa)
+  ipa_interrupt_uc_quiesce(ipa)
+    synchronize_irq()               ipa_uc_response_hdlr()
+                                      ipa_qmi_signal_uc_loaded(ipa)
+                                        ipa_qmi_ready()
+                                          ipa_modem_start(ipa)
+                                            register_netdev(netdev)
+  ...
+kfree(ipa)                          <-- netdev priv->ipa now dangles
 
-The schema also allows qcom,desc-threshold on any BAM node without requiring
-qcom,ipa-bam, yet bam_apply_new_config() overwrites BAM_DESC_CNT_TRSHLD with
-slave maxburst whenever !bdev->controlled_remotely && !bdev->ipa_bam,
-silently discarding the DT value on non-IPA locally controlled BAMs.
+ipa_remove() does not call ipa_modem_stop() again before kfree(ipa), so
+a subsequent ipa_open() or ipa_start_xmit() on the new rmnet_ipa
+interface will hit a use-after-free and the net_device is leaked.
+Preventing ipa_modem_start() once teardown begins, or stopping the modem
+again after quiescing interrupts and QMI, would close this window.
+
+[Severity: Medium]
+Does calling ipa_qmi_signal_uc_loaded() without locking introduce data
+races on the QMI handshake state?
+
+Previously, uc_ready, indication_requested, and ipa_server_bye() all ran
+on the single-threaded server_handle.wq.  Running
+ipa_qmi_signal_uc_loaded() from the IPA IRQ thread without a lock or
+barriers allows store-load reordering on ARM64 when modem_ready is
+already true:
+
+CPU0 (ipa_isr_thread)               CPU1 (server_handle.wq)
+ipa_qmi_signal_uc_loaded()          ipa_server_indication_register()
+  uc_ready =3D true                     indication_requested =3D true
+  load indication_requested =3D=3D 0      load uc_ready =3D=3D 0
+  return                              return  <-- bringup stalls
+
+Because both initial-boot events are one-shot, neither side sends
+IPA_QMI_INIT_COMPLETE or calls ipa_modem_start(), leaving rmnet_ipa0
+uncreated until a modem reboot.
+
+Racing with ipa_server_bye() during a modem crash can also pass
+&ipa_qmi->modem_sq to qmi_send_indication() while ipa_server_bye()
+zeroes it with memset(), or leave indication_sent set and initial_boot
+cleared for the next boot.  Concurrent ipa_qmi_signal_uc_loaded() and
+ipa_server_indication_register() can also send duplicate
+IPA_QMI_INIT_COMPLETE indications.
+
+Protecting the handshake flags and copying modem_sq to a local
+sockaddr_qrtr under a lock before releasing it to send the indication or
+start the modem would avoid these races.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261207-qcom-ipa2-=
-support-v1-0-b8c03d7f69d2@mainlining.org?part=3D5
+support-v1-0-b8c03d7f69d2@mainlining.org?part=3D10
