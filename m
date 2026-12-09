@@ -1,47 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796800421;
-	b=JE6aKkM3oQUdxk7xHVgmMozBA1aZc0koyYwFWkhDsLBefQj3PO8p3dPXlom8WuVrNg4/
-	 VPUrKngyeckTexaNUJ1jnuSUjL2TlnzSYP9DuYLWhINyNFrb34yfiJydHF0B2gasi/5aS
-	 JVXbwwBEVEhxw2dbZw5bJPFMduI36Ck6755Mj04BQg066dVEmsDjhq2PMs/SmkyxgOR11
-	 S0eO9LLUd6/u1q06Z/lrJmE1jrzh6I81eW8iZoQzlhjNtvNdNYs0KUL7Bj0kr73egCzLg
-	 RKmmOibyvXU1X/+xCASDusWFL6VecBySqjh0qTkmOLFR8LgS9v0vxSYbGi7ondONnQw==
+	t=1796801790;
+	b=e6lUOpXz86lmUQZmfYwVYGQhOWfoSLMW53m08+Juf5BGYUWWCQZtdC6/TDmkEcmV1vBB
+	 nCIBV1KLFyAnoPJcxoxJCQu9MMlV4ODTc+rVFtN1va3CDkmWIJd7iuA9Dj6al/7A1rEoi
+	 hTilyun67rnkvRmeEPFxZbRD8DL72o3Svsg1GMSmIjOoQfdO8sO00r8K4wxwUebGD+kGN
+	 kLOSCH3G8b5lLEN/yBiRlt5eqWT5mn8yviRDc81rWCkscyrHdUZG9FhfA3P62zDFP6w8/
+	 lRuCXTTYZJ0sWfmlAz5puSkkCacZjn56VL7MsC5nnBrSsJexh6WrhUJEtPsv2mJWJaQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796800421;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=FUKfHly54XuD9LXNiVRUfGc4oz45qx9/pBAd+ko4c58=;
-	b=Xm5fYeqOShaUgXg1RRWR7RMCAz4RXAKFkmKoTabtPPp98V6bZNrFmYL9ukZZvizL4YiM
-	 d0O16DbwEthhq3pG5lsNeG3LjELGUUd2NoUWC7FGlHsORBAz6sfoP/8WD+gxKppUYKYVo
-	 A0X7HsIFGaqcmI4n73QKkZfwuhbedFWpbdr2dNcTn5dAuZuqplLtR4nrMxnQne4V3p6Fz
-	 AVV5ubUbytMNiggyHBWT1zLmL1iowUyX48pOFP9oSTrapkQ64JPUhX3uG11yP0VIrKxtd
-	 dQvTN0YHXAqMgOl650eLvwgstReragjODYcNtVP33tILhZV4sdW3/LW2mrijcBSh3nA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796801790;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=pdLuRWQDuei+C46S9BUmE41p2Qqo4/p2C/+/wDRoxMo=;
+	b=plRn87uST+ZAt2kTIfhLr1G1KCKfMZkzG/+6jIwEJiKjULo3GUiS0oJhQhWDlfA3Psnl
+	 25vhxX50cHckKmgw0TsAjP4c58mpEoqk7BY527J+4mOx1YKoEZED3g8UskxrLokuTPdCD
+	 0x/hjJNaPqQta2LnQy3UHEBIWEFWS4jEs0tdoACXaSTX0tDFSBeARxj6gH19EZQXSUfnZ
+	 vR+8FP1ZcpRRJU0qf+7UkbCVtDPpXAGOZeUefrbPo88T6CBDu53BV3I3y3c6arGEDmt6u
+	 ZvMvtaoAKhUbs0Kfa0gD7MUykQKqH1AHlVKEC0YW7methoCvb257tDup1zZ7Iz3rIIw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N4aueviM;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Ww/lZscl";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2DB04606A32D;
-	Wed,  9 Dec 2026 07:13:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33FAC606A335;
+	Wed,  9 Dec 2026 07:36:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N4aueviM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5CE891F00A10;
-	Wed,  9 Dec 2026 07:13:35 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ww/lZscl
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 09E1A1F0092B;
+	Wed,  9 Dec 2026 07:36:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796800420;
-	bh=FUKfHly54XuD9LXNiVRUfGc4oz45qx9/pBAd+ko4c58=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=N4aueviMuXvKpjYfeKQoeOxiOc3LebM9EaBN6/6cnbCqxgHIcU/X98CVyvx0ezfO2
-	 su9goByQMvcojbjQroZ2RcqqUhaO2LOKnFyNvrmblB4Tb3RPpNVji0T6FNpYOsLXEB
-	 jNFOQyHBCLO41MHm154/c2s9CtID7qNOOvNe1UHzAbAkrn4QS5W28STrSL6Mau43lq
-	 /3V3Un5MO1X3QkTBTPjKc+XwyBr37PSLv2TSDGPSuv4zRVcL+918roReDGPzQfXPsF
-	 wS5g4mGCkMB7/IsiKmmssJUPhQdX4jpe8UfkuGeO4sC7DHpqU3z4bBxxkZHT/D0cNg
-	 BzoLcmRDD7lcA==
-Message-ID: <c4f86350-f8b7-486c-b941-e2b5224640e5@kernel.org>
-Date: Wed, 9 Dec 2026 08:13:32 +0100
+	s=k20260515; t=1796801789;
+	bh=pdLuRWQDuei+C46S9BUmE41p2Qqo4/p2C/+/wDRoxMo=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Ww/lZscln6nqBK48ZUJXW5Ke+66TBn8wbDAMzIIoVZv9kFf2ZgMkKx4v3r5KeI5P+
+	 E/qTgOL4VF7fSQvRnlmDk8kfTVNv5H9fnbFgZC5HtlWBpIRZPAi61B6/QjDDGvG7y9
+	 Ar4IVaSzhwtgh7Ok/Dn2U8ESmHGwH8oiSG1bF+nfCOCO8swdBvoldjNVI4HuUL8yqD
+	 obsVJ8a7ln0OvSiybp86oLP33zwHCYDv8D/8JQkkqhcoz8/KYSMWLKZYqdBXjkBA9J
+	 HMhGbX3ttmllQLWIns4xfupimhT+mY9mPfjGYcg2emE60nE4ee1NjVbIdcNphM3/1v
+	 Wdn5kcEErUs8w==
+Date: Wed, 9 Dec 2026 08:36:26 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Nickolay Goppen <setotau@mainlining.org>
+Cc: Alex Elder <elder@kernel.org>, Andrew Lunn <andrew+netdev@lunn.ch>, 
+	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Vinod Koul <vkoul@kernel.org>, 
+	Frank Li <Frank.Li@kernel.org>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Andy Gross <agross@kernel.org>, Bjorn Andersson <andersson@kernel.org>, 
+	Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, netdev@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org, dmaengine@vger.kernel.org, 
+	devicetree@vger.kernel.org, Sireesh Kodali <sireeshkodali1@gmail.com>
+Subject: Re: [PATCH 15/16] dt-bindings: net: qcom,ipa: add support for
+ MSM8953 and MSM8996 IPA
+Message-ID: <20261209-delicate-discerning-grouse-12d11c@quoll>
+References: <20261207-qcom-ipa2-support-v1-0-b8c03d7f69d2@mainlining.org>
+ <20261207-qcom-ipa2-support-v1-15-b8c03d7f69d2@mainlining.org>
 X-Mailing-List: dmaengine@vger.kernel.org
 List-Id: <dmaengine.vger.kernel.org>
 List-Post: <mailto:dmaengine@vger.kernel.org>
@@ -51,79 +65,21 @@ List-Unsubscribe: <mailto:dmaengine+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:dmaengine+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3] powerpc: remove dead 440SP code
-To: Vinod Koul <vkoul@kernel.org>, Frank Li <Frank.li@oss.nxp.com>,
- maddy@linux.ibm.com, Julian Braha <julianbraha@gmail.com>
-Cc: mpe@ellerman.id.au, npiggin@gmail.com, Frank.Li@kernel.org,
- andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@google.com,
- kuba@kernel.org, pabeni@redhat.com, kernel-janitors@vger.kernel.org,
- linusw@kernel.org, kees@kernel.org, colin.i.king@gmail.com,
- rosenp@gmail.com, joao@joaoff.com, linuxppc-dev@lists.ozlabs.org,
- linux-kernel@vger.kernel.org, dmaengine@vger.kernel.org
-References: <20260901152341.1219343-1-julianbraha@gmail.com>
- <ar7J3nl2pNW-B7AO@lizhi-Precision-Tower-5810> <asOo1HzrYIysrWF_@parshuram>
-Content-Language: fr-FR
-From: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>
-In-Reply-To: <asOo1HzrYIysrWF_@parshuram>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261207-qcom-ipa2-support-v1-15-b8c03d7f69d2@mainlining.org>
 
-Hi,
-
-Maddy, will you take this patch ?
-
-Le 05/10/2026 à 15:40, Vinod Koul a écrit :
-> On 01-10-26, 17:00, Frank Li wrote:
->> On Tue, Sep 01, 2026 at 04:23:41PM +0100, Julian Braha wrote:
->>> The 440SP config option can never be enabled, making all references to it
->>> dead code.
->>>
->>> The only board using CONFIG_440SP was IBM LUAN, which was commented out by
->>> commit f65573314e4e ("[POWERPC] Re-organize Kconfig code for 4xx in
->>> arch/powerpc") then removed by commit ff5f483f3091 ("powerpc: 4xx: remove
->>> commented out Kconfig entries").
->>>
->>> Let's remove support for 440SP, since nobody can be using it anyway.
->>>
->>> This dead code was found by kconfirm, a static analysis tool for Kconfig.
-> 
->>>
->>> Signed-off-by: Julian Braha <julianbraha@gmail.com>
->>> ---
->>
->> Reviewed-by: Frank Li <Frank.Li@nxp.com>
->>
->>> Changes since v2:
->>> - cleaned up preprocessor condition
->>>
->>> Link to v2:
->>> https://eur01.safelinks.protection.outlook.com/?url=https%3A%2F%2Flore.kernel.org%2Fall%2F20260901150645.1199097-1-julianbraha%40gmail.com%2F&data=05%7C02%7Cchristophe.leroy%40csgroup.eu%7Cb4423620501240e1cc6608df22e63fc2%7C8b87af7d86474dc78df45f69a2011bb5%7C0%7C0%7C639268044447684864%7CUnknown%7CTWFpbGZsb3d8eyJFbXB0eU1hcGkiOnRydWUsIlYiOiIwLjAuMDAwMCIsIlAiOiJXaW4zMiIsIkFOIjoiTWFpbCIsIldUIjoyfQ%3D%3D%7C0%7C%7C%7C&sdata=tqFp%2BMGkstOmnpl1t3wZKYD1M7vKW%2BYM6Kmtr930mxg%3D&reserved=0
->>>
->>> Changes since v1:
->>> - added historic details to description
->>>
->>> Link to v1:
->>> https://eur01.safelinks.protection.outlook.com/?url=https%3A%2F%2Flore.kernel.org%2Fall%2F20260816125615.985387-1-julianbraha%40gmail.com%2F&data=05%7C02%7Cchristophe.leroy%40csgroup.eu%7Cb4423620501240e1cc6608df22e63fc2%7C8b87af7d86474dc78df45f69a2011bb5%7C0%7C0%7C639268044447712109%7CUnknown%7CTWFpbGZsb3d8eyJFbXB0eU1hcGkiOnRydWUsIlYiOiIwLjAuMDAwMCIsIlAiOiJXaW4zMiIsIkFOIjoiTWFpbCIsIldUIjoyfQ%3D%3D%7C0%7C%7C%7C&sdata=NW3GJ0gnGEvKD8pkJILnIlUo6iHUFV3mz7fNhpz8qAo%3D&reserved=0
->>> ---
->>>   arch/powerpc/boot/cuboot-katmai.c   |  2 +-
->>>   arch/powerpc/include/asm/async_tx.h |  2 +-
->>>   arch/powerpc/include/asm/dcr-regs.h | 10 +++++-----
->>>   arch/powerpc/kernel/cpu_specs_44x.h | 12 ------------
->>>   arch/powerpc/platforms/44x/Kconfig  |  3 ---
->>>   drivers/dma/Kconfig                 |  2 +-
->>>   drivers/dma/ppc4xx/adma.c           |  9 ---------
->>>   drivers/dma/ppc4xx/adma.h           |  2 +-
->>>   drivers/dma/ppc4xx/dma.h            |  9 ---------
-> 
-> Can you send dmaengine only parts please.. or if this goes thru ppc
-> tree:
-> 
-> Acked-by: Vinod Koul <vkoul@kernel.org>
+On Mon, Dec 07, 2026 at 03:46:45PM +0300, Nickolay Goppen wrote:
+> Co-developed-by: Sireesh Kodali <sireeshkodali1@gmail.com>
+> Signed-off-by: Sireesh Kodali <sireeshkodali1@gmail.com>
+> Signed-off-by: Nickolay Goppen <setotau@mainlining.org>
+> ---
+>  .../devicetree/bindings/net/qcom,ipa.yaml          | 41 +++++++++++++++++++---
+>  1 file changed, 37 insertions(+), 4 deletions(-)
 > 
 
+Nothing here has any commit msg and nothing looks actually tested/built.
 
-Reviewed-by: Christophe Leroy (CS GROUP) <chleroy@kernel.org>
-
-
+Best regards,
+Krzysztof
 
