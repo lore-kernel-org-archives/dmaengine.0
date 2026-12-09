@@ -1,68 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.10
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796830592;
-	b=AIBkH6my82OgrEYy3AS5xas/Xq347htvVxu26RE+VgKA06PM9iWpRgzqw3Qj2YTRJSYM
-	 q5F+n50udp0xUAcQq2P1615qmEcrIYI3f/0jZ2BK5xVJ4JwM5fFpvMhfFsl1Bs+QkJDa3
-	 0MNzGQipiczwbpDXLYdhdBNNiSeQ8lyV8ZQGl2X7rEQ6S0MhA+aOaqWuffwKsQwTmC/IF
-	 ziFwHeBHGrXH51ivY7533VU73H68jaHHnDjxjay3ihabf0AnbAcKXRtLatxFaVE+hoFS5
-	 BOjBkXp65eAXAFygjiJpUGd3wOp26IRhg+NEeLAzM/ZbscBQLDmcB+kiCLQC9y2NO1Q==
+	t=1796830910;
+	b=VeShPfo7BdMQIiWGgCX99DVW366K7KFqYxiE6N/wtUXhk/UD9WJFc1Nny83LP4Yf/ngA
+	 UInNhGLtuMFCfg/MVK8wS0SZeZ6ZNdnFWHsN2mWMNUNYd+vvQ1FnbX2/b2YZfszXoRyc/
+	 TwZPrRgwd2UwtKXCILdS3stO6+weXjJrz1p+7PgMROv+7nRWGnt7hSPxqTMaTargsAmzi
+	 1++Yjf8mdwsBjiCnyYp+uQjlnF1ccpyX01hyZJK/UcXfM98gynCgVjoosWfIbA3ubIO3b
+	 IhMjaj69ku/g1K5OKlJSDh1uWl70d/DTWu7wLrR8XZ+dnoDs24wrKiecvMKRUPjVr7w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796830592;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=6BfVICX3WcsdqmN7KQLb2UlWPQpxFF9aLrHkjU/iDRQ=;
-	b=RkMpe7Z+Q9qhiV1j8qQxdoKvP9TDNSIVTdNOHjfYFn+gJvo5zH8bYfKQ2Wy/F5uhfKoS
-	 +Ad1Lvl2tKDq749Yzry0vwgd5y5HiAV+q5oYcWVEhIScPPjoHP8+4nrg+4b5v/UfkIAA+
-	 cZhEVAeRifTAZG6LZQ4uJGldfyKxj6RcJoM8O7BQw6T368QHLJ46XcM/vhYCWbFdA69Ie
-	 BFgxv5SPkUAKhc0tNSL4HK/VxZTTvBS3Gm1rZwcTahhBKASQ/qQs96dT7YIySR0tQy0Jt
-	 aPoDU9SgTiemQ1a7dgnZnlzzHEQwIDypwN9sSnr5/s3XGpFPrFs+8no2OTsklNp4Dtg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796830910;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=GMvVYpOBkE68+COmWo1807rpUMeV31jc7tjYU7Wdkh0=;
+	b=0UMOHNDiDR6c1JlJxrD/TZgaQOw++Vqh/ww23pwv2Ih6Nzs7WC/YGHyfVN0UTEpGjDdr
+	 AZAajNQonzcRMVuLn+X1YS/rxomvM3VsTPWKVZhjt7E1S2rBQ1MmThimJDpG1pwEw+b3K
+	 OhYrKCQPK6hJlVF4JTBEQeH0IaiK4aGV3AnJb9379GYAsHSa3d9Xtu8bcXRCESI0dBa6J
+	 /AI4aw25gNWtT+8T/w4WD7Z96ofIJg1XIaoWEAihUJX5fXYywI67b4hQlER+N51v7PS+T
+	 6rJm9BHqgW+bqzBUIm0VdwBq21NxsesGcM/pXQGu1kBi5CTQTjI/qsJAcbqaIiFjKdw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n1N0cIrx;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=kbCUmLUv;
+	arc=none smtp.remote-ip=198.175.65.10
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5649606A31D;
-	Wed,  9 Dec 2026 15:36:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5165F606A32D;
+	Wed,  9 Dec 2026 15:41:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5165F606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=n1N0cIrx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4708E1F00936;
-	Wed,  9 Dec 2026 15:36:31 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796830592;
-	bh=6BfVICX3WcsdqmN7KQLb2UlWPQpxFF9aLrHkjU/iDRQ=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=n1N0cIrx9W4uYChi5w3bvqWzqIEM5ljDPLjqq+M123OdXcB1tj5lbWLZGi0eKfqFp
-	 gBDiTdrnrQOnYYoXDC0i3nIsSXEjl6Uj5ZMHkXQYHY2FSO8vBjhggHC0EXNZ+9qiv/
-	 GGi0l7OjaJayIr8oOKeC/ogoaNLauA4C3sJmX3nzlPuGIoq35A/vWuYExSzmP/ZHXQ
-	 4DaBSoe/j5EfM99uPSb51yGi+1H8z1dpkDgHsHN1XxtN9ekkcfRhT5rppW9haEspdP
-	 St1JnXmrbGzdgyGvukgVLdHMYa1+n4oLQxAFZX6Xqc3OW+XYbXw/y5jlpEUUMlzBH4
-	 twYzYHJjEanEQ==
-Message-ID: <sashiko-outbox-259063@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v25 10/11] crypto: qce - Add BAM DMA support for crypto
- register I/O
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Bartosz Golaszewski" <bartosz.golaszewski@oss.qualcomm.com>, "Vinod
- Koul" <vkoul@kernel.org>, "Jonathan Corbet" <corbet@lwn.net>, "Thara
- Gopinath" <thara.gopinath@gmail.com>, "Herbert Xu" <herbert@gondor.apana.org.au>, "David
- S. Miller" <davem@davemloft.net>, "Udit Tiwari" <quic_utiwari@quicinc.com>, "Md
- Sadre Alam" <mdalam@qti.qualcomm.com>, "Dmitry Baryshkov" <lumag@kernel.org>, "Manivannan
- Sadhasivam" <mani@kernel.org>, "Stephan Gerhold" <stephan.gerhold@linaro.org>, "Bjorn
- Andersson" <andersson@kernel.org>, "Mukesh Kumar Savaliya" <mukesh.savaliya@oss.qualcomm.com>, "Kuldeep
- Singh" <kuldeep.singh@oss.qualcomm.com>, "Konrad Dybcio" <konradybcio@kernel.org>, "Peter
- Ujfalusi" <peter.ujfalusi@gmail.com>, "Michal Simek" <michal.simek@amd.com>, "Frank
- Li" <Frank.Li@kernel.org>, "Andy Gross" <agross@codeaurora.org>, "Neil
- Armstrong" <neil.armstrong@linaro.org>, "Vignesh Raghavendra" <vigneshr@ti.com>
-Cc: dmaengine@vger.kernel.org, linux-crypto@vger.kernel.org, brgl@kernel.org, "Bartosz
- Golaszewski" <bartosz.golaszewski@linaro.org>
-In-Reply-To: <20261209-qcom-qce-cmd-descr-v25-10-06fa78ed43f7@oss.qualcomm.com>
-References: <20261209-qcom-qce-cmd-descr-v25-0-06fa78ed43f7@oss.qualcomm.com>
- <20261209-qcom-qce-cmd-descr-v25-10-06fa78ed43f7@oss.qualcomm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=kbCUmLUv
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796830910; x=1828366910;
+  h=message-id:date:mime-version:subject:to:cc:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=GMvVYpOBkE68+COmWo1807rpUMeV31jc7tjYU7Wdkh0=;
+  b=kbCUmLUvxLUruhYgN5ltuBGER/iQ9W2jxxIstVyZIh/zMPRj3rj8L8RX
+   kUwiB3j08a4PyPyGgZ3NZU2Hda57UGGB5P8ZqDOqYuTYFIjVgNU+hoB1f
+   1YsrkwrSuLZ+bQdVfapSuZn/trNXO5Ss8AZVw6KFCv3D6AEqfqCi55DCv
+   3F+qt/XSTyKMsre8/tjXcOGVbT02AT+iX5IDOqPH3GYyGq6+1cvB2LEiO
+   /b6OypVwXyRudNc3Sjy2wHnNIKuwFDp/aeGDQAsW6oLsIU4LMDDt2vSx2
+   MBVkwQjHbAY2ZmSFEBq60kCMLHcrUYCmU+OftQuelKF9dXzt2rLFka+fX
+   g==;
+X-CSE-ConnectionGUID: klmzBOhxS2SalZTUiG6+Tg==
+X-CSE-MsgGUID: BdLVeFQ3Qkylmpkp7aUUNg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="5746528"
+X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
+   d="scan'208";a="5746528"
+Received: from fmviesa013.fm.intel.com ([10.60.135.153])
+  by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 07:41:49 -0800
+X-CSE-ConnectionGUID: vwFP7Il/T5CR2CaP1bYlew==
+X-CSE-MsgGUID: Q8hg5EKfQKmRRfi0g2Ywqw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
+   d="scan'208";a="17244265"
+Received: from ssimmeri-mobl2.amr.corp.intel.com (HELO [10.125.108.244]) ([10.125.108.244])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 07:41:49 -0800
+Message-ID: <2efcccdf-6dbd-48b8-adf9-1299a632bf13@intel.com>
+Date: Wed, 9 Dec 2026 08:41:46 -0700
 X-Mailing-List: dmaengine@vger.kernel.org
 List-Id: <dmaengine.vger.kernel.org>
 List-Post: <mailto:dmaengine@vger.kernel.org>
@@ -72,124 +72,75 @@ List-Unsubscribe: <mailto:dmaengine+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:dmaengine+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 15:36:30 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] dmaengine: ioat: reject non-memory BAR0 in
+ ioat_pci_probe()
+To: contectforbusiness@proton.me
+Cc: "dmaengine@vger.kernel.org" <dmaengine@vger.kernel.org>,
+ "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
+References: <9Jb7qY-A95HwYYMEqnbWO3VxkdYe6OOPmzpz9gz8RnTzSTr4gDxaCpEjCqDydRlYAKgQKKbjOTih8yWkYrOqJuaJfeHgx1sXmRwDcKJw5_8=@proton.me>
+From: Dave Jiang <dave.jiang@intel.com>
+Content-Language: en-US
+In-Reply-To: <9Jb7qY-A95HwYYMEqnbWO3VxkdYe6OOPmzpz9gz8RnTzSTr4gDxaCpEjCqDydRlYAKgQKKbjOTih8yWkYrOqJuaJfeHgx1sXmRwDcKJw5_8=@proton.me>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [High] crypto: qce: per-register SG fragmentation in
-  qce_prep_dma_cmd_desc()
-- [Medium] crypto: qce: DMA unmap leak and unsafe teardown of bam_txn in
-  qce_quiesce()
---
 
-commit 47d9c49efa24894340e0e9ab0d481144717b0403
-Author: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
 
-crypto: qce - Add BAM DMA support for crypto register I/O
+On 12/9/26 8:32 AM, contectforbusiness@proton.me wrote:
+> ioat registers are MMIO, but pcim_iomap_regions() accepts an I/O port BARas well: pci_iomap() then returns an ioport cookie (port + PIO_OFFSET)
+> which the raw readb()/writel() accessors dereference as a pointer.
+> 
+> A user can bind the driver to any PCI device through driver_override;
+> when BAR0 is an I/O port BAR, the first register access in probe faults:
+> 
+>   BUG: unable to handle page fault for address: 00000000000101f8
+>   RIP: 0010:ioat_pci_probe+0x89/0xbc0 [ioatdma]
+>   CR2: 00000000000101f8
+> 
+> (0x1f0 is the I/O port, 0x10000 the PIO offset, 0x8 IOAT_VER_OFFSET.)
+> 
+> Reject a BAR0 that is not memory-mapped and large enough for the version
+> register before mapping it.
+> 
+> Reported-by: syzbot+79a6b3f7a8df01f58774@syzkaller.appspotmail.com
+> Closes: https://syzkaller.appspot.com/bug?extid=79a6b3f7a8df01f58774
+> Signed-off-by: Vaibhav Agarwal <contectforbusiness@proton.me>
 
-This commit switches QCE register writes from direct MMIO writes to BAM
-DMA command descriptors, adjusting the request submission order in the
-algorithm handlers accordingly.
+Does this address the issue?
+https://lore.kernel.org/dmaengine/20261130162425.4155575-1-dave.jiang@intel.com/
 
-> diff --git a/drivers/crypto/qce/dma.c b/drivers/crypto/qce/dma.c
-> index e424986f6040f..f6a8584eaeffc 100644
-> --- a/drivers/crypto/qce/dma.c
-> +++ b/drivers/crypto/qce/dma.c
-
-[ ... ]
-
-> +static void qce_prep_dma_cmd_desc(struct qce_device *qce, struct qce_dma=
-_data *dma,
-> +				  unsigned int addr, u32 val)
-> +{
-> +	struct qce_bam_transaction *bam_txn =3D dma->bam_txn;
-> +	struct bam_cmd_element *bam_ce_buf;
-> +	int bam_ce_size, cnt, idx;
+DJ
+> ---
+> Reproduced and verified in QEMU (GitHub Actions, kernel 7.4.0-rc6 at
+> 36727e33dc6a):
+>  - baseline: oops in ioat_pci_probe, CR2=0x101f8 for I/O BAR0 at port 0x1f0
+>  - with this patch: probe rejects the device (-ENODEV), no oops
+> CI evidence: https://github.com/thisisforlearn/kernel-bug-hunt/actions/runs/48327644004
+> 
+>  drivers/dma/ioat/init.c | 11 +++++++++++
+>  1 file changed, 11 insertions(+)
+> 
+> diff --git a/drivers/dma/ioat/init.c b/drivers/dma/ioat/init.c
+> index a57024c..9ec311d 100644
+> --- a/drivers/dma/ioat/init.c
+> +++ b/drivers/dma/ioat/init.c
+> @@ -1355,6 +1355,17 @@ static int ioat_pci_probe(struct pci_dev *pdev, const struct pci_device_id *id)
+>   if (err)
+>   return err;
+> 
+> + /*
+> + * ioat registers are MMIO.  pci_iomap() returns a tiny ioport cookie
+> + * for an I/O port BAR, which readb()/writel() cannot dereference, so
+> + * refuse anything that is not a memory BAR0 big enough for the
+> + * version register.
+> + */
+> + if (!(pci_resource_flags(pdev, IOAT_MMIO_BAR) & IORESOURCE_MEM))
+> + return -ENODEV;
+> + if (pci_resource_len(pdev, IOAT_MMIO_BAR) < IOAT_VER_OFFSET + 1)
+> + return -ENODEV;
 > +
-> +	idx =3D bam_txn->bam_ce_idx;
-> +	bam_ce_buf =3D &bam_txn->bam_ce[idx];
-> +	bam_prep_ce(bam_ce_buf, addr, BAM_WRITE_COMMAND, val);
-> +
-> +	bam_ce_buf =3D &bam_txn->bam_ce[bam_txn->pre_bam_ce_idx];
-> +	bam_txn->bam_ce_idx++;
-> +	bam_ce_size =3D (bam_txn->bam_ce_idx - bam_txn->pre_bam_ce_idx) * sizeo=
-f(*bam_ce_buf);
-> +
-> +	cnt =3D bam_txn->wr_sgl_cnt;
-> +
-> +	sg_set_buf(&bam_txn->wr_sgl[cnt], bam_ce_buf, bam_ce_size);
-> +
-> +	++bam_txn->wr_sgl_cnt;
-> +	bam_txn->pre_bam_ce_idx =3D bam_txn->bam_ce_idx;
-> +}
+>   err = pcim_iomap_regions(pdev, 1 << IOAT_MMIO_BAR, DRV_NAME);
+>   if (err)
+>   return err;
 
-[Severity: High]
-As reported by Eric Biggers on v24 [1], why does qce_prep_dma_cmd_desc()
-emit a separate 16-byte scatterlist entry in bam_txn->wr_sgl[] for every
-register write when the bam_cmd_element entries are already contiguous in
-bam_txn->bam_ce[]?
-
-On every crypto request (up to 83 writes for AEAD), iommu_dma_map_sg()
-aligns each 16-byte entry to a full PAGE_SIZE IOVA granule without
-coalescing, and bam_prep_slave_sg() queues a separate bam_desc_hw per
-entry.  Each completion then unmaps and TLB-invalidates all those pages.
-
-Since bam_txn->bam_ce is allocated once at probe in devm_qce_dma_request(),
-a single contiguous command descriptor over a persistently mapped or
-coherent buffer would avoid the per-request mapping overhead altogether.
-
-This also leaves unused scaffolding: struct qce_desc_info (allocated
-separately with devm_kzalloc(), with dir unused and dma_desc write-only),
-pre_bam_ce_idx, and the unused qce parameter of qce_prep_dma_cmd_desc().
-
-[ ... ]
-
->  int qce_dma_terminate_all(struct qce_dma_data *dma)
->  {
-> -	int ret;
-> +	struct qce_device *qce =3D container_of(dma, struct qce_device, dma);
-> +	struct qce_bam_transaction *bam_txn =3D dma->bam_txn;
-> +	int ret, ret_tx;
-> =20
->  	ret =3D dmaengine_terminate_all(dma->rxchan);
-> -	return ret ?: dmaengine_terminate_all(dma->txchan);
-> +	ret_tx =3D dmaengine_terminate_all(dma->txchan);
-> +
-> +	dma_unmap_sg(qce->dma_dev, bam_txn->wr_sgl, bam_txn->wr_sgl_cnt, DMA_TO=
-_DEVICE);
-> +
-> +	return ret ?: ret_tx;
->  }
-
-[Severity: Medium]
-Can detaching the auxiliary device while a request is in flight leak the
-bam_txn->wr_sgl DMA mapping and free DMA-mapped memory?
-
-qce_submit_cmd_desc() maps bam_txn->wr_sgl onto the persistent parent
-device qce->dma_dev, and only qce_dma_terminate_all() unmaps it.  On
-detach, qce_quiesce() terminates both channels directly, so the completion
-callback never runs and devres frees dma->bam_txn while still mapped.
-
-In addition, drivers/dma/qcom/bam_dma.c does not implement
-device_synchronize, so dmaengine_terminate_sync() in qce_quiesce() does not
-wait for an already-running completion callback:
-
-CPU0 (detach)                     CPU1 (vchan_complete)
-qce_quiesce()
-  dmaengine_terminate_sync(...)
-  /* no bam_dma synchronize */
-                                  qce_skcipher_done()
-                                    qce_dma_terminate_all()
-devres_release_all()
-  kfree(dma->bam_txn)
-                                      bam_txn->wr_sgl  <-- use-after-free
-
-qce_dma_terminate_all() also calls dma_unmap_sg() unconditionally without
-tracking whether wr_sgl is mapped or clearing wr_sgl_cnt, which risks a
-double or invalid unmap if called while idle.
-
-[1] https://lore.kernel.org/r/20260723172728.GA93534@quark
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209-qcom-qce-c=
-md-descr-v25-0-06fa78ed43f7@oss.qualcomm.com?part=3D10
