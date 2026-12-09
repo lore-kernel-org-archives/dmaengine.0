@@ -1,80 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796805379;
-	b=NIfXwQC6b4zpYpXj4s1mTEaCb1dnqwmgEz3qyiy2ASKIm1eCwq00d+9zzh9yeB4b/GBL
-	 0xLTkIx6eUJdezJa3hHeTQcoRkT21jK+HbZjEginV9k2ycHXtT8Pe/iGUtc8ST7Cu1Ja6
-	 jL7ObcZZ6qTSZcJmC2Sj1fvbZW18fWhs3nmPoi0iBClZUm+U7jrNXJwVa0Ydg+Hm8Qykw
-	 tMSavFBgKoXFaHj2KqxNGTpAOc7U+U+vTfVlstJbzjc3wfigCR8ruXk/BSffa//a8CAr+
-	 d2lBdwb8NE7TKVUd9J1pFT5wJBaTLKurlzJhpkkbALZ2EyxyTgWfIfO8OwZlFor1MSw==
+	t=1796811763;
+	b=bXqGwV/aSnB8prHZEx7Wt1E2nbrAIUZYB/zqDhY66HS9s7Y25slsg4SXoLWqZP/fjyqY
+	 f7xkjw5JMtoGu3HisttyihXRqFtGiSherEylj/BhysSaK0TWh0HNtNKA6g1epDG0aEn8z
+	 vQfQLzB/8rCOLnSQcaTLG7cpDnpnuzi/QK4WJEf10tGXJ57Y8iQCEJ3oV5fHfMmVMa60U
+	 ekxPuqhjW6seQJWV+LGk2bboNwr73jXEr8B7JxWZlRHlSms/9hc7LgA8xliBanxM7x83g
+	 r0nwjUOgyRzutXtQESJvJmOJXJ9BfgihEngn7t0GtYXgX39hAigW5HHN3THohecgEpA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796805379;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=Q0lvcB/43v1QIchRa4kccioM7Ls0Emf/4O16+VKeyfE=;
-	b=SKbhK3FBzSwxAJjqfXF4MHePgsE1tPPvgOQcrxOIPpEEru9kMRJ5u5PJSWhONkpqDH9u
-	 FWQely7o4wlRnhdEDk5gc78xzEz2B0DimYoT10PVT5rnl+YSzijcULIQjdxdtqzkZaLbY
-	 KDHD2d1eTkvM+isG7XpFOXL/N+e16kOciAR0P/MXakBpAveqZNQXFTSG+xI99wgtAbxD9
-	 Vkx5iQVnfeQ9SaW7i2BJf52oUUQZTfwNlio58T9xkBzzJE9+Pbci+LlSsWvrEizCNm/q1
-	 Y7K9vHTn69ZSZc8XLU2tRWMpnnSQYgmLiolCpJKKvFtBC19XETM1suen4udz7sFRRPg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796811763;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=jT+aK2u19V6zP/iM6mnUTstid+DCeOduBOB+EA2sLbk=;
+	b=vHP7P5PzLi8tIINlKfeZJfPE6bnVu28d40akt5swXHFeQ2tbnoms3S11nlNLj8C7dMD/
+	 OLBP5uk12YlTo1Wk/qK6y2GRe3CjZi4yuGH4WApAi7NaUTn5J5wPBdYUmPDse6+w7vYTC
+	 peMXzuTn1Y7Kj/Ri5VRiDZQJyeEjaGgt/zD9nBGa3dGOhhZDWC70WMMM0gxa709p8m4Xp
+	 FUnZ18i5Ps/3NkMe5Wxuhk6TkoJyPDHvthjsPVirIdmrGM46/MGD9aHZx+iwL1NP0BPd1
+	 myDMrCadLVBaSg/frhRtpV61IJ1nvEm1pQOagcxtYPq1NpI8ikonQzOGWyeu+s4IrRg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="bcD1m/wT";
-	arc=none smtp.remote-ip=192.198.163.18
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gohDmPgu;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F217A606A31D;
-	Wed,  9 Dec 2026 08:36:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F217A606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id C0689606A31D;
+	Wed,  9 Dec 2026 10:22:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=bcD1m/wT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796805379; x=1828341379;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=Q0lvcB/43v1QIchRa4kccioM7Ls0Emf/4O16+VKeyfE=;
-  b=bcD1m/wTq0uA7fAf1kdJLHpdWiUXj/9B5f/wFzhwsZlgGSjFdwaSt5U8
-   TdFgjfkfkrdaoYKNqUyLqAUtsNpeioP2KV2eI6dE/QklCW7lejwZbb6Vv
-   J/km/qnTNl2YtGsG8l8FC6Xvkhim3bFSClOTEonhBmU0F4tvsnw6UfqxT
-   +C/0GPXUhI98WEPMwN+nmCw7KMZt3HHDXTc/zKrpmISRpb795byQbWnvF
-   j8IL+5kunn7/2wosPZr/gFmF25FT4X+93pTSqdoO1nIzghkJCSTq3nvIj
-   3ssQumDHfmsvHZdAPi5T87c44FQ7lT7DPqVAtWwqmmTgc7OE7wp7QCGzi
-   A==;
-X-CSE-ConnectionGUID: mN5PhOiiSFyskiRFpHeRfA==
-X-CSE-MsgGUID: XKpuAVBcQFGUBBxcN9acmQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="5769531"
-X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
-   d="scan'208";a="5769531"
-Received: from fmviesa012.fm.intel.com ([10.60.135.152])
-  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 00:36:18 -0800
-X-CSE-ConnectionGUID: N95o4DFYSc+MTB1QjIJoBw==
-X-CSE-MsgGUID: /rRig+UpR5iyVHBMAtKT5g==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
-   d="scan'208";a="16845235"
-Received: from yufei-super-server.sh.intel.com ([10.239.92.104])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 00:36:17 -0800
-From: Fei Yu <fei.yu@intel.com>
-To: Vinod Koul <vkoul@kernel.org>,
-	dmaengine@vger.kernel.org
-Cc: Vinicius Costa Gomes <vinicius.gomes@intel.com>,
-	Dave Jiang <dave.jiang@intel.com>,
-	Frank Li <Frank.Li@kernel.org>,
-	Andy Shevchenko <andriy.shevchenko@intel.com>,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 2/3] dmaengine: idxd: Keep wqs dedicated without shared wq support
-Date: Wed,  9 Dec 2026 16:42:03 +0800
-Message-ID: <20261209084203.877917-1-fei.yu@intel.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261207081819.550247-3-fei.yu@intel.com>
-References: <20261207081819.550247-1-fei.yu@intel.com> <20261207081819.550247-3-fei.yu@intel.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gohDmPgu
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 5B6541F0092B;
+	Wed,  9 Dec 2026 10:22:42 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796811763;
+	bh=jT+aK2u19V6zP/iM6mnUTstid+DCeOduBOB+EA2sLbk=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=gohDmPguMkA0aXgWJkWItxul95YG/5SdpuBQHkwROFsPvgiANEcwgcaUQlj+0B3C0
+	 /USQ3LeY8nT6C0e/Nkss7/lhsxwXoIiC6p6Nm4r5TxPX1JrUAgRpXtUYsgWhwOJsMZ
+	 jxtVfjD08e1xwNuiS8xVuWqzoBbW2AwRC7CKRRQb9W4IvcmmLtc3pnF7VwqJoAc1nW
+	 MdALB0nkNVmkcMgTES4GKWFi+j0RX5hKhG/qKtwWYlrwUuc5IPyOBp/XltqcrRINOq
+	 NzjVcdXI4Vm06tKYeS+qr3iTiNqjLKtXVas0HDV9UhgbQlx29MMJA3FPLYYS+ooBVd
+	 gl7edB0vRWNzA==
+Date: Wed, 9 Dec 2026 11:22:39 +0100
+From: Bartosz Golaszewski <brgl@kernel.org>
+To: Allen Pais <allen.lkml@gmail.com>
+Cc: Vinod Koul <vkoul@kernel.org>, Frank Li <Frank.Li@nxp.com>, 
+	Arnd Bergmann <arnd@arndb.de>, dmaengine@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	Xianwei Zhao <xianwei.zhao@amlogic.com>, Frank Li <Frank.Li@kernel.org>, 
+	Ludovic Desroches <ludovic.desroches@microchip.com>, Florian Fainelli <florian.fainelli@broadcom.com>, 
+	Ray Jui <rjui@broadcom.com>, Scott Branden <sbranden@broadcom.com>, 
+	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>, Lars-Peter Clausen <lars@metafoo.de>, 
+	Paul Cercueil <paul@crapouillou.net>, Eugeniy Paltsev <Eugeniy.Paltsev@synopsys.com>, 
+	Manivannan Sadhasivam <mani@kernel.org>, Zhou Wang <wangzhou1@hisilicon.com>, 
+	Longfang Liu <liulongfang@huawei.com>, Andy Shevchenko <andy@kernel.org>, 
+	Sascha Hauer <s.hauer@pengutronix.de>, Pengutronix Kernel Team <kernel@pengutronix.de>, 
+	Fabio Estevam <festevam@gmail.com>, Keguang Zhang <keguang.zhang@gmail.com>, 
+	Sean Wang <sean.wang@mediatek.com>, Matthias Brugger <matthias.bgg@gmail.com>, 
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Andreas =?utf-8?Q?F=C3=A4rber?= <afaerber@suse.de>, 
+	Daniel Mack <daniel@zonque.org>, Haojian Zhuang <haojian.zhuang@gmail.com>, 
+	Robert Jarzmik <robert.jarzmik@free.fr>, Paul Walmsley <pjw@kernel.org>, 
+	Samuel Holland <samuel.holland@sifive.com>, Orson Zhai <orsonzhai@gmail.com>, 
+	Baolin Wang <baolin.wang@linux.alibaba.com>, Chunyan Zhang <zhang.lyra@gmail.com>, 
+	Patrice Chotard <patrice.chotard@foss.st.com>, Chen-Yu Tsai <wens@kernel.org>, 
+	Jernej Skrabec <jernej.skrabec@gmail.com>, Laxman Dewangan <ldewangan@nvidia.com>, 
+	Jon Hunter <jonathanh@nvidia.com>, Thierry Reding <thierry.reding@kernel.org>, 
+	Vignesh Raghavendra <vigneshr@ti.com>, Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>, 
+	Deepak Kumar Singh <deepak.singh@oss.qualcomm.com>, Vishnu Santhosh <vishnu.santhosh@oss.qualcomm.com>, 
+	Kuldeep Singh <kuldeep.singh@oss.qualcomm.com>, Guangshuo Li <lgs201920130244@gmail.com>, 
+	Bjorn Andersson <andersson@kernel.org>, linux-amlogic@lists.infradead.org, 
+	linux-arm-kernel@lists.infradead.org, linux-rpi-kernel@lists.infradead.org, linux-mips@vger.kernel.org, 
+	imx@lists.linux.dev, linux-mediatek@lists.infradead.org, 
+	linux-actions@lists.infradead.org, linux-arm-msm@vger.kernel.org, linux-riscv@lists.infradead.org, 
+	linux-sunxi@lists.linux.dev, linux-tegra@vger.kernel.org
+Subject: Re: [PATCH v5 01/30] dmaengine: add tasklet-backed channel BH helpers
+Message-ID: <54ffd7x2xcamgi4n2iufwtvjsk76la5ll4u5k5e5lympoenvse@h7mj56m34nai>
+References: <cover.1796741955.git.allen.lkml@gmail.com>
+ <89d317d0b1fbdcdc7e7b8683f607e59759f09ecb.1796741955.git.allen.lkml@gmail.com>
 X-Mailing-List: dmaengine@vger.kernel.org
 List-Id: <dmaengine.vger.kernel.org>
 List-Post: <mailto:dmaengine@vger.kernel.org>
@@ -84,53 +83,30 @@ List-Unsubscribe: <mailto:dmaengine+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:dmaengine+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <89d317d0b1fbdcdc7e7b8683f607e59759f09ecb.1796741955.git.allen.lkml@gmail.com>
 
-The Sashiko review of v2 [1] reports two possible issues in this patch.
-I looked at both. I don't think either needs a change here; details
-below for anyone checking the review.
+On Tue, Dec 08, 2026 at 07:19:18AM -0800, Allen Pais wrote:
+> DMAengine drivers commonly use a per-channel tasklet to invoke client
+> callbacks. Add helpers that initialize, schedule, and kill a channel
+> bottom half, with an initial tasklet-backed implementation that preserves
+> the existing execution context.
+> 
+> Convert virt-dma to the new API and remove its private tasklet. Update all
+> drivers that directly kill or override that tasklet in the same change so
+> no stale users remain. While touching the completion handler, avoid forming
+> a result pointer from a NULL cyclic descriptor.
+> 
+> This establishes a backend-independent API before changing how channel
+> bottom halves are dispatched.
+> 
+> Signed-off-by: Allen Pais <allen.lkml@gmail.com>
+> Reviewed-by: Frank Li <Frank.Li@nxp.com>
+> ---
 
-1. Sashiko: idxd_wq_disable_cleanup() sets wq->flags to 0 and then sets
-   WQ_FLAG_DEDICATED. The cleanup holds only wq->wq_lock, and an enable
-   of a sibling wq runs idxd_device_config() under idxd->dev_lock only,
-   so it can see the wq as shared in between and fail with -EINVAL.
+...
 
-   The window exists, but this patch does not add it. Without the patch,
-   the wq stays shared after the cleanup, so every later device
-   configuration fails, not just one that runs at the same moment.
+>  drivers/dma/qcom/bam_dma.c                    |  4 +-
 
-   The cleanup also resets wq->wqcfg, threshold and priority without
-   idxd->dev_lock, while the idxd_wqs_config_write() of a sibling enable
-   reads them and rewrites wq->wqcfg of every wq that has a group. So
-   this is one case of an existing race between the wq cleanup and the
-   device configuration. Writing wq->flags in a single store, as Sashiko
-   suggests, closes the window for the mode only. Serializing the cleanup
-   against the configuration is a larger change, and I would leave it to
-   the rework mentioned in the cover letter rather than put it into a
-   stable fix.
-
-   If you would still like the single store, I can do it in v3:
-
-	wq->flags = device_shared_wq_supported(idxd) ?
-		    0 : BIT(WQ_FLAG_DEDICATED);
-
-2. Sashiko: on a CPU with ENQCMD but PASID disabled (intel_iommu=off),
-   device_shared_wq_supported() still returns true, because idxd_probe()
-   sets IDXD_FLAG_USER_PASID_ENABLED whenever CONFIG_INTEL_IDXD_SVM is
-   enabled and the sva parameter is on.
-
-   That is right, and it is the older problem listed under "Not addressed
-   here" in the cover letter: the flag is set unconditionally since commit
-   853b01b5efd7 ("dmaengine: idxd: Remove unnecessary
-   IOMMU_DEV_FEAT_IOPF"). wq_shared_supported() depends on the same flag,
-   and device_shared_wq_supported() follows it on purpose: a stricter
-   check would make idxd_wqs_setup() reject a configuration that
-   idxd_drv_enable_wq() had already accepted. The Nova Lake IAA is not
-   affected: that CPU has no ENQCMD, so the helper returns false there
-   anyway.
-
-[1] https://sashiko.dev/#/patchset/20261207081819.550247-1-fei.yu@intel.com?part=2
-
-Thanks,
-Fei
+Tested-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com> # bam_dma
