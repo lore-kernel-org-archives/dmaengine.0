@@ -1,68 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.10
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796830910;
-	b=VeShPfo7BdMQIiWGgCX99DVW366K7KFqYxiE6N/wtUXhk/UD9WJFc1Nny83LP4Yf/ngA
-	 UInNhGLtuMFCfg/MVK8wS0SZeZ6ZNdnFWHsN2mWMNUNYd+vvQ1FnbX2/b2YZfszXoRyc/
-	 TwZPrRgwd2UwtKXCILdS3stO6+weXjJrz1p+7PgMROv+7nRWGnt7hSPxqTMaTargsAmzi
-	 1++Yjf8mdwsBjiCnyYp+uQjlnF1ccpyX01hyZJK/UcXfM98gynCgVjoosWfIbA3ubIO3b
-	 IhMjaj69ku/g1K5OKlJSDh1uWl70d/DTWu7wLrR8XZ+dnoDs24wrKiecvMKRUPjVr7w==
+	t=1796841014;
+	b=r/3z6J8SO220g61GtBWuPAEJSty4d2roFuye1h3ue283J+3Iooo9Nicv9aNR5YXi4h0p
+	 X8nYU1p1XYa4oti5111t8bz1TI7mA3rwtAIRmDWuhXg9in50hP7Bkqwn5XK6MnyzlAPGh
+	 tUZnKuHfEpbi0gP0dQk3IfIj+WAPMmYG7JV8kEMcc0z1nKD5mBhxQInPYYv5zJpU24jfn
+	 jvekFMb1xlRLEdNu8w1LFb08C7bFBsea2yg1fm8/q7ucSGcc1qJGQTGGVHRHzHah/qH8Q
+	 BQWfL7wCJkwBIHTytjJyR+zf2jI119gZceNMRXBZao/FnRssbqnT9T/DR30GY9oTD+g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796830910;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=GMvVYpOBkE68+COmWo1807rpUMeV31jc7tjYU7Wdkh0=;
-	b=0UMOHNDiDR6c1JlJxrD/TZgaQOw++Vqh/ww23pwv2Ih6Nzs7WC/YGHyfVN0UTEpGjDdr
-	 AZAajNQonzcRMVuLn+X1YS/rxomvM3VsTPWKVZhjt7E1S2rBQ1MmThimJDpG1pwEw+b3K
-	 OhYrKCQPK6hJlVF4JTBEQeH0IaiK4aGV3AnJb9379GYAsHSa3d9Xtu8bcXRCESI0dBa6J
-	 /AI4aw25gNWtT+8T/w4WD7Z96ofIJg1XIaoWEAihUJX5fXYywI67b4hQlER+N51v7PS+T
-	 6rJm9BHqgW+bqzBUIm0VdwBq21NxsesGcM/pXQGu1kBi5CTQTjI/qsJAcbqaIiFjKdw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796841014;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=pGWMqP8kmP2eWA79NviTyoF3Ajz4dOj1Nenptl77Dak=;
+	b=1b2P8puGcWzwfnKd2aAI56buqA6iZPr20F0ghOexk0JobtfcKnwfUXd5ScRFwD0k8lfl
+	 oqq8hl85yLzFrBMUmv5+9+FEGp+o2RRHzKSxAUPTm0CIZLKSe79VlPNNJbr/rE8kTJ0Ol
+	 PQXdk/jnaInBLtyQhvO2s7Oxm2t8hxDDKeJdkbwA3ikTDU+C2TfWDrWU9dytb8O7KHn2T
+	 NmQgXV6nQm8VwjjLJkbyIQBFc+k/nGy4VQi5p3Yfvb0kAxDwvFikTcUKF3aYhh7qxfPZE
+	 QyZE9/V56XS7BoJPh1ts0JofxR3NyUqavnYMVCUOuv3UifetCTW9E+P/Fipd3mp77Iw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=kbCUmLUv;
-	arc=none smtp.remote-ip=198.175.65.10
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cdfAPOqg;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5165F606A32D;
-	Wed,  9 Dec 2026 15:41:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5165F606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 541D7606A31A;
+	Wed,  9 Dec 2026 18:30:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=kbCUmLUv
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796830910; x=1828366910;
-  h=message-id:date:mime-version:subject:to:cc:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=GMvVYpOBkE68+COmWo1807rpUMeV31jc7tjYU7Wdkh0=;
-  b=kbCUmLUvxLUruhYgN5ltuBGER/iQ9W2jxxIstVyZIh/zMPRj3rj8L8RX
-   kUwiB3j08a4PyPyGgZ3NZU2Hda57UGGB5P8ZqDOqYuTYFIjVgNU+hoB1f
-   1YsrkwrSuLZ+bQdVfapSuZn/trNXO5Ss8AZVw6KFCv3D6AEqfqCi55DCv
-   3F+qt/XSTyKMsre8/tjXcOGVbT02AT+iX5IDOqPH3GYyGq6+1cvB2LEiO
-   /b6OypVwXyRudNc3Sjy2wHnNIKuwFDp/aeGDQAsW6oLsIU4LMDDt2vSx2
-   MBVkwQjHbAY2ZmSFEBq60kCMLHcrUYCmU+OftQuelKF9dXzt2rLFka+fX
-   g==;
-X-CSE-ConnectionGUID: klmzBOhxS2SalZTUiG6+Tg==
-X-CSE-MsgGUID: BdLVeFQ3Qkylmpkp7aUUNg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11990"; a="5746528"
-X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
-   d="scan'208";a="5746528"
-Received: from fmviesa013.fm.intel.com ([10.60.135.153])
-  by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 07:41:49 -0800
-X-CSE-ConnectionGUID: vwFP7Il/T5CR2CaP1bYlew==
-X-CSE-MsgGUID: Q8hg5EKfQKmRRfi0g2Ywqw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
-   d="scan'208";a="17244265"
-Received: from ssimmeri-mobl2.amr.corp.intel.com (HELO [10.125.108.244]) ([10.125.108.244])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 07:41:49 -0800
-Message-ID: <2efcccdf-6dbd-48b8-adf9-1299a632bf13@intel.com>
-Date: Wed, 9 Dec 2026 08:41:46 -0700
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cdfAPOqg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ECA5D1F0092B;
+	Wed,  9 Dec 2026 18:30:11 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796841013;
+	bh=pGWMqP8kmP2eWA79NviTyoF3Ajz4dOj1Nenptl77Dak=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=cdfAPOqgt4K6cwKCqeo8lSbY1MGRMY5NlY9XSxnKlzddBjREOoXOIyUiobQAhQuHs
+	 2P2M3BWJe5ppJlVaRvsTTSl+KKhcXXTG17zG2UdycHdlnnVQ7mU1qShkkBq5Yh45Wr
+	 o4RdYv9liHP8OhRjeKOFV6JnlR/vBGjjlvidx/xFtnd3LlpQlLVNA9Vffs/MDm+fSD
+	 fLplQF+i/u8pystoaQBAQ+L/KN7CDvrBw9G9/0L45ZMUITQUYLcDrF9umkrGkfR2jq
+	 uWz9hjbbwzYnJ7CzzWZ4ZA9T8ceiLRvc4lsMjOaROtbj/VwtuFGHEG/4FTh/dP8BcL
+	 2yV40MyohhfmA==
+Date: Wed, 9 Dec 2026 18:30:10 +0000
+From: Conor Dooley <conor@kernel.org>
+To: Baineng Shou <shoubaineng@gmail.com>
+Cc: vkoul@kernel.org, robh@kernel.org, krzk+dt@kernel.org,
+	conor+dt@kernel.org, Eugeniy.Paltsev@synopsys.com,
+	Frank.Li@kernel.org, dmaengine@vger.kernel.org,
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 1/2] dt-bindings: dma: snps,dw-axi-dmac: add
+ snps,axi-max-outstanding-requests
+Message-ID: <20261209-mankind-unbutton-542e46eb2b18@spud>
+References: <20261209024535.1817372-1-shoubaineng@gmail.com>
+ <20261209024535.1817372-2-shoubaineng@gmail.com>
 X-Mailing-List: dmaengine@vger.kernel.org
 List-Id: <dmaengine.vger.kernel.org>
 List-Post: <mailto:dmaengine@vger.kernel.org>
@@ -72,75 +60,88 @@ List-Unsubscribe: <mailto:dmaengine+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:dmaengine+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] dmaengine: ioat: reject non-memory BAR0 in
- ioat_pci_probe()
-To: contectforbusiness@proton.me
-Cc: "dmaengine@vger.kernel.org" <dmaengine@vger.kernel.org>,
- "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
-References: <9Jb7qY-A95HwYYMEqnbWO3VxkdYe6OOPmzpz9gz8RnTzSTr4gDxaCpEjCqDydRlYAKgQKKbjOTih8yWkYrOqJuaJfeHgx1sXmRwDcKJw5_8=@proton.me>
-From: Dave Jiang <dave.jiang@intel.com>
-Content-Language: en-US
-In-Reply-To: <9Jb7qY-A95HwYYMEqnbWO3VxkdYe6OOPmzpz9gz8RnTzSTr4gDxaCpEjCqDydRlYAKgQKKbjOTih8yWkYrOqJuaJfeHgx1sXmRwDcKJw5_8=@proton.me>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="p8piFhyE89vSc1s1"
+Content-Disposition: inline
+In-Reply-To: <20261209024535.1817372-2-shoubaineng@gmail.com>
 
+--p8piFhyE89vSc1s1
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
+On Wed, Dec 09, 2026 at 10:45:34AM +0800, Baineng Shou wrote:
+> Add the snps,axi-max-outstanding-requests property (1..16) controlling
+> the CHx_CFG SRC/DST_OSR_LMT fields for memory-to-memory transfers.
+>=20
+> The generic "snps,axi-dma-1.01a" compatible is shared by several SoCs
+> whose integrations differ (DMAX_MSTIF(i)_OSR_LMT delivery options, the
+> interconnect and DRAM controller behind the manager ports), so the safe
+> and optimal limit varies between instances of the same compatible and
+> cannot be hard-coded per compatible. This mirrors the existing
 
-On 12/9/26 8:32 AM, contectforbusiness@proton.me wrote:
-> ioat registers are MMIO, but pcim_iomap_regions() accepts an I/O port BARas well: pci_iomap() then returns an ioport cookie (port + PIO_OFFSET)
-> which the raw readb()/writel() accessors dereference as a pointer.
-> 
-> A user can bind the driver to any PCI device through driver_override;
-> when BAR0 is an I/O port BAR, the first register access in probe faults:
-> 
->   BUG: unable to handle page fault for address: 00000000000101f8
->   RIP: 0010:ioat_pci_probe+0x89/0xbc0 [ioatdma]
->   CR2: 00000000000101f8
-> 
-> (0x1f0 is the I/O port, 0x10000 the PIO offset, 0x8 IOAT_VER_OFFSET.)
-> 
-> Reject a BAR0 that is not memory-mapped and large enough for the version
-> register before mapping it.
-> 
-> Reported-by: syzbot+79a6b3f7a8df01f58774@syzkaller.appspotmail.com
-> Closes: https://syzkaller.appspot.com/bug?extid=79a6b3f7a8df01f58774
-> Signed-off-by: Vaibhav Agarwal <contectforbusiness@proton.me>
+Then it sounds like these different integrations should in fact have
+different compatibles and not just use the generic one, so that it can
+be determined from the specific compatible. Integration differences are
+one of the main reasons we have specific compatibles after all...
 
-Does this address the issue?
-https://lore.kernel.org/dmaengine/20261130162425.4155575-1-dave.jiang@intel.com/
+pw-bot: changes-requested
 
-DJ
+Thanks,
+Conor.
+
+> snps,axi-max-burst-len property, which is the same class of integration
+> parameter.
+>=20
+> Signed-off-by: Baineng Shou <shoubaineng@gmail.com>
 > ---
-> Reproduced and verified in QEMU (GitHub Actions, kernel 7.4.0-rc6 at
-> 36727e33dc6a):
->  - baseline: oops in ioat_pci_probe, CR2=0x101f8 for I/O BAR0 at port 0x1f0
->  - with this patch: probe rejects the device (-ENODEV), no oops
-> CI evidence: https://github.com/thisisforlearn/kernel-bug-hunt/actions/runs/48327644004
-> 
->  drivers/dma/ioat/init.c | 11 +++++++++++
->  1 file changed, 11 insertions(+)
-> 
-> diff --git a/drivers/dma/ioat/init.c b/drivers/dma/ioat/init.c
-> index a57024c..9ec311d 100644
-> --- a/drivers/dma/ioat/init.c
-> +++ b/drivers/dma/ioat/init.c
-> @@ -1355,6 +1355,17 @@ static int ioat_pci_probe(struct pci_dev *pdev, const struct pci_device_id *id)
->   if (err)
->   return err;
-> 
-> + /*
-> + * ioat registers are MMIO.  pci_iomap() returns a tiny ioport cookie
-> + * for an I/O port BAR, which readb()/writel() cannot dereference, so
-> + * refuse anything that is not a memory BAR0 big enough for the
-> + * version register.
-> + */
-> + if (!(pci_resource_flags(pdev, IOAT_MMIO_BAR) & IORESOURCE_MEM))
-> + return -ENODEV;
-> + if (pci_resource_len(pdev, IOAT_MMIO_BAR) < IOAT_VER_OFFSET + 1)
-> + return -ENODEV;
+>  .../devicetree/bindings/dma/snps,dw-axi-dmac.yaml     | 11 +++++++++++
+>  1 file changed, 11 insertions(+)
+>=20
+> diff --git a/Documentation/devicetree/bindings/dma/snps,dw-axi-dmac.yaml =
+b/Documentation/devicetree/bindings/dma/snps,dw-axi-dmac.yaml
+> index bfd6d67a98e6..2bfe7f3041d3 100644
+> --- a/Documentation/devicetree/bindings/dma/snps,dw-axi-dmac.yaml
+> +++ b/Documentation/devicetree/bindings/dma/snps,dw-axi-dmac.yaml
+> @@ -134,6 +134,16 @@ properties:
+>      minimum: 1
+>      maximum: 256
+> =20
+> +  snps,axi-max-outstanding-requests:
+> +    description:
+> +      Maximum number of outstanding AXI read requests and write requests=
+ per
+> +      channel for memory-to-memory transfers. The same limit applies to =
+both
+> +      directions and all channels. Peripheral transfers retain a limit o=
+f one.
+> +    $ref: /schemas/types.yaml#/definitions/uint32
+> +    minimum: 1
+> +    maximum: 16
+> +    default: 1
 > +
->   err = pcim_iomap_regions(pdev, 1 << IOAT_MMIO_BAR, DRV_NAME);
->   if (err)
->   return err;
+>  required:
+>    - compatible
+>    - reg
+> @@ -187,4 +197,5 @@ examples:
+>          snps,block-size =3D <4096 4096 4096 4096>;
+>          snps,priority =3D <0 1 2 3>;
+>          snps,axi-max-burst-len =3D <16>;
+> +        snps,axi-max-outstanding-requests =3D <8>;
+>      };
+> --=20
+> 2.34.1
+>=20
 
+--p8piFhyE89vSc1s1
+Content-Type: application/pgp-signature; name=signature.asc
+
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCaxmeMQAKCRB4tDGHoIJi
+0hCAAQCR1Q+cR4IXY65Y9XTmvXP+9k+sL/+0jRD8e65urIqX6wEA5C8sXoy/lg/l
+hlvb5pPvqfQSL3gg9Jq5hLfUvzEObwA=
+=ppLk
+-----END PGP SIGNATURE-----
+
+--p8piFhyE89vSc1s1--
