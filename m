@@ -1,60 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.15
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796850086;
-	b=pTvLPI49KTkCEYePA1+AJtbHrkXvdtdVJJxFhajEW+G2Hrdd1I1gLa5OlnCpKJkt7F1D
-	 7rxTEHYrBPKyukJzTw2v9eTtE+2MUIe9H5XY+VSqxgZc+n5WhX81XLeoCXKq+YhH3cRIL
-	 PZICIYtUzKm1RMc5rlWmDJbfC7hxLLUOEyhU86aI0Xkg6MmAZn9IxU8Bsz0uZ1rNnjv6P
-	 eOT7I2Cv4B/gAEyIeZct7DgoNBUaVAjBpm84obboqTlZzanwVp/rKwkJZqcPYcnh9sW0E
-	 mKKVf82j3UXxjRjDX7yN6uzd/wXuulQMvimeSFRmtDfzJFL3brjN3MsxM+r2aI9JxdA==
+	t=1796852702;
+	b=jE8OmNsozcXKhOpqD2R3YQc22+fkaguh1YaAR5urIeOfqGxdaNB/ENC6xhcmg9VKvA4T
+	 kCxxBirHBNG5IydWswveG4wnoZIShYKmMA9N+R9iQganXI+yz434+RWHxgpYb6jfr75tO
+	 rM77/YEHIf5ZU9g6n0R8FOHgJB9uOng5XoRYEhyountdDmVMF/zSSkYpjXyyn7dkd/EW2
+	 PpQVSKljVRJGrHFOSuMCozwAZS6DUVtgUQ1gGg9AI/C0oiu+5/xGZW/G6Uq38pNBMHhik
+	 rLBMXur5VF1areTieu6O66lp/z1XnfDHZNJpv/6xXj4LIt0+pYqqsqObhZFpBihAbVA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796850086;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=bj2F3mttr44h58fze4iJTQnlfelrYhNsWB5TIniZxJ0=;
-	b=nzvb3jDRU/hJiWtUvBwm0tMoSYm4luPqBHnp3hxDtkslF+aDPaaKwFw7y5fJ43J33msi
-	 AP93sRiRpoU+fheEjnUqpqurlK8Z5nUX4ABq0feKhrpI3EbMVq5SNbxdiRCzWK5j1siMg
-	 unBSuP53x+r9MtUUdNbQiFlLOeptmgtqohsuAJxntFgO2Y2qnaIyrz1McbFW13BqCITHP
-	 QgqGvN6ojxf+9Qfu/ShbBlpHSHy9YIca8v5NKQfGlEb71BTL6td1uaIlpUx/Fh7H8Fpye
-	 Q/fg1I0UwuVyumuPAOyn3yy/ko+crCXPiY92aAINb/3VJe5If0kEei1Ivmp+aCo/v4g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796852702;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=2wpwxcTHAnihXueCM4b2B92NvC93VNjabl64UObQKlo=;
+	b=QwSQs1UsCBhNaOJ+QBqFPFc40Q+UD6yTYesUlsyTZYYhf5GpibmHbIe4cemX79cT0cYF
+	 X6CI07psmCQZVHqp3gCqg58pJ5b+2XKGIuYYqdrFdTH9pZlV2QrLzDzfjtU2SVWHVF2u1
+	 uRdOM6dv7EG5Bc6M+43x4GErH19QmCaODWHNRHbVTFlfaK8S6OKl+w/fThoJHZFlNYu2/
+	 kYMDGP6H2X9jSy5GssPgnezLznGvn8qNDKXkpSXVPDy1SxFe0WxbMe2t2iWI4v9lN8zq5
+	 ssza7BctxYlGerCIZt6MEVkggG55oCEINagnMnDCADKU89BIQnJ4oQ4WIoy3BSkdjDA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="fiVS/Pnq";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=hBIuBIIW;
+	arc=none smtp.remote-ip=198.175.65.15
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4CDC3606A323;
-	Wed,  9 Dec 2026 21:01:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F4D2606A31A;
+	Wed,  9 Dec 2026 21:45:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2F4D2606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fiVS/Pnq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B14391F0092B;
-	Wed,  9 Dec 2026 21:01:25 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796850086;
-	bh=bj2F3mttr44h58fze4iJTQnlfelrYhNsWB5TIniZxJ0=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=fiVS/PnqxaGxxibp8is1kPlMEv5Rr1CSzpardnp/pYjtyhufwmYPxs6l2B1eQLR7G
-	 d816bVlPKuMHJyRl/ixGz+Jrbds4q6fwHJxlJV7KXQo0m1XHio+P38MxdY00Xybf/y
-	 K85lUhJQYmh6j5she5axvsfr28bpEETSVqPNybBHNEGiYfwMdzmXIxugNTS3U0q1h7
-	 B51Z6muZcBxitRAmV5cHZK9NzEVIjbFsW7t21xOnkuP1YnUzBDlXxI2uPGr11PbHRo
-	 vRw/HRIoNS+/qjVZ3U8dzoeShZRpnv0g7L87g3znni4r/Phl4+03jiwd68Y2r4qVH9
-	 NYMKpSW6bOAZA==
-Message-ID: <sashiko-outbox-259680@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 8/8] crypto: qce: Bound skcipher input DMA to
- cryptlen
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Wenjia Zhang" <wenjia.zhang@oss.qualcomm.com>, "Bartosz Golaszewski" <brgl@kernel.org>, "Herbert
- Xu" <herbert@gondor.apana.org.au>
-Cc: "David S. Miller" <davem@davemloft.net>, "Vinod Koul" <vkoul@kernel.org>, "Frank
- Li" <Frank.Li@kernel.org>, "Stanimir Varbanov" <svarbanov@mm-sol.com>, "Thara
- Gopinath" <thara.gopinath@linaro.org>, "Kuldeep Singh" <kuldeep.singh@oss.qualcomm.com>, linux-crypto@vger.kernel.org, dmaengine@vger.kernel.org
-In-Reply-To: <20261210-codex-qce-dma-bounds-upstream-20261201-v2-8-0031e63a95bc@oss.qualcomm.com>
-References: <20261210-codex-qce-dma-bounds-upstream-20261201-v2-0-0031e63a95bc@oss.qualcomm.com>
- <20261210-codex-qce-dma-bounds-upstream-20261201-v2-8-0031e63a95bc@oss.qualcomm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=hBIuBIIW
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796852701; x=1828388701;
+  h=from:to:cc:subject:date:message-id:in-reply-to:
+   references:mime-version:content-transfer-encoding;
+  bh=2wpwxcTHAnihXueCM4b2B92NvC93VNjabl64UObQKlo=;
+  b=hBIuBIIWdhv5S3NZj/ZHIwmBTMsGfuUH/hbL2ntm6/Jy39zN2g/6/xYJ
+   7pgHwyQTIz/M/Jpa9FzYWo6e5tFOByGJiI0KgccUF906i7dNqB3i+tAl4
+   bC5wcyJswS0iu9Tzaaf0w45v0yiHwJFABY1K9aTlvh83bP9RHVXx1297g
+   YDNyZCZjQLaddaFAx1DZZtupEHvS4jK7uCvP15uk9Elc/LBmh/JBNGoZM
+   WKqz6R8jWEKLPZDQteV4m1Pb2pJ03tDMZO8PhGm+rhPMKdun3RIdSI6l4
+   iXC3gvsB0EKmBrEyw3SiNn6lNZw5NPIIYZZSbBzS1qVa5Y/WUeXH5Maap
+   g==;
+X-CSE-ConnectionGUID: Km+7f9aQT9OpUCgYOqwjiA==
+X-CSE-MsgGUID: nN2WEawHQK+CEo6Dq2HyRQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11991"; a="5852359"
+X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
+   d="scan'208";a="5852359"
+Received: from orviesa008.jf.intel.com ([10.64.159.148])
+  by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 13:45:00 -0800
+X-CSE-ConnectionGUID: OigPEBuTSvq/nl6zvj5sXQ==
+X-CSE-MsgGUID: kuTXujpKQMi6NJgHmKlkPA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
+   d="scan'208";a="15179102"
+Received: from jf5300-15a101203tc.jf.intel.com (HELO meta-crater2c.jf.intel.com) ([10.54.113.49])
+  by orviesa008.jf.intel.com with ESMTP; 09 Dec 2026 13:45:00 -0800
+From: Daniel Byrne <daniel1.byrne@intel.com>
+To: Karim Manaouil <kmanaouil.dev@gmail.com>
+Cc: Daniel Byrne <daniel1.byrne@intel.com>,
+	Shivank Garg <shivankg@amd.com>,
+	Ravi Jonnalagadda <ravis.opensrc@gmail.com>,
+	Vinicius Costa Gomes <vinicius.gomes@intel.com>,
+	Dave Jiang <dave.jiang@intel.com>,
+	Vinod Koul <vkoul@kernel.org>,
+	dmaengine@vger.kernel.org,
+	linux-mm@kvack.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [RFC PATCH 04/10] drivers/migrate_offload: add DMA batch copy driver (dcbm)
+Date: Wed,  9 Dec 2026 13:38:55 -0800
+Message-ID: <20261209213855.246931-1-daniel1.byrne@intel.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <o3xmy4vlnvij5zd7u3vbhnep5eiot3hwvsg5rgk4qxo376oiyc@ri4emqe6o2if>
+References: <20261201141259.2124188-1-daniel1.byrne@intel.com> <20261201141259.2124188-5-daniel1.byrne@intel.com> <o3xmy4vlnvij5zd7u3vbhnep5eiot3hwvsg5rgk4qxo376oiyc@ri4emqe6o2if>
 X-Mailing-List: dmaengine@vger.kernel.org
 List-Id: <dmaengine.vger.kernel.org>
 List-Post: <mailto:dmaengine@vger.kernel.org>
@@ -64,70 +87,109 @@ List-Unsubscribe: <mailto:dmaengine+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:dmaengine+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 21:01:25 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] crypto: qce: uninitialized src_tbl.orig_nents passed to
-  sg_free_table()
---
+(cc trimmed.)
 
-commit aa196e57a40a460c5b5e98cddb1fae3062e4fe4c
-Author: Wenjia Zhang <wenjia.zhang@oss.qualcomm.com>
+On Sun, 6 Dec 2026 22:29:01 +0000, Karim Manaouil wrote:
+> Do you have some numbers with these patches? Preferably with a
+> breakdown.
 
-crypto: qce: Bound skcipher input DMA to cryptlen
+Hi Karim,
 
-This commit bounds skcipher input DMA to cryptlen by building a separate
-source SG table for out-of-place requests and a mapped prefix view for
-in-place requests.  It also validates the mapped input length and terminates
-DMA before unmapping on submission failure.
+Thanks for taking a look at this and for sharing your patch.
 
-Link: https://lore.kernel.org/all/sashiko-outbox-242397@kernel.org/
+I ran some tests for this. The test is move_pages() with one thread
+between two NUMA nodes with DSA, with both 4 KiB folios and 2 MiB
+folios. With copy on the CPU as the baseline I get:
 
-> diff --git a/drivers/crypto/qce/skcipher.c b/drivers/crypto/qce/skcipher.c
-> index aecfa2021b384..d60fb941cc69d 100644
-> --- a/drivers/crypto/qce/skcipher.c
-> +++ b/drivers/crypto/qce/skcipher.c
+                                    4 KiB    2 MiB
+  dcbm (in this RFC)                1.0x     7.1x
 
-[ ... ]
+So for 4 KiB folios the RFC only matches the CPU right now. For a
+breakdown, I added some timers to see where the time is spent for a
+4 KiB folio. The copy time is about the same as the CPU copy would
+take, and it is split like this:
 
-> @@ -52,6 +85,8 @@ static void qce_skcipher_done(void *data)
->  	dma_unmap_sg(qce->dma_dev, rctx->dst_sg, rctx->dst_nents, dir_dst);
-> =20
->  	sg_free_table(&rctx->dst_tbl);
-> +	sg_free_table(&rctx->src_tbl);
-> +	kfree(rctx->src_view);
-> =20
->  	error =3D qce_check_status(qce, &status);
->  	if (error < 0)
-> @@ -75,6 +110,8 @@ qce_skcipher_async_req_handle(struct crypto_async_requ=
-est *async_req)
->  	gfp_t gfp;
->  	int dst_nents, src_nents, ret;
-> =20
-> +	rctx->src_tbl.sgl =3D NULL;
-> +	rctx->src_view =3D NULL;
->  	rctx->iv =3D req->iv;
->  	rctx->ivsize =3D crypto_skcipher_ivsize(skcipher);
->  	rctx->cryptlen =3D req->cryptlen;
+  DMA mapping                         6%
+  prep and submit                    34%
+  asleep, waiting for completions    39%
+  waiting for the last completions    3%
+  unmapping and cleanup              18%
 
-[Severity: Low]
-Does clearing only rctx->src_tbl.sgl leave rctx->src_tbl.orig_nents
-uninitialized when sg_free_table(&rctx->src_tbl) runs?
+On top of that there is a bit more than one interrupt for every two
+folios, and the interrupt threads use about half of that time again on
+another core.
 
-skcipher_request_alloc() allocates the request context with kmalloc(), and
-for in-place requests (req->src =3D=3D req->dst) sg_alloc_table() is never
-called on rctx->src_tbl.  Both qce_skcipher_done() and the error_free_src
-path still call sg_free_table(&rctx->src_tbl) unconditionally.
+> 1) There are several allocations here which adds up to the latency.
+> The sgtables and the descriptors, including dmaengine_prep_dma_memcpy()
+> which allocates the struct dma_async_tx_descriptors and the submit which
+> allocates the IDXD hardware descriptors.
 
-sg_free_table() reads table->orig_nents and passes it by value to
-__sg_free_table() before __sg_free_table() returns early on !table->sgl.
-While the NULL check prevents bogus frees, passing an uninitialized value
-triggers KMSAN uninit-value reports.
+I didn't see the allocations show up in the timers. Patch 10 removes
+the sg tables of patch 4 and maps the folios one by one, and idxd takes
+its descriptors from a pool that is set up when the work queue is
+enabled. But every folio still gets a descriptor of its own, and the
+prep and submit for each one is about a third of the time.
 
-Zeroing the entire rctx->src_tbl struct (or guarding sg_free_table() with
-if (rctx->src_tbl.sgl)) would avoid the uninitialized read.
+> 2) Completion is really inefficient as there are potentially several
+> context switches involved.
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210-codex-qce-=
-dma-bounds-upstream-20261201-v2-0-0031e63a95bc@oss.qualcomm.com?part=3D8
+Yes, I think this is the largest part. The thread goes to sleep about
+once every 30 folios to wait for room on the channel, and every
+descriptor asks for an interrupt.
+
+> I have attached my patch to this email. Please check the code and let
+> me know what you think of this direction. Also Shivank could comment on that.
+
+I tried your patch in the same test. It didn't build for me on
+v7.4-rc2 as it is. I think it needs some other changes of yours (the
+descriptor arrays with their DMA addresses, idxd_prep_batch_desc() and
+linux/latency.h), and it is written for an earlier version of Shivank's
+interface. So I (using an LLM) ported the path that runs today, which
+is one descriptor per folio written straight to a dedicated work queue
+and then polled, since the batch path is behind the BUG_ON(). In the
+port the folios always go through dma_map_page(), the destinations get
+the copied marker that v6 asks for, and the BUG()s are error returns. I
+can send you the port if you would like to check that I didn't change
+anything that matters.
+
+For your patch I got the numbers:
+
+                                    4 KiB    2 MiB
+  your patch (ported)               1.8x     9.3x
+  your patch + IOMMU in pt mode     2.4x    10.1x
+
+The copy of a 4 KiB folio takes a bit more than a third of the time it
+takes in the RFC, and more than half of what is left is the DMA mapping
+and unmapping, which is why passthrough mode helps so much.
+
+Most of the difference probably comes from the RFC having one
+descriptor and one interrupt per folio, and not so much from going
+through dmaengine. Patch 8 brings back DMA_MEMCPY_SG so that a provider
+can take many folios as one transaction. The idxd side of that is what
+I mentioned to Frank on patch 8. It sends such a transaction as one DSA
+batch descriptor, and it isn't posted yet because it depends on some
+idxd fixes that have not quite yet been posted. With the fixes and batch
+support, my same test gives:
+
+                                    4 KiB    2 MiB
+  dcbm w/idxd batch support         1.8x     7.5x
+  same + IOMMU in pt mode           2.4x     9.0x
+
+So for small folios the two end up at about the same rate, with one
+interrupt for every 32 folios. On four channels the 2 MiB numbers
+increase to 8.4x and 12.5x.
+
+Where your patch is still ahead is the 2 MiB folios on a single queue,
+and I think that is the polling. The cost is that the CPU is busy for
+the whole copy, where the thread in the RFC is asleep for about 80% of
+it. I have a series that lets a dmaengine client poll for a descriptor
+[1], so the client could spin for a short time before it sleeps. I
+think that could be a good middle ground here. I think it's best to
+stay with dmaengine to keep it generic.
+
+Thanks,
+Daniel
+
+[1] https://lore.kernel.org/dmaengine/20261019150632.4026424-1-daniel1.byrne@intel.com/
