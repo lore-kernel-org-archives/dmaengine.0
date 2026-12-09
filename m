@@ -1,57 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.30
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796830354;
-	b=uX1jEgEG6Bq2U22R5ILtJPI1SDCmZps/X6g3i8ObS/BWy1p/r8VdglLly9PsccXHLnpY
-	 iSgCw56kWPhZiqySEURFysMOz/reWl9DlJ+S24UibtEFKbrWhhws9nfaAlxvOFuUz1ogj
-	 jnedgzJRONSYI9N5ggt2zTiCdTf0IPXWuGkYPdbs4J+pqRqeG0ZMRiY9JybOj3G8OWBD0
-	 Hvphu7mrlJRKNOsf9Ni+i7GKDNTd6obh6Qr/c0fXfV8ib0frCJeHLvfWBSxvvVH6IsOG2
-	 pCJMgbm/y2Hxbu8pQg1YTjmUlBd4BW9XVRJzHWnttuDUMfVUbhc2bCNrNZ0juzWNqrw==
+	t=1796830424;
+	b=OBr2dWXWBSHNhCf4Rg0yL8CPT4+VtMM7saoesoSfpBMIZr8oUgtYYe0wVQ08LatoFIR8
+	 OD9nT05FARhUGei9f7HXYtdoHbYa0vaMJ2ixOrz3fKB9FzNERqXpvJfgk5XP8AaMkahrT
+	 xzxwi1Gn9rwEhgQFi3P6gJxi2KmmzJDyKED9zE2403d430BzjdujNrdN0qq2J+Iiq0rC7
+	 XMmap1dFMNt1k9/0jP/MmDA85A0Ii9r63/v9cpX3wgIyM0VV2cvzT7WNgU16NyQT8v7Dz
+	 IekbJc259PLJGAyDN29LWnk9yWourmbgYvvLI6320tOLWBffVXaxVIhvkPBy7J+cLXA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796830354;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=gkIDz+sLMSqRcrLphjOq3f/KWCYJQHBSrJ+vo8EePQk=;
-	b=KSo+KqeQLjaj5eU+tkTdmygQBkSZK3qqyf+K2kRuhQ8sqmx2D9iHuwKy1AuFx02RAUU2
-	 oM10NjtbGl6h0FozUbnedwNew5Uf3z0XjePcRxPca2eDuhFj6IxuWDejJXN742qVLJUMW
-	 ZJxtaisiFGn+GwwaG3TX30QwS1TQsrpaBfHOhIj/3JHuRYZC8yULFMCkUnfiQxAYaE3H+
-	 ZoUIi12AtfEIP3ARIx2kv+3lDAeGNAR8NMYIHqG1IiFsRRQwGRmJIcWGjU6t5wznuO5KZ
-	 mvkfB3CEhvxGarzBEsjqbrK08NcSZRRhC7MnhhTufrHiDd3fhL89rhry+fgHleWxb8A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796830424;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=orlwmuxWfl06L8GY8k+A/84WduRDjJjY2ckWQj43zAg=;
+	b=E3rIaGTkFQc7bnAArdX2ERKJ4UY3OrVlJ49P+fwhH79YxgOYvXlRIzo/geHvNJeco0/B
+	 4rPqLqxtgYG7S8YBiJPNMvKLx2d0YyE+qA9lq+BgYxMxzKijhcOqHnmUxFoheOypVifwn
+	 o0zOsh//E7VN+oQxLfdPzvupOSpGflHJtJ0iy9dcRJiKR03+8StbsdAgzQRCKApDVG6sZ
+	 DEs4diRL09+ePQo3NV5kTPscOKoEKzu2WpMhkNp5DiJ8dg1FgtqQb5N3IIp4NDyvNp6ek
+	 Sl2ONcp7koUqwzbyU+30uNyKbaYwK1yUaEoYfsw6/03YZYAIDJr7/JwvCIw4z2uMJyQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=proton.me;
-	spf=pass smtp.mailfrom=proton.me;
-	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=de5rn5x27zgevfuaveyke6xsoq.protonmail2 header.b="O2/pNgRh";
-	arc=none smtp.remote-ip=109.224.244.30
-Received: from mail-24430.protonmail.ch (mail-24430.protonmail.ch [109.224.244.30])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HXHESHqr;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D03BB606A31D
-	for <dmaengine@vger.kernel.org>; Wed,  9 Dec 2026 15:32:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D03BB606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1BDC606A31D;
+	Wed,  9 Dec 2026 15:33:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=de5rn5x27zgevfuaveyke6xsoq.protonmail2 header.b=O2/pNgRh
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
-	s=de5rn5x27zgevfuaveyke6xsoq.protonmail2; t=1796830343;
-	x=1797089543; bh=gkIDz+sLMSqRcrLphjOq3f/KWCYJQHBSrJ+vo8EePQk=;
-	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
-	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=O2/pNgRhQjTLTGwU+uZZjKLJJE1YRnNL5R1WjY3SwHV/paxSdUQ5ZyFtwIFx2I39v
-	 7u4v3OYyMJUxhVYrycllTKfRqhEYUHrzsE3cbJDeT5RT0SFo5JFJOwiZMoByckXhbe
-	 FNxvgPdJkGZB4hFmUzCkgOc4+03BQHZ7Vw7e0NkhaJf8LhmocrAcy9Q/U9sAE4ta9f
-	 h8D/hHiFkm2989w9SYycaf78YreUYIahqxmVAYlM3iY42JTNyNX6JlyCnePmCPifbB
-	 zfsTWPgmV8dGnRX/zJPHnDPZST/2+UAfqQwuMaHnIzMtAeYPuzxLwLx29r3KRlLP/B
-	 Rp0ax/lBy6toQ==
-Date: Wed, 09 Dec 2026 15:32:19 +0000
-To: "dave.jiang@intel.com" <dave.jiang@intel.com>
-From: contectforbusiness@proton.me
-Cc: "djbw@kernel.org" <djbw@kernel.org>, "dmaengine@vger.kernel.org" <dmaengine@vger.kernel.org>, "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
-Subject: [PATCH] dmaengine: ioat: reject non-memory BAR0 in ioat_pci_probe()
-Message-ID: <9Jb7qY-A95HwYYMEqnbWO3VxkdYe6OOPmzpz9gz8RnTzSTr4gDxaCpEjCqDydRlYAKgQKKbjOTih8yWkYrOqJuaJfeHgx1sXmRwDcKJw5_8=@proton.me>
-Feedback-ID: 147676893:user:proton
-X-Pm-Message-ID: 386a56d2567492abc5d68d99d9d38aafec7bf727
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HXHESHqr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D21841F00936;
+	Wed,  9 Dec 2026 15:33:40 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796830424;
+	bh=orlwmuxWfl06L8GY8k+A/84WduRDjJjY2ckWQj43zAg=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=HXHESHqrZta4H5PByZKBLMHtI7370jRw/0UyPKj5n+7NgUmhlNuy7KOObKG3FnQUf
+	 uo8PJ7kkjzjz9Qe+rVbGgBfJqJniLIqy9R2kIwFVRPKZ3Z9aL86n3SmGT6u7YYg7M7
+	 4KssgHS8jkGNh8WWom2xR5usNna4erz8UaFAu76JiWWDXi05z9SouAqMMhjxP8zEZ7
+	 gTlm8dZFZFjiE5cWxUuudlRMff37/Vp5vBlV7ltp5l8mlTRE8tQyYdIGKs7xJEwAW4
+	 l/VJ/8yP/LhJRLrhNl2bqM+BcJ9hpsEUcRdDi/WGeRRGnWc/oxGZCLS4tnTADqWUeH
+	 94b68LkvHBn1A==
+Message-ID: <sashiko-outbox-259058@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v25 11/11] crypto: qce - Communicate the base physical
+ address to the dmaengine
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Bartosz Golaszewski" <bartosz.golaszewski@oss.qualcomm.com>, "Vinod
+ Koul" <vkoul@kernel.org>, "Jonathan Corbet" <corbet@lwn.net>, "Thara
+ Gopinath" <thara.gopinath@gmail.com>, "Herbert Xu" <herbert@gondor.apana.org.au>, "David
+ S. Miller" <davem@davemloft.net>, "Udit Tiwari" <quic_utiwari@quicinc.com>, "Md
+ Sadre Alam" <mdalam@qti.qualcomm.com>, "Dmitry Baryshkov" <lumag@kernel.org>, "Manivannan
+ Sadhasivam" <mani@kernel.org>, "Stephan Gerhold" <stephan.gerhold@linaro.org>, "Bjorn
+ Andersson" <andersson@kernel.org>, "Mukesh Kumar Savaliya" <mukesh.savaliya@oss.qualcomm.com>, "Kuldeep
+ Singh" <kuldeep.singh@oss.qualcomm.com>, "Konrad Dybcio" <konradybcio@kernel.org>, "Peter
+ Ujfalusi" <peter.ujfalusi@gmail.com>, "Michal Simek" <michal.simek@amd.com>, "Frank
+ Li" <Frank.Li@kernel.org>, "Andy Gross" <agross@codeaurora.org>, "Neil
+ Armstrong" <neil.armstrong@linaro.org>, "Vignesh Raghavendra" <vigneshr@ti.com>
+Cc: dmaengine@vger.kernel.org, linux-crypto@vger.kernel.org, brgl@kernel.org, "Bartosz
+ Golaszewski" <bartosz.golaszewski@linaro.org>
+In-Reply-To: <20261209-qcom-qce-cmd-descr-v25-11-06fa78ed43f7@oss.qualcomm.com>
+References: <20261209-qcom-qce-cmd-descr-v25-0-06fa78ed43f7@oss.qualcomm.com>
+ <20261209-qcom-qce-cmd-descr-v25-11-06fa78ed43f7@oss.qualcomm.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: dmaengine@vger.kernel.org
 List-Id: <dmaengine.vger.kernel.org>
 List-Post: <mailto:dmaengine@vger.kernel.org>
@@ -61,60 +72,107 @@ List-Unsubscribe: <mailto:dmaengine+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:dmaengine+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Date: Wed, 09 Dec 2026 15:33:40 +0000
 
-ioat registers are MMIO, but pcim_iomap_regions() accepts an I/O port BARas=
- well: pci_iomap() then returns an ioport cookie (port + PIO_OFFSET)
-which the raw readb()/writel() accessors dereference as a pointer.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [High] crypto: qce: rxchan BAM UNLOCK races with
+  qce_dma_terminate_all()
+- [Low] crypto: qce: duplicate qce->base_phys assignment in
+  qce_crypto_probe()
+--
 
-A user can bind the driver to any PCI device through driver_override;
-when BAR0 is an I/O port BAR, the first register access in probe faults:
+commit 4fcee1cf59cd73b8f5d581c9d179be211cb6122c
+Author: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
 
-=C2=A0 BUG: unable to handle page fault for address: 00000000000101f8
-=C2=A0 RIP: 0010:ioat_pci_probe+0x89/0xbc0 [ioatdma]
-=C2=A0 CR2: 00000000000101f8
+crypto: qce - Communicate the base physical address to the dmaengine
 
-(0x1f0 is the I/O port, 0x10000 the PIO offset, 0x8 IOAT_VER_OFFSET.)
+This commit initializes qce->base_phys before requesting DMA channels and
+passes the REG_VERSION physical address as the BAM pipe-locking scratchpad
+via dmaengine_slave_config() on dma->rxchan.
 
-Reject a BAR0 that is not memory-mapped and large enough for the version
-register before mapping it.
+> diff --git a/drivers/crypto/qce/core.c b/drivers/crypto/qce/core.c
+> index 198b826a79744..cdd1abd9e0a1b 100644
+> --- a/drivers/crypto/qce/core.c
+> +++ b/drivers/crypto/qce/core.c
+> @@ -290,6 +290,8 @@ static int qce_crypto_probe(struct auxiliary_device *=
+auxdev,
+>  	if (ret)
+>  		return ret;
+> =20
+> +	qce->base_phys =3D res.start;
+> +
+>  	ret =3D devm_qce_dma_request(qce);
+>  	if (ret)
+>  		return ret;
 
-Reported-by: syzbot+79a6b3f7a8df01f58774@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=3D79a6b3f7a8df01f58774
-Signed-off-by: Vaibhav Agarwal <contectforbusiness@proton.me>
----
-Reproduced and verified in QEMU (GitHub Actions, kernel 7.4.0-rc6 at
-36727e33dc6a):
-=C2=A0- baseline: oops in ioat_pci_probe, CR2=3D0x101f8 for I/O BAR0 at por=
-t 0x1f0
-=C2=A0- with this patch: probe rejects the device (-ENODEV), no oops
-CI evidence: https://github.com/thisisforlearn/kernel-bug-hunt/actions/runs=
-/48327644004
+[Severity: Low]
+Should the existing qce->base_phys =3D res.start assignment later in
+qce_crypto_probe() (right before devm_qce_register_algs()) be removed?
+Neither res.start nor qce->base_phys changes in between, leaving a
+redundant store.
 
-=C2=A0drivers/dma/ioat/init.c | 11 +++++++++++
-=C2=A01 file changed, 11 insertions(+)
+> diff --git a/drivers/crypto/qce/dma.c b/drivers/crypto/qce/dma.c
+> index f6a8584eaeffc..df45219603410 100644
+> --- a/drivers/crypto/qce/dma.c
+> +++ b/drivers/crypto/qce/dma.c
 
-diff --git a/drivers/dma/ioat/init.c b/drivers/dma/ioat/init.c
-index a57024c..9ec311d 100644
---- a/drivers/dma/ioat/init.c
-+++ b/drivers/dma/ioat/init.c
-@@ -1355,6 +1355,17 @@ static int ioat_pci_probe(struct pci_dev *pdev, cons=
-t struct pci_device_id *id)
-=C2=A0 if (err)
-=C2=A0 return err;
+[ ... ]
 
-+ /*
-+ * ioat registers are MMIO. =C2=A0pci_iomap() returns a tiny ioport cookie
-+ * for an I/O port BAR, which readb()/writel() cannot dereference, so
-+ * refuse anything that is not a memory BAR0 big enough for the
-+ * version register.
-+ */
-+ if (!(pci_resource_flags(pdev, IOAT_MMIO_BAR) & IORESOURCE_MEM))
-+ return -ENODEV;
-+ if (pci_resource_len(pdev, IOAT_MMIO_BAR) < IOAT_VER_OFFSET + 1)
-+ return -ENODEV;
-+
-=C2=A0 err =3D pcim_iomap_regions(pdev, 1 << IOAT_MMIO_BAR, DRV_NAME);
-=C2=A0 if (err)
-=C2=A0 return err;
+> @@ -108,8 +109,17 @@ void qce_write_dma(struct qce_device *qce, unsigned =
+int offset, u32 val)
+> =20
+>  int devm_qce_dma_request(struct qce_device *qce)
+>  {
+> +	struct bam_config peripheral_cfg =3D {
+> +		.lock_scratchpad_addr =3D (u32)qce->base_phys + REG_VERSION,
+> +	};
+> +	struct dma_slave_config cfg =3D {
+> +		.direction =3D DMA_MEM_TO_DEV,
+> +		.peripheral_config =3D &peripheral_cfg,
+> +		.peripheral_size =3D sizeof(peripheral_cfg),
+> +	};
+
+[ ... ]
+
+> +	ret =3D dmaengine_slave_config(dma->rxchan, &cfg);
+> +	if (ret)
+> +		return dev_err_probe(dev, ret, "Failed to configure the RX DMA channel=
+\n");
+
+[Severity: High]
+Can qce_dma_terminate_all() reset dma->rxchan and drop its trailing
+DESC_FLAG_UNLOCK descriptor before the BAM pipe lock group is released?
+
+Configuring dma->rxchan with peripheral_cfg enables BAM pipe locking, so
+bam_start_dma() brackets rxchan transfers with DESC_FLAG_LOCK and a
+trailing DESC_FLAG_UNLOCK descriptor.  However, qce_dma_prep_sgs() passes
+a NULL callback for rxchan and relies solely on txchan for completion.
+
+CPU0 (txchan)                     CPU1 (rxchan)
+-------------                     -------------
+                                  bam_start_dma()
+                                    queue DESC_FLAG_LOCK, data,
+                                    and DESC_FLAG_UNLOCK
+txchan IRQ -> vchan_complete
+  qce_skcipher_done()
+    qce_dma_terminate_all()
+      dmaengine_terminate_all(rxchan)
+        bam_dma_terminate_all()
+          !list_empty(&bchan->desc_list)
+          bam_chan_init_hw()
+            bam_reset_channel()   <-- BAM_P_RST drops unlock descriptor
+
+Because txchan and rxchan are independent BAM pipes, txchan's completion
+callback can run before rxchan's IRQ retires bchan->desc_list.
+bam_dma_terminate_all() then resets the channel and flushes rxchan's FIFO
+while the lock group is still held, risking a wedge of the QCE/BAM engine.
+
+Even if bchan->desc_list is already empty, qce_async_request_done() calls
+pm_runtime_put_autosuspend(qce->dev) without waiting for rxchan's unlock
+write to REG_VERSION, allowing clocks to gate while the unlock is in
+flight.  Waiting for rxchan completion before teardown avoids both races.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261209-qcom-qce-c=
+md-descr-v25-0-06fa78ed43f7@oss.qualcomm.com?part=3D11
