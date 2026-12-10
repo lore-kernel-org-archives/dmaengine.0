@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796934132;
-	b=Tfcd7el2gns2hHU5DTJXWeAMJ+Yp3WHxqWpS1vJGBjxuomsePO2jC1qSY7r1tMZngIqa
-	 JHQIFDD2DzwpQdDxH8MV7AcK3GTUtso8AD93hrReL/6bwe611pKqDIA+NOlUAA6lwwVDy
-	 srf1D3BU+BI4JrcRNS8pgnUtBomVI0rEBXCtRQGxYNPdiTchTUDZYT7AhNDQhVlfFo0GS
-	 a0BqztVn7PUhhb00EPJQvfsvFY2hCCu2oh6wYRzDWhMmNxf+PmSpmFXPbWhXkc/LhQVRY
-	 CHWecBpkTIq9QhF9NslciRSaBbW7rQAgRzvheF7nKFVCI15gIug44WxeRp6DT5xPdTQ==
+	t=1796934140;
+	b=Pu6PqM1SjUyrTa+4RgTCEudlNHHDoSjzOLnCwR9NMqiaDLC1oR/QtqlAsSxfE26uy+eZ
+	 lZfoLV4uEYF9fFU1p+D5HZBT6VWmciyJcwUjSSwVXRiwmol1VMeCZoebFxyxJisxGvE1i
+	 32Kd9mSq33CU4Ny+yfIoPP4Za0QoiBh0rDfgjtRrqgKYlk8K5PAN2NfabTQ6m7MSn6Tp0
+	 8xHL/rVSJ3Sa+ADRpJK0+t2gzfZGu6DXaJJmXB7cjEMo0KDV8pds8QDWZpu+qSikA/eHC
+	 pUFxSPj5N7RigFF/qnW0pWJJSUzGFfdQN05cOClhf9oWHTqBRDZCXknEDgInxItFe1Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796934132;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796934140;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=cICuqQbDqSVjbTQklhbHsKPRat/toZdwDiJm5uPvQQ4=;
-	b=L6J79u4kWw5YKPzSRE2yH23mvNlA8aMhFLHnQnnqw2JupTKcEeoVUizYt3/rwbYy2TG0
-	 rcgBhncF3wX/22PnrFCDjJaz+OG02w5vnbVVLNjOqM0w6Ex7vy1JL1ZW/+oBo6VVg7LvP
-	 +9RA5X9WTPrSZtMin60LTLg239na8guoNnqCEkNZl/SWreibg//yqMECHBQP4E3se8qDD
-	 /RSO4ELp0EN0BAKNeeGJd16Drq8AiPJgqfO9Z/FfGpH1b8s/+MDDNUR70E/51l5vw771e
-	 rcmQR6hMeFIeWPGcXmyd+p/cfjSlqMQrOnTewI+mJ7prb8w09lqZRYrdzWN+VntcW8A==
+	bh=oqnLYmabgF8Mssbj/g50KwVG6EHStUcx95SFTomhkwo=;
+	b=IOkdnIsk4V/20/Lt1D5KQ17IjuvwnY0EQ1fhEyn87P+av8xQsHhwopccpJHSEf8sKpLv
+	 zLja4A7paCwl4MBVlbxzhWZDAAkLws3cLjHfOmhHTq2HpJj1l5EV4ekODVVUs1Ui32XeL
+	 lnuzUwgm6dmVoyw6nXELu5BTEV2Cwifw2SJYMcYK4h45sTPHVgXR16aki7sbquT/wmIdY
+	 znhOrl79b7GyRHcneat8RShvTNFJmts101pt0zIaVE/yLk8/iW24P9wyGu6tlas0NXsWC
+	 ZYErx6O1RH+JtFRXoPhR152JiolB+Lsob8sr+ufoPHJzcqTMTAsi5XgWxIdzW6/QxgQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bxh+HkO8;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cNyvgv+4;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11B77606A31A
-	for <dmaengine@vger.kernel.org>; Thu, 10 Dec 2026 20:22:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F023606A31A
+	for <dmaengine@vger.kernel.org>; Thu, 10 Dec 2026 20:22:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bxh+HkO8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7278A1F0092B;
-	Thu, 10 Dec 2026 20:22:11 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cNyvgv+4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 815391F0092B;
+	Thu, 10 Dec 2026 20:22:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796934131;
-	bh=cICuqQbDqSVjbTQklhbHsKPRat/toZdwDiJm5uPvQQ4=;
+	s=k20260515; t=1796934139;
+	bh=oqnLYmabgF8Mssbj/g50KwVG6EHStUcx95SFTomhkwo=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=bxh+HkO8J+6gSYjWaDppzIDcWdYawX22GbxDLItrXILTaWbje8wIq5yRLfovOgHtP
-	 6sC6D25+N2/SOhaiDd7hSjeLxIgzI4N3e/Q8wQcm2o2lPcP9vkP8iKFLTnzWPKFl1Y
-	 9i29T+lMJw6XQYJKJ67O+hX/vZ8AopPTk0gTk1Tz5a0WIvmKyo+7IvBXTK9NRKJvCV
-	 kfPwloMKo5qpoz40I13/5nxhxBmcheWd0H6cC/HqbSvWp4aR2kgfMwRomSSjehAQBX
-	 2uvr7WZjGUbGIK9f9P8smlH/9vtSBCqaYSkvGSRgJJbKdUmrg8FQNL9/EMg1drbvC8
-	 m7Gru0KZydEeQ==
-Message-ID: <sashiko-outbox-262005@kernel.org>
+	b=cNyvgv+430V3FHyGqe+w/MlRni8+L/AbtQYqpS5lklB/yI2WI/Kb0rV8ilavp2XHs
+	 DeAWuSoZLNzuhO/OMo1iYj+ZSFb/BVgbj282X22oeeC2WA+bdoT8zRrNVMiJjGMnSc
+	 SirQK9aQHnBF6S7TTB0Vacy1DsO4mcnmgzbhQuR2mqQcaMzRlBdl0bm1S+JGJfBH2x
+	 3Le5LAwZBCNboA3jc7ZOG+0+NggNUVLssuPhFb4HQOhiHTWKFh2DfYjr2qzGycwfBl
+	 D3uRISLETkRNtjjv94TxsyyA1dBJfNcNWPv8xC3LRfJ4EjoneqX/XhaEF+O1rfO8hX
+	 LX1RIGI7vm/Zw==
+Message-ID: <sashiko-outbox-262007@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [RESEND v2 01/11] dmaengine: pl08x: Defer OF DMA controller
- registration until slave setup
+Subject: Re: [RESEND v2 04/11] dmaengine: ptdma: Unmap descriptor in
+ pt_do_cleanup()
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Lee Jones" <lee@kernel.org>, dmaengine@vger.kernel.org
 Cc: vkoul@kernel.org, Frank.Li@kernel.org
-In-Reply-To: <20261210200719.3541000-2-lee@kernel.org>
+In-Reply-To: <20261210200719.3541000-5-lee@kernel.org>
 References: <20261210200719.3541000-1-lee@kernel.org>
- <20261210200719.3541000-2-lee@kernel.org>
+ <20261210200719.3541000-5-lee@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: dmaengine@vger.kernel.org
@@ -61,62 +61,94 @@ List-Unsubscribe: <mailto:dmaengine+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:dmaengine+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 20:22:11 +0000
+Date: Thu, 10 Dec 2026 20:22:17 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] dmaengine: pl08x: pl08x_probe() registers OF DMA when platform
-  data is set
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [High] dmaengine: ptdma: pt_do_cleanup() unmaps DMA buffers while HW
+  is active
+- [Medium] dmaengine: ptdma: unlocked dma_descriptor_unmap() race in
+  pt_do_cleanup()
 --
 
-commit 4c3e6f6052f92575a74b9e27375c7ddc578015c6
+commit 49e18fc204bccbfac2bdf7e92b8f48ce6a1407cc
 Author: Lee Jones <lee@kernel.org>
 
-dmaengine: pl08x: Defer OF DMA controller registration until slave setup
+dmaengine: ptdma: Unmap descriptor in pt_do_cleanup()
 
-This commit splits of_dma_controller_register() out of pl08x_of_probe()
-into pl08x_of_register() and calls it in pl08x_probe() after registering
-the slave DMA device, unwinding slave registration on failure.
+This commit adds a call to dma_descriptor_unmap() in pt_do_cleanup()
+before freeing the descriptor back to the slab cache.
 
-> diff --git a/drivers/dma/amba-pl08x.c b/drivers/dma/amba-pl08x.c
-> index e2bc7d5b2f314..060b457366cc4 100644
-> --- a/drivers/dma/amba-pl08x.c
-> +++ b/drivers/dma/amba-pl08x.c
+> diff --git a/drivers/dma/amd/ptdma/ptdma-dmaengine.c b/drivers/dma/amd/pt=
+dma/ptdma-dmaengine.c
+> index dc6ce4a3afa9c..8e2bb6868158a 100644
+> --- a/drivers/dma/amd/ptdma/ptdma-dmaengine.c
+> +++ b/drivers/dma/amd/ptdma/ptdma-dmaengine.c
+> @@ -91,6 +91,7 @@ static void pt_do_cleanup(struct virt_dma_desc *vd)
+>  	struct pt_dma_desc *desc =3D to_pt_desc(vd);
+>  	struct pt_device *pt =3D desc->pt;
+> =20
+> +	dma_descriptor_unmap(&vd->tx);
+>  	kmem_cache_free(pt->dma_desc_cache, desc);
+>  }
 
-[ ... ]
+[Severity: High]
+Can this unmap DMA buffers while the hardware is still accessing them?
 
-> @@ -2942,6 +2954,15 @@ static int pl08x_probe(struct amba_device *adev, c=
-onst struct amba_id *id)
->  			__func__, ret);
->  			goto out_no_slave_reg;
->  		}
-> +		if (np) {
-> +			ret =3D pl08x_of_register(adev, pl08x);
-> +			if (ret) {
-> +				dev_warn(&pl08x->adev->dev,
-> +					 "%s failed to register OF DMA controller - %d\n",
-> +					 __func__, ret);
-> +				goto out_no_of_dma;
-> +			}
-> +		}
->  	}
+Active descriptors remain on chan->vc.desc_issued while in flight.  When
+pt_terminate_all() runs (for example via dmaengine_terminate_all() during
+ntb_transport_free_queue()), it splices all descriptors and frees them via
+vchan_dma_desc_free_list() -> pt_do_cleanup() without halting hardware DMA:
 
-[Severity: Low]
-Should pl08x_of_register() still be skipped when platform data is supplied?
+drivers/dma/amd/ptdma/ptdma-dmaengine.c:pt_terminate_all() {
+    ...
+	if (pt->ver =3D=3D AE4_DMA_VERSION)
+		pt_stop_queue(cmd_q);
+	else
+		iowrite32(SUPPORTED_INTERRUPTS, cmd_q->reg_control + 0x0010);
 
-Previously, of_dma_controller_register() ran inside pl08x_of_probe(), which
-is only called when dev_get_platdata(&adev->dev) is NULL.  On DT platforms
-supplying static platform data via OF_DEV_AUXDATA (such as SPEAr300 in
-arch/arm/mach-spear/spear300.c), both np and platform data are non-NULL.
+	spin_lock_irqsave(&chan->vc.lock, flags);
+	vchan_get_all_descriptors(&chan->vc, &head);
+	spin_unlock_irqrestore(&chan->vc.lock, flags);
 
-With this change, pl08x_probe() unconditionally registers an unwanted
-of_dma entry on of_dma_list and wires up pl08x_of_xlate(), which assumes
-DT-probed channels and mutates plchan->cd->periph_buses in place against
-static muxed tables.
+	vchan_dma_desc_free_list(&chan->vc, &head);
+    ...
+}
 
-Gating pl08x_of_register() on !dev_get_platdata(&adev->dev), or tracking
-whether pl08x_of_probe() ran, would preserve the previous behavior.
+On PTDMA this only clears interrupt status and never calls pt_stop_queue();
+on AE4DMA pt_stop_queue() clears CMD_Q_RUN without waiting for the queue to
+halt (using an uninitialized cmd_q->qcontrol).  pt_synchronize() only calls
+vchan_synchronize() and does not wait for hardware or completion handlers.
+
+Unmapping an in-flight descriptor here tears down its DMA mapping while the
+controller is still reading or writing those addresses, risking IOMMU page
+faults or silent kernel memory corruption.
+
+[Severity: Medium]
+Can dma_descriptor_unmap() here race with a concurrent completion handler
+on tx->unmap?
+
+CPU0                                    CPU1
+pt_terminate_all()                      pt_core_irq_handler()
+  spin_lock_irqsave(&chan->vc.lock)       ...
+  vchan_get_all_descriptors()             pt_handle_active_desc()
+  spin_unlock_irqrestore(&chan->vc.lock)    spin_lock_irqsave(&chan->vc.loc=
+k)
+  vchan_dma_desc_free_list()                dma_descriptor_unmap(tx_desc)
+    pt_do_cleanup()                           if (!tx->unmap) // non-NULL
+      dma_descriptor_unmap(&vd->tx)           dmaengine_unmap_put(tx->unmap)
+        if (!tx->unmap) // non-NULL
+        dmaengine_unmap_put(tx->unmap)  <-- double put / use-after-free
+
+dma_descriptor_unmap() does a non-atomic check, put, and clear on
+tx->unmap.  pt_handle_active_desc() (and pt_cmd_callback_work() on AE4DMA)
+call it under chan->vc.lock via pt->tdata.cmd or ae4cmd_q->cmd, while
+pt_terminate_all() calls pt_do_cleanup() unlocked without syncing them.
+
+If both sides observe a non-NULL tx->unmap, both call
+dmaengine_unmap_put(), causing a kref underflow, double dma_unmap_page(),
+and double free of struct dmaengine_unmap_data.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210200719.3541=
-000-1-lee@kernel.org?part=3D1
+000-1-lee@kernel.org?part=3D4
