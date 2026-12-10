@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=5.75.144.95
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796937974;
-	b=VqwSAk/tOvgslQ5fcP9Av8k77wRNURLQBoUrHj5FHy79Kkld3QPZpgYzMFiIW6EF4r58
-	 14CYcGKXWuwaKClj9jCB+bzjJkHzWOC+Aaj3SqHpKaV3RfZWbb6OMRDOXAXjV0pN8mqwr
-	 2otdVYLQ4jscmsFVPXULfq+P2nRNahG2kHxwLOqv+kI2RcR5480hZe61bz9T0aAnn94SL
-	 HAJ1/FpAr4DvcKIfs6ft6aFuDCEBhgKVPZsHpNjo2xGyJ/oAY16xAV8jqAfbT/jvl3w0q
-	 n4NACFFEpa32nt61k4A/kc8/OryflRgS3ca53r77a2es1K+8L4KuCnXNIwRZsr78GAw==
+	b=GdL8m5s/o6qejYr379GvbBDYecyuPknnXeY/I+HMkDmCyJCE0fdlMsLLwn0lNNMmbGZH
+	 YJdKwaLLBeAq83XekJF7WGff1CuW+PwEuFwR/qx6sZGirWLRteboFCfT6oJ9TtJ6OgmT9
+	 BOe2PXUkQwG7+TC43vo15QwxtFcXYeOl/U1Ewt1xH0MJ0lTPi7h4FghGpbcvSdH/tL1wL
+	 u/GBY0drYjtqfP+iLIM1NZpj9rMsxfU/jrpMZyrVAbpO03EOrtLBHaLCIcxxDhifSACdW
+	 JOFOnLxYYwwDm0hlfCOnqssgELlyYdsFP+SFehZJ2B4xf2AUa1MOLflESRW4pzl2QTA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796937974;
 	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Message-Instance:
 	 DKIM2-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=Dh5X5zbYCfEKVqv7V+7NGXZSqFqXL2+uzgRpoLTK1AE=;
-	b=NdpEDYxj5FRudGOVYka66tOKRV0LzIvDZEgVQuwmEDFMrAn8DvqLfcdgE4Gr6PfAbDUl
-	 nsGGUOK+pUaIs/00LV/EloLcXQGGW690nqDnqwPc/YU41cI1FcLdPeDZYevVZBw6S2TS/
-	 4xgpim9Td1Fk6tJ4vIoCQJbDQ1OjcZPjLOHFM6Jbe7D0jqK1MalDAKEBisQO6hYkxZBop
-	 NqMUTH0YrrkC1V+ydYruBLRiX/MFT1Ey2ZWVP6eTOC5mSo5p05Eau9MsJMT/UxHnqv6hD
-	 ciCiiyobpkDWBJTV5mGcYSBdT8mGdRz5hQcQeHEBKqYcW7P4PSsCbtJJHf1OJDxWAhw==
+	bh=P2ag4gjp7B3Q1+dkUFGsiEcD/q69jusGVcaXwutoKnE=;
+	b=bvFmNnOyoW08QCNvnWoH+ezvTkv7jf0qoYeKbib9jnRglsWzEb3JZVvo634pBgNtJ5m5
+	 qscTrkbTeVqcfVz/HyhP//U/HOrKfx0e/l5B0X+I/WxUcYDTDEZDplzekQxyhkaRqlfgg
+	 eoXJw+OQHSf+QEWRAiSv1KJYXbwHwOrvuSHoFbJ6/9pIGuvZ2uAuEGCU1pIKcbbND09az
+	 tzYqDgA9keCNND6INGNNesTzhXNbGidxOwfNp/c5OAwd4Rc6BpJiaNLFAQnoLanUNm3E9
+	 XJ46CPfSuSuC3uFXCpRICqo8t1mKN1KDdKT5kg50ZFydsJhUGTACSUrUor04H6LdAhA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=mainlining.org;
 	spf=pass smtp.mailfrom=mainlining.org;
-	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=ed25519-sha256 header.s=v1-ed25519-20261206 header.b=21rucL4H;
-	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=rsa-sha256 header.s=v1-rsa-20261206 header.b=AYUyTcL3;
+	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=ed25519-sha256 header.s=v1-ed25519-20261206 header.b=2SL01Ft1;
+	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=rsa-sha256 header.s=v1-rsa-20261206 header.b=F6TP3KjZ;
 	arc=none smtp.remote-ip=5.75.144.95
 Received: from mail.mainlining.org (mail.mainlining.org [5.75.144.95])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E79D606A693;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66C59606A31A;
 	Thu, 10 Dec 2026 21:26:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E79D606A693
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 66C59606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mainlining.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mainlining.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=ed25519-sha256 header.s=v1-ed25519-20261206 header.b=21rucL4H;
-	dkim=pass (2048-bit key) header.d=mainlining.org header.i=@mainlining.org header.a=rsa-sha256 header.s=v1-rsa-20261206 header.b=AYUyTcL3
+	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=ed25519-sha256 header.s=v1-ed25519-20261206 header.b=2SL01Ft1;
+	dkim=pass (2048-bit key) header.d=mainlining.org header.i=@mainlining.org header.a=rsa-sha256 header.s=v1-rsa-20261206 header.b=F6TP3KjZ
 DKIM-Signature: v=1; a=ed25519-sha256; s=v1-ed25519-20261206; d=mainlining.org; c=relaxed/relaxed; r=y;
-	h=To:Message-Id:Subject:Date:From; t=1796937964; bh=Dh5X5zbYCfEKVqv7V+7NGXZ
-	SqFqXL2+uzgRpoLTK1AE=; b=21rucL4HjT8DFKpZ2UYCWJHFKCBNkMoiUJRQGWoESyA83+LnxY
-	4/LvWwJ37thPaqdZP0YTJ4Jkb340TQ+vU1BQ==;
+	h=To:Message-Id:Subject:Date:From; t=1796937969; bh=P2ag4gjp7B3Q1+dkUFGsiEc
+	D/q69jusGVcaXwutoKnE=; b=2SL01Ft1Dsac2G1l0EUHnGUUMVh2BJzMxwDBQGKrjKqY8ex2Or
+	hmoQe/t/M0QHG6kl7ytuGuEAtOtIw0XnPJAg==;
 DKIM-Signature: v=1; a=rsa-sha256; s=v1-rsa-20261206; d=mainlining.org; c=relaxed/relaxed; r=y;
-	h=To:Message-Id:Subject:Date:From; t=1796937964; bh=Dh5X5zbYCfEKVqv7V+7NGXZ
-	SqFqXL2+uzgRpoLTK1AE=; b=AYUyTcL3v5IUMbAbjy50KDR/OEosjWsRV9DbAlAZnefL0I3eGl
-	kWjTjoKFYiaj1hWgBZZfnTi6fltIqBfc+qBokzve+cjeNPsKgtJjLvYIY+1D6XkoJ+N6xewN/E9
-	JmN9eN1W7cui8iMqdjNbWSq4VxqNn1ZQSLRM/+mFiHbIA1FIfCVpiXuZhgEdM5kHKjB1YlwAA8y
-	YGkfNoJ2tXHQZOAVpdxZMEw+v7UfBePg8obk+lDfjWqMlp7FMU+ATdF/Gx7CtVM5H7nPbGmebYT
-	K7Nl4LE0IyU2Gwz0fjMGawRr26anjlwF93PSHsOxj6etCCgG6EonWnvjjcI0m/337Zg==;
-Message-Instance: m=1; h=sha256:9ltoS84OVrrwBx3dnqGrZAx5ah3LPEANBAuPY8AH
-	BHQ=:ZvH39qw0E0s79Yd9lV29BZoYPu9ecAfnqGXUyIW0DiE=;
-DKIM2-Signature: i=1; m=1; t=1796937964; d=mainlining.org; mf=PHNldG90YXVA
+	h=To:Message-Id:Subject:Date:From; t=1796937969; bh=P2ag4gjp7B3Q1+dkUFGsiEc
+	D/q69jusGVcaXwutoKnE=; b=F6TP3KjZrAXHBhTvP8hbd4vtb+y+1nV0pIUTsUHihWne8XCreE
+	vErtfD2XhXmhYfwwjDuYu4Wqj73XtvH1TRPrmkd87aQBqGspopy8nqOF0Iqo6gYdzNRhnn8B7SX
+	zpuq499V7HvJzGIt50dmAY/N/AfffaEKWmQbvOtXmhGyQqcTZ4MGjPGomdumiXf3YRIx9NGHVfs
+	IoBIyzUyQ7J6Bp6tRvt5tL5YxdHjwlRZCSsSIsqYFJ25tdUpmIyJAKi7ExRuMXILc0KxjG4C/EI
+	LIhcKXxwVbs9BVxmEbw1P4ecxcyHNSHPa4Xp4oGfHIhimdMX5CGRInjg+Lc13mu1/7A==;
+Message-Instance: m=1; h=sha256:prtiNOQGgzHHflGxFrp2uQ5yw+WOdL/ckc4BieiA
+	cnU=:Ryr6BVuaumMprtHWD+xVMqXQ0DiaJpBdb8bBsFB4JL0=;
+DKIM2-Signature: i=1; m=1; t=1796937969; d=mainlining.org; mf=PHNldG90YXVA
 	bWFpbmxpbmluZy5vcmc+; rt=PGRhdmVtQGRhdmVtbG9mdC5uZXQ+,PHNpcmVlc2hrb2RhbGkx
 	QGdtYWlsLmNvbT4=,PGFiZWx2ZXNhQGtlcm5lbC5vcmc+,PGFncm9zc0BrZXJuZWwub3JnPg==,
 	PGFuZGVyc3NvbkBrZXJuZWwub3JnPg==,PGNvbm9yK2R0QGtlcm5lbC5vcmc+,PGVkdW1hemV0
@@ -59,63 +59,62 @@ DKIM2-Signature: i=1; m=1; t=1796937964; d=mainlining.org; mf=PHNldG90YXVA
 	ZXZAbHVubi5jaD4=,PHBhYmVuaUByZWRoYXQuY29tPg==,PGRldmljZXRyZWVAdmdlci5rZXJu
 	ZWwub3JnPg==,PGRtYWVuZ2luZUB2Z2VyLmtlcm5lbC5vcmc+,PGxpbnV4LWFybS1tc21Admdl
 	ci5rZXJuZWwub3JnPg==,PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+,PG5ldGRldkB2
-	Z2VyLmtlcm5lbC5vcmc+; s=v2-ed25519-20261206:ed25519-sha256:n/606F5GKA0NVdD/
-	x8UvymKHL2w7/ZrvgQuwy8r7vmoEbTEF+rt+m4IgHNrZUVCERNvaNc63+jlwrA21mUigAg==|
-	v2-mldsa44-20261206:mldsa44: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
-	8gAAAAAAABEnPUo=|v2-rsa-20261206:rsa-sha256:OIvf6VxWyWqSdtXcrvILofgR7Vq0
-	8H1+ClEFYgsRF+JU/PlixNJx0hvXYadalUsooKC8fGwZ1IFlB4MXHIiQ8yhNuEichRr5oSYB
-	MbiAiPLtThWf4qikK4WmVC/9pTT5JH5x1J+9UBjMdMXlB+WuF3gX7jSaLfTHe7VjWRo4wc31
-	JvWA4pMWUMVa+1J08Ca2I0tB3y+BDwPW3ugnkriorv8m/Qo4h8PHkhvvOoZF0AW3+lkq8lty
-	t0sdtR3s7/fRaZNC7BzxNXoHEcjB3nm/SqQH0awRdb1h86A0a5OwLd/oBOOCyvCGSXodJ4uT
-	d5yZyMDWUh1vPvswmgKNnLoxFg==;
+	Z2VyLmtlcm5lbC5vcmc+; s=v2-ed25519-20261206:ed25519-sha256:YMWB9CIihLuAYdfR
+	Yu9wyOrH7Ve9lebBD8X+DcFHIaa9YjpL192tYPAc/qMdulPZWeHlC1t5b0VG8P1NffM+Dg==|
+	v2-mldsa44-20261206:mldsa44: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
+	AAAAAAAAAAoZJjQ=|v2-rsa-20261206:rsa-sha256:m6MHPn9sq6wFfqTyCjZvlylOvHis
+	0BGRHVUSGFJrR/sfjwORKN3xYNce7/1LHQbYslM+KtHoKHVYvxJCEAYr6JTOO3Sn91F+Wj+y
+	kP1gXze9Rul/242mftMEQzVwoShSW0fQE41D+AT9WNHXLjro5OCq1DQSO3JAAg2uU75a7DRB
+	DSduWxT1gzWD9J6YtEezt8OamkURfT+jBbyq0wB+YrsQBg7+JESuwe/Fw2HFCSJ/NZJYfaAC
+	4tLtxF2LXZLifDOXlr08bxnUx5f8wXtsNiITxBEHEAaXSA5rdikphrZcju1vUbIq2KRwV9LJ
+	5OY9ZEPh7wDeS8I37iWqpoxojA==;
 From: Nickolay Goppen <setotau@mainlining.org>
-Date: Fri, 11 Dec 2026 00:25:58 +0300
-Subject: [PATCH v2 04/14] dmaengine: qcom: bam_dma: add a runtime
- configuration API
+Date: Fri, 11 Dec 2026 00:26:02 +0300
+Subject: [PATCH v2 08/14] net: ipa: add support for IPA v2.x memory map
 X-Mailing-List: dmaengine@vger.kernel.org
 List-Id: <dmaengine.vger.kernel.org>
 List-Post: <mailto:dmaengine@vger.kernel.org>
@@ -127,7 +126,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261211-qcom-ipa2-support-v2-4-262afa3b27bc@mainlining.org>
+Message-Id: <20261211-qcom-ipa2-support-v2-8-262afa3b27bc@mainlining.org>
 References: <20261211-qcom-ipa2-support-v2-0-262afa3b27bc@mainlining.org>
 In-Reply-To: <20261211-qcom-ipa2-support-v2-0-262afa3b27bc@mainlining.org>
 To: Alex Elder <elder@kernel.org>, Andrew Lunn <andrew+netdev@lunn.ch>, 
@@ -143,434 +142,508 @@ Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
  devicetree@vger.kernel.org, Nickolay Goppen <setotau@mainlining.org>, 
  Sireesh Kodali <sireeshkodali1@gmail.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796937958; l=14496;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796937958; l=17230;
  i=setotau@mainlining.org; s=20250815; h=from:subject:message-id;
- bh=ZvH39qw0E0s79Yd9lV29BZoYPu9ecAfnqGXUyIW0DiE=;
- b=dtc2pr85MJcaShJDVrnDjaA/hc8nsC0gvCDcfTqTkIJ7I1TNOdFsfkeeKdMElbLUkKE6Ht1nf
- C133ZWLxriLA1YcOVDnFj7cBbQam5NR17fI/uPhDXJv9Ryt3Cx+zKnM
+ bh=Ryr6BVuaumMprtHWD+xVMqXQ0DiaJpBdb8bBsFB4JL0=;
+ b=4FB/lmxilLKo84wI4TruC2WkW8X+vneg/dIRMHY3MQ2aImmsLOymomBgjQfrTBfJEw0UvKJqK
+ L1GryO91v9dAgnddR2ZBuL+s+devhLTOjzFit1LcE2HZJGGWyxuqzKU
 X-Developer-Key: i=setotau@mainlining.org; a=ed25519;
  pk=Og7YO6LfW+M2QfcJfjaUaXc8oOr5zoK8+4AtX5ICr4o=
 
-IPA v2.x uses BAM as its DMA transport, and its BAM instance needs a
-configuration that differs from the BAM instances used by other DMA
-clients: a reduced set of global workaround bits (no cache-miss error
-responses, no local clock gating, no cancelled-writeback messages),
-fixed per-pipe event and global descriptor-count thresholds, and
-interrupt descriptors rather than end-of-transfer descriptors on RX.
+IPA v2.x keeps its system route/filter/header tables in system (DRAM)
+memory and differs from later revisions in the shared-memory register
+encoding, the set of required memory regions, and the absence of hashed
+tables and (on v2.6L) the processing context area.  Add the v2.x
+handling:
 
-Let the DMA client provide that configuration at runtime instead of
-describing it in device tree: add bam_dma_set_config(), which a client
-calls with the BAM_CTRL workaround bits to clear, the BAM_CNFG_BITS
-value, the event and descriptor-count thresholds, and whether RX pipes
-use interrupt descriptors.  The engine programs the registers as given
-and stays agnostic of which client it serves; an instance that is never
-configured keeps the previous defaults.  The descriptor-count threshold
-is global, so once a client has fixed it the per-channel slave maxburst
-no longer overwrites it.
+- Decode the SHARED_MEM_SIZE register fields in bytes rather than
+  8-byte units, and validate region sizes and offsets as multiples of
+  4 bytes (v2.x table entries are 32 bits wide) instead of 8.
 
-Refactor the interrupt handling into bam_chan_process_done(), which
-retires the descriptors a channel's hardware has finished with, and
-export it to clients as bam_dma_poll(): some BAM instances never raise
-their completion interrupt (the IPA BAM on some Qualcomm SoCs is one),
-so clients can poll periodically to process finished descriptors and
-complete their cookies.
+- Use a 32-bit DMA mask on IPA versions without 64-bit addressing.
+
+- Allocate the system (DRAM) header table early so its address is
+  stable before setup, and tell the hardware where it is with the
+  HDR_INIT_SYSTEM command before initializing local headers.
+
+- Map the firmware-reserved IPA v2.x system table window into the
+  device's IOMMU domain so the hardware can walk the system tables
+  through the SMMU.  Only paging domains need the window (an identity
+  domain leaves DMA untranslated), and it is mapped as individually
+  mapped order-0 pages, since physical contiguity is not required and
+  a high-order allocation can stall or fail on a fragmented system.
+
+- The hashed filter and route tables exist only on v3.0+, and the
+  processing context area does not exist on v2.6L; adjust the
+  required-region and setup checks accordingly, and zero the v2.6L ZIP
+  region.
+
+- IPA v2.x may run without an IOMMU; when no IOMMU domain is present,
+  access the SMEM region by physical address.
 
 Co-developed-by: Sireesh Kodali <sireeshkodali1@gmail.com>
 Signed-off-by: Sireesh Kodali <sireeshkodali1@gmail.com>
 Signed-off-by: Nickolay Goppen <setotau@mainlining.org>
 ---
- drivers/dma/qcom/bam_dma.c       | 265 ++++++++++++++++++++++++++++++---------
- include/linux/dma/qcom_bam_dma.h |  31 +++++
- 2 files changed, 235 insertions(+), 61 deletions(-)
+ drivers/net/ipa/ipa.h     |   6 +-
+ drivers/net/ipa/ipa_mem.c | 236 +++++++++++++++++++++++++++++++++++++++++-----
+ drivers/net/ipa/ipa_mem.h |   7 ++
+ 3 files changed, 220 insertions(+), 29 deletions(-)
 
-diff --git a/drivers/dma/qcom/bam_dma.c b/drivers/dma/qcom/bam_dma.c
-index d3db2c0978a8..d0314cf22f93 100644
---- a/drivers/dma/qcom/bam_dma.c
-+++ b/drivers/dma/qcom/bam_dma.c
-@@ -41,6 +41,7 @@
- #include <linux/of.h>
- #include <linux/platform_device.h>
- #include <linux/pm_runtime.h>
-+
- #include <linux/scatterlist.h>
- #include <linux/slab.h>
+diff --git a/drivers/net/ipa/ipa.h b/drivers/net/ipa/ipa.h
+index 0c5cac1a00c0..563bc18c9aca 100644
+--- a/drivers/net/ipa/ipa.h
++++ b/drivers/net/ipa/ipa.h
+@@ -92,8 +92,8 @@ struct ipa_smp2p;
+  * @system_hdr_addr:	DMA address of the IPA v2.x system header table
+  * @system_hdr_virt:	Virtual address of the IPA v2.x system header table
+  * @system_hdr_size:	Size (bytes) of the IPA v2.x system header table
+- * @system_window_page:	Page for the zeroed window mapped at the IPA v2.x
+- *			system table range
++ * @system_window_pages:	Pages for the zeroed window mapped at the IPA
++ *			v2.x system table range
+  * @endpoint_count:	Number of defined bits in most bitmaps below
+  * @available_count:	Number of defined bits in the available bitmap
+  * @defined:		Bitmap of endpoints defined in config data
+@@ -192,7 +192,7 @@ struct ipa {
+ 	size_t system_hdr_size;
  
-@@ -420,6 +421,7 @@ struct bam_device {
- 	u32 ee;
- 	bool controlled_remotely;
- 	bool powered_remotely;
-+	struct bam_dma_config config;
- 	u32 active_channels;
+ 	/* Zeroed window mapped at the v2.x system table range */
+-	struct page *system_window_page;
++	struct page **system_window_pages;
  
- 	const struct reg_offset_data *layout;
-@@ -467,16 +469,20 @@ static void bam_reset(struct bam_device *bdev)
- 	/* make sure previous stores are visible before enabling BAM */
- 	wmb();
+ 	/* Bitmaps indicating endpoint state */
+ 	u32 endpoint_count;
+diff --git a/drivers/net/ipa/ipa_mem.c b/drivers/net/ipa/ipa_mem.c
+index 9a98dd6fee0c..7db211a1c134 100644
+--- a/drivers/net/ipa/ipa_mem.c
++++ b/drivers/net/ipa/ipa_mem.c
+@@ -51,7 +51,7 @@ ipa_mem_zero_region_add(struct ipa_trans *trans, enum ipa_mem_id mem_id)
+ 	const struct ipa_mem *mem = ipa_mem_find(ipa, mem_id);
+ 	dma_addr_t addr = ipa->zero_addr;
  
-+	if (bdev->config.ctrl_clr)
-+		val &= ~bdev->config.ctrl_clr;
-+
- 	/* enable bam */
- 	val |= BAM_EN;
- 	writel_relaxed(val, bam_addr(bdev, 0, BAM_CTRL));
+-	if (!mem->size)
++	if (!mem || !mem->size)
+ 		return;
  
--	/* set descriptor threshold, start with 4 bytes */
--	writel_relaxed(DEFAULT_CNT_THRSHLD,
--			bam_addr(bdev, 0, BAM_DESC_CNT_TRSHLD));
-+	/* set the descriptor count threshold */
-+	writel_relaxed(bdev->config.desc_threshold ?: DEFAULT_CNT_THRSHLD,
-+		       bam_addr(bdev, 0, BAM_DESC_CNT_TRSHLD));
- 
--	/* Enable default set of h/w workarounds, ie all except BAM_FULL_PIPE */
--	writel_relaxed(BAM_CNFG_BITS_DEFAULT, bam_addr(bdev, 0, BAM_CNFG_BITS));
-+	/* Enable the workaround bits the client configured */
-+	writel_relaxed(bdev->config.cnfg_bits ?: BAM_CNFG_BITS_DEFAULT,
-+			bam_addr(bdev, 0, BAM_CNFG_BITS));
- 
- 	/* enable irqs for errors */
- 	writel_relaxed(BAM_ERROR_EN | BAM_HRESP_ERR_EN,
-@@ -486,6 +492,49 @@ static void bam_reset(struct bam_device *bdev)
- 	writel_relaxed(BAM_IRQ_MSK, bam_addr(bdev, 0, BAM_IRQ_SRCS_MSK_EE));
- }
- 
-+/**
-+ * bam_dma_set_config() - configure a BAM instance at runtime
-+ * @dma_dev:	the dma_device of the BAM instance to configure
-+ * @config:	configuration values; zero fields keep the defaults
-+ *
-+ * A DMA client that needs a non-default hardware configuration calls this
-+ * before queuing transfers.  The engine programs the registers as given
-+ * and stays agnostic of which client it serves.  It is safe to call after
-+ * the instance has already been reset; the values are re-applied.
-+ */
-+int bam_dma_set_config(struct dma_device *dma_dev,
-+		       const struct bam_dma_config *config)
-+{
-+	struct bam_device *bdev = container_of(dma_dev, struct bam_device,
-+					       common);
-+	u32 val;
-+	int ret;
-+
-+	if (config->desc_threshold > 0xffff ||
-+	    config->event_threshold > 0xffff)
-+		return -EINVAL;
-+
-+	ret = pm_runtime_resume_and_get(bdev->dev);
-+	if (ret < 0)
-+		return ret;
-+
-+	bdev->config = *config;
-+
-+	val = readl_relaxed(bam_addr(bdev, 0, BAM_CTRL));
-+	val &= ~bdev->config.ctrl_clr;
-+	writel_relaxed(val, bam_addr(bdev, 0, BAM_CTRL));
-+
-+	writel_relaxed(bdev->config.desc_threshold ?: DEFAULT_CNT_THRSHLD,
-+		       bam_addr(bdev, 0, BAM_DESC_CNT_TRSHLD));
-+	writel_relaxed(bdev->config.cnfg_bits ?: BAM_CNFG_BITS_DEFAULT,
-+		       bam_addr(bdev, 0, BAM_CNFG_BITS));
-+
-+	pm_runtime_put_autosuspend(bdev->dev);
-+
-+	return 0;
-+}
-+EXPORT_SYMBOL_GPL(bam_dma_set_config);
-+
- /**
-  * bam_reset_channel - Reset individual BAM DMA channel
-  * @bchan: bam channel
-@@ -534,6 +583,12 @@ static void bam_chan_init_hw(struct bam_chan *bchan,
- 	writel_relaxed(BAM_FIFO_SIZE,
- 			bam_addr(bdev, bchan->id, BAM_P_FIFO_SIZES));
- 
-+	/* Program the client-configured event threshold on each pipe */
-+	if (bdev->config.event_threshold)
-+		writel_relaxed(bdev->config.event_threshold,
-+			       bam_addr(bdev, bchan->id,
-+					BAM_P_EVNT_GEN_TRSHLD));
-+
- 	/* enable the per pipe interrupts, enable EOT, ERR, and INT irqs */
- 	writel_relaxed(P_DEFAULT_IRQS_EN,
- 			bam_addr(bdev, bchan->id, BAM_P_IRQ_EN));
-@@ -699,8 +754,17 @@ static struct dma_async_tx_descriptor *bam_prep_slave_sg(struct dma_chan *chan,
- 	if (flags & DMA_PREP_FENCE)
- 		async_desc->flags |= DESC_FLAG_NWD;
- 
--	if (flags & DMA_PREP_INTERRUPT)
--		async_desc->flags |= DESC_FLAG_EOT;
-+	if (flags & DMA_PREP_INTERRUPT) {
-+		/*
-+		 * A client may configure RX pipes to use an interrupt
-+		 * descriptor instead of an end-of-transfer one; TX and
-+		 * commands always use end-of-transfer.
-+		 */
-+		if (bdev->config.rx_int_desc && direction == DMA_DEV_TO_MEM)
-+			async_desc->flags |= DESC_FLAG_INT;
-+		else
-+			async_desc->flags |= DESC_FLAG_EOT;
-+	}
- 
- 	async_desc->num_desc = num_alloc;
- 	async_desc->curr_desc = async_desc->desc;
-@@ -887,75 +951,149 @@ static void bam_update_rx_result(struct bam_chan *bchan,
- }
- 
- /**
-- * process_channel_irqs - processes the channel interrupts
-- * @bdev: bam controller
-- *
-- * This function processes the channel interrupts
-+ * bam_chan_process_done_locked - retire descriptors the hardware has finished with
-+ * @bchan: BAM channel to process
-  *
-+ * The channel lock must be held, and register access requires the BAM
-+ * clock to be enabled (runtime PM).
-  */
--static u32 process_channel_irqs(struct bam_device *bdev)
-+static void bam_chan_process_done_locked(struct bam_chan *bchan)
- {
--	u32 i, srcs, pipe_stts, offset, avail;
-+	struct bam_device *bdev = bchan->bdev;
-+	u32 pipe_stts, offset, avail;
- 	struct bam_async_desc *async_desc, *tmp;
-+	u32 i = bchan->id;
- 
--	srcs = readl_relaxed(bam_addr(bdev, 0, BAM_IRQ_SRCS_EE));
-+	/* clear pipe irq */
-+	pipe_stts = readl_relaxed(bam_addr(bdev, i, BAM_P_IRQ_STTS));
- 
--	/* return early if no pipe/channel interrupts are present */
--	if (!(srcs & P_IRQ))
--		return srcs;
-+	writel_relaxed(pipe_stts, bam_addr(bdev, i, BAM_P_IRQ_CLR));
- 
--	for (i = 0; i < bdev->num_channels; i++) {
--		struct bam_chan *bchan = &bdev->channels[i];
-+	if (!bchan->initialized)
-+		return;
- 
--		if (!(srcs & BIT(i)))
--			continue;
-+	offset = readl_relaxed(bam_addr(bdev, i, BAM_P_SW_OFSTS)) &
-+			       P_SW_OFSTS_MASK;
-+	offset /= sizeof(struct bam_desc_hw);
- 
--		/* clear pipe irq */
--		pipe_stts = readl_relaxed(bam_addr(bdev, i, BAM_P_IRQ_STTS));
-+	/* Number of bytes available to read */
-+	avail = CIRC_CNT(offset, bchan->head, MAX_DESCRIPTORS + 1);
- 
--		writel_relaxed(pipe_stts, bam_addr(bdev, i, BAM_P_IRQ_CLR));
-+	if (offset < bchan->head)
-+		avail--;
- 
--		guard(spinlock_irqsave)(&bchan->vc.lock);
-+	list_for_each_entry_safe(async_desc, tmp,
-+				 &bchan->desc_list, desc_node) {
-+		/* Not enough data to read */
-+		if (avail < async_desc->xfer_len)
-+			break;
- 
--		offset = readl_relaxed(bam_addr(bdev, i, BAM_P_SW_OFSTS)) &
--				       P_SW_OFSTS_MASK;
--		offset /= sizeof(struct bam_desc_hw);
-+		bam_update_rx_result(bchan, async_desc);
- 
--		/* Number of bytes available to read */
--		avail = CIRC_CNT(offset, bchan->head, MAX_DESCRIPTORS + 1);
-+		/* manage FIFO */
-+		bchan->head += async_desc->xfer_len;
-+		bchan->head %= MAX_DESCRIPTORS;
- 
--		if (offset < bchan->head)
--			avail--;
-+		async_desc->num_desc -= async_desc->xfer_len;
-+		async_desc->curr_desc += async_desc->xfer_len;
-+		avail -= async_desc->xfer_len;
- 
--		list_for_each_entry_safe(async_desc, tmp,
--					 &bchan->desc_list, desc_node) {
--			/* Not enough data to read */
--			if (avail < async_desc->xfer_len)
--				break;
--
--			bam_update_rx_result(bchan, async_desc);
--
--			/* manage FIFO */
--			bchan->head += async_desc->xfer_len;
--			bchan->head %= MAX_DESCRIPTORS;
--
--			async_desc->num_desc -= async_desc->xfer_len;
--			async_desc->curr_desc += async_desc->xfer_len;
--			avail -= async_desc->xfer_len;
--
--			/*
--			 * if complete, process cookie. Otherwise
--			 * push back to front of desc_issued so that
--			 * it gets restarted by the tasklet
--			 */
--			if (!async_desc->num_desc) {
--				vchan_cookie_complete(&async_desc->vd);
--			} else {
--				list_add(&async_desc->vd.node,
--					 &bchan->vc.desc_issued);
--			}
--			list_del(&async_desc->desc_node);
-+		/*
-+		 * if complete, process cookie. Otherwise
-+		 * push back to front of desc_issued so that
-+		 * it gets restarted by the tasklet
-+		 */
-+		if (!async_desc->num_desc) {
-+			vchan_cookie_complete(&async_desc->vd);
-+		} else {
-+			list_add(&async_desc->vd.node,
-+				 &bchan->vc.desc_issued);
- 		}
-+		list_del(&async_desc->desc_node);
-+	}
-+}
-+
-+/**
-+ * bam_chan_process_done - retire descriptors the hardware has finished with
-+ * @bchan: BAM channel to process
-+ */
-+static void bam_chan_process_done(struct bam_chan *bchan)
-+{
-+	guard(spinlock_irqsave)(&bchan->vc.lock);
-+
-+	bam_chan_process_done_locked(bchan);
-+}
-+
-+/**
-+ * bam_dma_poll() - retire completed descriptors without an interrupt
-+ * @chan: BAM DMA channel
-+ *
-+ * Some BAM instances never raise their completion interrupt (the IPA BAM
-+ * on some Qualcomm SoCs is one).  Clients can call this periodically to
-+ * process finished descriptors and complete their cookies.
-+ */
-+void bam_dma_poll(struct dma_chan *chan)
-+{
-+	struct bam_chan *bchan = to_bam_chan(chan);
-+	struct bam_device *bdev = bchan->bdev;
-+	unsigned long flags;
-+	bool work;
-+	int ret;
-+
-+	spin_lock_irqsave(&bchan->vc.lock, flags);
-+
-+	/*
-+	 * Don't wake the device for a channel with neither descriptors in
-+	 * flight nor transfers queued.
-+	 */
-+	work = bchan->initialized &&
-+	       (!list_empty(&bchan->desc_list) ||
-+		!list_empty(&bchan->vc.desc_issued));
-+
-+	spin_unlock_irqrestore(&bchan->vc.lock, flags);
-+
-+	if (!work)
-+		return;
-+
-+	/* Register access requires the BAM clock, held via runtime PM */
-+	ret = pm_runtime_resume_and_get(bdev->dev);
-+	if (ret < 0)
-+		return;
-+
-+	spin_lock_irqsave(&bchan->vc.lock, flags);
-+
-+	bam_chan_process_done_locked(bchan);
-+
-+	/*
-+	 * Descriptors split across FIFO batches, and transfers queued
-+	 * while the channel was busy, are started by the tasklet; on a
-+	 * channel without completion interrupts nothing else schedules
-+	 * it.
-+	 */
-+	work = !list_empty(&bchan->vc.desc_issued);
-+
-+	spin_unlock_irqrestore(&bchan->vc.lock, flags);
-+
-+	if (work)
-+		tasklet_schedule(&bdev->task);
-+
-+	pm_runtime_put_autosuspend(bdev->dev);
-+}
-+EXPORT_SYMBOL_GPL(bam_dma_poll);
-+
-+static u32 process_channel_irqs(struct bam_device *bdev)
-+{
-+	u32 i, srcs;
-+
-+	srcs = readl_relaxed(bam_addr(bdev, 0, BAM_IRQ_SRCS_EE));
-+
-+	/* return early if no pipe/channel interrupts are present */
-+	if (!(srcs & P_IRQ))
-+		return srcs;
-+
-+	for (i = 0; i < bdev->num_channels; i++) {
-+		if (srcs & BIT(i))
-+			bam_chan_process_done(&bdev->channels[i]);
+ 	ipa_cmd_dma_shared_mem_add(trans, mem->offset, mem->size, addr, true);
+@@ -89,12 +89,19 @@ int ipa_mem_setup(struct ipa *ipa)
+ 	/* Get a transaction to define the header memory region and to zero
+ 	 * the processing context and modem memory regions.
+ 	 */
+-	trans = ipa_cmd_trans_alloc(ipa, 4);
++	trans = ipa_cmd_trans_alloc(ipa,
++				    ipa->version <= IPA_VERSION_2_6L ? 6 : 4);
+ 	if (!trans) {
+ 		dev_err(ipa->dev, "no transaction for memory setup\n");
+ 		return -EBUSY;
  	}
  
- 	return srcs;
-@@ -1062,7 +1200,12 @@ static void bam_apply_new_config(struct bam_chan *bchan,
- 	struct bam_device *bdev = bchan->bdev;
- 	u32 maxburst;
- 
--	if (!bdev->controlled_remotely) {
-+	/*
-+	 * The descriptor-count threshold is a global BAM setting.  A client
-+	 * that fixed it at runtime via bam_dma_set_config() owns that value,
-+	 * so do not let the per-channel slave maxburst overwrite it.
++	/* IPA v2.x keeps a header table in system (DRAM) memory as well;
++	 * tell the hardware where it is before initializing local headers.
 +	 */
-+	if (!bdev->controlled_remotely && !bdev->config.desc_threshold) {
- 		if (dir == DMA_DEV_TO_MEM)
- 			maxburst = bchan->slave.src_maxburst;
- 		else
-diff --git a/include/linux/dma/qcom_bam_dma.h b/include/linux/dma/qcom_bam_dma.h
-index 97e136a8d59a..e16a921a1ad0 100644
---- a/include/linux/dma/qcom_bam_dma.h
-+++ b/include/linux/dma/qcom_bam_dma.h
-@@ -10,6 +10,37 @@
- #include <linux/bits.h>
- #include <linux/dmaengine.h>
++	if (ipa->version <= IPA_VERSION_2_6L)
++		ipa_cmd_hdr_init_system_add(trans, ipa->system_hdr_addr);
++
+ 	/* Initialize IPA-local header memory.  The AP header region, if
+ 	 * present, is contiguous with and follows the modem header region,
+ 	 * and they are initialized together.
+@@ -110,12 +117,17 @@ int ipa_mem_setup(struct ipa *ipa)
  
-+struct dma_chan;
-+struct dma_device;
+ 	ipa_mem_zero_region_add(trans, IPA_MEM_MODEM_PROC_CTX);
+ 	ipa_mem_zero_region_add(trans, IPA_MEM_AP_PROC_CTX);
++	ipa_mem_zero_region_add(trans, IPA_MEM_ZIP);
+ 	ipa_mem_zero_region_add(trans, IPA_MEM_MODEM);
+ 
+ 	ret = ipa_trans_commit_wait(trans);
+ 	if (ret)
+ 		return ret;
+ 
++	/* On IPA version <=2.6L (except 2.5) there is no PROC_CTX. */
++	if (ipa->version != IPA_VERSION_2_5 && ipa->version <= IPA_VERSION_2_6L)
++		return 0;
 +
-+void bam_dma_poll(struct dma_chan *chan);
+ 	/* Tell the hardware where the processing context area is located */
+ 	mem = ipa_mem_find(ipa, IPA_MEM_MODEM_PROC_CTX);
+ 	offset = ipa->mem_offset + mem->offset;
+@@ -155,6 +167,11 @@ static bool ipa_mem_id_valid(struct ipa *ipa, enum ipa_mem_id mem_id)
+ 	case IPA_MEM_END_MARKER:	/* pseudo region */
+ 		break;
+ 
++	case IPA_MEM_ZIP:
++		if (version != IPA_VERSION_2_6L)
++			return false;
++		break;
 +
-+/*
-+ * BAM_CTRL workaround bits, for clients that configure a BAM instance at
-+ * runtime via bam_dma_set_config().
-+ */
-+#define BAM_DMA_CTRL_LOCAL_CLK_GATING	   (BIT(17) | BIT(18))
-+#define BAM_DMA_CTRL_CACHE_MISS_ERR_RESP	   BIT(19)
-+#define BAM_DMA_CTRL_MESS_ONLY_CANCEL_WB	   BIT(20)
+ 	case IPA_MEM_STATS_TETHERING:
+ 	case IPA_MEM_STATS_DROP:
+ 		if (version < IPA_VERSION_4_0)
+@@ -194,20 +211,25 @@ static bool ipa_mem_id_required(struct ipa *ipa, enum ipa_mem_id mem_id)
+ 	switch (mem_id) {
+ 	case IPA_MEM_UC_SHARED:
+ 	case IPA_MEM_UC_INFO:
+-	case IPA_MEM_V4_FILTER_HASHED:
+ 	case IPA_MEM_V4_FILTER:
+-	case IPA_MEM_V6_FILTER_HASHED:
+ 	case IPA_MEM_V6_FILTER:
+-	case IPA_MEM_V4_ROUTE_HASHED:
+ 	case IPA_MEM_V4_ROUTE:
+-	case IPA_MEM_V6_ROUTE_HASHED:
+ 	case IPA_MEM_V6_ROUTE:
+ 	case IPA_MEM_MODEM_HEADER:
+-	case IPA_MEM_MODEM_PROC_CTX:
+-	case IPA_MEM_AP_PROC_CTX:
+ 	case IPA_MEM_MODEM:
+ 		return true;
+ 
++	case IPA_MEM_V4_FILTER_HASHED:
++	case IPA_MEM_V6_FILTER_HASHED:
++	case IPA_MEM_V4_ROUTE_HASHED:
++	case IPA_MEM_V6_ROUTE_HASHED:
++		return ipa->version > IPA_VERSION_2_6L;
 +
-+/*
-+ * Runtime configuration for a BAM instance.  A DMA client that needs a
-+ * non-default hardware configuration fills this in and hands it to
-+ * bam_dma_set_config() before queuing transfers; the engine applies the
-+ * values as given and stays agnostic of which client it serves.  Fields
-+ * left at zero keep the engine or hardware defaults.
-+ */
-+struct bam_dma_config {
-+	u32 ctrl_clr;		/* bits to clear from BAM_CTRL workaround field */
-+	u32 cnfg_bits;		/* BAM_CNFG_BITS value (0 = engine default) */
-+	u32 desc_threshold;	/* BAM_DESC_CNT_TRSHLD (0 = engine default) */
-+	u32 event_threshold;	/* per-pipe BAM_P_EVNT_GEN_TRSHLD (0 = hw default) */
-+	bool rx_int_desc;	/* RX pipes use interrupt descriptors, not EOT */
-+};
++	case IPA_MEM_MODEM_PROC_CTX:
++	case IPA_MEM_AP_PROC_CTX:
++		return ipa->version >= IPA_VERSION_3_0 ||
++		       ipa->version == IPA_VERSION_2_5;
 +
-+int bam_dma_set_config(struct dma_device *dma_dev,
-+		       const struct bam_dma_config *config);
+ 	case IPA_MEM_PDN_CONFIG:
+ 	case IPA_MEM_STATS_QUOTA_MODEM:
+ 		return ipa->version >= IPA_VERSION_4_0;
+@@ -226,6 +248,7 @@ static bool ipa_mem_valid_one(struct ipa *ipa, const struct ipa_mem *mem)
+ 	enum ipa_mem_id mem_id = mem->id;
+ 	struct device *dev = ipa->dev;
+ 	u16 size_multiple;
++	u16 offset_multiple;
+ 
+ 	/* Make sure the memory region is valid for this version of IPA */
+ 	if (!ipa_mem_id_valid(ipa, mem_id)) {
+@@ -238,13 +261,23 @@ static bool ipa_mem_valid_one(struct ipa *ipa, const struct ipa_mem *mem)
+ 		return false;
+ 	}
+ 
+-	/* Other than modem memory, sizes must be a multiple of 8 */
+-	size_multiple = mem_id == IPA_MEM_MODEM ? 4 : 8;
++	/* Other than modem memory, sizes must be a multiple of 8 (or 4 on
++	 * IPA v2.x, whose table entries are 32 bits wide).
++	 */
++	size_multiple = mem_id == IPA_MEM_MODEM ||
++			ipa->version <= IPA_VERSION_2_6L ? 4 : 8;
 +
- /*
-  * This data type corresponds to the native Command Element
-  * supported by BAM DMA Engine.
++	/* Offsets must be 4-byte aligned on IPA v2.x and 8-byte aligned
++	 * otherwise, including for modem memory.
++	 */
++	offset_multiple = ipa->version <= IPA_VERSION_2_6L ? 4 : 8;
++
+ 	if (mem->size % size_multiple)
+ 		dev_err(dev, "region %u size not a multiple of %u bytes\n",
+ 			mem_id, size_multiple);
+-	else if (mem->offset % 8)
+-		dev_err(dev, "region %u offset not 8-byte aligned\n", mem_id);
++	else if (mem->offset % offset_multiple)
++		dev_err(dev, "region %u offset not %u-byte aligned\n",
++			mem_id, offset_multiple);
+ 	else if (mem->offset < mem->canary_count * sizeof(__le32))
+ 		dev_err(dev, "region %u offset too small for %hu canaries\n",
+ 			mem_id, mem->canary_count);
+@@ -336,11 +369,15 @@ int ipa_mem_config(struct ipa *ipa)
+ 	reg = ipa_reg(ipa, SHARED_MEM_SIZE);
+ 	val = ioread32(ipa->reg_virt + reg_offset(reg));
+ 
+-	/* The fields in the register are in 8 byte units */
+-	ipa->mem_offset = 8 * reg_decode(reg, MEM_BADDR, val);
+-
+-	/* Make sure the end is within the region's mapped space */
+-	mem_size = 8 * reg_decode(reg, MEM_SIZE, val);
++	if (ipa->version <= IPA_VERSION_2_6L) {
++		/* On IPA v2.x the fields are in units of bytes */
++		ipa->mem_offset = reg_decode(reg, MEM_BADDR, val);
++		mem_size = reg_decode(reg, MEM_SIZE, val);
++	} else {
++		/* The fields in the register are in 8 byte units */
++		ipa->mem_offset = 8 * reg_decode(reg, MEM_BADDR, val);
++		mem_size = 8 * reg_decode(reg, MEM_SIZE, val);
++	}
+ 
+ 	/* If the sizes don't match, issue a warning */
+ 	if (ipa->mem_offset + mem_size < ipa->mem_size) {
+@@ -360,10 +397,32 @@ int ipa_mem_config(struct ipa *ipa)
+ 	virt = dma_alloc_coherent(dev, IPA_MEM_MAX, &addr, GFP_KERNEL);
+ 	if (!virt)
+ 		return -ENOMEM;
++
+ 	ipa->zero_addr = addr;
+ 	ipa->zero_virt = virt;
+ 	ipa->zero_size = IPA_MEM_MAX;
+ 
++	/* IPA v2.x also keeps a header table in system (DRAM) memory; the
++	 * IPA needs to know where it is.  Allocate it now so the address is
++	 * stable before it is programmed during setup.
++	 */
++	if (ipa->version <= IPA_VERSION_2_6L) {
++		size_t size = IPA_SYSTEM_HDR_SIZE;
++
++		virt = dma_alloc_coherent(dev, size, &addr, GFP_KERNEL);
++		if (!virt) {
++			dma_free_coherent(dev, ipa->zero_size, ipa->zero_virt,
++					  ipa->zero_addr);
++			ipa->zero_size = 0;
++			return -ENOMEM;
++		}
++
++		memset(virt, 0, size);
++		ipa->system_hdr_addr = addr;
++		ipa->system_hdr_virt = virt;
++		ipa->system_hdr_size = size;
++	}
++
+ 	/* For each defined region, write "canary" values in the
+ 	 * space prior to the region's base address if indicated.
+ 	 */
+@@ -391,7 +450,7 @@ int ipa_mem_config(struct ipa *ipa)
+ 	return 0;
+ 
+ err_dma_free:
+-	dma_free_coherent(dev, IPA_MEM_MAX, ipa->zero_virt, ipa->zero_addr);
++	ipa_mem_deconfig(ipa);
+ 
+ 	return -EINVAL;
+ }
+@@ -405,6 +464,14 @@ void ipa_mem_deconfig(struct ipa *ipa)
+ 	ipa->zero_size = 0;
+ 	ipa->zero_virt = NULL;
+ 	ipa->zero_addr = 0;
++
++	if (ipa->system_hdr_size) {
++		dma_free_coherent(dev, ipa->system_hdr_size,
++				  ipa->system_hdr_virt, ipa->system_hdr_addr);
++		ipa->system_hdr_size = 0;
++		ipa->system_hdr_virt = NULL;
++		ipa->system_hdr_addr = 0;
++	}
+ }
+ 
+ /**
+@@ -584,8 +651,14 @@ static int ipa_smem_init(struct ipa *ipa, size_t size)
+ 
+ 	domain = iommu_get_domain_for_dev(dev);
+ 	if (!domain) {
+-		dev_err(dev, "no IOMMU domain found for SMEM\n");
+-		return -EINVAL;
++		/* IPA v2.x has no IOMMU: access SMEM by physical address */
++		if (ipa->version > IPA_VERSION_2_6L) {
++			dev_err(dev, "no IOMMU domain found for SMEM\n");
++			return -EINVAL;
++		}
++		ipa->smem_iova = qcom_smem_virt_to_phys(virt);
++		ipa->smem_size = size;
++		return 0;
+ 	}
+ 
+ 	/* Align the address down and the size up to a page boundary */
+@@ -610,6 +683,9 @@ static void ipa_smem_exit(struct ipa *ipa)
+ 	struct device *dev = ipa->dev;
+ 	struct iommu_domain *domain;
+ 
++	if (!ipa->smem_size)
++		return;	/* SMEM memory not used */
++
+ 	domain = iommu_get_domain_for_dev(dev);
+ 	if (domain) {
+ 		size_t size;
+@@ -618,15 +694,41 @@ static void ipa_smem_exit(struct ipa *ipa)
+ 		if (size != ipa->smem_size)
+ 			dev_warn(dev, "unmapped %zu SMEM bytes, expected %zu\n",
+ 				 size, ipa->smem_size);
+-
+-	} else {
+-		dev_err(dev, "couldn't get IPA IOMMU domain for SMEM\n");
+ 	}
+ 
++	/* On IPA v2.x without an IOMMU the region is accessed by physical
++	 * address; there is nothing to unmap.
++	 */
++
+ 	ipa->smem_size = 0;
+ 	ipa->smem_iova = 0;
+ }
+ 
++/* Release the IPA v2.x system window mapping, if present */
++static void ipa_mem_window_exit(struct ipa *ipa)
++{
++	struct device *dev = ipa->dev;
++	struct iommu_domain *domain;
++	size_t npages = SZ_1M >> PAGE_SHIFT;
++	size_t n;
++
++	if (!ipa->system_window_pages)
++		return;
++
++	domain = iommu_get_domain_for_dev(dev);
++	if (domain) {
++		for (n = 0; n < npages; n++)
++			iommu_unmap(domain, IPA_V2_SYSTEM_WINDOW +
++				    (n << PAGE_SHIFT), PAGE_SIZE);
++	}
++
++	for (n = 0; n < npages; n++)
++		__free_pages(ipa->system_window_pages[n], 0);
++
++	kfree(ipa->system_window_pages);
++	ipa->system_window_pages = NULL;
++}
++
+ /* Perform memory region-related initialization */
+ int ipa_mem_init(struct ipa *ipa, struct platform_device *pdev,
+ 		 const struct ipa_mem_data *mem_data)
+@@ -650,23 +752,102 @@ int ipa_mem_init(struct ipa *ipa, struct platform_device *pdev,
+ 	if (!ipa_table_mem_valid(ipa, true))
+ 		return -EINVAL;
+ 
+-	ret = dma_set_mask_and_coherent(dev, DMA_BIT_MASK(64));
++	ret = dma_set_mask_and_coherent(dev, IPA_IS_64BIT(ipa->version) ?
++					 DMA_BIT_MASK(64) : DMA_BIT_MASK(32));
+ 	if (ret) {
+ 		dev_err(dev, "error %d setting DMA mask\n", ret);
+ 		return ret;
+ 	}
+ 
++	/* IPA v2.x keeps its system route/filter/header tables in DRAM at
++	 * a fixed, firmware-reserved address range.  The hardware walks
++	 * them during setup and at run time, so the range must be mapped
++	 * even though the driver does not own its contents.  Map a zeroed
++	 * window covering it, one order-0 page at a time: the hardware
++	 * accesses the range through the IOMMU, so the pages need not be
++	 * physically contiguous, and a high-order allocation can stall or
++	 * fail on a fragmented system.
++	 *
++	 * Note that the device tree should reserve this range in the
++	 * domain's IOVA allocator (a reserved-memory node with an
++	 * iommu-addresses property referencing this device, as the
++	 * sdm630 DTS provides); without that reservation a later
++	 * DMA-API mapping could be handed an overlapping IOVA.  The
++	 * zeroed pages also rely on the IPA's DMA path being coherent,
++	 * since no explicit cache maintenance can be done without a
++	 * DMA-API mapping.
++	 */
++	if (ipa->version <= IPA_VERSION_2_6L) {
++		struct iommu_domain *domain = iommu_get_domain_for_dev(dev);
++		size_t size = SZ_1M;
++		size_t npages = size >> PAGE_SHIFT;
++		struct page **pages;
++		size_t n;
++
++		/* An identity domain leaves DMA untranslated, so there is
++		 * nothing to map; a blocking domain cannot do DMA at all.
++		 * Only a paging domain needs the window.
++		 */
++		if (domain && (domain->type & __IOMMU_DOMAIN_PAGING)) {
++			pages = kmalloc_array(npages, sizeof(*pages),
++					      GFP_KERNEL);
++			if (!pages)
++				return -ENOMEM;
++
++			for (n = 0; n < npages; n++) {
++				struct page *page;
++
++				page = alloc_pages(GFP_KERNEL | __GFP_ZERO,
++						   0);
++				if (!page)
++					break;
++
++				if (iommu_map(domain,
++					      IPA_V2_SYSTEM_WINDOW +
++					      (n << PAGE_SHIFT),
++					      page_to_phys(page), PAGE_SIZE,
++					      IOMMU_READ | IOMMU_WRITE,
++					      GFP_KERNEL)) {
++					__free_pages(page, 0);
++					break;
++				}
++
++				pages[n] = page;
++			}
++
++			if (n < npages) {
++				/* Undo the partial window */
++				size_t m;
++
++				for (m = 0; m < n; m++) {
++					iommu_unmap(domain,
++						    IPA_V2_SYSTEM_WINDOW +
++						    (m << PAGE_SHIFT),
++						    PAGE_SIZE);
++					__free_pages(pages[m], 0);
++				}
++
++				kfree(pages);
++				return -ENOMEM;
++			}
++
++			ipa->system_window_pages = pages;
++		}
++	}
++
+ 	res = platform_get_resource_byname(pdev, IORESOURCE_MEM, "ipa-shared");
+ 	if (!res) {
+ 		dev_err(dev,
+ 			"DT error getting \"ipa-shared\" memory property\n");
+-		return -ENODEV;
++		ret = -ENODEV;
++		goto err_window;
+ 	}
+ 
+ 	ipa->mem_virt = memremap(res->start, resource_size(res), MEMREMAP_WC);
+ 	if (!ipa->mem_virt) {
+ 		dev_err(dev, "unable to remap \"ipa-shared\" memory\n");
+-		return -ENOMEM;
++		ret = -ENOMEM;
++		goto err_window;
+ 	}
+ 
+ 	ipa->mem_addr = res->start;
+@@ -705,6 +886,8 @@ int ipa_mem_init(struct ipa *ipa, struct platform_device *pdev,
+ 	ipa_imem_exit(ipa);
+ err_unmap:
+ 	memunmap(ipa->mem_virt);
++err_window:
++	ipa_mem_window_exit(ipa);
+ 
+ 	return ret;
+ }
+@@ -712,6 +895,7 @@ int ipa_mem_init(struct ipa *ipa, struct platform_device *pdev,
+ /* Inverse of ipa_mem_init() */
+ void ipa_mem_exit(struct ipa *ipa)
+ {
++	ipa_mem_window_exit(ipa);
+ 	ipa_smem_exit(ipa);
+ 	ipa_imem_exit(ipa);
+ 	memunmap(ipa->mem_virt);
+diff --git a/drivers/net/ipa/ipa_mem.h b/drivers/net/ipa/ipa_mem.h
+index b25babade787..f032e0a1557d 100644
+--- a/drivers/net/ipa/ipa_mem.h
++++ b/drivers/net/ipa/ipa_mem.h
+@@ -45,6 +45,12 @@ struct ipa_mem_data;
+ /* The maximum allowed size for any memory region */
+ #define IPA_MEM_MAX	(2 * PAGE_SIZE)
+ 
++/* Size of the IPA v2.x system (DRAM) header table */
++#define IPA_SYSTEM_HDR_SIZE	2048
++
++/* Base of the firmware-reserved IPA v2.x system table window in DRAM */
++#define IPA_V2_SYSTEM_WINDOW	0xfd900000
++
+ /* IPA-resident memory region ids */
+ enum ipa_mem_id {
+ 	IPA_MEM_UC_SHARED,		/* 0 canaries */
+@@ -61,6 +67,7 @@ enum ipa_mem_id {
+ 	IPA_MEM_AP_HEADER,		/* 0 canaries, optional */
+ 	IPA_MEM_MODEM_PROC_CTX,		/* 2 canaries */
+ 	IPA_MEM_AP_PROC_CTX,		/* 0 canaries */
++	IPA_MEM_ZIP,			/* 1 canary (IPA v2.6L) */
+ 	IPA_MEM_MODEM,			/* 0/2 canaries */
+ 	IPA_MEM_UC_EVENT_RING,		/* 1 canary, optional */
+ 	IPA_MEM_PDN_CONFIG,		/* 0/2 canaries (IPA v4.0+) */
 
 -- 
 2.56.1
