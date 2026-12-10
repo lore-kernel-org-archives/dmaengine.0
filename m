@@ -1,90 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796922569;
-	b=zpjT4qezwJNjlUFL+jh+z8JkuEFZQvHTPpqsUkK70lGQLIyjfDPo8rcl8fON0fDSwUo4
-	 2qR81zb9XFmdTtF/B/mU2Uen8Dktcfr1CAsVk8oWRcrqPwo/Ecdbn8WBW2r+SJ0mk88sS
-	 pF4rZrOb8h1l/Jt5d5X9NpnEpy6B53HWCoF21rZzRxEjJD/mzSxDBfNOX4n4RGhbr5So1
-	 xiaMF0MYgsBMOt/FEGH66pcfNAxotQA1WbckWEt/XCzz2RH5Yao+2DMO2tBi7f07f44Tg
-	 onKbevhyvXtNVbAiZl++x2+7ZqzzYPtr8YI79qsQI8fAAiIj2JRPRVNChpPDyFk4lIQ==
+	t=1796922826;
+	b=bcOzrl3ZeHzg1LBPpljnEQ+SBJqCbA8j626nTx1TUFbc5u9wei1XELew4ghBems+I/v6
+	 O7TOrtPVHTgkRagHFPMQP3/3NpUuZsmf9Cnf0qkrvuNRn5KEYImhLcmmesh275f/+fMfX
+	 sLA7uUo6B7laomNBxaWd4oe+2T6D4HrjwyCyd5mCa0UPhqwDhgEqO4EMjPhpyxr+0SO9Q
+	 +S8MJTcL+m67/QXCD5MVcsum27CqZJphiYYqn7RU6bdRF2aVVSg47OejPXTIrhp+zft6h
+	 Kc61B2Y2U0KjUoNJqQ0dsPzXR9GAEFKceZs1UwDKx6soxaq1KxNY3F4Ej9jSw3mIEXA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796922569;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796922826;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:X-Google-Original-From:Date:To:Cc:Subject:Message-ID:References:
 	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=HKO5fArd3KDf9p28kKBl+THaSpDK1psZzw4Df5kb0ec=;
-	b=P+kTZTS9QV3EnWsmdVLGWsTfblL9qfco5skKDKTEffTxvo+9nhqn285ghVaYwOSefRvM
-	 VeAHJE3cDl6YQdadmSHuCPIcOfB5f3NwWg4a/VqwLpFnbHOFz2mhzJuwsaaM6VFCHus8+
-	 kBw1NwpyiZstvGp5oJNnV9/C3fY34kBq3NbpVbTj6QyAY0ifh8wXA10qBd2YiB1Na6qu1
-	 0ZVzemnXppb0m4JGZQOkyus1VhwFFGnlkpPqOwjmXQ1QWg/bDQ138uzkuA00H4zNP5+XC
-	 1g2X5X1/eg+mz3JC9cVy4/e0p/o+4k6n1sew6Dz8n/rGJUkB3T9680iQ///IcHrrmlw==
+	bh=mGNKp41dLoQarYRFAgBYgP2W3X2bmSV52t4s/K3ryPI=;
+	b=p64/l1XfvFjXGvu5ekC/A+xWQ1lt6hFRXzIsEWlD99Q6+Z+Jc+uo0zblAXcDsT6lg56z
+	 N5kLRu16ghJgkWOrxAW3hTCg8IW2FS3fLEmpKGbc1DcqGyaiOXq9kBmekAHCwCJUWcBvk
+	 xTs6csxB9OSJcgkxV+8mpYjBJF8a5XQir3vHgC8BQOdw2P3YobaYBmZVyNWFjd6anW3I9
+	 q/eEcL5t9vjQFNp/2ayDBEPpYwIkU1JEJHaDyJkdMNqI/+xe3x28c16H84btd//Q341m7
+	 ZJq0wlGL4umZIx7qE7rWcTBUbWpPPWf5b284zU9EXbE8GiOSqqjTpDsSefwrF5wQ+1A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=suse.com;
 	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=MCQJcx+A;
-	arc=none smtp.remote-ip=209.85.128.44
-Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=HFyFehjD;
+	arc=none smtp.remote-ip=209.85.128.50
+Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E5AB606A325
-	for <dmaengine@vger.kernel.org>; Thu, 10 Dec 2026 17:09:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0E5AB606A325
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C2D7606A31D
+	for <dmaengine@vger.kernel.org>; Thu, 10 Dec 2026 17:13:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9C2D7606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=MCQJcx+A
-Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bc254f61cdso343225e9.2
-        for <dmaengine@vger.kernel.org>; Thu, 10 Dec 2026 09:09:28 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=HFyFehjD
+Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4bc0b273d2dso296115e9.3
+        for <dmaengine@vger.kernel.org>; Thu, 10 Dec 2026 09:13:45 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1796922567; x=1797527367; darn=vger.kernel.org;
+        d=suse.com; s=google; t=1796922824; x=1797527624; darn=vger.kernel.org;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:date:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=HKO5fArd3KDf9p28kKBl+THaSpDK1psZzw4Df5kb0ec=;
-        b=MCQJcx+A3Rm+FRQtuDCofplpJTcxvWy2PI6Nd/yN/K8B5gOUwFNicqmg61IqkMTedx
-         S15f+EBFAOsjfc6nPNP1qJr4qc+/jJMHwPYKdZtFv90vVJ+HJsnj3dpr4g8Evt1ReMoH
-         R86C8wX1E3ex2fIuH3295hgk7q5V4fP69nuOkckpT7SsXCbTfcz1ASYm/Lpczw/+k63M
-         O2rRtuQRpPLYgRXCvWiH8vXyjh0dB121O2wPsbXTO682GL+JUg5KKzyWWxyRoxrimAqG
-         zHXe7gtAr2MZGz/v9PPi/52W1lGd547qUOnKwwFCwoGxBKrMFoxlWgq0Hxow/R3H8RyW
-         7mXw==
+        bh=mGNKp41dLoQarYRFAgBYgP2W3X2bmSV52t4s/K3ryPI=;
+        b=HFyFehjDT0nfUCxUOBkzTkmWkkpUqgAS1+FheY5yUwdlH58olLfTQ7dsQOWeOsmKSW
+         z2Uoi57YFE7Sup0FvS1/UUcFz/GQNdFL2b/4yJXNF15lDp2Qp5uTn95JGNJeTK+LRXfq
+         mybB9TY3GHCpwvd64vS4cIub3gGqG48aIzDfeMCepc3aA6phvObJgi4fQzTu0JhwW0Em
+         hiAqYdpwHi0B3mguZXZTvQLUtMxEeWp55ymYKATHvTQbe44EaEQ+jvtcdHMZzEGtxURX
+         2ptpguo3ucQaPcZJPemt3lX+kEpBcxG1mk2KebVKYBgPu3cPwWWV4X918xeC/Z5OMc5+
+         hLjA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796922567; x=1797527367;
+        d=1e100.net; s=20260707; t=1796922824; x=1797527624;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=HKO5fArd3KDf9p28kKBl+THaSpDK1psZzw4Df5kb0ec=;
-        b=PvtzAltEL9wrHxINmOuXRGS0vEAJPXdnf+yijhdoDyUjD6MsNGFIjU/VcJ/R0Gsu7+
-         /kMZ3oaKMGnuVrc/L4V00PdY1ha16W3bYNYHZLA34AFG84QIy9JDxlox0IlUqv/CZd8+
-         hurNayf89t3C93sMUHoSOaH86TefZLA3zQz7UXHdlww91+I8ce42U0rUKXjayVjAb773
-         dXqeCx1KC+FV3t7QUrLyENkOdhSgZDjdhmp9x4t6vBN5x1c6nZoeanrJ5WasgKbDZXl4
-         nEhUq0r0pXeEETdHsDFV9ZrFr8l2tE2yiWFGigVoMPg/t7J8oapdtKpizz2ZOfNTGO3+
-         IaZw==
-X-Forwarded-Encrypted: i=1; AL+hErFj4X9HMQgeg3eD+EEEL0rFDPo4vgcB3Iv9m+sb3mTMASUAYwv3ZXv2TcnD5HbfqeniQAHDB1iV6QI=@vger.kernel.org
-X-Gm-Message-State: APuU4Z93yyDsxc94+OQ2kRPaJjW79dTViVtUPwd+QnwrJTj/lUVodFA/
-	kFdyQGGI08LrtkX4c+Q3fmDHFiU4dWdUYCJFg0DV/KnPiu4A9VatPhoUJTJNCbE2hys=
-X-Gm-Gg: AZFdTZcxdpdGVBpxdPUBIqSMcY82oQyvB2z6OHZc8jMLec4m7vEz1FcyuVaRhV5o2vB
-	qtCcq3w4B7iJCfmifQw3VOf46mAhMigvderRy7L7VZFm4iu8wYIBpfT2fu46Lk0FgQ6ZcTGAWzZ
-	qTWCv5XjmwoqkCnuUNUwGoS3ZsvW8/+cMTbXc+TdJx5ZDRp7TgC5Du4cd5xJcxcFjX3Fbkxpe7n
-	3ydYOF6g7z31Sto/XPdGbEJamToI7j6OMA5qJSf0LkDBrfVgDdlCuaaihFpOZQy4qeOnqIyEDUF
-	xJcTMav/8/lNMhnbqZO5aubrsCLbaLPT7EaPtDzy5P4HvttcfXSnt8rz4o5pYbQK2uZpNS5w4nD
-	lugjjDSYtvIaHoqrTPI4tBS4hFqF5jDmkSpSbBhpCD7Uk54q79V1wVQeJzUg+LJPQNbEEFmkW2U
-	O7iZcJUCjYqkH8qtSP7QMlHb6grbo9WA8xk001KsA4m/grioL91rnvB/9nqSz8lHXOePuGdJ9hX
-	HZjNF3EeHlJ7of2lGLBuzn4Br3+2ybqJS4OBRZf1rGkgt4OVCSHw8Tzx9NVoHg8ASiCFT3b3uhL
-	Upxzpx9qCbS8UR/VtWiZa3Q05fon
-X-Received: by 2002:a05:600c:698c:b0:4bb:ef0d:80ea with SMTP id 5b1f17b1804b1-4bc0ed14adcmr118078085e9.8.1796922567348;
-        Thu, 10 Dec 2026 09:09:27 -0800 (PST)
+        bh=mGNKp41dLoQarYRFAgBYgP2W3X2bmSV52t4s/K3ryPI=;
+        b=Q25nD8tVwwYJjyN5FkU4JWOeutPWqdF8HWnWLc27LzH57sOIfsOsRCtG7FiJ+qlR/U
+         daktgbGlGu3yuGXVbUQUMfCppKE9Mcc3DfIqFcVAe4Sr6uCv8nlEu6dUCGM9Qr8bocqT
+         Iy6oEiVNojCUUe1tKa/ljNuJlRTJJ97Wrgn8+rcmxgZPZpN8H1GPTvEQJVRDkzIxfmAs
+         iMyy9Pt3M54fNAvntqeCayFUvgkPwkzKflZpjZUDhf5W+zjXS9jzg/iLoesFonbDXhAf
+         islZiHjRynKND75iHz2MHWaZRsd+7OoZ5gGTHnWrFF4NSrSxFgfyPZDynA1H7LFuUddO
+         x/Rw==
+X-Forwarded-Encrypted: i=1; AL+hErFFmfvFjoHGJEG1oopXxPhpExYX5NMu6bYg+Pr3Vy68ox3RNcoP75Yxsvm057jksMIzvLCN/VAfmIg=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+aUZvq4H0I1Hgc9HI7mQ050LNWA1gXCr/fE/urZzYpMqdMVkHN
+	4om1tFU7GVQ28N8b5Ku0oCwcOix9PtmZcoPWplfItHSWrfHMHV0qIbf96ISNsDnty5U=
+X-Gm-Gg: AZFdTZc5W1DFHXTG7JKmgymAKCgrJOHcw6Op8Bi14ewN5tJY1G7ONP+ZOzR+Mwges74
+	TuZQzf6KzHJhH3HdzHu31WSnGOKINakUVsegvrJXFCRRWI6ObOT/lNsbUtdJGTvboW6wdG31uSf
+	eqkNDayXpBmsfloOp2DGK4RM2h0z4+dfVgyMkzVrBgdEzSsPN9F7AuEPf2aKVmeCGi+++2whvCf
+	eP874/nPGxhd9eFK2gkcOxV73VCDIZId2dLBH7aB9YSmtloCHnUjPyNFicJHIfuC9Nfm/P144Gj
+	smj70RxHkfRReLJNZxCxhyhMfbSSgYIXXV8CiI6Ia0cmiKzTPo/N/gWoiNzNNmlDRZc2vo38BBU
+	rXy3jM25XURQ/BQST1hCbFTZv5wKM9h1XUDL14J45CMVnj9/R5r8hC4Dv+tXnCXA7ScJlgXzQxf
+	5k0pvmTtf2N1KtKpq4mwUYtrJ/+MlU0BKO3DhQBdQSTsYY3k3KHcMTDLB6uFGoUw4on1ZWUC/g0
+	NVqoEO61evYWQMRusqEURQVj6yAuJyS46k8mYhkZNtdOf6QLWLCy/aCwZFpngx8RidKbpLu/zpk
+	5yvMvyb0H7xI4akw5taYKZTd0K5O
+X-Received: by 2002:a05:600c:8901:b0:4bc:25bd:de36 with SMTP id 5b1f17b1804b1-4bc25bddff7mr8802565e9.23.1796922824007;
+        Thu, 10 Dec 2026 09:13:44 -0800 (PST)
 Received: from localhost ([195.94.148.180])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2704c668sm4281445e9.4.2026.12.10.09.09.26
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e28834fda2sm3345728f8f.38.2026.12.10.09.13.43
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 10 Dec 2026 09:09:26 -0800 (PST)
+        Thu, 10 Dec 2026 09:13:43 -0800 (PST)
 From: Andrea della Porta <andrea.porta@suse.com>
 X-Google-Original-From: Andrea della Porta <aporta@suse.de>
-Date: Thu, 10 Dec 2026 18:13:29 +0100
-To: Frank Li <Frank.li@oss.nxp.com>
-Cc: Andrea della Porta <andrea.porta@suse.com>,
-	Vinod Koul <vkoul@kernel.org>, Frank Li <Frank.Li@kernel.org>,
+Date: Thu, 10 Dec 2026 18:17:47 +0100
+To: Andrea della Porta <andrea.porta@suse.com>
+Cc: Vinod Koul <vkoul@kernel.org>, Frank Li <Frank.Li@kernel.org>,
 	dmaengine@vger.kernel.org, Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
 	Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org,
@@ -99,14 +98,12 @@ Cc: Andrea della Porta <andrea.porta@suse.com>,
 	Maxime Ripard <mripard@kernel.org>,
 	Robin Murphy <robin.murphy@arm.com>,
 	linux-rpi-kernel@lists.infradead.org,
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
-	Mark Brown <broonie@kernel.org>, linux-spi@vger.kernel.org
-Subject: Re: [PATCH v4 15/28] spi: bcm2835: Pass the CPU physical address of
- the FIFO to the DMA engine
-Message-ID: <axrduQnUtOfH5HYd@apocalypse>
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v4 27/28] ARM: dts: broadcom: Set the DMA flags of the
+ HDMI audio channel on BCM283x
+Message-ID: <axreuxCV17YU4GcL@apocalypse>
 References: <20261127122236.4976-1-andrea.porta@suse.com>
- <20261127122236.4976-16-andrea.porta@suse.com>
- <axDnQnO-R2jQOxB6@SMW015318>
+ <20261127122236.4976-28-andrea.porta@suse.com>
 X-Mailing-List: dmaengine@vger.kernel.org
 List-Id: <dmaengine.vger.kernel.org>
 List-Post: <mailto:dmaengine@vger.kernel.org>
@@ -118,131 +115,59 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <axDnQnO-R2jQOxB6@SMW015318>
+In-Reply-To: <20261127122236.4976-28-andrea.porta@suse.com>
 
-Hi Frank,
+Hi,
 
-On 21:51 Wed 02 Dec     , Frank Li wrote:
-> On Fri, Nov 27, 2026 at 01:22:05PM +0100, Andrea della Porta wrote:
-> > The addresses in struct dma_slave_config are CPU physical addresses, and
-> > the DMA controller driver is responsible for translating them into its
-> > own view of the bus. The driver instead reads the untranslated address
-> > out of its reg property, which only happens to be what the BCM2835 DMA
-> > controller expects because the DMA engine driver used the address
-> > verbatim.
-> >
-> > Now that the DMA engine driver translates slave addresses itself, use the
-> > CPU physical address of the register resource, which also gets rid of
-> > the open coded parsing of the DT node.
-> >
-> > Also zero-initialize the slave configuration: the TX channel only sets
-> > the destination address, while the DMA engine driver now maps every
-> > address that is provided.
-> >
-> > Signed-off-by: Andrea della Porta <andrea.porta@suse.com>
-> > ---
+On 13:22 Fri 27 Nov     , Andrea della Porta wrote:
+> The upper bits of the DMA specifier of the BCM2835 DMA controller carry
+> per-channel flags, which nothing uses in the upstream device trees so
+> far.
 > 
-> This is correct direction. Does it break bisect? SPI function before this
-> commit?
+> Request wide (128-bit) source reads and skip waiting for the AXI write
+> responses on the HDMI audio channel of BCM283x, as done for years by the
+> downstream Raspberry Pi device trees. This reduces the bus traffic
+> needed to feed the MAI FIFO.
+> 
+> BCM2711 is left alone: the downstream device trees route its HDMI audio
+> through the 40-bit channels, so there is no established set of flags for
+> its legacy channels.
+> 
+> Signed-off-by: Andrea della Porta <andrea.porta@suse.com>
+> ---
+>  arch/arm/boot/dts/broadcom/bcm2835-common.dtsi | 5 ++++-
+>  1 file changed, 4 insertions(+), 1 deletion(-)
+> 
+> diff --git a/arch/arm/boot/dts/broadcom/bcm2835-common.dtsi b/arch/arm/boot/dts/broadcom/bcm2835-common.dtsi
+> index 39eea8ce1058..77c7c13014d2 100644
+> --- a/arch/arm/boot/dts/broadcom/bcm2835-common.dtsi
+> +++ b/arch/arm/boot/dts/broadcom/bcm2835-common.dtsi
+> @@ -4,6 +4,8 @@
+>   * bcm2835, bcm2836 and bcm2837 implementations.
+>   */
+>  
+> +#include <dt-bindings/dma/brcm,bcm2835-dma.h>
+> +
+>  / {
+>  	interrupt-parent = <&intc>;
+>  
+> @@ -130,7 +132,8 @@ hdmi: hdmi@7e902000 {
+>  			clocks = <&clocks BCM2835_PLLH_PIX>,
+>  				 <&clocks BCM2835_CLOCK_HSM>;
+>  			clock-names = "pixel", "hdmi";
+> -			dmas = <&dma 17>;
+> +			dmas = <&dma (17 | BCM2835_DMA_FLAG_NO_WAIT_RESP |
+> +				      BCM2835_DMA_FLAG_WIDE_SOURCE)>;
 
-Bisectability is preserved, patch 14 implements bcm2835_dma_legacy_bus_addr()
-which will pass the bus address described in the DT as it is, making the old
-SPI driver work.
+Please wait to accept this patch, ongoing discussion here:
+https://lore.kernel.org/linux-arm-kernel/axqVdCya06yQCp6s@apocalypse/
 
-Regards,
+Thanks,
 Andrea
 
+>  			dma-names = "audio-rx";
+>  			status = "disabled";
+>  		};
+> -- 
+> 2.51.0
 > 
-> Frank
-> 
-> >  drivers/spi/spi-bcm2835.c | 27 ++++++++-------------------
-> >  1 file changed, 8 insertions(+), 19 deletions(-)
-> >
-> > diff --git a/drivers/spi/spi-bcm2835.c b/drivers/spi/spi-bcm2835.c
-> > index cc5748973281..c40157e4516a 100644
-> > --- a/drivers/spi/spi-bcm2835.c
-> > +++ b/drivers/spi/spi-bcm2835.c
-> > @@ -24,7 +24,6 @@
-> >  #include <linux/kernel.h>
-> >  #include <linux/module.h>
-> >  #include <linux/of.h>
-> > -#include <linux/of_address.h>
-> >  #include <linux/platform_device.h>
-> >  #include <linux/gpio/consumer.h>
-> >  #include <linux/gpio/machine.h> /* FIXME: using GPIO lookup tables */
-> > @@ -888,23 +887,12 @@ static void bcm2835_dma_release(struct spi_controller *ctlr,
-> >  }
-> >
-> >  static int bcm2835_dma_init(struct spi_controller *ctlr, struct device *dev,
-> > -			    struct bcm2835_spi *bs)
-> > +			    struct bcm2835_spi *bs, phys_addr_t phys_base)
-> >  {
-> > -	struct dma_slave_config slave_config;
-> > +	struct dma_slave_config slave_config = {};
-> >  	struct device *tx_dma_dev;
-> > -	const __be32 *addr;
-> > -	dma_addr_t dma_reg_base;
-> >  	int ret;
-> >
-> > -	/* base address in dma-space */
-> > -	addr = of_get_address(ctlr->dev.of_node, 0, NULL, NULL);
-> > -	if (!addr) {
-> > -		dev_err(dev, "could not get DMA-register address - not using dma mode\n");
-> > -		/* Fall back to interrupt mode */
-> > -		return 0;
-> > -	}
-> > -	dma_reg_base = be32_to_cpup(addr);
-> > -
-> >  	/* get tx/rx dma */
-> >  	ctlr->dma_tx = dma_request_chan(dev, "tx");
-> >  	if (IS_ERR(ctlr->dma_tx)) {
-> > @@ -926,7 +914,7 @@ static int bcm2835_dma_init(struct spi_controller *ctlr, struct device *dev,
-> >  	 * or, in case of an RX-only transfer, cyclically copies from the zero
-> >  	 * page to the FIFO using a preallocated, reusable descriptor.
-> >  	 */
-> > -	slave_config.dst_addr = (u32)(dma_reg_base + BCM2835_SPI_FIFO);
-> > +	slave_config.dst_addr = phys_base + BCM2835_SPI_FIFO;
-> >  	slave_config.dst_addr_width = DMA_SLAVE_BUSWIDTH_4_BYTES;
-> >
-> >  	ret = dmaengine_slave_config(ctlr->dma_tx, &slave_config);
-> > @@ -967,9 +955,9 @@ static int bcm2835_dma_init(struct spi_controller *ctlr, struct device *dev,
-> >  	 * RX FIFO or, in case of a TX-only transfer, cyclically writes a
-> >  	 * precalculated value to the CS register to clear the RX FIFO.
-> >  	 */
-> > -	slave_config.src_addr = (u32)(dma_reg_base + BCM2835_SPI_FIFO);
-> > +	slave_config.src_addr = phys_base + BCM2835_SPI_FIFO;
-> >  	slave_config.src_addr_width = DMA_SLAVE_BUSWIDTH_4_BYTES;
-> > -	slave_config.dst_addr = (u32)(dma_reg_base + BCM2835_SPI_CS);
-> > +	slave_config.dst_addr = phys_base + BCM2835_SPI_CS;
-> >  	slave_config.dst_addr_width = DMA_SLAVE_BUSWIDTH_4_BYTES;
-> >
-> >  	ret = dmaengine_slave_config(ctlr->dma_rx, &slave_config);
-> > @@ -1355,6 +1343,7 @@ static int bcm2835_spi_probe(struct platform_device *pdev)
-> >  {
-> >  	struct spi_controller *ctlr;
-> >  	struct bcm2835_spi *bs;
-> > +	struct resource *res;
-> >  	int err;
-> >
-> >  	ctlr = devm_spi_alloc_host(&pdev->dev, sizeof(*bs));
-> > @@ -1377,7 +1366,7 @@ static int bcm2835_spi_probe(struct platform_device *pdev)
-> >  	bs = spi_controller_get_devdata(ctlr);
-> >  	bs->ctlr = ctlr;
-> >
-> > -	bs->regs = devm_platform_ioremap_resource(pdev, 0);
-> > +	bs->regs = devm_platform_get_and_ioremap_resource(pdev, 0, &res);
-> >  	if (IS_ERR(bs->regs))
-> >  		return PTR_ERR(bs->regs);
-> >
-> > @@ -1394,7 +1383,7 @@ static int bcm2835_spi_probe(struct platform_device *pdev)
-> >
-> >  	bs->clk_hz = clk_get_rate(bs->clk);
-> >
-> > -	err = bcm2835_dma_init(ctlr, &pdev->dev, bs);
-> > +	err = bcm2835_dma_init(ctlr, &pdev->dev, bs, res->start);
-> >  	if (err)
-> >  		return err;
-> >
-> > --
-> > 2.51.0
-> >
