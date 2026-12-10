@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=5.75.144.95
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796937246;
-	b=pf32qxZtJOUxQg7HAjgU2lxWrrrAql38Qf/lPsFg2KvyrZ9p8LfCH7hgX7qFnlDV1yeb
-	 CZ2O7E61eEklElZ9Iudpav99En6J/beuIfUUPZm6nXCjpEuSUI6uumohUEHJk/GMdU0BJ
-	 5cGaxJwX41YOzRBSRmMll9KP60WZuUbRkE+aYXPXSjZibJgoo9k1z2NHjrMuRt0aeW01i
-	 R0VDEYLOg1OQJ4XRX5bUsfj4Fn0AB70o05/4leuPfsXxQeRbMznzeZq1EBOTsKqRSG+u+
-	 QwlYTq2Ksx0N60D5Gd0nRetRWgFswzDmXEAlOeFoObcEzx0cvAYM/+GgWVBf6vfO6mA==
+	t=1796937244;
+	b=fAupfFPX1OqPzBCbEc4/rh1wI0CJ7tlsaGsV88U6rec064/w8ObqZaiRa1khTvPfPD7i
+	 lqMw29YjAGI1AYfhBpODfva8c93Ebb8CBhrDETq+rnaLHwDcRE9f+TpY3Ssaq4vjFl+rT
+	 0cum7bf31VXBMCaPfjXBYaFDq23SaGm51bQ65rNXB4PdI6CA30hZFrh94Jjg8ldS5iIZa
+	 vGq7Va8z10jMPuZr+CDAr2Tk7+ZkhezxGaUaAVFw8hTDeR8Q2keCyJ6/TAw6Aj2h4VyW+
+	 dsUTQpXs97l7DmtzrT7O/V/fh6QciFfzhNuIDiVomDCqEPTNzVJi3/Te+OFmstfqQJA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796937246;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796937244;
 	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Message-Instance:
-	 DKIM2-Signature:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=ZS5ttg79Nii/+xf6FBuaYdQqRsk5KrlZ/VBvlhdcrLY=;
-	b=ZmpqvSKf9jEVUW0t2OvonzlbpprU7Nm0+4NFVhStxfZ8/VbcHlMT1l3er4OS66kZFViE
-	 NPpi/R1oY27FQkjJLpTVnEKoFUhFPN4vSWKVkWTBDbrsxh/mL6EL3kd/o0Fm0sfcf+BDk
-	 nxnNAXDnNJw3pf3+MXM7EofjoDdSXovpyh3xO+VA7wEl4qgHY6DhCXWaoz67V0HYBosaD
-	 RqsP9vjJsW4rYlkrLRGvXCtluJ9q3NW9eaKy/PHOlGSseS6+v6fMM8JVIh91Gai/s8Ca+
-	 qmHamSj0igi2cJJ2PsbZjOWLIPkHwF5WP+QIaTAKZORQQvk0gugy8ejdWXL537ctYzw==
+	 DKIM2-Signature:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=WvrdbEdRJNRS2pY0kOlYbW+do9vV46lMA1sx20+bFSg=;
+	b=Uy2zrtj94Kd85q3Qlz/HZh5fg2zzRukhexAWgH6mSc41PZa4uHpWv8cHSbTac8+QGIwZ
+	 AEJmknLf2HoPJXxOF/yLDC9dErjTok94eRrIKJ0Md4f0i3GrGMJRgBsVHn4l6VojVsYC2
+	 eWYZp3+LD+u6oDj381MvysBnuU1Tr+ZHWxF0MSg1FBVAWv9fmLHsPqVXwuzrnawgiP4jX
+	 qKSuLWtC6Z/yJWkVuCziN24hr7LFGSmsfXd2ybWmBAyZ/F7GFtJgStaYc+NrXghkQfJq7
+	 U9zhfsjSA2txZbgc4ZJlnbl+ge8GcxLT9x6GUWT+Dykjb1IxvMLLIBXjO1bWS7LDxAQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=mainlining.org;
 	spf=pass smtp.mailfrom=mainlining.org;
-	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=ed25519-sha256 header.s=v1-ed25519-20261206 header.b=UFvia6RV;
-	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=rsa-sha256 header.s=v1-rsa-20261206 header.b=sYVGxvY9;
+	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=ed25519-sha256 header.s=v1-ed25519-20261206 header.b=ejvuoxwT;
+	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=rsa-sha256 header.s=v1-rsa-20261206 header.b="HL/Tiace";
 	arc=none smtp.remote-ip=5.75.144.95
 Received: from mail.mainlining.org (mail.mainlining.org [5.75.144.95])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 067A6606A338;
-	Thu, 10 Dec 2026 21:14:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 067A6606A338
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B641606A31A;
+	Thu, 10 Dec 2026 21:14:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5B641606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mainlining.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mainlining.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=ed25519-sha256 header.s=v1-ed25519-20261206 header.b=UFvia6RV;
-	dkim=pass (2048-bit key) header.d=mainlining.org header.i=@mainlining.org header.a=rsa-sha256 header.s=v1-rsa-20261206 header.b=sYVGxvY9
+	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=ed25519-sha256 header.s=v1-ed25519-20261206 header.b=ejvuoxwT;
+	dkim=pass (2048-bit key) header.d=mainlining.org header.i=@mainlining.org header.a=rsa-sha256 header.s=v1-rsa-20261206 header.b=HL/Tiace
 DKIM-Signature: v=1; a=ed25519-sha256; s=v1-ed25519-20261206; d=mainlining.org; c=relaxed/relaxed; r=y;
-	h=To:Message-Id:Date:Subject:From; t=1796937190; bh=ZS5ttg79Nii/+xf6FBuaYdQ
-	qRsk5KrlZ/VBvlhdcrLY=; b=UFvia6RVjBNA8/wAcq5gCYO2tvEgbLv/Jd5WTLr+UWiqEXo2kB
-	HV5E2OIQ9iHGAjJm7qrIbQyit2+6QbdiDEBQ==;
+	h=To:Message-Id:Subject:Date:From; t=1796937191; bh=WvrdbEdRJNRS2pY0kOlYbW+
+	do9vV46lMA1sx20+bFSg=; b=ejvuoxwTgVcZfSoSPgHmiMAukxTnV7Q6IR+i4w+aDpGdMFqjRe
+	SmXgkcsDXKc2v5LdG33rX8RsRh1CAkdTr2BA==;
 DKIM-Signature: v=1; a=rsa-sha256; s=v1-rsa-20261206; d=mainlining.org; c=relaxed/relaxed; r=y;
-	h=To:Message-Id:Date:Subject:From; t=1796937190; bh=ZS5ttg79Nii/+xf6FBuaYdQ
-	qRsk5KrlZ/VBvlhdcrLY=; b=sYVGxvY9zZ0uUa29043NY00+U83rD/ySqdeU3/JMa3VrABYtM1
-	Oy5rwXGNaUia8fXIlWMtziaQfvwY2FHi4YXtdqEla5miwPYvf5Na7wk3PleQ2Xs3yRMnPwM8jXV
-	jZOuycnwEHyU5vxa1TU5uIThwUTcwhiWQvd4ak1CtNJug4pNVWBKftjHIwf9OnT8RMeWYdXCCVV
-	+ulHibesJguxve8XKD9sEnw1cB5peUdo9bIOFN0X14ArsEGn8r7dbPG4ZQD8GYsoPrWzhpzL34D
-	ef45u7s4Acb2Y7UuczVb/b8/GYlIpX4DyiOaDY3MDlGN+TpSDr73COw/50U3BiKENRg==;
-Message-Instance: m=1; h=sha256:2hVIN2q6lELrvUuN2KjdFISL/AEQn3NfDGOolWsO
-	0UA=:wQd44No3Z1VeG2Yozq0KHd6edVT9a0vAcWQLRcnF4fg=;
-DKIM2-Signature: i=1; m=1; t=1796937190; d=mainlining.org; mf=PHNldG90YXVA
+	h=To:Message-Id:Subject:Date:From; t=1796937191; bh=WvrdbEdRJNRS2pY0kOlYbW+
+	do9vV46lMA1sx20+bFSg=; b=HL/TiaceFOBUXIm7aLRmnfd+j+B8eHPzyg6IoZ5xa9YkLZKnCT
+	G0aRDw0ujnSvSpLODQsxnHeO6YxCoS1dM1Z/N+6azOsVazsUJJlwCwMnyU45EWs1ZdFqFXpuVOu
+	mkfuK0aKKsE/6jq69wmFEFsqUz/TA1qFvWNbZp7iR1p/Be4fUvrbBM4bWlf3mcSYhYLR9ikp+P3
+	oIOW1AMTicqxZizycwkfhTyTltzOqcb2CUNIl1lHqC6719/UEFgHrQlNpSROuxHdSRjna/2NTij
+	Vyg5LMR5eR3RcR1K17AcqaktNt8m7lD92469zvqZT1xSzpoOJ3KiCcdogfCrUCqwZ+Q==;
+Message-Instance: m=1; h=sha256:6Wf05uiWLrLIGkzPVDJwItbshrzMhWHJVtGCnQlB
+	lt0=:CDbsYECVPhUuJ55dCsrySAJarlEPNSwsoFMsGKMpsy0=;
+DKIM2-Signature: i=1; m=1; t=1796937191; d=mainlining.org; mf=PHNldG90YXVA
 	bWFpbmxpbmluZy5vcmc+; rt=PG1pcXVlbC5yYXluYWxAYm9vdGxpbi5jb20+,PHJkdW5sYXBA
 	aW5mcmFkZWFkLm9yZz4=,PEZyYW5rLkxpQGtlcm5lbC5vcmc+,PHZrb3VsQGtlcm5lbC5vcmc+,
 	PHNraGFuQGxpbnV4Zm91bmRhdGlvbi5vcmc+,PGxpbnV4LW10ZEBsaXN0cy5pbmZyYWRlYWQu
@@ -57,63 +57,63 @@ DKIM2-Signature: i=1; m=1; t=1796937190; d=mainlining.org; mf=PHNldG90YXVA
 	cmRAbm9kLmF0Pg==,PHZpZ25lc2hyQHRpLmNvbT4=,PGRtYWVuZ2luZUB2Z2VyLmtlcm5lbC5v
 	cmc+,PGxpbnV4LWFybS1tc21Admdlci5rZXJuZWwub3JnPg==,PGxpbnV4LWRvY0B2Z2VyLmtl
 	cm5lbC5vcmc+,PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+; s=
-	v2-ed25519-20261206:ed25519-sha256:ZO4QjiV1YXUJMx5rQwf3QY0pkEj2u1Kjd9sRPX94
-	qCS8VDsQ5eF92QsPmxOUg4djWmU9i6tlZWmM+IzYHFJcDw==|v2-mldsa44-20261206:
-	mldsa44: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|
-	v2-rsa-20261206:rsa-sha256:EnH+QJpbbUe9LDjhaiJ8tJanPKjn1bAkCFcBPVPNmWRyQGU2
-	1SQkerqVzX8cXPdaBjMdsww0NkDY7PMYJEFVh9pQl5ql3F4/9/GmDvI3a5yjt0DYFQojwm+B
-	c2XJyuLpBSqQJQyu1N7w6dCngVl/eDYa5XMie8GcG15MCS/c2InVOXUZ1H1/P3PQX0Kyi4XO
-	G+PBSEjSZlVrif1Mbi7TNl+VIizwOyB/Hx9XI+OCIYO4deTMQBH2MAN199U+86erlRvPiFab
-	UdRZtvYU9Hsra1t9G1zeyeU/zuxMla1k+XOvUWcZkbRRs23QnMKOqfwaDzU/YlmkD+ojsg79
-	veD16A==;
+	v2-ed25519-20261206:ed25519-sha256:INcN2Q3++LdJ3r0jbq0jpVLcAsJvyp5SmHAHWSZ5
+	nUJ4fTAST8lJlzoZCS9M66CmjTnk08wiGOa8q9RM3QXaDw==|v2-mldsa44-20261206:
+	mldsa44:X8elkh1k26YE1+Uc70mubw1ldaHhDR0Ij9wX8BESUwOiNjmmavCzvdkuQO8tYo1R
+	S7+hL7YwN2IEX6xARe8sY/6wK+JZnNsfJvl2SVAuCE9Lj8bO67D8EY8MGkNxTX38U6Kbw2/U
+	T6afR2EHEF+aiOwSGCVuTwHlL33A9EhFAix0m32d21nvXY8gzLlftYpQWg+HVqoKVvr3DKRO
+	DUK88wSDlFlCQIGRFDoOTrmmzlqnP9A4ekBnBZ6nj1pevD+VigEeUModQe5+vZ0Ns9XMluca
+	EOhluPDQvGhTjSfjmVjMJDC5myyz+hVMGxPFWu0vezvAkOrLQlejKGE00w6XGnwa5OYI0qwg
+	O/SDu1RGWm+fBuxgC0Ne6l1SlUqM9uafpWSvvidF0LW6fBiAnhQX7BOE55b0gKn+6WD/Z+jB
+	Hfu3Hs5WHiDQOQsu4mTWswb3LWf7Mpz9xMqREBPZXfwFQvKmUCHj04Mwnsv+BhfRwqZDO9Y6
+	aGFMN5jwx9z86Z23OUnC/pIZv2PxulKccq6hl1zDtq1jEcS137V71r7YWBrb6uIlstWXkYpL
+	MNEw5NZDLlcn43gCP8q+1ToY8zE8kx36C8dsAattOo12fn+b0ydHfTPRCys/6kVCh9JO+kZs
+	fQ3bTia8C5K/La6pA3PPFYZgk6P12uUfifiVnonB8b6U8pTCfp5WX/KGTbBpnX5spbcD/oPK
+	8BoducM5BCDcPIrRQbbpY7XZf1+Bqdypzs5kbdPSIv/JS918jZBkkVUYEHbmk9jAgw4LZ1Dx
+	wCrbTR358xsh3yjXSTHuEPAV2XVYAZ/SnZdZ4Sl1s+tJpjZ+Aw58VvzOgIs8jjU3RbYyLttx
+	K1rGDqVl7sGQ0NfSeVBrSPSSZoOl9BiENxTcdSt5UedBRX7zDbyy9dRvcoV4LGXliyAH1s7f
+	Bsl26ixGHFESwvrswd2jNUChQSgKVPxBfiLdru+CE2w06EbEKvd6N3nhzNGdV9nCpWPlc0Ay
+	9/BNo9FnceJqChVYmzYaYMUf5s+WNGoUvK3MCK0Z5f0dYk3aKXcvND2DjWx2t9ryNihsQ7OO
+	yHi/dwVk53McTlas2KpK28yJYOh+bIlkOyQjzMQZCFt3dMlXMZpSDj5rObvo5tB3U0IjHg9U
+	DPgsWRH7y1Jh6kDAg9GStW58TrAewgNsbLcR64Y0TjnxdiL8cn418sojOcNn3rOGmso/39mv
+	xtBxqeELMGVKzUPUR7UDWUukNIvdYgix8bP48JUWCr+AZhYPeUdEHsfLCULb76pyBdep1x9y
+	aMgHFTcall8h1L5zSkJ4R57/wzCb23i9VTKN/SIpOd1JWBLKahlR89OslEzdSWVoUUWvuAnU
+	NdQHplM7IVO02++VgnYdt8o28y0NMtwNVXnJDoiGVBEAhA6rs2VoDLFoASFQPAyRo3IbB/5I
+	41cqu1FxwFfoLdwQYibzyo/XWxB+sIeZvGR260ZCzKW1I0ncA5ghh2P7Lu0RiZIQK6552fS0
+	pCgv+JJlWN0FogV1X22OgRzizWQ2ydiKNK8wNBvW2T15Ol58WqMR+iJ0ZLMUPP+ao+I38i5s
+	4xUgiMBnDSMudjsqGnKDVyiJKaVU/YkaCTNvRb+rHTRiYfJdbny2D4XSQOSJkIL7ZZSC1Lhj
+	WyjpmFWRSyS1vvwa152FaGn73ubu9oKE4HGy0uyXV2p1awNIGPki0g8T7HFfv13WINjtwHfE
+	3m0/5DJXqmP+/3HNdabiD35QbgeJr4QY7zSa9kVoWLAenxYoFFGIuXvTUV7w9LkENZtFW4R1
+	wu3W/LKO3xJJj9M8oGvtcCEI1Gr65T8JI7l1YMlaMz/M1AlafQLrMzFllBeEMy99Fb73d+yc
+	/6KlyCdyvQeMt6OY6P/RoM2jWS10UJrKi5FeB+8dVnOQULPwaQStMtkFXyHiG80nAdq47pd1
+	3cGiIO1EjxC7MfKvmZ3VI20VvtRAnlwLk13lFiXVTBfiJLtY0j/coqAMSdb8eTjrh7Ruu1SU
+	WX6M+eH1KC+Edg/3xTqS0MRUyhE56CXYIi0Awk7Aih6pOh0tv9pGwlYlPHFqQf5qhqBu/x/z
+	ZSGu68/TvjAwxG+MnibtFbfdXo3aEZSsE7lcAI56t7mUJz7o8kTFWBnbL0+l1w5PC3FERoQh
+	LD88T9gT2YP9q+1X6YX0YxXwvxVuk84vibkGI47xhMHWn97Ylmqe3POWQ6USCv2mhcbr4tii
+	KGRra+0Nl8mhA/ZZZLGBOax0moFT6KA3Vhw31h0bT51m/80fHG9+NP5hOmk1KQL8iGYO59SL
+	/DfzkFtiEaf/8kPyNCBa8G+BVLpmoFd8s7Ix/aFWtb+K9yA1pK2MxQJTmGEzz+q8BfnmAqS6
+	KhGnprIdoDkM/+P5bSDkNfCxT17BIcFvU+t7Lii2vJmZJlFFQv1zvfTPz3ydO9Z4RtjObtW1
+	soHjl/k5g2l2egV5Xkt+6Z3t5gSd+FyFD+2qify9BG4tTNRH5bdef0HaFI9eqpeF0Ctxl36X
+	4RPU7YrTdbMQdR9nIPjBT/rLXtrdnTEGvcrRe58S235o3J4Hoe/+0/JgEqRpJr76eYikqmdS
+	K49mg7asTmxX+JYdi7m8WU478eIe7Pu0Q/TGbPuhCMGrBktG2gVYCby99K2e55Z1GIiPeSNI
+	PiANiBQUp7CYhblv7fISn+yytKAKArSUqMKDEi7o7N1+B2KT3+E5aUwN4k47pu9s5/RTP91u
+	vS94Zg1RItkCWHOKgGu3SdweCM880Qau6p+nD4D5cCgDJWia+HKznNjBrhUYmi42kjraIml0
+	NkXvwZbeAuj21OH97c3Iwv3ll/7ayugtL2sJrTJdUNgoB+nSxdbqFRy/QcX+ssijd1vNkHUk
+	O/yWoeBcfDT9FMRp5YD22OuIGienm+bfW1FWQFgCrd43p1E1W8N2nvsoAuOS6kYjJGJG/fGF
+	OJkw7faQUA5i52Z8oT6HtH4+SGLo+NCNWrx8o3aFrTn8bAUeZLc5zMAnSm99aoWKhdee1PBQ
+	jbGcGRd6cXEetZu12kmSsCfsEENWQG49eptjjZaK/yA1Kkm1wVwGb/VSttMflzrHGDVteQCI
+	KfA8tlx4dKOFKMIzdsOlhmBIgjsyYm56fZigp7u+wsjpAB4lO0JQUWRrdHqOl6yzwcLO1NXq
+	7vIVHSJJT1qYsMDb7vIaJElOXV9wl56iur7F6vH1AAAAAAAAAAAAAAAAAAAAAA0kMEA=|
+	v2-rsa-20261206:rsa-sha256:LGzLkPVh9mFrXAXPWP+coJQopHzWFzkDxNhhEwk3UXiu0LRv
+	viPCZvtxMh/+wxh44RNkwB6zpaJ/LyV/u+/8xE2TZMnbgCzs70Ms0oTwd3S1oD5LQ3i4/cRs
+	cGFWK9eZEwDfr/jEc2/QZRgf1onJd6FmL8zhjvVyv4xo8c2serOKecQX3+pY5cMtRJoih998
+	vVHDyep5TgJEJDz+dVhW43shmMKLYCQGzsGyqqhmQpExjGuadKSjNshAF197meCdBAoaCfc2
+	dtlzs3k5oH6yxdYxzgJPrgMe1numOX9OnciM+i8VIpebMiO7Vtnj4iVBPTq3u/C7K9yvE+0M
+	WCuihw==;
 From: Nickolay Goppen <setotau@mainlining.org>
-Subject: [PATCH v3 0/3] dmaengine: Add support for immediate commands
-Date: Fri, 11 Dec 2026 00:13:05 +0300
-Message-Id: <20261211-qcom-bam-dma-immediate-v3-0-16e37f15a672@mainlining.org>
+Date: Fri, 11 Dec 2026 00:13:06 +0300
+Subject: [PATCH v3 1/3] dmaengine: bam_dma: move the control-word flag into
+ a vendor range
 X-Mailing-List: dmaengine@vger.kernel.org
 List-Id: <dmaengine.vger.kernel.org>
 List-Post: <mailto:dmaengine@vger.kernel.org>
@@ -125,11 +125,9 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/4WNwQ6CMBAFf4X0bE23BRo9+R/GQykLrLFFWyQaw
- r9b8ODBGI+TvDczsYiBMLJ9NrGAI0XqfQK1yZjtjG+RU52YSSFLACj4zfaOV8bx2hlOzmFNZkB
- eaA1KWa2tRJbO14ANPVbx8fTmeK/OaIfFtiw6ikMfnmt5hGX3NzICF3xnRN3k1qgK4eAM+Qt58
- u22Dy1bSqP8uKTQP10yuYzKLYhSgRDNl2ue5xfTNPHTHwEAAA==
-X-Change-ID: 20261115-qcom-bam-dma-immediate-577133c77c2e
+Message-Id: <20261211-qcom-bam-dma-immediate-v3-1-16e37f15a672@mainlining.org>
+References: <20261211-qcom-bam-dma-immediate-v3-0-16e37f15a672@mainlining.org>
+In-Reply-To: <20261211-qcom-bam-dma-immediate-v3-0-16e37f15a672@mainlining.org>
 To: Vinod Koul <vkoul@kernel.org>, Frank Li <Frank.Li@kernel.org>, 
  Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
  Randy Dunlap <rdunlap@infradead.org>, 
@@ -139,91 +137,118 @@ Cc: Nickolay Goppen <setotau@mainlining.org>, dmaengine@vger.kernel.org,
  linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, 
  linux-arm-msm@vger.kernel.org, linux-mtd@lists.infradead.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796937189; l=3717;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796937189; l=4250;
  i=setotau@mainlining.org; s=20250815; h=from:subject:message-id;
- bh=wQd44No3Z1VeG2Yozq0KHd6edVT9a0vAcWQLRcnF4fg=;
- b=RkNanLxf336y8Ot8WqFittiZ4FKePLQRhYsnH392cTlWrc+FHnJVZDpe1Bf7c8kxB9kH3iDaP
- vrb0c9ECO5EBHTdJ8rPevbgLpB/W0POvbuo0zwwsuTDg0UARq1pCtnF
+ bh=CDbsYECVPhUuJ55dCsrySAJarlEPNSwsoFMsGKMpsy0=;
+ b=sCfa70TRPWrIeKGKNmskG1lc6KJAfOdN+PINxg6T1Hej59KvEKJRohMpf9LwK/X5FKKLqTlg8
+ WOJpNmMdXwaBJjJQFpPfLQMe2l4xpXlGZyULLKahUlhekrdWVJ98GU7
 X-Developer-Key: i=setotau@mainlining.org; a=ed25519;
  pk=Og7YO6LfW+M2QfcJfjaUaXc8oOr5zoK8+4AtX5ICr4o=
 
-The IPA v2.x block, found on some older Qualcomm SoCs, uses BAM DMA to
-send and receive packets from the AP. It also uses BAM to receive
-commands from the AP (and possibly the modem). These commands are
-encoded as "Immediate Commands".
+The bam_dma driver takes preparation flags telling it that the buffers
+passed to the DMA engine API carry control words - BAM command elements
+used for register reads and writes - instead of data to move.  This is
+currently signalled with the generic DMA_PREP_CMD flag, which has a
+single user in the tree (the qpic NAND driver), forcing the whole
+dmaengine API to be aware of a Qualcomm-specific concept.
 
-Immediate (IMM) (only for BAM-NDP): Allows the software to create
-descriptors of type immediate, which does not generate any data
-transmissions or registers configuration, it is simply supplied to the
-peripheral, the peripheral then parses its fields (which are
-irrelevant to the BAM). Only the flags of this descriptor are relevant
-to the BAM, address and size are irrelevant, and BAM simply passes
-them as is to the peripheral. This can be used for the software to
-operate peripheral-specific operations within regular data operations.
-Immediate descriptors are published on the sidebands as 1 byte size
-descriptor, once BAM_NDP fetches an immediate descriptor, it publishes
-all recently fetched descriptors including the immediate descriptor
-with immediate indication, to inform the peripheral that the last
-published descriptor was immediate descriptor.
+Add DMA_PREP_VENDOR to enum dma_ctrl_flags to mark the start of the bit
+range reserved for vendor-specific preparation flags, and define the bam
+flag there as BAM_DMA_PREP_CMD in the driver-private header
+include/linux/dma/qcom_bam_dma.h, following the approach used by mxs-dma
+(see include/linux/dma/mxs-dma.h): private control flags are passed
+through dmaengine_prep_slave_sg(), which forwards them unchanged, and
+are interpreted by the controller driver only.
 
-Adding support for immediate commands is trivial. Per review feedback
-the control-word flags are not added to the generic dmaengine API:
-they are driver-private flags in <linux/dma/qcom_bam_dma.h>, the same
-approach mxs-dma uses. Patch 1 prepares this by also moving the
-existing, similarly qcom-specific DMA_PREP_CMD flag out of the generic
-API.
+Accept both DMA_PREP_CMD and BAM_DMA_PREP_CMD for now: the qpic NAND
+driver is switched to the new flag next, and the generic flag is dropped
+after that.
+
+No functional change.
 
 Signed-off-by: Nickolay Goppen <setotau@mainlining.org>
 ---
-Changes in v3:
-- Moved PREP and PREP_IMM commands to vendor range
-- Separated out the qpic changes (Miquel).
-- Link to v2: https://patch.msgid.link/20261207-qcom-bam-dma-immediate-v2-0-a34c1063100f@mainlining.org
+ drivers/dma/qcom/bam_dma.c       |  3 ++-
+ include/linux/dma/qcom_bam_dma.h | 13 +++++++++++++
+ include/linux/dmaengine.h        |  7 +++++++
+ 3 files changed, 22 insertions(+), 1 deletion(-)
 
-Changes in v2:
-- Reworked per review feedback: the control-word flags are no longer
-  part of the generic enum dma_ctrl_flags. BAM_DMA_PREP_CMD and
-  BAM_DMA_PREP_IMM_CMD are now driver-private flags in
-  <linux/dma/qcom_bam_dma.h>, following the mxs-dma.h approach.
-- Patch 1 migrates the only DMA_PREP_CMD user (qpic NAND) to the
-  private flag and drops DMA_PREP_CMD from the core API and its
-  documentation.
-- Dropped the client API and provider.rst patches; immediate command
-  support now lives entirely in the bam_dma driver and its private
-  header.
-- Link to v1: https://patch.msgid.link/20261115-qcom-bam-dma-immediate-v1-0-9a0df4ca3be1@mainlining.org
+diff --git a/drivers/dma/qcom/bam_dma.c b/drivers/dma/qcom/bam_dma.c
+index e62e411dc8f8..470a6c1e555f 100644
+--- a/drivers/dma/qcom/bam_dma.c
++++ b/drivers/dma/qcom/bam_dma.c
+@@ -28,6 +28,7 @@
+ #include <linux/clk.h>
+ #include <linux/device.h>
+ #include <linux/dma-mapping.h>
++#include <linux/dma/qcom_bam_dma.h>
+ #include <linux/dmaengine.h>
+ #include <linux/init.h>
+ #include <linux/interrupt.h>
+@@ -712,7 +713,7 @@ static struct dma_async_tx_descriptor *bam_prep_slave_sg(struct dma_chan *chan,
+ 		unsigned int curr_offset = 0;
+ 
+ 		do {
+-			if (flags & DMA_PREP_CMD)
++			if (flags & (DMA_PREP_CMD | BAM_DMA_PREP_CMD))
+ 				desc->flags |= cpu_to_le16(DESC_FLAG_CMD);
+ 
+ 			desc->addr = cpu_to_le32(sg_dma_address(sg) +
+diff --git a/include/linux/dma/qcom_bam_dma.h b/include/linux/dma/qcom_bam_dma.h
+index d9d07a9ab313..97e136a8d59a 100644
+--- a/include/linux/dma/qcom_bam_dma.h
++++ b/include/linux/dma/qcom_bam_dma.h
+@@ -7,6 +7,8 @@
+ #define _QCOM_BAM_DMA_H
+ 
+ #include <asm/byteorder.h>
++#include <linux/bits.h>
++#include <linux/dmaengine.h>
+ 
+ /*
+  * This data type corresponds to the native Command Element
+@@ -79,4 +81,15 @@ bam_prep_ce(struct bam_cmd_element *bam_ce, u32 addr,
+ {
+ 	bam_prep_ce_le32(bam_ce, addr, cmd, cpu_to_le32(data));
+ }
++
++/*
++ * The BAM DMA engine, like the mxs DMA engine (see include/linux/dma/
++ * mxs-dma.h), can pass control words to a peripheral instead of moving
++ * data.  These control-word preparation flags are private to the bam_dma
++ * driver: clients pass them to dmaengine_prep_slave_sg(), which forwards
++ * them unchanged, and only the bam_dma driver interprets them.  They are
++ * defined starting from DMA_PREP_VENDOR, the bit at which the generic API
++ * reserves space for controller-specific preparation flags.
++ */
++#define BAM_DMA_PREP_CMD	DMA_PREP_VENDOR
+ #endif
+diff --git a/include/linux/dmaengine.h b/include/linux/dmaengine.h
+index 805668fbe437..74166a8bb289 100644
+--- a/include/linux/dmaengine.h
++++ b/include/linux/dmaengine.h
+@@ -200,6 +200,11 @@ struct dma_vec {
+  *  transaction is marked with DMA_PREP_REPEAT will cause the new transaction
+  *  to never be processed and stay in the issued queue forever. The flag is
+  *  ignored if the previous transaction is not a repeated transaction.
++ * @DMA_PREP_VENDOR: marks the start of the bit range reserved for
++ *  vendor-specific preparation flags.  A controller driver that needs
++ *  flags interpreted only by itself should define them in its own header,
++ *  starting from this bit; they are passed through
++ *  dmaengine_prep_slave_sg() and friends like the generic flags.
+  */
+ enum dma_ctrl_flags {
+ 	DMA_PREP_INTERRUPT = (1 << 0),
+@@ -212,6 +217,8 @@ enum dma_ctrl_flags {
+ 	DMA_PREP_CMD = (1 << 7),
+ 	DMA_PREP_REPEAT = (1 << 8),
+ 	DMA_PREP_LOAD_EOT = (1 << 9),
++
++	DMA_PREP_VENDOR = (1 << 24),
+ };
+ 
+ /**
 
-To: Vinod Koul <vkoul@kernel.org>
-To: Frank Li <Frank.Li@kernel.org>
-To: Jonathan Corbet <corbet@lwn.net>
-To: Shuah Khan <skhan@linuxfoundation.org>
-To: Randy Dunlap <rdunlap@infradead.org>
-To: Miquel Raynal <miquel.raynal@bootlin.com>
-To: Richard Weinberger <richard@nod.at>
-To: Vignesh Raghavendra <vigneshr@ti.com>
-Cc: dmaengine@vger.kernel.org
-Cc: linux-doc@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org
-Cc: linux-arm-msm@vger.kernel.org
-Cc: linux-mtd@lists.infradead.org
-
----
-Nickolay Goppen (3):
-      dmaengine: bam_dma: move the control-word flag into a vendor range
-      mtd: nand: qpic: use the bam_dma control-word preparation flag
-      dmaengine: drop the DMA_PREP_CMD flag from the generic API
-
- Documentation/driver-api/dmaengine/provider.rst | 10 ----------
- drivers/dma/qcom/bam_dma.c                      |  3 ++-
- drivers/mtd/nand/qpic_common.c                  |  4 ++--
- include/linux/dma/qcom_bam_dma.h                | 13 +++++++++++++
- include/linux/dmaengine.h                       | 11 +++++++----
- 5 files changed, 24 insertions(+), 17 deletions(-)
----
-base-commit: 84abb955b1015477aa11a96e2f3ac1b938b77f48
-change-id: 20261115-qcom-bam-dma-immediate-577133c77c2e
-
-Best regards,
---  
-Nickolay Goppen <setotau@mainlining.org>
+-- 
+2.56.1
 
