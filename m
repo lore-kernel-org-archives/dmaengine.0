@@ -1,79 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796933247;
-	b=mmKJff76RuirxhKwZsKy1YMfVIa0LEARI5tn46QJrWsdmqKe/nVJmZxKmTcw6bVxqdV1
-	 BbBAYBkvVxS73c4oM4tYEQcgQQQR71JEg73wYegDjrNfljAyxwB8XgY3ckPZsC+h1Ema5
-	 xnpy/QMFDKGpw+jfrdBBschWG0OnnO9uVrjrFDvI+hWPIeo/r3MtXPHUwaP7JTyBgX1OE
-	 3nigziJUUJisIEva+/G1mw9pXBILZwepG8wtg/FinVl0wGOgWXXk7Nz8GITFwMClSZvZJ
-	 JHNzvZMz/rifG4a7Sdb+NTCP17H0n3R1XZoVUSEIg6CKf939whgUpV3UWFRleily3Vw==
+	t=1796933254;
+	b=yUW+5WnB8NSJUezxeukvvcbeQK6McqSNG5dgyIv0OcI63Xa7V2tEbT2QX9QMYBKqQOHa
+	 KRn6yKES+pt065QoVqctQuqe0YrY9gp7J6zSZi2DHsSLfre4hNNtf/TcE/1fllf6bigNY
+	 9sS/GixnoRJlx8KBfqj7iy5gF6GO0sAAqRpmoOsocC50SnIW8XolMXWBsciSnAtd5/S65
+	 cc8qmVPwdga6vDm31IrLYBOj6LTQZEPFmtt8FakfNTEfD98ZyiPzqMiNBIDRdzM4Os90v
+	 sBwGSEZ1EX3zICV3j3aO9lqjJeIW7EMH/AzdrbodYWDyuzeLWlddzN4GHmyPCC7ZmJA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796933247;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796933254;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=Eo6HTmGcPHhwN/6jMlXEj5nZDY76iwn5bfHEEQbyWao=;
-	b=xaR3EKPea2PrH9jEBk7y5SvbKNvQZU79JmtHaBwBf4p4MtCy9Q56RRwOM4cHUKiWCCCf
-	 WtzyP8GmV0PQTTAy9IixTZZFBYfc9jxWUlihWiZoALKzDPza4mjjprtfZF+xzVyDdmdKD
-	 fXjscUAg9oqCHFYEN7lUddwQvrLED52btMU6BZO6lSvZ7MfjQB+P3YNL21suRVQnXTK0b
-	 6foTnUAXAgxmOSIjDcGE6P1+vsVz8arpUIm/rKEnPH5B2/ONOG4YyqNAyevBYWcrqlOOn
-	 cnOw+/hHjdLFaCfe5WZkeO1a/JVUsw8vMHqasxnS+LrrLVtjv8qdMRN5UHO598EiBHg==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=0iJ+cr5pOb4grl4XPKKbIwCtILXC2g5e4f7tSkzLzh0=;
+	b=zeGgfrS3jjgxSOt701eLte+ISdullma7YHxFSjzRo0oOTWJ52IYj8H8WSar7ol7y+YIl
+	 1F8ISH91SCTXcOoGTlvfQWwNqAp2WInLO6aZxgYYlzoheRBSUqXhBZwW5beywLZ1qmLI4
+	 eRGkbhj6cYXZUOA1ApzRZzUH399HPM0L2TAesDLIf6njyCBHkK6E28DGmnuL2l2K7s+d7
+	 ABjsQ3IK9UsZOGtioVt8pUME+dzLeoGWgDB7vkzmrx1ckieu7OeNCkUfpDZ2dwH6n0inY
+	 jOWCW9su9azgUhQdQ7zof8rent9g/nkBfv5WjJ+v1rqkl6niQClq91P7FiGp8RmvxYA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="QN/Goe2k";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bEs2w39A;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6ED74606A331;
-	Thu, 10 Dec 2026 20:07:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76801606A682;
+	Thu, 10 Dec 2026 20:07:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QN/Goe2k
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8AF2C1F00A10;
-	Thu, 10 Dec 2026 20:07:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bEs2w39A
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 968261F00A04;
+	Thu, 10 Dec 2026 20:07:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796933247;
-	bh=Eo6HTmGcPHhwN/6jMlXEj5nZDY76iwn5bfHEEQbyWao=;
-	h=From:To:Cc:Subject:Date;
-	b=QN/Goe2kF/nlcU+gr4bJDWVNxnP7wRQLd1IB094KoPbit0ypvDFNMD/ytON7k4iM+
-	 r5EIaMJJ/f4/6OouL71/JIMDGT2bXt+/NhdXTfrCvzpFyCSz3XSPB+hGCDhYTaQZle
-	 ge0Sbqme/ICqwG8KpwghngklPLE4n6LybcHnPKftlFpSMJkixKUNYsI5ODxx+PCUwg
-	 Oae17jPULR1PVKu26TtEOWyS5QRGPDFcwTq+KkixTUL4oKilx9Bofv0OoXCtAMC8U0
-	 +f/dJHj96TcWqx7uSemNPWY5E72Kg2VZohF3vt++r1AVwgpwL1UCwInkNZu5lZcOG3
-	 vJ1fRvWlt/xpQ==
+	s=k20260515; t=1796933254;
+	bh=0iJ+cr5pOb4grl4XPKKbIwCtILXC2g5e4f7tSkzLzh0=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=bEs2w39ApqE6NN5KHNNZMAjl/X06B43kix8HHq6bei9+nG9maSQfISObClzU6SNus
+	 7btC0Q//Fe5Prbi/dMYhJz+EgZvc4PYrLbUAAiIeac6FA6UUtbnUZP+307KC81/vRu
+	 6r+VMzDD2Nh6J8RhEe5m8uJF/ZdaDN0QCllY/rEgqkk3KdorlDbqHco9QVyZcKXvH0
+	 +jPDVIP04HLNqePBhYThA9FbX1W/xIixaDBeubuSn9fLQIfMoBOI1sVF6qz8/4wGyi
+	 z6w3gaS6Vpp5xPB7OaHN/bd4a4sPi0N7SRFJMGQu9D/F8Jt17SOlTtkIuwDRPadURD
+	 M9m2wVN+1a9lA==
 From: Lee Jones <lee@kernel.org>
-To: lee@kernel.org
-Cc: linux-kernel@vger.kernel.org,
-	Akinobu Mita <akinobu.mita@gmail.com>,
-	Alex Smith <alex@alex-smith.me.uk>,
-	Andrey Volkov <avolkov@varma-el.com>,
-	Basavaraj Natikar <Basavaraj.Natikar@amd.com>,
-	Colin Ian King <colin.i.king@gmail.com>,
-	Dale Farnsworth <dfarnsworth@mvista.com>,
-	dmaengine@vger.kernel.org,
-	Frank Li <Frank.Li@kernel.org>,
-	Frank Li <Frank.Li@nxp.com>,
-	Gary R Hook <gary.hook@amd.com>,
-	Grant Likely <grant.likely@secretlab.ca>,
-	Jacky Huang <ychuang3@nuvoton.com>,
-	Joachim Eastwood <manabian@gmail.com>,
-	Kees Cook <kees+treewide@kernel.org>,
-	Linus Walleij <linusw@kernel.org>,
-	linux-amlogic@lists.infradead.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-mips@vger.kernel.org,
-	Paul Cercueil <paul@crapouillou.net>,
-	Peter Pearse <peter.pearse@arm.com>,
-	Philipp Stanner <pstanner@redhat.com>,
-	Raju Rangoju <Raju.Rangoju@amd.com>,
-	Robin Murphy <robin.murphy@arm.com>,
-	Sanjay R Mehta <sanju.mehta@amd.com>,
-	Shan-Chun Hung <schung@nuvoton.com>,
-	Sylvain Munaut <tnt@246tNt.com>,
+To: lee@kernel.org,
 	Vinod Koul <vkoul@kernel.org>,
-	Xianwei Zhao <xianwei.zhao@amlogic.com>
-Subject: [RESEND v2 00/11] dmaengine: Fix teardown races, resource leaks, and error handling
-Date: Thu, 10 Dec 2026 20:06:02 +0000
-Message-ID: <20261210200719.3541000-1-lee@kernel.org>
+	Frank Li <Frank.Li@kernel.org>,
+	Peter Pearse <peter.pearse@arm.com>,
+	Linus Walleij <linusw@kernel.org>,
+	Joachim Eastwood <manabian@gmail.com>,
+	dmaengine@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [RESEND v2 01/11] dmaengine: pl08x: Defer OF DMA controller registration until slave setup
+Date: Thu, 10 Dec 2026 20:06:03 +0000
+Message-ID: <20261210200719.3541000-2-lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+In-Reply-To: <20261210200719.3541000-1-lee@kernel.org>
+References: <20261210200719.3541000-1-lee@kernel.org>
 X-Mailing-List: dmaengine@vger.kernel.org
 List-Id: <dmaengine.vger.kernel.org>
 List-Post: <mailto:dmaengine@vger.kernel.org>
@@ -83,82 +64,82 @@ List-Unsubscribe: <mailto:dmaengine+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:dmaengine+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These issues were reported by Sashiko.
+pl08x_of_probe() registers the controller with
+of_dma_controller_register() before pl08x_dma_init_virtual_channels()
+initialises the slave channels list and before
+dma_async_device_register() registers the slave DMA device, and
+pl08x_probe() does not unregister the OF DMA controller if subsequent
+initialisation fails.
 
-Resending v2 after three weeks on the list, rebased cleanly onto
-linux-next (adapting bestcomm.c to the platform_device conversion) and
-collecting the Reviewed-by and Acked-by tags received on v2.
+Move of_dma_controller_register() after dma_async_device_register() for
+the slave device and unwind slave device registration if OF controller
+registration fails.
 
-RESEND v2 changes:
- - Collect Reviewed-by tags from Frank Li (patches 02, 03, 08, 09, 10)
-   and Paul Cercueil (patch 10)
- - Collect Acked-by tags from Basavaraj Natikar (patches 02, 03)
- - Rebase onto linux-next (updating bestcomm.c for eng->pdev)
+Fixes: aa4734da6674 ("dmaengine: pl08x: support dt channel assignment")
+Closes: https://sashiko.dev/#/bug/linux-4e233fb9-3b0c-4442-b601-c6706c9f5aba
+Cc: stable@vger.kernel.org
+Signed-off-by: Lee Jones <lee@kernel.org>
+---
+ drivers/dma/amba-pl08x.c | 23 +++++++++++++++++++++++
+ 1 file changed, 23 insertions(+)
 
-Cc: Akinobu Mita <akinobu.mita@gmail.com>
-Cc: Alex Smith <alex@alex-smith.me.uk>
-Cc: Andrey Volkov <avolkov@varma-el.com>
-Cc: Basavaraj Natikar <Basavaraj.Natikar@amd.com>
-Cc: Colin Ian King <colin.i.king@gmail.com>
-Cc: Dale Farnsworth <dfarnsworth@mvista.com>
-Cc: dmaengine@vger.kernel.org
-Cc: Frank Li <Frank.Li@kernel.org>
-Cc: Frank Li <Frank.Li@nxp.com>
-Cc: Gary R Hook <gary.hook@amd.com>
-Cc: Grant Likely <grant.likely@secretlab.ca>
-Cc: Jacky Huang <ychuang3@nuvoton.com>
-Cc: Joachim Eastwood <manabian@gmail.com>
-Cc: Kees Cook <kees+treewide@kernel.org>
-Cc: Linus Walleij <linusw@kernel.org>
-Cc: linux-amlogic@lists.infradead.org
-Cc: linux-arm-kernel@lists.infradead.org
-Cc: linux-mips@vger.kernel.org
-Cc: Paul Cercueil <paul@crapouillou.net>
-Cc: Peter Pearse <peter.pearse@arm.com>
-Cc: Philipp Stanner <pstanner@redhat.com>
-Cc: Raju Rangoju <Raju.Rangoju@amd.com>
-Cc: Robin Murphy <robin.murphy@arm.com>
-Cc: Sanjay R Mehta <sanju.mehta@amd.com>
-Cc: Shan-Chun Hung <schung@nuvoton.com>
-Cc: Sylvain Munaut <tnt@246tNt.com>
-Cc: Vinod Koul <vkoul@kernel.org>
-Cc: Xianwei Zhao <xianwei.zhao@amlogic.com>
-
-Lee Jones (11):
-  dmaengine: pl08x: Defer OF DMA controller registration until slave
-    setup
-  dmaengine: ae4dma: Let the pending work exit before cancelling it
-  dmaengine: ae4dma: Unregister DMA engine in ae4_pci_remove()
-  dmaengine: ptdma: Unmap descriptor in pt_do_cleanup()
-  dmaengine: ptdma: Remove completed descriptor under vc.lock in
-    pt_cmd_callback_work()
-  dmaengine: amlogic: Destroy free_wq after devres DMA device
-    unregistration
-  dmaengine: arm-dma350: Query dma_cookie_status() under vc.lock in
-    d350_tx_status()
-  dmaengine: bestcomm: Defer publishing bcom_eng until initialisation
-    completes
-  dmaengine: bestcomm: Check rh_create() return value in
-    bcom_sram_init()
-  dmaengine: jz4780: Fix descriptor cleanup on hwdesc setup failure
-  dmaengine: dmatest: Avoid unsigned underflow in min_odd()
-
- drivers/dma/amba-pl08x.c                | 23 +++++++++
- drivers/dma/amd/ae4dma/ae4dma-dev.c     |  8 +++
- drivers/dma/amd/ae4dma/ae4dma-pci.c     |  6 +++
- drivers/dma/amd/ae4dma/ae4dma.h         |  1 +
- drivers/dma/amd/ptdma/ptdma-dmaengine.c |  3 +-
- drivers/dma/amlogic-dma.c               |  3 +-
- drivers/dma/arm-dma350.c                |  3 +-
- drivers/dma/bestcomm/bestcomm.c         | 69 +++++++++++++------------
- drivers/dma/bestcomm/sram.c             |  6 +++
- drivers/dma/dma-jz4780.c                |  5 +-
- drivers/dma/dmatest.c                   |  6 +++
- 11 files changed, 93 insertions(+), 40 deletions(-)
-
+diff --git a/drivers/dma/amba-pl08x.c b/drivers/dma/amba-pl08x.c
+index e2bc7d5b2f31..060b457366cc 100644
+--- a/drivers/dma/amba-pl08x.c
++++ b/drivers/dma/amba-pl08x.c
+@@ -2676,6 +2676,12 @@ static int pl08x_of_probe(struct amba_device *adev,
+ 
+ 	pl08x->pd = pd;
+ 
++	return 0;
++}
++
++static int pl08x_of_register(struct amba_device *adev,
++			     struct pl08x_driver_data *pl08x)
++{
+ 	return of_dma_controller_register(adev->dev.of_node, pl08x_of_xlate,
+ 					  pl08x);
+ }
+@@ -2686,6 +2692,12 @@ static inline int pl08x_of_probe(struct amba_device *adev,
+ {
+ 	return -EINVAL;
+ }
++
++static inline int pl08x_of_register(struct amba_device *adev,
++				    struct pl08x_driver_data *pl08x)
++{
++	return 0;
++}
+ #endif
+ 
+ static int pl08x_probe(struct amba_device *adev, const struct amba_id *id)
+@@ -2942,6 +2954,15 @@ static int pl08x_probe(struct amba_device *adev, const struct amba_id *id)
+ 			__func__, ret);
+ 			goto out_no_slave_reg;
+ 		}
++		if (np) {
++			ret = pl08x_of_register(adev, pl08x);
++			if (ret) {
++				dev_warn(&pl08x->adev->dev,
++					 "%s failed to register OF DMA controller - %d\n",
++					 __func__, ret);
++				goto out_no_of_dma;
++			}
++		}
+ 	}
+ 
+ 	amba_set_drvdata(adev, pl08x);
+@@ -2952,6 +2973,8 @@ static int pl08x_probe(struct amba_device *adev, const struct amba_id *id)
+ 
+ 	return 0;
+ 
++out_no_of_dma:
++	dma_async_device_unregister(&pl08x->slave);
+ out_no_slave_reg:
+ 	dma_async_device_unregister(&pl08x->memcpy);
+ out_no_memcpy_reg:
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
