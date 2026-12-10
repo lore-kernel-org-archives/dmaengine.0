@@ -1,83 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.15
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796852702;
-	b=jE8OmNsozcXKhOpqD2R3YQc22+fkaguh1YaAR5urIeOfqGxdaNB/ENC6xhcmg9VKvA4T
-	 kCxxBirHBNG5IydWswveG4wnoZIShYKmMA9N+R9iQganXI+yz434+RWHxgpYb6jfr75tO
-	 rM77/YEHIf5ZU9g6n0R8FOHgJB9uOng5XoRYEhyountdDmVMF/zSSkYpjXyyn7dkd/EW2
-	 PpQVSKljVRJGrHFOSuMCozwAZS6DUVtgUQ1gGg9AI/C0oiu+5/xGZW/G6Uq38pNBMHhik
-	 rLBMXur5VF1areTieu6O66lp/z1XnfDHZNJpv/6xXj4LIt0+pYqqsqObhZFpBihAbVA==
+	t=1796861035;
+	b=v2SLwlHYkFd6krOLdSrH+WBYXGiTOjiqpqIy0H7M9CZOJBtXTxcwhPh3BYI/tbcWdwLA
+	 /MFNdmHgmupIM+0798CcER2HPnV2y9n1O0LvAbtQ51TQKeKW9/UD6iVmYFtIp4eOJX7OV
+	 vBG/O2X7eLVqjruVaBsQKtGg28lioAHdk9hjJll/v/43QhbSWbVZSWvbxc+2RLJU9fHnF
+	 fiA1cr9OxTRpNdenWBrbG6O5vFf0yRvQaGRpTUCYkMsTLjBJ4DxT1DSv2/O7jAtNTN7dB
+	 SCMhVuAoOlQPuewx4TsQBSADzlQ54AdQOTXkjnTBntHWecNCrHzkrW2iUV+ysLj8PLA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796852702;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=2wpwxcTHAnihXueCM4b2B92NvC93VNjabl64UObQKlo=;
-	b=QwSQs1UsCBhNaOJ+QBqFPFc40Q+UD6yTYesUlsyTZYYhf5GpibmHbIe4cemX79cT0cYF
-	 X6CI07psmCQZVHqp3gCqg58pJ5b+2XKGIuYYqdrFdTH9pZlV2QrLzDzfjtU2SVWHVF2u1
-	 uRdOM6dv7EG5Bc6M+43x4GErH19QmCaODWHNRHbVTFlfaK8S6OKl+w/fThoJHZFlNYu2/
-	 kYMDGP6H2X9jSy5GssPgnezLznGvn8qNDKXkpSXVPDy1SxFe0WxbMe2t2iWI4v9lN8zq5
-	 ssza7BctxYlGerCIZt6MEVkggG55oCEINagnMnDCADKU89BIQnJ4oQ4WIoy3BSkdjDA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796861035;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=tjBxBXExyy9WLefYOQ4nHcOgOQ5o+ZNc0xlxhA3bZ8E=;
+	b=QC+hDFZ0tHH5TjuOkYZJwwExF1hbRaJ6buUoxHPyHtB9sbtd5stgylbb5C1piQIOwhwS
+	 I6KFfBXq1hIwrQRE4ZxFYx+7ReEm+fCxw/zum0ocaJ5bHswpwN4YyGSPsMWYEdZcq6mv/
+	 jUKIgZKyao0KM3/8erMlvhJRq1/TUqQG45md3FjdAknccSx2Lc1TO8OSQzrpw7FGPCRZ6
+	 nyQLxyV1MUhtIvDapoPrHNFeiIgjg9qfQUs/8NMf62UfyVUXnusqcPN7DB5i2PnXTa7TM
+	 fZIvwBxCwXX1T1nBji941eVNqEa0QQbn5ONJKGnwTEsJzSAfqho85izYAb7Xm8g/zKQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=hBIuBIIW;
-	arc=none smtp.remote-ip=198.175.65.15
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nwB9EIXo;
+	arc=none smtp.remote-ip=209.85.210.174
+Received: from mail-pf1-f174.google.com (mail-pf1-f174.google.com [209.85.210.174])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F4D2606A31A;
-	Wed,  9 Dec 2026 21:45:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2F4D2606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85EB8606A323
+	for <dmaengine@vger.kernel.org>; Thu, 10 Dec 2026 00:03:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 85EB8606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=hBIuBIIW
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nwB9EIXo
+Received: by mail-pf1-f174.google.com with SMTP id d2e1a72fcca58-8b6b22be970so29864b3a.1
+        for <dmaengine@vger.kernel.org>; Wed, 09 Dec 2026 16:03:54 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796852701; x=1828388701;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=2wpwxcTHAnihXueCM4b2B92NvC93VNjabl64UObQKlo=;
-  b=hBIuBIIWdhv5S3NZj/ZHIwmBTMsGfuUH/hbL2ntm6/Jy39zN2g/6/xYJ
-   7pgHwyQTIz/M/Jpa9FzYWo6e5tFOByGJiI0KgccUF906i7dNqB3i+tAl4
-   bC5wcyJswS0iu9Tzaaf0w45v0yiHwJFABY1K9aTlvh83bP9RHVXx1297g
-   YDNyZCZjQLaddaFAx1DZZtupEHvS4jK7uCvP15uk9Elc/LBmh/JBNGoZM
-   WKqz6R8jWEKLPZDQteV4m1Pb2pJ03tDMZO8PhGm+rhPMKdun3RIdSI6l4
-   iXC3gvsB0EKmBrEyw3SiNn6lNZw5NPIIYZZSbBzS1qVa5Y/WUeXH5Maap
-   g==;
-X-CSE-ConnectionGUID: Km+7f9aQT9OpUCgYOqwjiA==
-X-CSE-MsgGUID: nN2WEawHQK+CEo6Dq2HyRQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11991"; a="5852359"
-X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
-   d="scan'208";a="5852359"
-Received: from orviesa008.jf.intel.com ([10.64.159.148])
-  by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 09 Dec 2026 13:45:00 -0800
-X-CSE-ConnectionGUID: OigPEBuTSvq/nl6zvj5sXQ==
-X-CSE-MsgGUID: kuTXujpKQMi6NJgHmKlkPA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,87,1794902400"; 
-   d="scan'208";a="15179102"
-Received: from jf5300-15a101203tc.jf.intel.com (HELO meta-crater2c.jf.intel.com) ([10.54.113.49])
-  by orviesa008.jf.intel.com with ESMTP; 09 Dec 2026 13:45:00 -0800
-From: Daniel Byrne <daniel1.byrne@intel.com>
-To: Karim Manaouil <kmanaouil.dev@gmail.com>
-Cc: Daniel Byrne <daniel1.byrne@intel.com>,
-	Shivank Garg <shivankg@amd.com>,
-	Ravi Jonnalagadda <ravis.opensrc@gmail.com>,
-	Vinicius Costa Gomes <vinicius.gomes@intel.com>,
-	Dave Jiang <dave.jiang@intel.com>,
-	Vinod Koul <vkoul@kernel.org>,
+        d=gmail.com; s=20260707; t=1796861034; x=1797465834; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=tjBxBXExyy9WLefYOQ4nHcOgOQ5o+ZNc0xlxhA3bZ8E=;
+        b=nwB9EIXoEQ8h0Du5by2YkuymWkFCgt6RHK7Z0H2bATtHAej6Pp0g6MSSGqluKtBtiY
+         Trfwzysij63Bgi7g5uUBlOQVcj9yk9des6tFKBLFakSFPty/uTvehyVuIvJKdjnIm2sA
+         qJuJ+LY+O9BHfQs/oyahk8T0dLEa+wXnCrcJWGanyhZO+fLL/oI6HIodvtV16XzVo+l4
+         7ZYfHpO18vbpNhBM16Ovdd5ShuQzPMoQKoM0mPV/qTMxMEiITprCfJ5NeUziIKAu+TvB
+         E1p+nkzW4hXh6nMEE5nh1lIqSsjME49sueC7nw0MrzlmsCr4iHAHfzLNUbAqcVH9pZrg
+         oHSw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796861034; x=1797465834;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=tjBxBXExyy9WLefYOQ4nHcOgOQ5o+ZNc0xlxhA3bZ8E=;
+        b=dnnxmbAlY++skQQDwS8sJusLVdnK+shuJBe9e/E4Z9vSv8i7MDDLIicuYynR3lcpaF
+         Zm3L+InW42TAdSoR7L40nMCo8Rbrkh+2LJX94ftlB2YkZj92tico4E/HVZAQk88WZOsM
+         bO1awJho8ZKB0KIaePwysN0OOX2gVeOCgzf2+t4G7Z+pCna7ZJXYezPjjtI0ppcqN7v9
+         LMLZHFUea38osTAmkubZXixPo5KxvCliEy4LRDmnBVBh+UPhDmyy/FqFoDS655cSxhqL
+         LLzkfAtcaX+JU0QhQyDIAsOjPBgyVqfRRjb00YHsF/s0JZlnhasXTbRUsJ/YxPDjCSo7
+         2PAQ==
+X-Forwarded-Encrypted: i=1; AL+hErE26LY3bdJLuH2esoXUKVJuT5KM+KAAj06PLi8yC3LrcxutOKWA+mX2zyZvnznqxxr3kaGsw+QvoE8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF5ZvPGHEoJLEd2sWf6m4TMt40XuAi+CIQTFArBl8YXHmJDZR7F
+	YeH5MEzyXDYwkraWMLT6ijj/XYaQbz5ZajWC6yTMxIqQ3TPt7yVEyva9
+X-Gm-Gg: AZFdTZfBMRKvcsEg6Ilm6uICvVZ7UZfbvnVAPYGPXp+aCFgmHL0ZY+Z96RKq0+KkHCI
+	w8J6Sm1TcqqXizKq3nXL3EsHH3lBdX1tbE37JfmeaCCWb/CtMamcnjXYS14/4L74t4OW7GUxOuo
+	gHsCsKtvcRXvwCFt9j2fedq8/OFX2nenFyxBgSs83kmgG8ozeBoyt8NchuivP+0ATHI+03icRLc
+	BhRM+LVWTvHplOXHC8lCBmp5B2NP33n0ANt8gzk5wryP5wu6D1Xc7JEfnO9HV0PVN9EvK4k7uT3
+	2bJj0Cx6a5ZbjWgIwE3dMsO2BIRwY2sC3cNJoZ1Ll2sf5WAkXFhiB/U8cxINPEAxnTXxw9qP1Rd
+	GJ8qcQTE7cdnOVORi4i+vr3oBCuFRXLEQuVAbqJdjHt5j9+r/N2hybPjiVa4OFJO0Eiq+0Getgs
+	tPM+WCCq+puJuwFCcPw18jqQsyjOQGSfgXkk3B39q3Aqk2X9Gqa1gLtFSfxZzotZ4a5on1+7NiM
+	/e8jw+1PM1lCBZHcJcA1Z+5UVZuF1zKSdi+6OPr1cnog1FMablunhedypvWEyP44tjlBziJUrHf
+	047XYTw3FKG9YczBCHH0/EpUeTeLI+8mszZn1hBx5G1wlsY383vBRT8ED+ej8Zbx5I9qXxNYnwn
+	7L0KsARVGDwY9/ck=
+X-Received: by 2002:a05:6a00:94d3:b0:8e3:ff18:ccb7 with SMTP id d2e1a72fcca58-8e5003a2f40mr5136314b3a.51.1796861033712;
+        Wed, 09 Dec 2026 16:03:53 -0800 (PST)
+Received: from localhost.localdomain (60-250-196-139.hinet-ip.hinet.net. [60.250.196.139])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8e63e9cb7ecsm845569b3a.57.2026.12.09.16.03.50
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 16:03:53 -0800 (PST)
+From: Shan-Chun Hung <shanchun1218@gmail.com>
+To: ychuang3@nuvoton.com,
+	schung@nuvoton.com,
+	vkoul@kernel.org,
+	Frank.Li@kernel.org,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	kees@kernel.org,
+	gustavoars@kernel.org,
+	linux-arm-kernel@lists.infradead.org,
 	dmaengine@vger.kernel.org,
-	linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [RFC PATCH 04/10] drivers/migrate_offload: add DMA batch copy driver (dcbm)
-Date: Wed,  9 Dec 2026 13:38:55 -0800
-Message-ID: <20261209213855.246931-1-daniel1.byrne@intel.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <o3xmy4vlnvij5zd7u3vbhnep5eiot3hwvsg5rgk4qxo376oiyc@ri4emqe6o2if>
-References: <20261201141259.2124188-1-daniel1.byrne@intel.com> <20261201141259.2124188-5-daniel1.byrne@intel.com> <o3xmy4vlnvij5zd7u3vbhnep5eiot3hwvsg5rgk4qxo376oiyc@ri4emqe6o2if>
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-hardening@vger.kernel.org
+Cc: Shan-Chun Hung <shanchun1218@gmail.com>,
+	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
+	Frank Li <Frank.Li@nxp.com>
+Subject: [PATCH v4 1/2] dt-bindings: dma: nuvoton,ma35d1-pdma: Document MA35D1 PDMA controller
+Date: Thu, 10 Dec 2026 08:03:41 +0800
+Message-Id: <20261210000342.1841100-2-shanchun1218@gmail.com>
+X-Mailer: git-send-email 2.25.1
+In-Reply-To: <20261210000342.1841100-1-shanchun1218@gmail.com>
+References: <20261210000342.1841100-1-shanchun1218@gmail.com>
 X-Mailing-List: dmaengine@vger.kernel.org
 List-Id: <dmaengine.vger.kernel.org>
 List-Post: <mailto:dmaengine@vger.kernel.org>
@@ -89,107 +114,93 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-(cc trimmed.)
+Add binding for Nuvoton MA35D1 PDMA controller.
 
-On Sun, 6 Dec 2026 22:29:01 +0000, Karim Manaouil wrote:
-> Do you have some numbers with these patches? Preferably with a
-> breakdown.
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Reviewed-by: Frank Li <Frank.Li@nxp.com>
+Signed-off-by: Shan-Chun Hung <shanchun1218@gmail.com>
+---
+ .../bindings/dma/nuvoton,ma35d1-pdma.yaml     | 71 +++++++++++++++++++
+ 1 file changed, 71 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/dma/nuvoton,ma35d1-pdma.yaml
 
-Hi Karim,
+diff --git a/Documentation/devicetree/bindings/dma/nuvoton,ma35d1-pdma.yaml b/Documentation/devicetree/bindings/dma/nuvoton,ma35d1-pdma.yaml
+new file mode 100644
+index 000000000000..d05971662a5d
+--- /dev/null
++++ b/Documentation/devicetree/bindings/dma/nuvoton,ma35d1-pdma.yaml
+@@ -0,0 +1,71 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/dma/nuvoton,ma35d1-pdma.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: Nuvoton MA35D1 PDMA controller
++
++description:
++  The MA35D1 SoC has four Peripheral DMA (PDMA) controllers. Each controller
++  has 10 channels and performs memory-to-memory, memory-to-peripheral and
++  peripheral-to-memory transfers.
++
++maintainers:
++  - Shan-Chun Hung <shanchun1218@gmail.com>
++
++allOf:
++  - $ref: dma-controller.yaml#
++
++properties:
++  compatible:
++    const: nuvoton,ma35d1-pdma
++
++  reg:
++    maxItems: 1
++
++  clocks:
++    maxItems: 1
++
++  interrupts:
++    maxItems: 1
++
++  resets:
++    maxItems: 1
++
++  "#dma-cells":
++    const: 2
++    description:
++      The first cell is the PDMA channel number. The second cell is the
++      peripheral request source number, as listed in the reference manual.
++
++required:
++  - compatible
++  - reg
++  - clocks
++  - interrupts
++  - "#dma-cells"
++
++unevaluatedProperties: false
++
++examples:
++  - |
++    #include <dt-bindings/interrupt-controller/arm-gic.h>
++    #include <dt-bindings/clock/nuvoton,ma35d1-clk.h>
++    #include <dt-bindings/reset/nuvoton,ma35d1-reset.h>
++
++    soc {
++        #address-cells = <2>;
++        #size-cells = <2>;
++
++        dma-controller@40080000 {
++            compatible = "nuvoton,ma35d1-pdma";
++            reg = <0x0 0x40080000 0x0 0x2000>;
++            interrupts = <GIC_SPI 18 IRQ_TYPE_LEVEL_HIGH>;
++            clocks = <&clk PDMA0_GATE>;
++            resets = <&sys MA35D1_RESET_PDMA0>;
++            #dma-cells = <2>;
++        };
++    };
++
++...
+-- 
+2.25.1
 
-Thanks for taking a look at this and for sharing your patch.
-
-I ran some tests for this. The test is move_pages() with one thread
-between two NUMA nodes with DSA, with both 4 KiB folios and 2 MiB
-folios. With copy on the CPU as the baseline I get:
-
-                                    4 KiB    2 MiB
-  dcbm (in this RFC)                1.0x     7.1x
-
-So for 4 KiB folios the RFC only matches the CPU right now. For a
-breakdown, I added some timers to see where the time is spent for a
-4 KiB folio. The copy time is about the same as the CPU copy would
-take, and it is split like this:
-
-  DMA mapping                         6%
-  prep and submit                    34%
-  asleep, waiting for completions    39%
-  waiting for the last completions    3%
-  unmapping and cleanup              18%
-
-On top of that there is a bit more than one interrupt for every two
-folios, and the interrupt threads use about half of that time again on
-another core.
-
-> 1) There are several allocations here which adds up to the latency.
-> The sgtables and the descriptors, including dmaengine_prep_dma_memcpy()
-> which allocates the struct dma_async_tx_descriptors and the submit which
-> allocates the IDXD hardware descriptors.
-
-I didn't see the allocations show up in the timers. Patch 10 removes
-the sg tables of patch 4 and maps the folios one by one, and idxd takes
-its descriptors from a pool that is set up when the work queue is
-enabled. But every folio still gets a descriptor of its own, and the
-prep and submit for each one is about a third of the time.
-
-> 2) Completion is really inefficient as there are potentially several
-> context switches involved.
-
-Yes, I think this is the largest part. The thread goes to sleep about
-once every 30 folios to wait for room on the channel, and every
-descriptor asks for an interrupt.
-
-> I have attached my patch to this email. Please check the code and let
-> me know what you think of this direction. Also Shivank could comment on that.
-
-I tried your patch in the same test. It didn't build for me on
-v7.4-rc2 as it is. I think it needs some other changes of yours (the
-descriptor arrays with their DMA addresses, idxd_prep_batch_desc() and
-linux/latency.h), and it is written for an earlier version of Shivank's
-interface. So I (using an LLM) ported the path that runs today, which
-is one descriptor per folio written straight to a dedicated work queue
-and then polled, since the batch path is behind the BUG_ON(). In the
-port the folios always go through dma_map_page(), the destinations get
-the copied marker that v6 asks for, and the BUG()s are error returns. I
-can send you the port if you would like to check that I didn't change
-anything that matters.
-
-For your patch I got the numbers:
-
-                                    4 KiB    2 MiB
-  your patch (ported)               1.8x     9.3x
-  your patch + IOMMU in pt mode     2.4x    10.1x
-
-The copy of a 4 KiB folio takes a bit more than a third of the time it
-takes in the RFC, and more than half of what is left is the DMA mapping
-and unmapping, which is why passthrough mode helps so much.
-
-Most of the difference probably comes from the RFC having one
-descriptor and one interrupt per folio, and not so much from going
-through dmaengine. Patch 8 brings back DMA_MEMCPY_SG so that a provider
-can take many folios as one transaction. The idxd side of that is what
-I mentioned to Frank on patch 8. It sends such a transaction as one DSA
-batch descriptor, and it isn't posted yet because it depends on some
-idxd fixes that have not quite yet been posted. With the fixes and batch
-support, my same test gives:
-
-                                    4 KiB    2 MiB
-  dcbm w/idxd batch support         1.8x     7.5x
-  same + IOMMU in pt mode           2.4x     9.0x
-
-So for small folios the two end up at about the same rate, with one
-interrupt for every 32 folios. On four channels the 2 MiB numbers
-increase to 8.4x and 12.5x.
-
-Where your patch is still ahead is the 2 MiB folios on a single queue,
-and I think that is the polling. The cost is that the CPU is busy for
-the whole copy, where the thread in the RFC is asleep for about 80% of
-it. I have a series that lets a dmaengine client poll for a descriptor
-[1], so the client could spin for a short time before it sleeps. I
-think that could be a good middle ground here. I think it's best to
-stay with dmaengine to keep it generic.
-
-Thanks,
-Daniel
-
-[1] https://lore.kernel.org/dmaengine/20261019150632.4026424-1-daniel1.byrne@intel.com/
