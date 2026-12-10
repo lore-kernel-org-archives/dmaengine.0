@@ -1,57 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796886901;
-	b=SzEX9IqDSpsJNwuUUlplS0zPoziJwWbfJ6RLAKuGWT6qopseA1VsNIMHYgRBFEdK3Zeq
-	 4awjzwL30rGBb0VSiAq4C+wASlXei6JY+sP349SksgXn3FWEvnwu5oot5vG9PMVgX/o0B
-	 DQlHtzQI0qHdp/i4oWgEowOyu8WnVpQOE6yiw9XgetFaYqyyrmbz17ZH6Nw3lCI0zN/bL
-	 UUxhY73QEHVl5RCpnK5tbnwlLOhbxM1bqThHU6JOeChBB/w6pRYe3PgVMJ267pVVUN7HG
-	 gbMzGGchks9eBfZQKsFoXsQ7YoNAjzRCEvvOWlue4gBkWbw9GpBbTC8pi0hJiRlqllA==
+	t=1796891406;
+	b=IzpXQ41cyLsOHWlrvhG7y9fEak2AV+N6ZwKN/2SF2lgz5sh+dp59zEPVsSrTV+W1iEqa
+	 v4PCfezc4Cxs0tbLI59V95BWXfk8SQ4msRKomruBQhLRrLh5nIKOUHmw9vj/nSJs6ZeUq
+	 Uk0AtfIuQhDGu99WxrGBhcZVKirUmPBcS5L9ucrVByg03Th+AY4gBJdEq8BfF0NN1RhUg
+	 iEHBM5Dd30ykkr7CQR+Hi5cyXDoIyhQEL/dHG7Y8RVYayD//UwaQXN9q0441GRorTFqNG
+	 RLXhUjpuBtSeueojoghSKS0VDe83TCZK6jYpx5qpFX4ojD70RV3saw+saC1UOHfB8rw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796886901;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=PAJ0437YUYUsyirFxWIOX8CfuRq7Fa04WHjtxuyEcSc=;
-	b=WPL5EBI0VO52MZd3xEOkgqQ9TqBqN8INzUjPLuhzHOIzRWqi+eMRXqYZrfwiSaiFXm6P
-	 KKR3Mi89O1H7mcCAosmAko15wHiaayKFmb9RgfUqeGgIijqtD6YWS2nsUSfmWwuVURHZM
-	 78BeNHIZFz+CN4DTbEz0WE8xO20osq72ymAafJqD9SJNhx5NF8PPOyOGYbBWd2Cs6u6dg
-	 LIG5ck15eEZNuF35npPHo0jW+KLUz3IBxu5weUODfNWpdQxYRFEHJX/tUrFK1Vqp2YhHN
-	 6FGNXEfBY8gwjDsXHp7MLEH1ilRAl+qfKgccHZw9elyW7nasHQTAIkFTQzmdRI12vQw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796891406;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=bQXK1zU/FLJtWr9GQt73Sl3FAHIIZTDu/iYXOUFuJcw=;
+	b=TL8goW55CpKNlw1FpeOPvPkyN4dlI+j3veJHRUFyO569/HbN/gXu7dR0Pf1pFj8SwIiz
+	 4wSYzaNeeRIMTR2IlEUngCkrFC07aKPYqqBytTOFUnioJyk5DyiD1XRMDT5OjbQShUP+X
+	 aj+6ZoVAGqF0bUjKfq6ozd8FRnT1naYWK4F1wQS1UiedUwIFp1q6l/PIOTD/9+KQ/9umE
+	 vWXXlWmMnU1x9eEhpNVABKVGK74oiU/hek299kcsP7YYmqY7jDnAH/yYKXF0t4uYYHNLc
+	 Wec/Csor82pFvJdNb0HcCbJTUIRRLciqCZfXrGFeQ1lKPrPssGfrNHDsRe0ZiZ35W0g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B5Z7rxPV;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=baylibre.com;
+	spf=pass smtp.mailfrom=baylibre.com;
+	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=D1CWLK8t;
+	arc=none smtp.remote-ip=209.85.221.42
+Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95432606A31A;
-	Thu, 10 Dec 2026 07:15:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43B68606A32D
+	for <dmaengine@vger.kernel.org>; Thu, 10 Dec 2026 08:30:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 43B68606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B5Z7rxPV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 11EA01F00A11;
-	Thu, 10 Dec 2026 07:15:01 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796886901;
-	bh=PAJ0437YUYUsyirFxWIOX8CfuRq7Fa04WHjtxuyEcSc=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=B5Z7rxPV/GbBaqJuc8AYJ+NAFT881ABEJpZrYm3IAArdAzF/WemMbPhx08WR7DtSW
-	 YpUpK5C51jR5yL60I0F5dpo8/FEDfjSMfqaIzJlUS9L3bU6++e1Pc1h4K5p01sksEO
-	 xZLXg/Hjuqw0yW5cexgjWZXua0RKznlEJ/MBP8LsplxCQVRgcEu2UJ+56XMxR/YegS
-	 iqSaySDB79noMYPfjoLq4ylFLvqlBE2mWkhjg15wLkPea2l4ZrELFLxAqf8OaxL0yi
-	 hWvoBj1LGhQ1VOM5N1ZMkorlA2a/0kS9pHu0IiZwW/UrKffiEB7eGkRvmC9ZrUck8J
-	 2qyvXVHO1lrHw==
-Message-ID: <sashiko-outbox-260389@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 2/2] dmaengine: dw-axi-dmac: configure memcpy
- outstanding requests
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Baineng Shou" <shoubaineng@gmail.com>
-Cc: dmaengine@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, vkoul@kernel.org, Frank.Li@kernel.org
-In-Reply-To: <20261210065513.429109-3-shoubaineng@gmail.com>
-References: <20261210065513.429109-1-shoubaineng@gmail.com>
- <20261210065513.429109-3-shoubaineng@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=D1CWLK8t
+Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-490d59c3f0aso1014442f8f.1
+        for <dmaengine@vger.kernel.org>; Thu, 10 Dec 2026 00:30:04 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=baylibre.com; s=google; t=1796891403; x=1797496203; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=bQXK1zU/FLJtWr9GQt73Sl3FAHIIZTDu/iYXOUFuJcw=;
+        b=D1CWLK8tmBupj9g+5RyG1OvbvSGFThRzstVZE39hEaOka1cEinPk29YZXVXqbTo/ZE
+         0+/XUzbYxab3cMAamoic+PqRf17bFm0dCfWjqp4nVUbc6rX/LLM+YRjm1bQj9n3ve8gU
+         SBg7vBEpEot1FYFlenTuEXyy0mzxy1ToNseZnJ+Z3REj/AJWRloVJ/zz4i0XN1HFR8A2
+         Z5l6gy4SZWr37S/u2tEblV7BAD0QptIRajuSdrelw359w9YnOu1sXkXF8Bq7SaFF7Sr1
+         /hWgNxvsIL7a2w2oHcsaH1tZNgso9E3rhfkLYsAiGpt7hNMGsRjXj0hZQiS1G4XwuRUM
+         uAWQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796891403; x=1797496203;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=bQXK1zU/FLJtWr9GQt73Sl3FAHIIZTDu/iYXOUFuJcw=;
+        b=hCP/DZ/jwHViMkXCZ9m9o7vrnrz83jEPsZdsbl0HRJp73i8otvsvZygsy5Uz3YGD1a
+         BU8vX8Usw6at2gg2UoZa70Zo15BFicv7xkf9nqJM5C8d+cW6vVBKIMtsihr9I/Fcn/9P
+         chHpdYbGdcPbu2qFjZcWghQRsWtIXJ+Jg3I3tDUNmXqcEKv05LVFP5gSVugh21YyMdwR
+         IBCoZ28QmHdfXxqV2rL5+Q2epfTcWTcnnhw4iAbO/bh6n8wqm03HgAKnRrsJ4jzOsp2/
+         xR6NOpZg1//dkOE6NME5b4xuKWcwnpxSVRIMFcarwzHHw6CI1T7Q1DLQIa6P5pjnPxYW
+         H7dg==
+X-Gm-Message-State: AB4q+uGPAL9OauQDF7Z/rArQ9ixa+wfPmjAAEroeOghjnrOwR6HBVGgJ
+	05abQG4PPw+o88rb17JMBkIJibHq+HTWcQ1gR27uSweIoRSBQCuhUrhTJfY3iFYEL0s=
+X-Gm-Gg: AZFdTZdt5kxkYTAGWE8/OrwrPdkv5JVjK1pu2NDt9bIlHZ1u31fY/SSDL158vRI8Se1
+	zKptan5k+fyVrIgRNeOQ5U8F8J52N6YibY/gnRb2Yg3iYOlK4tngBlv03UqQN5EslhwnWGlBty5
+	NX8o0jgd7Xg8olZtncocFD15l4I80cC2HRg+HHB4DAPupIsBMUduZnJkRizUB0K8JUb4zHzL4Pm
+	TTxnmEr2Kk2os3tyR9WXb/vcNhdmEH5Vlc0HMbG+NBm0FImxOLzSKzal9kxWOPMAZqrIUEe1iYN
+	wzrzuLakZJs0EP7KyGOKL1oHMhVMM0dLSnP78DYxdG3Gfs/VDWGcx0qXIrKclijJVx7g1Tfhlyl
+	ksaVO209OfCV0K6R7PjdW+DwNXpVqn46GWsihGYntilsPTDUCAjcw7UUjMPx5xnN3uq52KBkg4Q
+	gvWgjwR6poOLvG5KN64+yQVxhCAIEKe1wveT3gr3DBkNOLW2lrZAzHxDQg9NN+MGJ1L/rp5otI7
+	mUWgvfXvczOHGfnN/GYr8nJLSxAYhLJoUXoyZRBJN5fraBXPuU52r7JaxqNlY1FNgVz5OQyhy67
+	lyxdeGOby/lpEt/GDZuu3Uk0N/lzpa7e2kV3FLKOQTkx2LOWYgasTXmrN8bh4oZ78N1Qowi2CdR
+	01Igy0iv038M9OEXK9yrOOG/1obyvPz1Jx2k6lr0qlqUiEamlCQjfkRM=
+X-Received: by 2002:adf:e008:0:20b0:4a7:a7d2:eb45 with SMTP id ffacd0b85a97d-4e04cf72869mr6533906f8f.44.1796891402178;
+        Thu, 10 Dec 2026 00:30:02 -0800 (PST)
+Received: from ?IPV6:2a02:842a:9e22:101:46df:f92:fbe9:3a2? (2a02-842a-9e22-0101-46df-0f92-fbe9-03a2.rev.sfr.net. [2a02:842a:9e22:101:46df:f92:fbe9:3a2])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e1b6e4e628sm3864025f8f.24.2026.12.10.00.30.00
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 10 Dec 2026 00:30:01 -0800 (PST)
+Message-ID: <9f41ac88-96b5-45fd-8e79-1831d8fcaad9@baylibre.com>
+Date: Thu, 10 Dec 2026 09:30:00 +0100
 X-Mailing-List: dmaengine@vger.kernel.org
 List-Id: <dmaengine.vger.kernel.org>
 List-Post: <mailto:dmaengine@vger.kernel.org>
@@ -61,77 +91,54 @@ List-Unsubscribe: <mailto:dmaengine+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:dmaengine+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 07:15:00 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 0/4] dmaengine: ti: cppi41: Fix suspend/resume issues
+To: "Markus Schneider-Pargmann (TI)" <msp@baylibre.com>,
+ Vinod Koul <vkoul@kernel.org>, Frank Li <Frank.Li@kernel.org>,
+ Tony Lindgren <tony@atomide.com>, Daniel Mack <zonque@gmail.com>
+Cc: dmaengine@vger.kernel.org, linux-kernel@vger.kernel.org,
+ "Mendez, Judith" <jm@ti.com>, "Francis, Sebin" <sebin.francis@ti.com>,
+ stable@vger.kernel.org
+References: <20261103-v7-3-topic-am335lpm-cppi41-v1-0-d7213446c5f5@baylibre.com>
+Content-Language: en-US
+From: Julien Panis <jpanis@baylibre.com>
+In-Reply-To: <20261103-v7-3-topic-am335lpm-cppi41-v1-0-d7213446c5f5@baylibre.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] dmaengine: dw-axi-dmac: dw_probe() hardcodes X5 OSR limit for
-  generic 2.03a
---
+On 11/3/26 20:37, Markus Schneider-Pargmann (TI) wrote:
+> Hi,
+>
+> there are some issues with cppi41 regarding suspend/resume. This series
+> fixes suspend/resume when the device is currently runtime suspended. It
+> also fixes an incomplete restore of QMGR_MEMCTRL during resume. To make
+> the restore on resume more reliable the last patch unifies the register
+> writes for init and resume.
+>
+> I tested this series with am335x-evm
+>
+> Best,
+> Markus
+>
+> Signed-off-by: Markus Schneider-Pargmann (TI) <msp@baylibre.com>
+> ---
+> Markus Schneider-Pargmann (TI) (4):
+>        dmaengine: ti: cppi41: Use td_queue to restore DMA_TDFDQ
+>        dmaengine: ti: cppi41: Fix register access in suspend_late
+>        dmaengine: ti: cppi41: Restore QMGR_MEMCTRL in resume
+>        dmaengine: ti: cppi41: Share register setup with resume
+>
+>   drivers/dma/ti/cppi41.c | 74 ++++++++++++++++++++++++++++---------------------
+>   1 file changed, 43 insertions(+), 31 deletions(-)
+> ---
+> base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
+> change-id: 20261030-v7-3-topic-am335lpm-cppi41-b180a2d62987
+>
+> Best regards,
+> --
+> Markus Schneider-Pargmann (TI) <msp@baylibre.com>
 
-commit fe7aa0bc612e15021f775390aae63e01379c753f
-Author: Baineng Shou <shoubaineng@gmail.com>
+Hello all,
+Will you (maintainers) have any chance to look at it over the next weeks ?
+Julien
 
-dmaengine: dw-axi-dmac: configure memcpy outstanding requests
-
-This commit adds the snps,axi-dma-2.03a compatible with
-AXI_DMA_FLAG_HAS_OSR_LMT and programs CH_CFG_H_SRC_OSR_LMT and
-CH_CFG_H_DST_OSR_LMT to 7 (8 outstanding requests) for memory-to-memory
-transfers when that flag is set.
-
-> diff --git a/drivers/dma/dw-axi-dmac/dw-axi-dmac-platform.c b/drivers/dma=
-/dw-axi-dmac/dw-axi-dmac-platform.c
-> index 7520c78f55ccf..b886a66472c2d 100644
-> --- a/drivers/dma/dw-axi-dmac/dw-axi-dmac-platform.c
-> +++ b/drivers/dma/dw-axi-dmac/dw-axi-dmac-platform.c
-
-[ ... ]
-
-> @@ -1518,6 +1525,9 @@ static int dw_probe(struct platform_device *pdev)
-> =20
->  	chip->dw->hdata->use_cfg2 =3D !!(flags & AXI_DMA_FLAG_USE_CFG2);
-> =20
-> +	if (flags & AXI_DMA_FLAG_HAS_OSR_LMT)
-> +		chip->dw->hdata->axi_rw_osr_lmt =3D DW_AXI_DMAC_MEMCPY_OSR;
-> +
->  	chip->clks[0].id =3D "core-clk";
->  	chip->clks[1].id =3D "cfgr-clk";
->  	ret =3D devm_clk_bulk_get(chip->dev, ARRAY_SIZE(chip->clks), chip->clks=
-);
-
-[ ... ]
-
-> @@ -1671,6 +1681,9 @@ static const struct dev_pm_ops dw_axi_dma_pm_ops =
-=3D {
->  static const struct of_device_id dw_dma_of_id_table[] =3D {
->  	{
->  		.compatible =3D "snps,axi-dma-1.01a"
-> +	}, {
-> +		.compatible =3D "snps,axi-dma-2.03a",
-> +		.data =3D (void *)AXI_DMA_FLAG_HAS_OSR_LMT,
->  	}, {
->  		.compatible =3D "intel,kmb-axi-dma",
->  		.data =3D (void *)AXI_DMA_FLAG_HAS_APB_REGS,
-
-[Severity: Medium]
-Should DW_AXI_DMAC_MEMCPY_OSR (8 outstanding requests) be hardcoded to the
-generic snps,axi-dma-2.03a compatible?
-
-In dw_probe(), AXI_DMA_FLAG_HAS_OSR_LMT sets axi_rw_osr_lmt to 7, which
-axi_chan_config_write() writes to CH_CFG_H_SRC_OSR_LMT and
-CH_CFG_H_DST_OSR_LMT on every DMA_MEM_TO_MEM transfer.  The driver reads no
-hardware capability registers, and 8 is specific to the X5 DSP DMA.
-
-On another SoC using snps,axi-dma-2.03a whose synthesized channel limit or
-AXI interconnect cannot sustain 8 outstanding read and write requests per
-channel, this can exceed hardware limits and cause AXI errors, stalls, or
-bus starvation with no Device Tree override.
-
-Other synthesis-time and AXI limits in this driver come from Device Tree in
-parse_device_properties(), and stmmac similarly parameterizes AXI OSR
-limits per SoC via snps,wr_osr_lmt and snps,rd_osr_lmt.  Would an
-SoC-specific compatible or a Device Tree property be a better fit?
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210065513.4291=
-09-1-shoubaineng@gmail.com?part=3D2
