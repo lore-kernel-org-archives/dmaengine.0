@@ -1,57 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796934322;
-	b=4rnAqHdKlQaXWRzdkG3iOh89RVuKK1nAkgf/ZHKgKDmwHu1UY+ekjl7vvKKnXNn4yVSf
-	 cRSZk7fTgw2ZKey7PzNyuAl92D3Z+FVX0ulufPGJcb8VUkdaNdbneDkCGNwn+J6XTchhe
-	 64+6IXOrSoHU9ol6QI9FbMxtHEOaW7GWU/Z4iy56S6mkLXEoQFpN3urWDUAKJPvZHpZwa
-	 Z+20VvJMJfyDtO/7Px2aX9lhisR6qLwYbRIqkmsyrzWzEvW/HqWcjkx+kaKcHB9c27DdP
-	 Yih8RGbnA660cKLA/5NiH/NzW2Czps7lA0CH88gpIecuFCxWJR5ZLvVycPcipUPv9nA==
+	t=1796935632;
+	b=pie+o7yTE7v2+VPUhERB10WiVrX80N6QL10HHG5i4YkgQm4L+X9HG68pbCEDo2YRxSAW
+	 8aYsPgDO8ZGiPvpKVVnujTdsR/nxLLulwBTvyQpSubrsfb1rzxUxIqUT/4PvXtHOcB/ff
+	 klhbcNWOwcr4b/TO7xXZ14g9qeD8ewSP/i1OJ/E4XxMdmoWe7ojI1sM2rSZ0/xvgGlNAH
+	 OnyxUsUD1/uhcWBMFOy7f0pMUWkdAHx+gdy7kTwnHrkZg616HY6jkBcyXOI5YA1TlsKV6
+	 OJAlhvsPfvlRFjg0GcHwELagk95shL3ZFy9FLfUisSOGROAI9K8JNVOodeyrCN5fHbw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796934322;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=r+U8AtrKHEc1yXWW7v0er5CafHrEQ9ACZ8GAPWOtA6Y=;
-	b=4u4wRW3nWsdzTU7ycQJHAEAxbt7N9dhv1PfXdmO+DjFbHdr21QbX6YJ3YsJhgsZ3PZm5
-	 8xichykGKjNhW6i4Llr9mWlBbdt6eiXTHGN60bPXPU7RmkIbiwbqP+/qmJSow+0wT2OCN
-	 EWVJbVnfF6jsOoeorQqIugOsy5dhTjY+iFDf1SRAQaapdrobrryWuVDIYiUo6PbxdInT1
-	 nAZaxk66yYfQlz5wb4UhM4SGXnopBLSZHlJFhDZwu0mBOGjFxoKzic1Y6MTOnutx0P6+/
-	 2e92tRsHbZ+U1cwFBckiaLWB/eqJF1iQw0A7J0oKKeo3ui+o5QDlX32BZRr62i17tGQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796935632;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=gTeBHel2kcskBVMo8heQtc9nFxDJVdKuN7IRiBO8EI4=;
+	b=r115zoggNZCl+Zclj/POGVJuhZsgoWJw4r8u5xJwYaclvtsPEE7DZrytGUvDDJry6SA7
+	 egfrodvapxTAr70A+V5OHtyZ6HWp01aT9PGmx4gRYE2+D3xi4NKjXg5oh3qx19sc7NxWu
+	 q/gbbHi6iWFhx4kcIMMdvsdGW2UW0HYxSZxWXF1GkISQs/MnFsf+RYI49UYXXZ7oWyrsQ
+	 oiKrMxnHYmSn1F3BtkiOwumXrLeyrEN4y93gQy1LmnNjx7wD6hCxq3rl+HICjb59nuT4s
+	 LST1C+JHmOKTeu/hh36bmcoTW/sgrnvh02SSjF/mnaZALRA8G4FPGaYzz5Jy/q/puLg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jeE8otbU;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hmf6PQAm;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E13A606A31A
-	for <dmaengine@vger.kernel.org>; Thu, 10 Dec 2026 20:25:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C63E4606A31A
+	for <dmaengine@vger.kernel.org>; Thu, 10 Dec 2026 20:47:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jeE8otbU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 131901F0092B;
-	Thu, 10 Dec 2026 20:25:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hmf6PQAm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A4C881F00A06
+	for <dmaengine@vger.kernel.org>; Thu, 10 Dec 2026 20:47:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796934322;
-	bh=r+U8AtrKHEc1yXWW7v0er5CafHrEQ9ACZ8GAPWOtA6Y=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=jeE8otbUht+Aa7hVrbSaF7NGMGWs7VL5OUfEWHi+SoJMKMe6qfCCxM8qyTFdjZpQR
-	 uPExJQ0TIbC8qECErCgjruae/b295+daBecdOkg4BR20MvR5T0k4fB/OcyIufuAhhG
-	 Mc65pCqCSdLwb/4GkngEwbkDcEMaA+LSL8EEFuHjdeToPxLTtnf1//E9dRTBAn8dgd
-	 XUDCMBT7PEsjLhVTHUqCVM+fSqGLJaSQPfyNPAdRgjaFlObpEe6ihKANJWC40zW/Tv
-	 bsmEcXrQj8+GEl2ve7ivLnNewss4lek/1Gi1POSCeVqa3wrm033Z0KSxiKoew+Bq06
-	 LprOzgbdZk6mg==
-Message-ID: <sashiko-outbox-262022@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [RESEND v2 03/11] dmaengine: ae4dma: Unregister DMA engine in
- ae4_pci_remove()
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Lee Jones" <lee@kernel.org>, dmaengine@vger.kernel.org
-Cc: vkoul@kernel.org, Frank.Li@kernel.org
-In-Reply-To: <20261210200719.3541000-4-lee@kernel.org>
-References: <20261210200719.3541000-1-lee@kernel.org>
- <20261210200719.3541000-4-lee@kernel.org>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1796935632;
+	bh=gTeBHel2kcskBVMo8heQtc9nFxDJVdKuN7IRiBO8EI4=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=Hmf6PQAmV7UYMVaLvcDx/uJtzRIE0rn2tCHgXQBAY6DT+1d0oHL1B0wCzBCQJntfZ
+	 b7BVX22fla9xqdNN8GP+RuxRxuxgDo7md4G0D0us2eVxsgVZ4ncK8/bWD1dclKeCWI
+	 4tcCWMc548ZakbiGng+12bVcR64BoYXYZ64C+/WA7USAzJaXwaKvxpcoJrf/sU01/c
+	 0wA6+I6aMgdyyjdo+wwl29YcBKepDfIqhMiqzyw2IOdWFqGWLu4vqAtiHFVDve81Zu
+	 /+Au1CbBsAWVHDNgpXXuPhcrKRZRiBgQ0JxXfkGDgd/BCSO61O9FOlpUlKqrEp1TMK
+	 6wilLJR5ch69g==
+Received: by mail-lf1-f53.google.com with SMTP id 2adb3069b0e04-5c3a76cd7f5so104525e87.2
+        for <dmaengine@vger.kernel.org>; Thu, 10 Dec 2026 12:47:12 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErHydE90tk3Q1stNZarhArRYpLhC/ROAgTCaDDQMLrRqvxBAjvxnFJskc+BUbeca+GaZb22P4wijJN8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uElFVwlSOWQ3dghMwpTrMTwLy4QjBh8dJ9f5QcDZlS3q8V95Z07
+	EwqkjtjttlrH6mfUMqYajW53rHWCjxQ7FQ3C4pxbHEpa879tPfOt2j+TuSMeHuNqGbwBcoZ2IYJ
+	huqYWdmLy1YglP7qd4qnfdx9f2JyBhIM=
+X-Received: by 2002:a05:6512:159f:b0:5c1:5c55:2d38 with SMTP id
+ 2adb3069b0e04-5c50552364dmr78438e87.25.1796935631456; Thu, 10 Dec 2026
+ 12:47:11 -0800 (PST)
 X-Mailing-List: dmaengine@vger.kernel.org
 List-Id: <dmaengine.vger.kernel.org>
 List-Post: <mailto:dmaengine@vger.kernel.org>
@@ -61,63 +59,43 @@ List-Unsubscribe: <mailto:dmaengine+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:dmaengine+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 20:25:21 +0000
+References: <20261210200719.3541000-1-lee@kernel.org> <20261210200719.3541000-2-lee@kernel.org>
+In-Reply-To: <20261210200719.3541000-2-lee@kernel.org>
+From: Linus Walleij <linusw@kernel.org>
+Date: Thu, 10 Dec 2026 21:46:56 +0100
+X-Gmail-Original-Message-ID: <CAD++jLmRcQzYxg8CSsVsGH0MrkSBqgWJo5ZdoE+kZ_ixQs99qw@mail.gmail.com>
+X-Gm-Features: Aa3M54od4jtzwW4xUYmXU9v1EUfK477aesBDhhBvczFCXtVCjfcp8zieXCQBtoQ
+Message-ID: <CAD++jLmRcQzYxg8CSsVsGH0MrkSBqgWJo5ZdoE+kZ_ixQs99qw@mail.gmail.com>
+Subject: Re: [RESEND v2 01/11] dmaengine: pl08x: Defer OF DMA controller
+ registration until slave setup
+To: Lee Jones <lee@kernel.org>
+Cc: Vinod Koul <vkoul@kernel.org>, Frank Li <Frank.Li@kernel.org>, 
+	Peter Pearse <peter.pearse@arm.com>, Joachim Eastwood <manabian@gmail.com>, dmaengine@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [High] dmaengine: ae4dma: slab destroy and devres free with active
-  clients
---
+On Thu, Dec 10, 2026 at 9:07=E2=80=AFPM Lee Jones <lee@kernel.org> wrote:
 
-commit 728ba2c2e5b2f6abed6e987b3174d94d281226a6
-Author: Lee Jones <lee@kernel.org>
+> pl08x_of_probe() registers the controller with
+> of_dma_controller_register() before pl08x_dma_init_virtual_channels()
+> initialises the slave channels list and before
+> dma_async_device_register() registers the slave DMA device, and
+> pl08x_probe() does not unregister the OF DMA controller if subsequent
+> initialisation fails.
+>
+> Move of_dma_controller_register() after dma_async_device_register() for
+> the slave device and unwind slave device registration if OF controller
+> registration fails.
+>
+> Fixes: aa4734da6674 ("dmaengine: pl08x: support dt channel assignment")
+> Closes: https://sashiko.dev/#/bug/linux-4e233fb9-3b0c-4442-b601-c6706c9f5=
+aba
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Lee Jones <lee@kernel.org>
 
-dmaengine: ae4dma: Unregister DMA engine in ae4_pci_remove()
+Looks right!
+Reviewed-by: Linus Walleij <linusw@kernel.org>
 
-This commit unregisters the DMA device and destroys the descriptor slab
-cache in ae4_pci_remove() after stopping the per-queue completion work.
-
-> diff --git a/drivers/dma/amd/ae4dma/ae4dma-pci.c b/drivers/dma/amd/ae4dma=
-/ae4dma-pci.c
-> index 8ca34d4457cc0..53a667ac94740 100644
-> --- a/drivers/dma/amd/ae4dma/ae4dma-pci.c
-> +++ b/drivers/dma/amd/ae4dma/ae4dma-pci.c
-> @@ -131,8 +131,14 @@ static int ae4_pci_probe(struct pci_dev *pdev, const=
- struct pci_device_id *id)
->  static void ae4_pci_remove(struct pci_dev *pdev)
->  {
->  	struct ae4_device *ae4 =3D dev_get_drvdata(&pdev->dev);
-> +	struct pt_device *pt =3D &ae4->pt;
-> +
-> +	dma_async_device_unregister(&pt->dma_dev);
-> =20
-> +	/* Completion processing frees descriptors into the cache, so stop it f=
-irst */
->  	ae4_destroy_work(ae4);
-> +	kmem_cache_destroy(pt->dma_desc_cache);
-> +
->  	ae4_deinit(ae4);
->  }
-
-[Severity: High]
-Can calling dma_async_device_unregister() and kmem_cache_destroy() here
-trigger a slab warning and use-after-free when a DMA client still holds a
-channel?
-
-Sysfs PCI unbind runs ae4_pci_remove() even with active clients, since
-dma_chan_get() only holds a module reference.  pt_dmaengine_register()
-does not set dma_dev->device_release, so dma_async_device_unregister()
-warns and leaves pt->dma_dev.global_node on dma_device_list.
-
-ae4_destroy_work() also stops work without draining queued descriptors, so
-kmem_cache_destroy() warns about live pt_dma_desc objects.  Devres then
-frees ae4 and pt->pt_dma_chan on return, causing a use-after-free when the
-client later calls dma_release_channel() -> pt_free_chan_resources().
-
-Deferring the teardown of ae4, pt->pt_dma_chan, and pt->dma_desc_cache to
-a dma_dev->device_release callback would keep them alive until all channel
-references are dropped.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261210200719.3541=
-000-1-lee@kernel.org?part=3D3
+Yours,
+Linus Walleij
