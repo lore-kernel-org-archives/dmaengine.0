@@ -1,54 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797024408;
-	b=aNN9J8VNH9/t7NEBl1kHKtUNoGUNI7dAz0/zge1i0zdIE+MCRbIOdAzesb4uq5ufifIq
-	 /iBU2sy35ktb90eY13UEr4yltdKAbDpqBW/OyoVsL4HlB2/guG2cUbhcknh8lWspsvhWc
-	 e+AxQO2U9SVFl0MEkQ34q7unui0jW493sBBnwlhHBM0ZLMMiiBc8sje+y8qOdjtOFiOb/
-	 J/bmeV5R84Z/CMmvuWSIxYpOkQbXvgLIvTQCF/ZhJIdN4qzgEchDf67AnJ4y58jnKYzGU
-	 TG7qq3Tw1IWOi+zsF96gO/qfExJFbLufLFAAp+wHUCCLNreqz4jHFPqspNU3xnRIwzg==
+	t=1797024403;
+	b=FlNTj8I1BM7ybSUka5rhHAEujt1K18k9cVrjTpdkZY3hgTmnZADeHXafJBUo5+D4rySA
+	 JkYODLi/adepok5j5fWv7nx/KCIyIsARirTo2/UZf4ad45c6ukcHMq0OtlcV2AMriWtCI
+	 dCxXN+EWgl1ovbkabyXEMSR+wruh2OgrkCV0LvN2A4t9sOWUl0SQgucXh0xkJz3KPMfES
+	 3mLLf71PWpDNAUvli2r6G2LETZBwo3vJB9UMCGzUzNL+Br/vap4NPqOePIbHQuaHh0Gom
+	 m8OtNOSH+uSxXIic4ISvLwthe2Gg0s7CaC7zpqvcxm8LwjDGvWRL6aaMDMvQV8BtzEA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797024408;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797024403;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=aYYWAOv4a12+GdaiftklqwznTmkibdPDLzdAoILWfaw=;
-	b=b7NJSjHn14+HFSJHzQFEsxmcGlZ3ecMPHlAUML5zzlmmP+SJMASx6QIidQhmh/CYf1fR
-	 nn05gWgYh8sA636sEk350LJDwfcnwKD+/D3QpGLtM3/UoK7TjFdlEyyxkzljYibS3wSin
-	 ylzoxT/UqJRmfQerL5CO4Wvzg/XLKmAHYQCnyS9HkuUgpa1IssGENlORi8iE0VFESHJgg
-	 v6aO+GEVfSafRZDms30BLauy5o7Ng98FNF4ShwJOJhgMZzqMjzl/qmsfB7xV7OWP7gQmF
-	 8N3UCzSkIwAL6Yq70oheIgfYaiqQT3DbvLh6V/8iOzGfn4mXGMBmFANXd31KFDcrgtA==
+	bh=rksx+MgDZh/tzzE3i/D74ngxCRl5n1/UAl1PsVPbbEM=;
+	b=q43cZRkAJ0ZTT//1qP6ex9BD4vewKcVUA1IEu/J6MEEU09DvSIac0xR+4c3IgWTJs/oP
+	 DKpQf77QPUnhYuNj0EYN78HeePRKZxB/g/HiKPAHOvHMDTB6Mh1sU+57E+kLq7/fHaJbs
+	 InKItKwtItpbx4W3r/ecViAJQheey46thTOh9ISfcBSrVBo9fgbKJNMSxxkRdynT9mfHi
+	 LzR73NHkMBQlrSbzG9BtgtDN1zjUrAl8UHXnlESBU5zOSLG54F2fUuB3e/lEtEwQ9bygr
+	 7uOiqQaateOhym8KCv3NeX4JN1Zu0NqyJufCztV6WSD/hitu67DQ+DkPtizh2aVE5tQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dRi5U4su;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HA8RToKW;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B34C606A339;
-	Fri, 11 Dec 2026 21:26:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 706FA606A329;
+	Fri, 11 Dec 2026 21:26:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dRi5U4su
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 46B1C1F01562;
-	Fri, 11 Dec 2026 21:26:47 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HA8RToKW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B9E701F01564;
+	Fri, 11 Dec 2026 21:26:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797024407;
-	bh=aYYWAOv4a12+GdaiftklqwznTmkibdPDLzdAoILWfaw=;
+	s=k20260515; t=1797024403;
+	bh=rksx+MgDZh/tzzE3i/D74ngxCRl5n1/UAl1PsVPbbEM=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=dRi5U4suo1VbmCBATzGyMfjhvIssPtOB09U6ruVXWWeinOFC/jb/KHWbgk7ZTNTXd
-	 04rzTfwL7frhxQU9aIZ9cwuhi18HzE2CoJ+VaXw/JNhFy7Vk0qVx4Xwqogp/jFiNek
-	 WHR6KJsgRu3+ApYi75kxK1kdRTtyfDg+VK6CHMtUL9TST4AeXn6WdZdJEfVgGtDhoy
-	 uJ4gJGKmgrHgegGkqeesXIQpnP58dgPgrcjiA3bKRr/r9L8yAE7OiX7VFTwjHEVpUT
-	 9eWH9qdm5j13GJdP6I2SFIxr5WrZpyRGWjTDw5e5Z34/UIP+rEQkVbpgQiTrnkXWsR
-	 4mGzFGiob0Txg==
-Message-ID: <sashiko-outbox-264631@kernel.org>
+	b=HA8RToKWNVIsrduX9pgkIvq0PUsOrjcYIAMqVv3cWkRYffnVI94CoTwkmCBER5+v/
+	 MmemPy7IZe3pZlRzoPlwHAJiyuWQXW7sV+q/eQnoHwernbRa1/+nC6jJGgtsSGJMuB
+	 VZKVgshYrX79+yOKmdZ1HHTM3ghEqsAZ17wHztKdMcPpP/QUttYMW2RFD3cSFuk61i
+	 3x+fe9FCWXZgI4QMHrVD41rBmsj/Ui7jaCdf7OzEXMY0WdmZT9rKetJBgu/pcj9R4d
+	 zYds7W/LLqBz+CxDN5W+xOCAixPAx0AVaVHvC9PaxGmKHnHNZLpvIyw//3KKeXKour
+	 liA6jFWkq/TZw==
+Message-ID: <sashiko-outbox-264625@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 08/14] net: ipa: add support for IPA v2.x memory map
+Subject: Re: [PATCH v2 02/14] net: ipa: refactor GSI code
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Nickolay Goppen" <setotau@mainlining.org>
 Cc: dmaengine@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, vkoul@kernel.org, Frank.Li@kernel.org
-In-Reply-To: <20261211-qcom-ipa2-support-v2-8-262afa3b27bc@mainlining.org>
+In-Reply-To: <20261211-qcom-ipa2-support-v2-2-262afa3b27bc@mainlining.org>
 References: <20261211-qcom-ipa2-support-v2-0-262afa3b27bc@mainlining.org>
- <20261211-qcom-ipa2-support-v2-8-262afa3b27bc@mainlining.org>
+ <20261211-qcom-ipa2-support-v2-2-262afa3b27bc@mainlining.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: dmaengine@vger.kernel.org
@@ -60,217 +60,87 @@ List-Unsubscribe: <mailto:dmaengine+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:dmaengine+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 21:26:46 +0000
+Date: Fri, 11 Dec 2026 21:26:42 +0000
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [High] net: ipa: missing cache maintenance for v2.x system window in
-  ipa_mem_init()
-- [Medium] net: ipa: missing paging-domain check in ipa_smem_init() and
-  ipa_imem_init()
-- [Medium] net: ipa: ipa_mem_init() masks iommu_map() error code as
-  -ENOMEM
-- [Medium] net: ipa: ipa_mem_init() maps hardcoded v2.x window without
-  IOVA reservation
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] net: ipa: timed-out command in ipa_trans_commit_wait() hangs
+  GSI teardown
 --
 
-commit 05c243b008feed9e6615ad23cdfd064e9dde03a5
+commit 90fe1b7308733ec0cbe967d6aa1f04f3681217f8
 Author: Nickolay Goppen <setotau@mainlining.org>
 
-net: ipa: add support for IPA v2.x memory map
+net: ipa: refactor GSI code
 
-This commit adds IPA v2.x memory map handling, including 4-byte region
-alignment, 32-bit DMA masks, the system header table, physical-address SMEM
-fallback, and an IOMMU-mapped system table window.
+This commit abstracts the GSI DMA transport behind struct ipa_dma and
+struct ipa_dma_ops in preparation for BAM support on IPA v2.x, renames
+shared transaction code to ipa_trans, and adds a 100 ms timeout to
+ipa_trans_commit_wait().
 
-> diff --git a/drivers/net/ipa/ipa_mem.c b/drivers/net/ipa/ipa_mem.c
-> index 9a98dd6fee0c1..7db211a1c1346 100644
-> --- a/drivers/net/ipa/ipa_mem.c
-> +++ b/drivers/net/ipa/ipa_mem.c
-
-[ ... ]
-
-> @@ -584,8 +651,14 @@ static int ipa_smem_init(struct ipa *ipa, size_t siz=
-e)
-> =20
->  	domain =3D iommu_get_domain_for_dev(dev);
->  	if (!domain) {
-> -		dev_err(dev, "no IOMMU domain found for SMEM\n");
-> -		return -EINVAL;
-> +		/* IPA v2.x has no IOMMU: access SMEM by physical address */
-> +		if (ipa->version > IPA_VERSION_2_6L) {
-> +			dev_err(dev, "no IOMMU domain found for SMEM\n");
-> +			return -EINVAL;
-> +		}
-> +		ipa->smem_iova =3D qcom_smem_virt_to_phys(virt);
-> +		ipa->smem_size =3D size;
-> +		return 0;
->  	}
-> =20
->  	/* Align the address down and the size up to a page boundary */
-> @@ -610,6 +683,9 @@ static void ipa_smem_exit(struct ipa *ipa)
->  	struct device *dev =3D ipa->dev;
->  	struct iommu_domain *domain;
-> =20
-> +	if (!ipa->smem_size)
-> +		return;	/* SMEM memory not used */
-> +
->  	domain =3D iommu_get_domain_for_dev(dev);
->  	if (domain) {
->  		size_t size;
-> @@ -618,15 +694,41 @@ static void ipa_smem_exit(struct ipa *ipa)
->  		if (size !=3D ipa->smem_size)
->  			dev_warn(dev, "unmapped %zu SMEM bytes, expected %zu\n",
->  				 size, ipa->smem_size);
-> -
-> -	} else {
-> -		dev_err(dev, "couldn't get IPA IOMMU domain for SMEM\n");
->  	}
-
-[Severity: Medium]
-Should ipa_smem_init() and ipa_smem_exit() check domain->type &
-__IOMMU_DOMAIN_PAGING like ipa_mem_init() does?
-
-When the device is attached to an IOMMU_DOMAIN_IDENTITY domain (for example
-with iommu.passthrough=3D1), iommu_get_domain_for_dev() returns a non-NULL
-domain without __IOMMU_DOMAIN_PAGING.  Calling iommu_map() in
-ipa_smem_init() then hits WARN_ON_ONCE in iommu_map_nosync() and returns
--EINVAL, failing probe, and ipa_smem_exit() would similarly warn in
-__iommu_unmap().
-
-ipa_imem_init() and ipa_imem_exit() have the same missing paging-domain
-check, and ipa_imem_init() also lacks a !domain physical-address fallback if
-an IPA v2.x DT without an IOMMU supplies an sram node.
+> diff --git a/drivers/net/ipa/gsi_trans.c b/drivers/net/ipa/ipa_trans.c
+> similarity index 79%
+> rename from drivers/net/ipa/gsi_trans.c
+> rename to drivers/net/ipa/ipa_trans.c
+> index ecd9a3b8754f6..32f51ba211cde 100644
+> --- a/drivers/net/ipa/gsi_trans.c
+> +++ b/drivers/net/ipa/ipa_trans.c
 
 [ ... ]
 
-> +	 * Note that the device tree should reserve this range in the
-> +	 * domain's IOVA allocator (a reserved-memory node with an
-> +	 * iommu-addresses property referencing this device, as the
-> +	 * sdm630 DTS provides); without that reservation a later
-> +	 * DMA-API mapping could be handed an overlapping IOVA.  The
-> +	 * zeroed pages also rely on the IPA's DMA path being coherent,
-> +	 * since no explicit cache maintenance can be done without a
-> +	 * DMA-API mapping.
-> +	 */
-> +	if (ipa->version <=3D IPA_VERSION_2_6L) {
-> +		struct iommu_domain *domain =3D iommu_get_domain_for_dev(dev);
-> +		size_t size =3D SZ_1M;
-> +		size_t npages =3D size >> PAGE_SHIFT;
-> +		struct page **pages;
-> +		size_t n;
-> +
-> +		/* An identity domain leaves DMA untranslated, so there is
-> +		 * nothing to map; a blocking domain cannot do DMA at all.
-> +		 * Only a paging domain needs the window.
-> +		 */
-> +		if (domain && (domain->type & __IOMMU_DOMAIN_PAGING)) {
-> +			pages =3D kmalloc_array(npages, sizeof(*pages),
-> +					      GFP_KERNEL);
-> +			if (!pages)
-> +				return -ENOMEM;
-> +
-> +			for (n =3D 0; n < npages; n++) {
-> +				struct page *page;
-> +
-> +				page =3D alloc_pages(GFP_KERNEL | __GFP_ZERO,
-> +						   0);
-> +				if (!page)
-> +					break;
-> +
-> +				if (iommu_map(domain,
-> +					      IPA_V2_SYSTEM_WINDOW +
-> +					      (n << PAGE_SHIFT),
-> +					      page_to_phys(page), PAGE_SIZE,
-> +					      IOMMU_READ | IOMMU_WRITE,
-> +					      GFP_KERNEL)) {
-> +					__free_pages(page, 0);
-> +					break;
-> +				}
-> +
-> +				pages[n] =3D page;
-> +			}
-
-[Severity: High]
-Is the IPA v2.x system window missing cache maintenance and IOMMU_CACHE
-handling?
-
-alloc_pages(GFP_KERNEL | __GFP_ZERO, 0) zeroes each page through the CPU's
-write-back cacheable mapping, leaving dirty zero lines in CPU caches while
-DRAM still holds prior contents.  Mapping the pages with only IOMMU_READ |
-IOMMU_WRITE omits IOMMU_CACHE, which in arm_lpae_prot_to_pte() leaves the
-SMMU PTE Normal Non-Cacheable and Outer Shareable, so SMMU-translated
-accesses bypass CPU caches even on a coherent interconnect (and the sdm630
-IPA node does not set dma-coherent).
-
-As a result, IPA hardware walking the window can read stale DRAM contents
-from previously freed pages, and later eviction of dirty CPU zero lines can
-overwrite data written by hardware or firmware.  Compare
-__iommu_dma_alloc_noncontiguous(), which sets IOMMU_CACHE for coherent
-devices and calls arch_dma_prep_coherent() when !(ioprot & IOMMU_CACHE).
-
-> +
-> +			if (n < npages) {
-> +				/* Undo the partial window */
-> +				size_t m;
-> +
-> +				for (m =3D 0; m < n; m++) {
-> +					iommu_unmap(domain,
-> +						    IPA_V2_SYSTEM_WINDOW +
-> +						    (m << PAGE_SHIFT),
-> +						    PAGE_SIZE);
-> +					__free_pages(pages[m], 0);
-> +				}
-> +
-> +				kfree(pages);
-> +				return -ENOMEM;
-> +			}
-
-[Severity: Medium]
-Does this unwind path mask the error returned by iommu_map() as -ENOMEM?
-
-If iommu_map() fails with an error such as -EEXIST or -EINVAL, capturing its
-return value in ret and returning ret here would preserve the actual failure
-reason instead of reporting -ENOMEM.
+> @@ -595,58 +596,69 @@ static void __gsi_trans_commit(struct gsi_trans *tr=
+ans, bool ring_db)
 
 [ ... ]
 
-> diff --git a/drivers/net/ipa/ipa_mem.h b/drivers/net/ipa/ipa_mem.h
-> index b25babade787e..f032e0a1557df 100644
-> --- a/drivers/net/ipa/ipa_mem.h
-> +++ b/drivers/net/ipa/ipa_mem.h
-> @@ -45,6 +45,12 @@ struct ipa_mem_data;
->  /* The maximum allowed size for any memory region */
->  #define IPA_MEM_MAX	(2 * PAGE_SIZE)
-> =20
-> +/* Size of the IPA v2.x system (DRAM) header table */
-> +#define IPA_SYSTEM_HDR_SIZE	2048
+>  /* Commit a GSI transaction and wait for it to complete */
+> -void gsi_trans_commit_wait(struct gsi_trans *trans)
+> +int ipa_trans_commit_wait(struct ipa_trans *trans)
+>  {
+> +	struct device *dev =3D trans->dma_subsys->dev;
+> +	int ret =3D 0;
 > +
-> +/* Base of the firmware-reserved IPA v2.x system table window in DRAM */
-> +#define IPA_V2_SYSTEM_WINDOW	0xfd900000
+>  	if (!trans->used_count)
+>  		goto out_trans_free;
+> =20
+>  	refcount_inc(&trans->refcount);
+> =20
+> -	__gsi_trans_commit(trans, true);
+> +	trans->dma_subsys->ops->trans_commit(trans, true);
+> =20
+> -	wait_for_completion(&trans->completion);
+> +	if (!wait_for_completion_timeout(&trans->completion,
+> +					 msecs_to_jiffies(100))) {
+> +		dev_err(dev, "transaction timeout (ch%u, %u TREs)\n",
+> +			trans->channel_id, trans->used_count);
+> +		ret =3D -ETIMEDOUT;
+> +	}
+> =20
+>  out_trans_free:
+> -	gsi_trans_free(trans);
+> +	ipa_trans_free(trans);
+> +
+> +	return ret;
+>  }
 
 [Severity: Medium]
-Can mapping the hardcoded IPA_V2_SYSTEM_WINDOW directly into a DMA-API
-paging domain collide with runtime IOVA allocations?
+Can a timed-out command transaction here hang GSI channel teardown
+indefinitely?
 
-0xfd900000 sits only 38 MiB below the 32-bit top-down IOVA limit, and
-relying on a DT reserved-memory iommu-addresses node does not protect all
-IPA v2.x platforms.  qcom_iommu_ops (used by msm8953 and msm8976) does not
-implement .get_resv_regions and ignores DT reservations, and in a shared
-IOMMU group iommu_dma_init_domain() only reserves regions for the first
-device initialized.
+When wait_for_completion_timeout() expires, ipa_trans_free() only drops
+the waiter's reference (from 2 to 1), leaving the transaction pending on
+the command TX channel with its TREs reserved.
 
-When the DMA allocator hands out an overlapping IOVA, arm_lpae_init_pte()
-warns and fails with -EEXIST on 4 KiB mappings or unmaps the existing L3
-page table backing the system window on 2 MiB block mappings.  Conversely,
-if a DT reserved-memory node provides both reg and iommu-addresses,
-of_iommu_get_resv_regions() pre-maps it as IOMMU_RESV_DIRECT and
-ipa_mem_init()'s unconditional iommu_map() fails probe with -EEXIST.
+On -ETIMEDOUT from ipa_mem_setup() or ipa_table_setup(), ipa_setup()
+unwinds through ipa_endpoint_disable_one() -> gsi_channel_stop() ->
+gsi_channel_trans_quiesce().  gsi_channel_trans_last() selects the
+still-pending transaction and wait_for_completion() blocks forever.
 
-Deriving and verifying the reserved region via DT or reserving the IOVA
-range in the driver would avoid these collisions and avoid hardcoding a
-single SoC address for all IPA v2.x versions.
+If the timed-out transaction instead completes late in NAPI
+(ipa_trans_complete() -> ipa_trans_free()), dropping trans->refcount to 0
+races with the unlocked refcount_inc() in gsi_channel_trans_last()
+(use-after-free) and with concurrent trans_info->polled_id increments.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211-qcom-ipa2-=
-support-v2-0-262afa3b27bc@mainlining.org?part=3D8
+support-v2-0-262afa3b27bc@mainlining.org?part=3D2
