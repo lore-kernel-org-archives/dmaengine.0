@@ -1,65 +1,66 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797002849;
-	b=iS6bt5EjYxwnAuo/7tsAz+b+htWt2k3D0qULMBRqytXHGmREfyVpCxeG+Xn8OILZqYUc
-	 SUcgylKhFm5caWp3ZiOU01J+p5eIxbCvzB7h6AOvj/kuVUzeC3rNmeew9JhTu6cpUSGr0
-	 Lr/sUnKEq+LD1sLF9UWMoO0FeRQugFniBXFFofb7s7f+7qLDzcydAvDa9Lr7ykPxExbSh
-	 rx9PmA4vaFv7gdqJgaGxTjnxg0GXYh8/0CTDt2PAR1/BNaQuJVzwjOl3vYxCqciapG/HL
-	 vdNF54kQzsYHKF64sE912UZSWAQoIhfodmOoorXTuPIU7ifQOOCP3wsapF7aYmy4rGQ==
+	b=nv6piM3ndQJe22gmTaB/Mv8kBx0IIjNYIA6tIRNGcxJZn6hSJ6EGGUFeKSxHjFittsKE
+	 a1QW3+QzZhcvxG2LMrPvzzxkvo+V4epRj19QOMEjd8zGbK66qIRstP+sNULydOofmKtzx
+	 LMSqds6w+b0jsnNeiD8R8vbqQM95XcDC1aFkhcPV0EVgWoAcGgnavoRjEtTyTgfLI5cn4
+	 r0nipZ9SmxHFvrxjnVqHUFEkvLxoVgQx4N4Jnap4l7Tukkdm++t+aNnh6k4f3OmAI6Qp2
+	 2L62UDdEMI7LGKWy5SHUjGJRlebWkffx8GQS0ZINyPTWa1RfYnPXXcgMbCWcflFNLaQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797002849;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=MT7Wd8DRhlXihM4YN/UlRs+7pEpBniX5VHvbNn3vSmE=;
-	b=aaO1Knl/4MjPmAa0QgUfh3zBx1zQN/A/Wyp3kPqLtRRYoZaQBTtLl8sxYj28SQBOL+jB
-	 rsYDaCkf+5U8D9gZ4zKfhweZlWVZqfTUzRl3MTroOBOl/KCS2zbRvjVbObDGwO5HBNeGI
-	 4dcYjJ53B4g9/WPQr8uQB7wth8/vHlrQWKyzmtr4d2xvhV+ISodZlCwu4c3UeZHWlRLdA
-	 jfVqf70cYAZe2Sz3k4xYVr5gpWDi4XuY8rtRTopcRVQiH1+tzvHJ8OaQ4hIWHjcEQpOqq
-	 ma0sBWZfW1QLMr3/PMKkSfd3k68Ym0dXoZfP4TfNBivyGtEw3UCCTAYVQsqQn3gTIvQ==
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=UEb4Qv3JW6F29xXNYDqluazLoiOP+AUgwS679B9HliY=;
+	b=z7NQN1gH7G8RHzyC8XYoSWDv9ftY8LLJgT8cpLo93gtUOCKYhHCpG6qAO2lmVwfD7111
+	 qAXnYktg8lBsFhJV9jnUrKwrhjEsWxz01WUdQ42npJkl6sCoajrTYDn+ubq/sNH/OmnYv
+	 /x26KLhFQ2laEIjowEF/BitQKOvnaHjrRLpqpXUsNWYQ2M2HsWrsLoKnPZUo42I3Qribt
+	 S8hQfC7NiVuInh2YbLwUiUGtGNO4RYlqCyg52YdGVHOa61xBZzXTTJDdJ4jvZcEiNk+V6
+	 U2CzveYa77Xv0ohWM+Cmt5lBzFykb5SBmIWtzRlvbrgRfetwJ4Fki9KDSIvOnxFWlyg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=XK1pDNm0;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ZoxhKrNa;
 	arc=none smtp.remote-ip=198.175.65.14
 Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.14])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B28B606A31D;
-	Fri, 11 Dec 2026 15:27:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6B28B606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81597606A329;
+	Fri, 11 Dec 2026 15:27:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 81597606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=XK1pDNm0
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ZoxhKrNa
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797002848; x=1828538848;
-  h=from:to:cc:subject:date:message-id:mime-version:
-   content-transfer-encoding;
-  bh=MT7Wd8DRhlXihM4YN/UlRs+7pEpBniX5VHvbNn3vSmE=;
-  b=XK1pDNm0rUgNk8Li68qkbgmYQ0l3VncTz2fEaFMpdBJpy0XOaNzHm57z
-   20LaW2eeDcBfVeBBKXqziMKMYwSVm5zkAAcuio+BXV+2hOXlRh7KBCKSY
-   xUhH4SNBtsn6A6jDiaqIBDgyX0pFUr+1zFMDfs/11f2cY7u7OF5gYTKYD
-   rUIOzsEuGACO9Y2qoc2bU9O9ZDBOJI4Q4M08HwFo0hjMmLj+ZMIkfReHU
-   dNvH/bukKd3GJR/JwGRRgO/SO0E02DTgT+VgPnk1AXRIWU5tHoV5OcQcw
-   RdwIYN1LqBQ/B+5nU6P660Rz/eYhTE1TbTrrU4u19CHMb7T/Sj0jEeEH4
-   w==;
-X-CSE-ConnectionGUID: hYj5n/xBRc6qJStirst5dA==
-X-CSE-MsgGUID: eS0GZZ2zTQusfRhNC45apQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="5949171"
+  t=1797002849; x=1828538849;
+  h=from:to:cc:subject:date:message-id:in-reply-to:
+   references:mime-version:content-transfer-encoding;
+  bh=UEb4Qv3JW6F29xXNYDqluazLoiOP+AUgwS679B9HliY=;
+  b=ZoxhKrNaKJLpiH8gqrk2WI+t0uOZd+ZskLFPJ8VYFLAMNKP4haAF0RSi
+   UAaNrp+f0jCVtdZhssjqBjQ+IGRk/r25kKP7LoU3Hswd/xz3prTPYEccA
+   v00EDMZkmRZLgkpAGu1yXPdnxVaPP7tPM//zr5qvOdF+TWEyWZEZ20YR4
+   BMxxB4NW8OdL/f2+43X7AJQ9rGWd3RXzVDd2Ea9lTcaoEY4Csbdg/xchB
+   EWztLjr7NmHpwZPmfqbqd0PscvMvfkR9ZsLmeYOcKVsoL6qMSCZlAja9H
+   5x0/G/Yezh0UBjuej6zzZE2mLgAoHPysUbK4iE1ohoRc8uv3hXdzY/BeB
+   Q==;
+X-CSE-ConnectionGUID: kP+5gfE+RRKBp9f56pGwTg==
+X-CSE-MsgGUID: FEffFSspQJ+bpjH3cEQQDQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="5949179"
 X-IronPort-AV: E=Sophos;i="6.29,93,1794902400"; 
-   d="scan'208";a="5949171"
+   d="scan'208";a="5949179"
 Received: from fmviesa007.fm.intel.com ([10.60.135.147])
   by orvoesa106.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 07:27:28 -0800
-X-CSE-ConnectionGUID: AA5/AER+ROGlr8CRsHTNBQ==
-X-CSE-MsgGUID: y9zEMqC4TVC4WjWEJWAV/g==
+X-CSE-ConnectionGUID: K5zU6oE2Qhm8CFYdlFJIyQ==
+X-CSE-MsgGUID: hnIaMYEDQ1aI751dhuiKCA==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,93,1794902400"; 
-   d="scan'208";a="16010655"
+   d="scan'208";a="16010661"
 Received: from jf5300-15a101203tc.jf.intel.com (HELO meta-crater2c.jf.intel.com) ([10.54.113.49])
-  by fmviesa007.fm.intel.com with ESMTP; 11 Dec 2026 07:27:27 -0800
+  by fmviesa007.fm.intel.com with ESMTP; 11 Dec 2026 07:27:28 -0800
 From: Daniel Byrne <daniel1.byrne@intel.com>
 To: Vinod Koul <vkoul@kernel.org>,
 	dmaengine@vger.kernel.org
@@ -71,11 +72,14 @@ Cc: Vinicius Costa Gomes <vinicius.gomes@intel.com>,
 	Zhejun Huang <zhejun_huang@linux.alibaba.com>,
 	Changyul Lee <lcy8047@gmail.com>,
 	linux-kernel@vger.kernel.org,
-	Daniel Byrne <daniel1.byrne@intel.com>
-Subject: [PATCH v3 0/5] dmaengine: fixes for channels registered and removed at run time
-Date: Fri, 11 Dec 2026 07:21:33 -0800
-Message-ID: <20261211152138.597608-1-daniel1.byrne@intel.com>
+	Daniel Byrne <daniel1.byrne@intel.com>,
+	stable@vger.kernel.org
+Subject: [PATCH v3 2/5] dmaengine: add dmaengine_device_channel_add() and _remove()
+Date: Fri, 11 Dec 2026 07:21:35 -0800
+Message-ID: <20261211152138.597608-3-daniel1.byrne@intel.com>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261211152138.597608-1-daniel1.byrne@intel.com>
+References: <20261211152138.597608-1-daniel1.byrne@intel.com>
 X-Mailing-List: dmaengine@vger.kernel.org
 List-Id: <dmaengine.vger.kernel.org>
 List-Post: <mailto:dmaengine@vger.kernel.org>
@@ -87,173 +91,156 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-These five patches change the dmaengine core and idxd's use of it.
-Patch 2 adds two core helpers for a channel that is added to a
-registered device or removed from it, and patches 3 and 4 convert idxd
-to them. Patch 3 was patch 4 of v1 of "dmaengine: idxd: fixes found by
-an in-kernel polling client", and the others were not in v1. The other
-idxd fixes do not depend on them, so they are a series of their own.
-They apply to v7.4-rc2 on top of two fixes from the list that are not
-applied yet, see "Patches on the list" below. The patches meant for
-stable carry a Cc: stable line with the first affected release. Patch 2
-has the line without a Fixes tag, since it prepares patches 3 and 4.
-Patches 1 and 5 have a Fixes tag and no stable line.
+A dmaengine device can gain and lose channels while it stays registered.
+idxd does that for every work queue that is bound to its dmaengine
+driver or unbound from it. A channel request walks the channel list of
+every registered device under dma_list_mutex and may hand out any listed
+channel that has no client. Such a channel therefore has to be linked
+only once it is registered, and unlinked before it is unregistered, both
+under that mutex. A driver cannot do either. The mutex is private to the
+core, and dma_async_device_channel_register() requires its caller to
+have linked the channel already.
 
-A dmaengine channel can be added and removed while its device stays
-registered. idxd does that for every work queue that is bound to
-its dmaengine driver or unbound from it.
+Add two helpers for it. dmaengine_device_channel_add() registers a
+channel and only then links it into its device's list, under
+dma_list_mutex. dmaengine_device_channel_remove() unlinks the channel
+under the mutex first and unregisters it afterwards.
 
-In short, one patch each:
- 1. a channel device whose registration failed is put, not freed with
-    kfree();
- 2. two new core helpers. dmaengine_device_channel_add() lists a
-    channel only once it is registered, and
-    dmaengine_device_channel_remove() unlinks one before it is
-    unregistered, both under dma_list_mutex;
- 3. idxd adds its channel with the first, so a request finds the
-    channel complete or not at all;
- 4. idxd removes its channel with the second;
- 5. the rebalance of a dynamically registered channel is done under
-    dma_list_mutex.
+They are new helpers rather than a change to
+dma_async_device_channel_register() and
+dma_async_device_channel_unregister(), whose contract leaves the list to
+the caller. virt-dma's vchan_init() links the channel for stm32-dma3,
+the only other caller. That driver has the same window between the link
+and the registration and is left for a follow-up.
 
-v1 was one series of 17 patches. Since v2 it is posted as three series:
- - "dmaengine: idxd: event log, cdev and prep fixes", ten fixes that
-   stand alone, posted with this one;
- - "dmaengine: fixes for channels registered and removed at run time",
-   this series;
- - "dmaengine: idxd: fixes found by an in-kernel polling client", on
-   the device commands, terminate_all, the teardown, halts and
-   resets. It applies on top of the first and is not posted yet. Two
-   of its patches overlap patches 7 and 8 of Vinicius Gomes'
-   "dmaengine: idxd: More error handling fixes" v2, and it follows
-   when that is resolved. This series applies with that one or
-   without it.
-   https://lore.kernel.org/r/20261125-wt-idxd-fixes-v2-0-25a4691dfb9e@intel.com
+The helpers serve DMA_PRIVATE devices such as idxd's only. The channel
+list of a public device is also walked under RCU alone, and its channels
+hold references for the dmaengine_get() users, which the helpers do not
+take. Unlike the existing pair they do not call dma_channel_rebalance().
+The channel table holds no channel of a DMA_PRIVATE device, so the call
+would clear the table and build the same one again.
 
-The channel lifetime series, posted after the three, builds on this
-one. It makes dmaengine_device_channel_remove() detach a channel that
-clients still hold.
+Nothing calls the helpers yet. The idxd fixes that add and remove a
+work queue's channel with them are for stable, so this one is too.
 
-Link to v2: https://lore.kernel.org/r/20261130195203.1901143-1-daniel1.byrne@intel.com
-Link to v1: https://lore.kernel.org/dmaengine/20261019150630.4026341-1-daniel1.byrne@intel.com/
+Cc: stable@vger.kernel.org # 5.13+
+Signed-off-by: Daniel Byrne <daniel1.byrne@intel.com>
+---
+New in v3. It holds the two helpers that patches 2 and 3 of v2 added
+next to their idxd changes, as Frank Li asked. They are named
+dmaengine_device_channel_add() and dmaengine_device_channel_remove()
+now, and were dma_async_device_channel_add() and
+dma_async_device_channel_remove(). They no longer call
+dma_channel_rebalance(), after a local sashiko review of v3. They take
+DMA_PRIVATE devices only, and the channel table holds no channel of such
+a device. The rest of their code is unchanged.
 
-Changes since v2:
+ drivers/dma/dmaengine.c | 64 +++++++++++++++++++++++++++++++++++++++++
+ drivers/dma/dmaengine.h |  4 +++
+ 2 files changed, 68 insertions(+)
 
-Frank Li reviewed v2. The two core helpers are in a patch of their
-own, patch 2, and now have a dmaengine_ name. They were
-dma_async_device_channel_add() and dma_async_device_channel_remove().
-Patches 3 and 4, which were 2 and 3, only convert idxd now. Patch 1 and
-patch 5, which was patch 4, are unchanged and carry his Reviewed-by.
-
-After a local run of sashiko, the two helpers no longer call
-dma_channel_rebalance(). They take DMA_PRIVATE devices only, and the
-channel table holds no channel of such a device, so the call cleared
-the table and built the same one again. Apart from that and the two
-names the code is the same as in v2.
-
-Three text changes were also made after the review:
- 1. The changelogs of patches 2 and 3 no longer refer to the patch
-    that comes next.
- 2. The changelog of patch 3 gave the wrong reason why the hang is
-    there since v5.13. The dma_device was registered at the device
-    enable before that release too, and the change is that the channel
-    became an allocation of its own.
- 3. Patch 4 has a second Fixes tag, for the commit that first put the
-    unlocked list_del() into idxd.
-
-Changes since v1:
-
-v1's 17 patches were reviewed by Frank Li, by sashiko.dev and by a local
-run of the same reviewer. v1's patch 4 is patch 3 here, and the others
-are new since v1. The per-patch changes are under the --- line of each
-patch.
-
-What the reviews found, as far as it concerns this series:
- - sashiko.dev had no finding on v1's patch 4.
- - The local run found the other three in its review of that patch,
-   all in code that v7.3 has already: a channel unlinked after its
-   unregistration and without dma_list_mutex (4), the rebalance and
-   the channel count without the mutex (5), and a channel device freed
-   with kfree() after device_register() had initialized it (1). It
-   also found the channel id freed while the channel's name is still
-   in sysfs, which a patch from the list fixes now, see below.
- - The v2 patches were reviewed by a local sashiko review as well. It
-   had noted on patch 4 that a client that took the channel before
-   the unlink still holds it across the kfree(). The patch does not
-   introduce that, and the upcoming channel lifetime series closes
-   it.
-
-Patches on the list:
-
-Two fixes by other authors are reviewed and not applied yet. Each makes
-a change that a patch of this series made too, so the series is now
-based on them:
- - "dmaengine: idxd: Remove channel from list on registration failure",
-   Ruoyu Wang, two Reviewed-by. It unlinks a channel whose registration
-   failed. Patch 3 never links such a channel and removes that unlink
-   again.
-   https://lore.kernel.org/r/20260709062303.4167624-1-ruoyuw560@gmail.com
- - "dmaengine: Free channel ID after device_unregister()", Zhejun Huang,
-   two Reviewed-by. It was the main change of patch 1, which keeps its
-   other change. Changyul Lee's "dmaengine: Free channel and device IDs
-   correctly" makes the same change and also frees the ids on an error
-   path of dma_async_device_register().
-   https://lore.kernel.org/r/20261110101607.13784-1-zhejun_huang@linux.alibaba.com
-   https://lore.kernel.org/r/20261106005154.1669214-1-lcy8047@gmail.com
-
-Testing:
-
-The three series were tested as one stack on v7.3 and on v7.4-rc2,
-under KASAN with lockdep and DMA-API debugging and under KCSAN. The
-tests were dmatest, a test module on a dmaengine channel, iaa_crypto
-with zswap, user queues, resets and halts which all pass.
-
-v3 differs from v2 by the names of the two helpers, by the patch
-boundaries, and by the rebalance that the helpers no longer do. It was
-tested again, on a kernel with KASAN, lockdep and DMA-API debugging:
- - four work queues of one device were bound to the dmaengine driver
-   and unbound again 30 times, with dmatest running verified copies on
-   the channels in between;
- - in twenty of the cycles dmatest's channel request was issued while
-   the queues were still being bound;
- - a reader walked the dmaengine debugfs summary all the time.
-No copy failed and the kernel log stayed clean.
-
-These paths did not run:
- - the failed registration of patch 1;
- - an unbind while a client holds the channel, which this series does
-   not handle.
-
-Every commit builds with W=1. checkpatch --strict is clean on patches 1,
-3, 4 and 5. On patch 2 it asks whether a Fixes tag is missing, since the
-patch has a stable line. The line is there because patches 3 and 4 need
-the helpers.
-
-Tools:
-
-I used Claude Opus/Fable model to review (sashiko and local reviews)
-the code, suggest fixes, and edit the changelogs. I also used it to
-run the builds and the test rounds described above. I reviewed the
-results and fixes it suggested and I am responsible for them.
-
-Daniel Byrne (5):
-  dmaengine: put a channel device whose registration failed
-  dmaengine: add dmaengine_device_channel_add() and _remove()
-  dmaengine: idxd: list a new channel only once it is complete
-  dmaengine: idxd: unlink a channel under dma_list_mutex before removing
-    it
-  dmaengine: rebalance a dynamically registered channel under
-    dma_list_mutex
-
- drivers/dma/dmaengine.c | 84 +++++++++++++++++++++++++++++++++++++++--
- drivers/dma/dmaengine.h |  4 ++
- drivers/dma/idxd/dma.c  | 16 +++++---
- 3 files changed, 94 insertions(+), 10 deletions(-)
-
-
-base-commit: 7475ea8b58616b33c04afb976cf0fbaad9dd63fb
-prerequisite-patch-id: 97748f72eb2738963faecb0a1b611532641acd94
-prerequisite-patch-id: 5c96dea1a1c642b3c619d6291cf7741eebd0977d
+diff --git a/drivers/dma/dmaengine.c b/drivers/dma/dmaengine.c
+index b1cb466f376f..b923c0ab82a9 100644
+--- a/drivers/dma/dmaengine.c
++++ b/drivers/dma/dmaengine.c
+@@ -1164,6 +1164,47 @@ int dma_async_device_channel_register(struct dma_device *device,
+ }
+ EXPORT_SYMBOL_GPL(dma_async_device_channel_register);
+ 
++/**
++ * dmaengine_device_channel_add - register a channel and make it available
++ * @device: the dmaengine device, DMA_PRIVATE and registered already
++ * @chan: the channel, not on @device's channel list
++ * @name: the channel's name, or NULL for the default one
++ *
++ * Channel requests walk the channel list of every registered device under
++ * dma_list_mutex and may hand out any listed channel that has no client.
++ * A channel added to a registered device is therefore linked to the list
++ * only once it is registered, and under that mutex, so that a request
++ * never finds it half initialized. The driver's own state behind the
++ * channel must be complete before the call. A channel that fails to
++ * register is not linked.
++ *
++ * Only a DMA_PRIVATE device may add channels this way. The channel list
++ * of a public device is also walked under RCU alone, and its channels
++ * hold references for the dmaengine_get() users, which this function
++ * does not take. The channel table holds no channel of a DMA_PRIVATE
++ * device, so there is no rebalance.
++ *
++ * Return: 0 on success or a negative errno.
++ */
++int dmaengine_device_channel_add(struct dma_device *device,
++				 struct dma_chan *chan, const char *name)
++{
++	int rc;
++
++	if (WARN_ON_ONCE(!dma_has_cap(DMA_PRIVATE, device->cap_mask)))
++		return -EINVAL;
++
++	rc = __dma_async_device_channel_register(device, chan, name);
++	if (rc < 0)
++		return rc;
++
++	mutex_lock(&dma_list_mutex);
++	list_add_tail(&chan->device_node, &device->channels);
++	mutex_unlock(&dma_list_mutex);
++	return 0;
++}
++EXPORT_SYMBOL_GPL(dmaengine_device_channel_add);
++
+ static void __dma_async_device_channel_unregister(struct dma_device *device,
+ 						  struct dma_chan *chan)
+ {
+@@ -1190,6 +1231,29 @@ void dma_async_device_channel_unregister(struct dma_device *device,
+ }
+ EXPORT_SYMBOL_GPL(dma_async_device_channel_unregister);
+ 
++/**
++ * dmaengine_device_channel_remove - unlink and unregister a channel
++ * @device: the channel's device
++ * @chan: the channel, added with dmaengine_device_channel_add()
++ *
++ * The channel is unlinked from the device's list under dma_list_mutex
++ * before it is unregistered, so that a request that walks the list under
++ * the mutex cannot hand out a channel whose sysfs device is gone and whose
++ * memory the driver is about to free, and so that the unlink does not race
++ * the locked link of another channel. The driver must have quiesced the
++ * channel. As with dma_async_device_channel_unregister(), a client that
++ * already holds the channel is not handled here.
++ */
++void dmaengine_device_channel_remove(struct dma_device *device,
++				     struct dma_chan *chan)
++{
++	mutex_lock(&dma_list_mutex);
++	list_del(&chan->device_node);
++	mutex_unlock(&dma_list_mutex);
++	__dma_async_device_channel_unregister(device, chan);
++}
++EXPORT_SYMBOL_GPL(dmaengine_device_channel_remove);
++
+ /**
+  * dma_async_device_register - registers DMA devices found
+  * @device:	pointer to &struct dma_device
+diff --git a/drivers/dma/dmaengine.h b/drivers/dma/dmaengine.h
+index 42a3cfa7e597..5f36b52b6567 100644
+--- a/drivers/dma/dmaengine.h
++++ b/drivers/dma/dmaengine.h
+@@ -208,11 +208,15 @@ static inline bool is_slave_direction(enum dma_transfer_direction direction)
+ int dma_async_device_register(struct dma_device *device);
+ int dmaenginem_async_device_register(struct dma_device *device);
+ void dma_async_device_unregister(struct dma_device *device);
++int dmaengine_device_channel_add(struct dma_device *device,
++				 struct dma_chan *chan, const char *name);
+ int dma_async_device_channel_register(struct dma_device *device,
+ 				      struct dma_chan *chan,
+ 				      const char *name);
+ void dma_async_device_channel_unregister(struct dma_device *device,
+ 					 struct dma_chan *chan);
++void dmaengine_device_channel_remove(struct dma_device *device,
++				     struct dma_chan *chan);
+ 
+ #ifdef CONFIG_DEBUG_FS
+ #include <linux/debugfs.h>
 -- 
 2.43.0
 
