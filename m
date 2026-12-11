@@ -1,77 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.15.19
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797012185;
-	b=poZFEhbbw5QoXfpfE2K40qoxnAOxvPDe1IQh4pevSig0vZJTYDXn7pRL3QUszNESiP85
-	 OtuWDqcC23V/7zj97Rp9WSkPwAqt4fjjDE5/USj0kzFN3p7uKitdL2unnMtBk9dRthuVJ
-	 cj9KFB95t1mskHJok7GCSIiEyzEmA+OQE0wwcz2aCM8754yhrOqak7qYK8BNT2JpVx+aN
-	 JnkP8M6eK0SM9LhRIvgEG8AizdIQSB8RHJTzUL4c+xoZwhQYi1L5res2uy8J/SMNfs0dc
-	 FUCkI9FcuAhlxga/gt0HQDwDzqwX4/yYLeoJ+c5Bf2jn13Bztz1+uKT2dorCJgZ+qvQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797012185;
-	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
-	 X-UI-Sender-Class:Received:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:
-	 UI-OutboundReport;
-	bh=60IQ5weLf3hJAi90zzmc0m5b8zgSDQ9Ubl7kvAG8fLA=;
-	b=cFY9iColFJmvYQDw1DknIqN+Me4Hh70gTrqsLxkHpRx5qP3KWmuAQnUjRX2f0mYVF3dT
-	 4ZEYIPlOsARYGjz8etvEzVlu7wJGdkxoM7dIIBthdHChV4FgfnRk7a0t2O7PFaE75+BzH
-	 0eCJkruT1jmEGgEkF0GznUmNqgH064qA9ALnaERf+8ORalXa3AAprGvVjs302CGlxABQ7
-	 aeHmlDVQhSVEXoMimrEQ6wrAP7ckMtntSY4zEQlOwEyyIm0VI1uSZ29/KIJT0uLe/+ynv
-	 bDbz7NpO9+ByV8PM+GjrC9F792Ltt0lTqYYnBECcrURUSWRY3ch9wnGeKEABrPdFuow==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmx.net;
-	spf=pass smtp.mailfrom=gmx.net;
-	dkim=pass header.d=gmx.net header.i=wahrenst@gmx.net header.a=rsa-sha256 header.s=s31663417 header.b=cLbjhqdr;
-	arc=none smtp.remote-ip=212.227.15.19
-Received: from mout.gmx.net (mout.gmx.net [212.227.15.19])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.83.50
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797012231;
+	b=rlds9VDRCc5m/gFz6LmYTGo2v6dMavOj/bZgWh3uF2GkpuwhLypNC0FhKelZgLYbciMY
+	 aygvgRRLkLV1daQ+c6mi2rAzjCcjJttsVbyhqAtR2LJkm+k7+1R0yuODidoBurMOq34Dv
+	 CQNZ1JeNBFLYwqE5ZzsWBt0czZpNgSoL3+Bi0Qk0Ko88T3ePVDs/toQ13pRqC6sI6vixz
+	 NPfyYWKEg0x6lcYKdfxgEdBijyEmfMrCas3EVlKzBUvIPATV+c2eQnXU/Nl0hFSjszX53
+	 Sd+1Y9WAmdbecf8DLWf1YsjWiOr4jbAT7vP8RLeXnDErY1srjwR5/qeujdbq52qMtrg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797012231;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:Content-Type:Content-Disposition:
+	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
+	 X-MS-PublicTrafficType:client-request-id:request-id:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=LfO0qs3G42KMwgCJKQIwPcU0BBgYJ1ToV2pHrOt/G64=;
+	b=Z0J4br4HCBckoWFXRv3cn7XlTpiE1txI+eK33J+G5LBKb6t+5DpwkA7KCQjByKXq/Wq6
+	 zUO5UFALzrc/rpGS1F3lhIW9hOBgrGoMXfUt1hzAN7/fu7cBhOBDfi06EvzXAIV1cUnIY
+	 EA6zCXN8b6pCrSlpB7Hu+uP1DFRsxqBHqwW5JpPg0nS+EcBRCEJDnsPUcepG5Exp0Ul3R
+	 Ep88kNYZlLmvVQ+v6y9h7tXyHbBA3PZo4GBHlonhLBO1aYFk5CtC60oHN4nNheOazPOGm
+	 OnBiQINoX1T4y8wbGVEjJfp7NCvZlnIXBhZMHIIMltg4ZJRU1Va+2fG6QVnYQPg6KDg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.nxp.com;
+	spf=pass smtp.mailfrom=oss.nxp.com;
+	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=r2Mq240A;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.83.50
+Received: from GVXPR05CU001.outbound.protection.outlook.com (mail-swedencentralazon11013050.outbound.protection.outlook.com [52.101.83.50])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97591606A31A
-	for <dmaengine@vger.kernel.org>; Fri, 11 Dec 2026 18:03:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 97591606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=gmx.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmx.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3C79606A325;
+	Fri, 11 Dec 2026 18:03:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E3C79606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmx.net header.i=wahrenst@gmx.net header.a=rsa-sha256 header.s=s31663417 header.b=cLbjhqdr
-DKIM2-Signature:  i=1; m=1; t=1797012182;
- mf=PHdhaHJlbnN0QGdteC5uZXQ+;
- rt=PGRtYWVuZ2luZUB2Z2VyLmtlcm5lbC5vcmc+;
- d=gmx.net;
- s=s31663417:rsa-sha256:FlWDx3xY+RLUaQYsBrQTGXgcBLQQ
-   4RP4wsek2WqJfA9xuOoj0Kp0PCgg+PAi/NIcPouaeLAGqqV1ZWZhFH4A8cq0bCTb+CD9BXkHjkP
-   9J2WJJdThwLl8Z1JPYEMPuIygHFD5X06J0+XjecbzbT6RnKmPdEgsD7cJEb0yQCZuFOq/F0cIPN
-   a3tZVDYIqgg3b43iFHv68kqIq3d1GYB3LrSHzSAWk1bfwXksWCXjQ2l2n1o54yYR3gtMEh1nIX1
-   Dst3Emr3jzeh0dfIx0L2RMaGr+JEcM55qHWaB3MYOAVYfTrwMBNaYuk1RW4WWamEj9wFiTDsX0P
-   usT3+rUVvdQySw==;
-Message-Instance:  m=1;
- h=sha256:
-   DgikKlJXYNXKBemxPAO3zVhgZRXGj4XrFKt+EPBQQzU=:
-   htfKN54v1pP8NqFZTlC1LdlRcUHnr/tdebeYpyuIG8A=,
-  sha512:
-   AbaCX4FDV1b+A/qIR9wTBv6rML9g5AU8Nxs9biZ3FhrKfD561xJP+aavPG+p+X4azZD4p27OcFMIruFq2ygt4g==:
-   ixN93Kd6YYyksOqYZ8HQmadiIu6qRjj2xFZtzsyA8liLHgBkQuNv6NgL47zP52XPi0jCdcaWo45O+r6Anx0ClQ==;
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmx.net;
-	s=s31663417; t=1797012175; x=1797616975; i=wahrenst@gmx.net;
-	bh=60IQ5weLf3hJAi90zzmc0m5b8zgSDQ9Ubl7kvAG8fLA=;
-	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:Subject:To:Cc:
-	 References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:cc:content-transfer-encoding:
-	 content-type:date:from:message-id:mime-version:reply-to:subject:
-	 to;
-	b=cLbjhqdrTymrUY9Vt/RhWpqeE/yQ+Gq/jjglE0oL6e2mQtzF1+VaLJ+cjbm0rGpJ
-	 QrMwl6b1kj7P7dO9dzxL0Xr10SwijoEJSUPldpTFKCIExTm3jR+kEbhChyctFHBbR
-	 cUiR930PYnZOYQW7bUXOmBRDzhWnC0syeQQ/Jn/etfSf9+qudvDI93f9AjLXgQxHr
-	 leAPqRy0KGvzmrxGgUysZ4wjbCkyhAEHGH3sfCUSDw28owCxtonpsfjdgudevuGjV
-	 egbQg1MYJRa1TYMyB9fDlPkDpnUnbOBuUhICzgOANVHZXzHTgvWNlmSCnj/bxz8C4
-	 EWTbUVUbU8BmF8qBpw==
-X-UI-Sender-Class: 724b4f7f-cbec-4199-ad4e-598c01a50d3a
-Received: from client.hidden.invalid by mail.gmx.net (mrgmx004
- [212.227.17.190]) with ESMTPSA (Nemesis) id 1MtfNl-1yQbJ336id-00v9WB; Fri, 11
- Dec 2026 19:02:54 +0100
-Message-ID: <6547dce8-ab5c-4163-b54c-172f75da375c@gmx.net>
-Date: Fri, 11 Dec 2026 19:02:53 +0100
+	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=r2Mq240A
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=x6NzHwkbBRnF8UP77SazqfrMZXhOLnC73UJXX945Et5g2byslBbjh4pj9Ei7cKbmsXOVJij/S/CVuXLJk6a6UKBULGvqsGZclcpxTqm9EAXs2m2l9QDh/Jg3Je+5jnM36J9Prik22t34lOIXkFzU9MQ/Rp5s0akiGbKGsO/Qy1WY/bTJ9R0iDTuGQboygbm4B8FOPde6qW3NuIrb8g7P5AyIxCy68L1AXhS8hQed8q2Zk0n7S0zCUaFktAAAuKGcHslV4YA7oIdTBCZmv+e/Ttx/tTAWoH9OS9VhGYUN75h4pp2Hdn+6eEwwU5ujeK4E37XGb/+DOJXIL/ovpnHb/A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=LfO0qs3G42KMwgCJKQIwPcU0BBgYJ1ToV2pHrOt/G64=;
+ b=h2zb8f/6M1QVBQFSxF8Cssdg2VGRubjmkYsDaNbU2ENIkD9cAaLOk+nepNCIM5sKyi2VCJYqEoLtVd/Y3hK69/R+AGanvuW0ioVfnCjoSlYYWgpFhfQR1IhynIDd5rwbuLmXDEIIVVEHgFM3wL4dFPUAKhl5OSzVTu1I1KWk6QQQAuwTqGkX2yck98uvT9UIgMQw4GtYw8Khq38nYk6gX/+tWI88OCAfi9g2CawFgh5rMIKbgoHPXFhS1Pu0JqWK1YfugOpxouIUawSKhvZrZOpA4bKUPrcjtBEjXTbIjHf0+r9YGjRqGVxrn1jbGJj+0H879thcEHOy5fLzqt/bsw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
+ dkim=pass header.d=oss.nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
+ s=selector1-NXP1-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=LfO0qs3G42KMwgCJKQIwPcU0BBgYJ1ToV2pHrOt/G64=;
+ b=r2Mq240AzcqklzKNceJfB3lQeah8UNtjnnrTgcf0oIMhuVsQuyvpoMuZMCbkirfOL+NSlNANqN5TX6RT2dnKSx6L0bDsFSucD65yXX4XqN0dxkGkJAbcI5Wb/Rl0qfSqzFKDUPrsy3vhOEskY9htp7/IM6aNqSDD0bhEm1vSEF8+rjw7VDwfQTSD8Jwh3B7RvkwWSayILF23BFzJ4b19AjvbbAKmhpjiwgEexT6pALLcFb6bKc2+LdvmGkzemNnRIxTZa6klE4yLwZtAV4B7LbPCD/wk5M54Y1Gk/CQqZCiKhvPwf3yjj+aizwM7FlzpKksgHHagpVe+EKJ4rW587Q==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=oss.nxp.com;
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
+ by GV2PR04MB191767.eurprd04.prod.outlook.com with HTTP via P2P; Fri, 11 Dec
+ 2026 18:03:45 +0000
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0709.005; Fri, 11 Dec 2026
+ 18:03:45 +0000
+Date: Fri, 11 Dec 2026 12:03:38 -0600
+From: Frank Li <Frank.li@oss.nxp.com>
+To: Daniel Byrne <daniel1.byrne@intel.com>
+Cc: Vinod Koul <vkoul@kernel.org>, dmaengine@vger.kernel.org,
+	Vinicius Costa Gomes <vinicius.gomes@intel.com>,
+	Dave Jiang <dave.jiang@intel.com>, Frank Li <Frank.Li@kernel.org>,
+	Fenghua Yu <fenghuay@nvidia.com>, linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH v3 10/10] dmaengine: idxd: test a queue under its lock
+ before quiescing it
+Message-ID: <axw6-s6OLzfHJDZH@SMW015318>
+References: <20261211152113.597556-1-daniel1.byrne@intel.com>
+ <20261211152113.597556-11-daniel1.byrne@intel.com>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261211152113.597556-11-daniel1.byrne@intel.com>
+X-ClientProxiedBy: CPCP307CA0006.DNKP307.PROD.OUTLOOK.COM (2603:10a6:380::8)
+ To MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
 X-Mailing-List: dmaengine@vger.kernel.org
 List-Id: <dmaengine.vger.kernel.org>
 List-Post: <mailto:dmaengine@vger.kernel.org>
@@ -81,191 +97,148 @@ List-Unsubscribe: <mailto:dmaengine+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:dmaengine+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 20/28] dmaengine: bcm2835: Support channel subsets in a
- controller instance
-To: Andrea della Porta <andrea.porta@suse.com>
-Cc: Vinod Koul <vkoul@kernel.org>, Frank Li <Frank.Li@kernel.org>,
- dmaengine@vger.kernel.org, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, devicetree@vger.kernel.org,
- Florian Fainelli <florian.fainelli@broadcom.com>, Ray Jui
- <rjui@broadcom.com>, Scott Branden <sbranden@broadcom.com>,
- Broadcom internal kernel review list
- <bcm-kernel-feedback-list@broadcom.com>, Saenz Julienne <nsaenz@kernel.org>,
- Dave Stevenson <dave.stevenson@raspberrypi.com>,
- Phil Elwell <phil@raspberrypi.com>, Dom Cobley <popcornmix@gmail.com>,
- Maxime Ripard <mripard@kernel.org>, Robin Murphy <robin.murphy@arm.com>,
- linux-rpi-kernel@lists.infradead.org, linux-arm-kernel@lists.infradead.org,
- linux-kernel@vger.kernel.org
-References: <20261127122236.4976-1-andrea.porta@suse.com>
- <20261127122236.4976-21-andrea.porta@suse.com>
- <fbb80edd-66d2-46d6-9819-b9a218c4f711@gmx.net> <axlGTCowjV_hYpHy@apocalypse>
-Content-Language: en-US
-From: Stefan Wahren <wahrenst@gmx.net>
-Autocrypt: addr=wahrenst@gmx.net; keydata=
- xjMEZ1dOJBYJKwYBBAHaRw8BAQdA7H2MMG3q8FV7kAPko5vOAeaa4UA1I0hMgga1j5iYTTvN
- IFN0ZWZhbiBXYWhyZW4gPHdhaHJlbnN0QGdteC5uZXQ+wo8EExYIADcWIQT3FXg+ApsOhPDN
- NNFuwvLLwiAwigUCZ1dOJAUJB4TOAAIbAwQLCQgHBRUICQoLBRYCAwEAAAoJEG7C8svCIDCK
- JQ4BAP4Y9uuHAxbAhHSQf6UZ+hl5BDznsZVBJvH8cZe2dSZ6AQCNgoc1Lxw1tvPscuC1Jd1C
- TZomrGfQI47OiiJ3vGktBc44BGdXTiQSCisGAQQBl1UBBQEBB0B5M0B2E2XxySUQhU6emMYx
- f5QR/BrEK0hs3bLT6Hb9WgMBCAfCfgQYFggAJhYhBPcVeD4Cmw6E8M000W7C8svCIDCKBQJn
- V04kBQkHhM4AAhsMAAoJEG7C8svCIDCKJxoA/i+kqD5bphZEucrJHw77ujnOQbiKY2rLb0pE
- aHMQoiECAQDVbj827W1Yai/0XEABIr8Ci6a+/qZ8Vz6MZzL5GJosAA==
-In-Reply-To: <axlGTCowjV_hYpHy@apocalypse>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: quoted-printable
-X-Provags-ID: V03:K1:bCn1Stp6KNRRiR1HSav+Q8uZHAveJHIxMJVYpluzxGaL4RGUtUH
- CBGexmfHPw+M54/fL/URqlHZOjPxIdlrvJscIg0je9ddCYnb4C+PEdPtULVgX73iZ3NXN7k
- jCuPYV+r3z9Dqx8VjxsxmE1lSfpZS+0LMcu/ostIK4b6cMMrCdQnNUdfrZu8FoteSEzk8sQ
- Xx+jzCCu9Ayx5xFSvv4sg==
-X-Spam-Flag: NO
-UI-OutboundReport: notjunk:1;M01:P0:Pc02993g7g8=;0a7pvSkYuou2uoBRC/e4F/MI86v
- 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
- QaE=
+X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|GV2PR04MB191767:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: 06b8fc4a-e619-4345-b9b4-c8f5cf36e68c
+request-id: 6799cceb-9963-4d5e-d874-08df57b11935
+X-MS-Office365-Filtering-Correlation-Id: 6799cceb-9963-4d5e-d874-08df57b11935
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|19092799006|366016|23010399003|1800799024|376014|22082099003|261026121527099003|261026140227099003|261022105027099003|261021121427099003|261102123227099003|261021123027099003|261028144727099003|10067099003|56012099006|18002099003|11063799006|4143699003|3023799007;
+X-Microsoft-Antispam-Message-Info:
+	XFjkcOagHuOOI1TQFzmcwIDD/cun7lmAFpGVR5S6NoIgHY8IpHg6uS4qfJVwgtec0A/oTh/0nm8TPen5j931t7YnEw9QMT4S/hTmVC/alMaXv96cL24Lxqtf6FSU4e+BM+I3epIxXZD1CcY6ciKCZHTgZkc/x/6GRyMO1/XoGdjPdtk2OXEswVGKrlnzNM4aPlk4oNxFJlhyhVI8q5ApruIjvhT0nd0xN8nEFVBu4os5ycU65FYpjhaM3zhwTC9kmYFuREoZ06sfgY+fbnUFg/0ZMept5YDGmv09qrU7KAw14bhUa4d10iHEJ8zwNxO60go509RTGNMe0FYhpEbzQjEfhuuSMSMjgzV3KcOtnGYiU1Z26L37+4QUZHK3pVQjjPnPlnVTrIgIG/XHAl+ZDFyG7wx86wcVK1c4ENtgQAM2P6zJyHF+qaJRo56TcrNp+7gs8GvyasDC6kVx1/MEfU9UWUfGwuR1Q9rGdAfxZT3urHfdD+8AOCHDczDiZsk925JNRRtUSIEw7BUupzNqBpfAJyoz3EDNTxgMpZGrVcrdK2Hh2dkeVH9nwZVzwBeMPYBslwT5jmNcKk70tXtCeIbrt322o48goMaxoMr2EvLpMYPHS1Epb/QRgv0v+C8ag10MQFVakpDM2kypkOUruDu3svNPBuMPT9oGCjGWOow=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(19092799006)(366016)(23010399003)(1800799024)(376014)(22082099003)(261026121527099003)(261026140227099003)(261022105027099003)(261021121427099003)(261102123227099003)(261021123027099003)(261028144727099003)(10067099003)(56012099006)(18002099003)(11063799006)(4143699003)(3023799007);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?xH81N1HdPdT4CunVlKdrkowUFojcLd6Nt6qkneRQrzD+KmiZScO4PDLZaccH?=
+ =?us-ascii?Q?1MMud+jE8WEw+lXz308ff9GKhWq9uqIc/sxONru3/Ueo0r+6zYAQxPpz+n6k?=
+ =?us-ascii?Q?TPNQUNQCM60EqLukfEDTE19SFoaAKXAUxG3J2nh+SJyR97Qluk91fS/BG1ne?=
+ =?us-ascii?Q?3EE6XSi8lH+iQI4riH9+Pzac0OR/84YXC8XVTnJ/DYA1XBhOrvDjWQFGGnKE?=
+ =?us-ascii?Q?LDzr+GmQBzz2zbh25ZdFmvzW3UgT9BQhFlAgrefB/6ctVez4fSNO9mlv1OGS?=
+ =?us-ascii?Q?2IxDDaO+/WfHRxU8y4FZXP3n9lU3Lbm1QNSyhPXvZB9jrAP2oYHkG9w+nlzc?=
+ =?us-ascii?Q?+6ibJqBcRX+8FCYRg0+bo6vkiAq/vmsR1/wm6JYKyiUYCoiSM1RUOjkOUPZ7?=
+ =?us-ascii?Q?tlYrQgQ4E4j4BaOuS3AApOCT2S4UzdyKRyS8CRdBkzU2K4aQwCgje8cYgtq4?=
+ =?us-ascii?Q?msIwiz+N05vCYbD8JO9qI8Mza+IClzAOUkRnlJyCLqSqV655nyy3vwBal6FK?=
+ =?us-ascii?Q?dBbbcX/vvZvLoOP4ARnopztURJYYRMnCti8cwZktmIDEEbYTQHm23aUr3VTo?=
+ =?us-ascii?Q?MquwiYtTSsGnFJzbv6NPoo3JQHiqs7N55W3qfiRCH2HP7EQH/upa9jU6jSrv?=
+ =?us-ascii?Q?HKD35TYVm5O0C8SDRDxeSNuqOnBIOiH0siiZKn/JjUu83/hKRnkODvdCpb3i?=
+ =?us-ascii?Q?Si+DoSFAmtqW3IXvlTXD4QDGfmtbAtFley2oZvsCLLJBzzIgpUDR6tHKGTlx?=
+ =?us-ascii?Q?dvxi5+7gpwzATH2xcVKa7v/VzBJ0GHEdO7HL+uGZs+wGG7itjxkbqXLQUphb?=
+ =?us-ascii?Q?kn6Qc5V78gzrqCoslBpTYT6dcpO1wgOSk8vJzlT+BJxjxziPR5TFAqXMwptP?=
+ =?us-ascii?Q?CJbyqU8s5kpC/OA+bKP2UjPNu2NQCH3s7SuoVNRMxTz5hgiQ8lGZJIY+KRI+?=
+ =?us-ascii?Q?uRRdXF1x9YaDOHBogTVzRHgaYnntcfaK4k9zVjjx4f0Ps+uUeiTblGbV9Uwx?=
+ =?us-ascii?Q?729RObVY1X0J522oZBd3fNiQD4Nsn4Yn2phgm7LPEYtYSs7Ce6ITVO/fOEf3?=
+ =?us-ascii?Q?RlvCwREMMUzM2bAn1WdUHqNyu7MgzYvaP2GhaNCkCtM9+BUMeScOIQ7hoej+?=
+ =?us-ascii?Q?n+IpTKD+hnejwf/wCxsPMbvOgFrUWvZLyHNhncIZAE7w6SFjYg6/ZJQKYX3f?=
+ =?us-ascii?Q?GpVxvLao9Kif+G2XagIYm/QBXm1ZE/lr4BswwjU5nGoujER8zM4ayxWqrCi/?=
+ =?us-ascii?Q?p21FsEbmdUWIkobdFVwhgh7yvmPMD8dIUBxqmMwnbsx628GNKq+s1wNyEQcH?=
+ =?us-ascii?Q?k9AqgnF/att+ZIG3QGb3NreKzn1roY02kSWftSKLidZY7sCBVtdTuusOOTxn?=
+ =?us-ascii?Q?GdikvJ2Yw9eZmkvaekJD5PJC/8uyFnhhayJank3DVd7a8Y2/GBMsaJfs97GM?=
+ =?us-ascii?Q?ACO8Cu62zBYpWzae/KkaYIrnxRdnxFKB1e2G7huTuzgSn1CTtHo0k2EhJTCM?=
+ =?us-ascii?Q?X9KOS+tRw3SGYDqvEd9Cln48UqEPqBx8fAM97i+RJdEDmaj19+P/jRUbHxfr?=
+ =?us-ascii?Q?qsCGihdXOBnd7I0MPD0Ec7wIaCBCV/vB90r8cgHG9A4saS2Qc+TaCd1Y/+wM?=
+ =?us-ascii?Q?PHuUvTbqqQWN4Nv3GtEY2s6GxNnfApahZJpPoofUGg8Sv9PpOjypMkwcCTz9?=
+ =?us-ascii?Q?j6kEBBIVNaNjf0YQyqp5Jp5a6CaANp4NCiS8tt/NAZSenP9uhZbOrGnY3G5S?=
+ =?us-ascii?Q?TTKd3AUSqNW9oO9RF1H+5UcL4pMEALBlbEG63esr2GbxZQCWICUx?=
+X-OriginatorOrg: oss.nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 6799cceb-9963-4d5e-d874-08df57b11935
+X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 11 Dec 2026 18:03:45.5865
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: 2qfD4vl3fKNjDXoeu7GdhMDlascl20fv+jrOBm4+BGrMTCA4aOv4UwzZiW4GiK0CchP4SIUdLKaJL0kyYU5x2dZFBMam+Z+T3+OdSvYx9JNfRwglTNnFVySd9ApFMmUV
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: GV2PR04MB191767
 
-Hi Andrea,
-
-Am 09.12.26 um 13:15 schrieb Andrea della Porta:
-> Hi Stefan,
+On Fri, Dec 11, 2026 at 07:21:13AM -0800, Daniel Byrne wrote:
+> idxd_wqs_quiesce() tests a queue's state and type without wq_lock and
+> takes the lock only for the quiesce itself. The enable and the disable
+> of a queue run under that lock from end to end, so the test can pass
+> while one of them is under way, and the quiesce then runs once it is
+> through. An enable that failed after it had stored the queue enabled
+> never initialized wq_active, and a disable has released it by then.
+> Either way percpu_ref_kill() works on a reference that has no data and
+> dereferences NULL.
 >
-> On 22:03 Mon 30 Nov     , Stefan Wahren wrote:
->> Hi Andrea,
->>
->> Am 27.11.26 um 13:22 schrieb Andrea della Porta:
->>> On BCM2711 the last four channels of the DMA block use a different, 40=
--bit
->>> programming model, and are going to be described by a separate DT node
->>> whose reg property only covers those channels. The driver however
->>> assumes that the register range always starts with channel 0.
->>>
->>> Derive the index of the first channel from the physical address of the
->>> register range, which is possible since the DMA block is 4 KiB aligned=
-,
->>> and only consider the channels covered by it. Channel numbers, and thu=
-s
->>> the dma-channel-mask and interrupt-names properties, keep referring to
->>> the whole DMA block.
->>>
->>> Also describe in the platform data which channels of the block use its
->>> programming model, and ignore the other ones: some device trees, e.g. =
-the
->>> downstream BCM2712 one, describe channels with different programming
->>> models using the same compatible, and driving them with the wrong one
->>> could corrupt memory.
->> Is this a real issue with upstream BCM2712 DT including this series?
-> Upstream DT has currently no issue with this, that check has been
-> added to avoid memory corruption in case someone is trying to use
-> the downstream DT with upstream kernel, which could likely happen in
-> practice.
-during my time as BCM2835 maintainer, I didn't spend any effort in=20
-downstream DT compability. I understand the benefits, but this isn't=20
-something we want to support/maintain.
-
-Best regards
+> The halt handler calls this for a halt that a system reset recovers
+> from, and the interrupt thread calls it when it cannot allocate the
+> work item for a revoked interrupt handle.
 >
-> Many thanks,
-> Andrea
+> Test the queue again once the lock is held. A queue that reads enabled
+> there has its reference. The test without the lock stays, as a filter.
+> It keeps the thread off the lock of a queue that it would not quiesce
+> anyway. Both callers run in the interrupt thread that also completes
+> the device commands, and a queue's lock is held across such commands.
+> The enable command of a kernel queue and the commands of a cdev open
+> are issued under the lock of a queue that does not read as an enabled
+> kernel queue, so the filter skips that queue and the thread does not
+> wait for its lock. Taking every queue's lock here would let the thread
+> and such a waiter wait for each other.
 >
->> Best regards
+> The filter does not help against a command that is issued under the
+> lock of a queue which does read as an enabled kernel queue. Among those
+> are the commands of an unbind, the ones that the enable of a kernel
+> queue issues after its enable command, for the interrupt handle and on
+> its error path, and the interrupt handle release of a terminate_all.
+> The thread waits behind them, as it did before. This change does not
+> alter the set of queues whose lock the thread takes.
+>
+> Fixes: 5b0c68c473a1 ("dmaengine: idxd: support reporting of halt interrupt")
+> Cc: stable@vger.kernel.org # 5.13+
+> Signed-off-by: Daniel Byrne <daniel1.byrne@intel.com>
+> ---
 
+Reviewed-by: Frank Li <Frank.Li@nxp.com>
+
+> v3: the comment in idxd_wqs_quiesce() and the changelog are corrected
+> after the sashiko.dev review of v2. They said that the enable of a
+> kernel queue stays off the queue's lock. That holds for its enable
+> command only. The code is unchanged.
+>
+> New in v2.
+>
+>  drivers/dma/idxd/init.c | 23 ++++++++++++++++++++++-
+>  1 file changed, 22 insertions(+), 1 deletion(-)
+>
+> diff --git a/drivers/dma/idxd/init.c b/drivers/dma/idxd/init.c
+> index 592651a96515..844a8d401894 100644
+> --- a/drivers/dma/idxd/init.c
+> +++ b/drivers/dma/idxd/init.c
+> @@ -1251,8 +1251,29 @@ void idxd_wqs_quiesce(struct idxd_device *idxd)
+>
+>  	for (i = 0; i < idxd->max_wqs; i++) {
+>  		wq = idxd->wqs[i];
+> +		/*
+> +		 * Skip a queue that does not read as an enabled kernel
+> +		 * queue without taking its lock. This runs in the thread
+> +		 * that completes the device commands. The enable command
+> +		 * of a kernel queue and the commands of a cdev open are
+> +		 * issued under the lock of such a queue, and this stays
+> +		 * off it. A command issued under the lock of a queue that
+> +		 * does read as one still makes this wait behind it. Among
+> +		 * those are the commands of an unbind and the ones that
+> +		 * the enable of a kernel queue issues after its enable
+> +		 * command, for the interrupt handle and on its error path.
+> +		 */
+> +		if (wq->state != IDXD_WQ_ENABLED || wq->type != IDXD_WQT_KERNEL)
+> +			continue;
+> +		/*
+> +		 * Test again under the lock. The enable and the disable of
+> +		 * a queue hold it from end to end, so a queue that reads
+> +		 * enabled here has its reference.
+> +		 */
+> +		mutex_lock(&wq->wq_lock);
+>  		if (wq->state == IDXD_WQ_ENABLED && wq->type == IDXD_WQT_KERNEL)
+> -			idxd_wq_quiesce(wq);
+> +			__idxd_wq_quiesce(wq);
+> +		mutex_unlock(&wq->wq_lock);
+>  	}
+>  }
+>
+> --
+> 2.43.0
+>
