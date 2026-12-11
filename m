@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797020282;
-	b=yJ1fR3E3nk03nkiW73fi5N3vpR347X3fWCv9S9jH4YNV0fL4y8+uW9f+JoRfjQxg0Zqx
-	 fhxoJ/3WLO+4NR9gkjPFleHT4Tj1DF9sLaoofQdkuAYT7RHAAAOzqLrMbA7tANBZfRfqL
-	 Kit/KRxqtd3sUmHVfgI36IPtYnXdIakmkJ6NPx06fzZUk+6GMWHSJlfbQ7F4XGtf7YW3d
-	 jpFGjqx/FJRoZSWeMtqEFB1ZMgtO7O7YTG4rtBBV0vo2rThoG4Of/QA/pmlbJpYDPpypd
-	 jTE+bPZpHoRDNvvd6mbj6+0D0cKPstb40wg8yyiJy1WNk8cb5YWtkxZalfi+znvmDsA==
+	t=1797020284;
+	b=IWTBQvKJMq32jtCRDfuO5ZwTh0wD+PtifPyeWtOpimiiVLwRltouLAzGZJ+LFCHncwWL
+	 6idH7pncSgLcZqZBQXhfXad8DrgaTZqFjrDxjUbXoC2qXp2ml78dxbkCxPyhAD5cdclf1
+	 22O7wfw2swl30FIX5xF0JEhRi7A4MNmyXpYX1brykctcJeBW0yKA+b9F9/qMfR2GF17vZ
+	 WfXK1LY1deOUmpAC9r6Jyj5qtV2r0B9XminCfmUh3ftYjDW73p0JUswYGPsHv1o9d1YUM
+	 KRJmcm8VQR2HPRKdd7Zhts2p5EZWuJVnywMmq1tnprI1vwiOfq6pM/gxGr65TEZ1u7Q==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797020282;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797020284;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=8GKdNg7HCkU3hv1Sul3RE457v8VT0lWJgY6DwIAGxY0=;
-	b=t5pQLUk4loPsbg0vpr2MX0/nz45zZSRg6VqFSpQmTtGT1rCWKKCa86UPXYxlgFUozBiv
-	 CuWh1QilfEjbZlfDy7ftY/wYZUF5oI6bGHaG2u8cPB9Ay25qM25fhZuWBsYMWcN3s63n9
-	 DZLAys5n5VuTmD15O3c/Z585dfi2ujWvOajdSLUM4bqwF2+VDxLAO9SFV7ST3AzfYqTlV
-	 291CK5vEFevylB4jmebN5WsL1T3hMFOOc45oVPNN7EgUZ8IqCQQzRzMGItWRqdykRJf0J
-	 FdkQnGeDvpokjc9V8mufybhgvDLrGI/J04N0HNDnD0mmGPmvRL4zJYfGOCnn8gy07VA==
+	bh=vAmqcpLf5gv+lQ2UxmYYVkd/iGxFxQHXpiq2HW8z3po=;
+	b=CK9d94Qm+bdbvPWJWDFj7W77hH2y6J387sbtSbPr9eA425z70OJGrR1p/z1eydAjqlTz
+	 /RlEnjfB/hy0jduE6V8aCbJ9/wTUYxv5Ump3Pr/j3udr5Ym30S9c+T6P3EPdB2o8ZpJI1
+	 l+XxGpY2Ho4R/3gXCy4+16Nw2bvdUjKjaPreRzY0iwRIq9idTVXGmRiqmC25hzJCwEQrU
+	 wKUFn0qwvAJjyIh2BVcDDMzaqnEQwvl7qSa1tAYSLzNjKpaZ2etkKMMbazG+JKt6lC0H2
+	 yoP5EUZte53kvTkfzU4nEbx7NFQ0AlTWMSFzyDH0tLR01j3EHNAcVBeoXf9BJHS98Yg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k4ziEkVb;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G6hqd8tK;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE6AF606A6BB;
-	Fri, 11 Dec 2026 20:18:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12E44606A6BD;
+	Fri, 11 Dec 2026 20:18:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k4ziEkVb
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G6hqd8tK
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797020282;
-	b=H2aOKj9iD4Qrj4ZqrlgSh0aPR4HdjK0uT1c4fTFKcVbGSmOryYiBwTgtia4LwopDNc+J
-	 Vw0UGLHFSi4LFPKe0k2GsYqwXAmU3bh9/g9LU0L0iWQuH8JaJ27iC04PjpIwdipQ5j3vg
-	 b3sX09yjqIzWPchMGi/Ried+Wft09JWmdylZeK+99cVzbkUeaafvulOT8bGmIGuvtIa+X
-	 UTeXj+TOQBETeLp69KqFdDI8Heo2FvIbWd/dwQ8uQh4qPzRpJ9fOQic67mXY56Q0eVQCo
-	 jnQ61ZfWunNk2v8FRznLE99k779T6FkusIXYLDE15EJxSi/SXEwbtUqESK//CbzspsQ==
+	t=1797020283;
+	b=juf8MQRC474pdxYxpjxvx1HRgK8oI+yOee4JV7zaIasJxrKYcFM9uNMmPjVGzQQ/jLvy
+	 aOMl5GFSzSlFuEEa+Kwh2cFuUzunQu+hqe+avJ5QVREUwk380Zu5WuvAVeFfNz9vYbkXo
+	 vsPusBwJnArqUgJy7g+NUZ7uqYo9sMvYuPTspKJTk/o7kIxV8qDCuWtfDkhAuXymOHUSW
+	 wplmp40OTwHP2NGz1emTBsVWQiYEW1aLDayK/I5qIXwRMRDX+06QKncaeMIFNHlBbEpd3
+	 vaHUeC4vg0eUNvLKGeiLpZeC5EQDTByKQYT89UwCG0sKH2HxJg8ATiFXAZWUAzpk1bg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797020282;
+	c=relaxed/relaxed; t=1797020283;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=8GKdNg7HCkU3hv1Sul3RE457v8VT0lWJgY6DwIAGxY0=;
-	b=VIidVwmCDa1NFbul8sXEbmVmm+syRkTHebPqRRrN/zzsxhlqRuZPdxu9FaQCDKvYwKrA
-	 PeVLkfZq3/gZQ9QnhHMX/mMA67fZapCHTXv8k6Lm+ka6G/SA0Xl4681qDpfgBOiwRF/+w
-	 YJvS+B/ggRRPA0FuORZE5bcyFMxaaP26QvIrhl5Q8pnalmtMi38x7va/rMsCQCjw3E2gX
-	 7jFLOHTUCwG9StVgeBeuF6myeE9OJauhUXYQQFM3gU/lvq0JIJSSca3cFbvCayC/XWrWk
-	 MwiKwxzNT93KkjMfn+Rvsfz0T86CW7LX9gFl01swLtEnZV6XWABpCXyPnXkxm+oCihg==
+	bh=vAmqcpLf5gv+lQ2UxmYYVkd/iGxFxQHXpiq2HW8z3po=;
+	b=Q3A8j17dqTufJRzIc4mYHmJuSW9kXAveTj0erf6fxPrDo5jP/IK+ap6gDTBnV920B2tz
+	 tnDBoxpRrL+iEXfgatq+YIP2UvKT+f/Elaph3Xha+/wig3ejdBMrnWZkuepK7iuB1Rc5/
+	 cq+LbXTZ00uuvjKdqwz6Ul77i+PEEyt3ZzhoXGilHsLhfBmkFfWNJr7q1Q093iaSdeWFQ
+	 NB6L0SJnpME3T4HgkCRjaMdoez6wMWVZzISlYvgni13T1D4CA9nas29uBdMFv6b5DZL6b
+	 M1/wz5B2rLGbCK6c1L47HJpXMQ5GZrK9sy2zjmOpJLhBNe39YocUV06YpBi9gWr70+w==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 3F1CB1F0156F;
-	Fri, 11 Dec 2026 20:17:53 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 683DA1F01574;
+	Fri, 11 Dec 2026 20:17:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797020282;
-	bh=8GKdNg7HCkU3hv1Sul3RE457v8VT0lWJgY6DwIAGxY0=;
+	s=k20260515; t=1797020283;
+	bh=vAmqcpLf5gv+lQ2UxmYYVkd/iGxFxQHXpiq2HW8z3po=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=k4ziEkVbXVP3Jw3acpawFj/eQyxjYlxlIoxIBCSf/yT6I1U2Jwz512Bjz8vaCDXZE
-	 ipZMRHGTztmD8usu6p8LoxdMPPybil7Cp/iXyiAE/btPgP3fTt0pG/W43dK+8V2bsE
-	 pc+N/NBQF7DWILrLtnGtjnoHqDR3TsA4ncY6qz6bjp54m2w1mPyfEXnavd1L9rpAy5
-	 1cmI874N7L+3uIUz73Wh4/dEb/KCtYjnpd3t4ad+Tz/Jq8SeKaUCAtWt7F5SULBB9R
-	 qHw/p4IeA4Yf5ZkAvranhrKkcdpimY5FbVmkGN4XKt50GjxjyoEQDF3t7Fn2QzeuY+
-	 a1FftYV9w1+cQ==
+	b=G6hqd8tKGIpzoSrrINhqgxSl758rnuCmofdN6oEdEgdigMkVw4QBDkrBx4hnsrJPf
+	 r+/wCKYomkExxddfJZneJFz9zgQmH+7wFwDSxRY2G6y4mIaAZ3M5h1ZB7PVDhQGqOZ
+	 dkBMkbBcnE/obIOCDHuxIzWrDXkayHvwS5iBncywF0ioWstfCJAB0TD1GmH3c96lgS
+	 it29Te+hCDRurnLOTAzhoTC2BK+iHGwx9Dpe20+xQS8z3zUYSwBzFphu7I95Ft/NdB
+	 tvQt+48Gn5Dby5YtET3nP/V022nSfh6hGSlht4jGea3uzInDoEJiRz8kLZFH/DoB6t
+	 0cc+9rL4zcf1Q==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 381DC52A33;
-	Fri, 11 Dec 2026 20:17:50 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 9717C52A15;
+	Fri, 11 Dec 2026 20:17:48 +0000 (UTC)
 From: Sai Sree Kartheek Adivi via B4 Relay <devnull+s-adivi.ti.com@kernel.org>
-Date: Sat, 12 Dec 2026 01:47:51 +0530
-Subject: [PATCH v14 18/20] dmaengine: ti: k3-udma-v2: Add support for
- PKTDMA V2
+Date: Sat, 12 Dec 2026 01:47:43 +0530
+Subject: [PATCH v14 10/20] dmaengine: ti: k3-udma: refactor resource setup
+ functions
 X-Mailing-List: dmaengine@vger.kernel.org
 List-Id: <dmaengine.vger.kernel.org>
 List-Post: <mailto:dmaengine@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:dmaengine+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261212-dma-upstream-v13-v14-18-016c68ce1fba@ti.com>
+Message-Id: <20261212-dma-upstream-v13-v14-10-016c68ce1fba@ti.com>
 References: <20261212-dma-upstream-v13-v14-0-016c68ce1fba@ti.com>
 In-Reply-To: <20261212-dma-upstream-v13-v14-0-016c68ce1fba@ti.com>
 To: Vignesh Raghavendra <vigneshr@ti.com>, Vinod Koul <vkoul@kernel.org>, 
@@ -95,13 +95,13 @@ To: Vignesh Raghavendra <vigneshr@ti.com>, Vinod Koul <vkoul@kernel.org>,
 Cc: dmaengine@vger.kernel.org, linux-kernel@vger.kernel.org, 
  linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org, 
  Sebin Francis <sebin.francis@ti.com>, 
- Sai Sree Kartheek Adivi <s-adivi@ti.com>
+ Sai Sree Kartheek Adivi <s-adivi@ti.com>, Frank Li <Frank.Li@nxp.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797020263; l=16063;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797020263; l=17391;
  i=s-adivi@ti.com; s=20261124; h=from:subject:message-id;
- bh=tvzOEQ2a7uxysZ8hbPh+KJGVqtComhjoPq1EDrCB7Yo=;
- b=O9InmK1wIbqeFa1AJe6FfDuidnJ6qMwJLYcDZBDSGOsDtc7cEmEXa10ETqsNmxVSEWqx6REIe
- n+Q7D1GVvIjDyRmgZF9rvCfm48WsXzYwfUktEIDm9Q7gXQaDDqL+GwF
+ bh=F60GNY8zh0JT8P/gJuxLnwXqCykQcoo4xOrrONn/Efw=;
+ b=QESmZsUQeywklXfcvpe87hRRnaVKWACzNs2Z5zUaaxD5CpitASYtYvRhlU3e2s+Zi4JzCH4/B
+ NmmPk8lUGouBSaywnXZtKkhqeIEKl4RY4ImAhOLniGTnM5HQhGELjPA
 X-Developer-Key: i=s-adivi@ti.com; a=ed25519;
  pk=EtOwVxmXDuYMgw3DqFtPDBpf8ZvbO89w1fJm4w5yPI8=
 X-Endpoint-Received: by B4 Relay for s-adivi@ti.com/20261124 with
@@ -112,58 +112,443 @@ Content-Transfer-Encoding: 7bit
 
 From: Sai Sree Kartheek Adivi <s-adivi@ti.com>
 
-The PKTDMA V2 is different than the existing PKTDMA supported by the
-k3-udma driver.
+The implementation of setup_resources, bcdma_setup_resources and
+pktdma_setup_resources is largely shared between all K3 UDMA variants
+with the only major difference being SCI resources setup. So,
+- Move the functions to k3-udma-common.c.
+- Split SCI resource setup for bcdma and pktdma into separate functions
+  in variant specific driver (k3-udma.c).
+- Add function pointers for setup_sci_resources in udma_dev and call
+  them as part of the actual resource setup implementations in
+  k3-udma-common.c to retain the existing functionality.
+- Also since setup_resources call udma_setup_resources which is not
+  required for all K3 UDMA variants, Add a function pointer in udma_dev
+  and use that to call udma_setup_resources.
+- Rename setup_resources to k3_udma_setup_resources to avoid polluting
+  global kernel namespace with generic symbol.
 
-The changes in PKTDMA V2 are:
-- Autopair: There is no longer a need for PSIL pair and AUTOPAIR bit
-  needs to set in the RT_CTL register.
-- Static channel mapping: Each channel is mapped to a single
-  peripheral.
-- Direct IRQs: There is no INT-A and interrupt lines from DMA are
-  directly connected to GIC.
-- Remote side configuration handled by DMA. So no need to write to
-  PEER registers to START / STOP / PAUSE / TEARDOWN.
-- Unified Channel Space: Tx and Rx channels share a single register
-  space. Each channel index is specifically fixed in hardware as either
-  Tx or Rx in an interleaved manner.
+This refactor improves code reuse and maintainability across multiple
+variants.
 
-Reviewed-by: Vignesh Raghavendra <vigneshr@ti.com>
+No functional changes intended.
+
+Reviewed-by: Frank Li <Frank.Li@nxp.com>
 Signed-off-by: Sai Sree Kartheek Adivi <s-adivi@ti.com>
 ---
- drivers/dma/ti/k3-udma-common.c  |  33 ++++--
- drivers/dma/ti/k3-udma-glue.c    |  23 ++++
- drivers/dma/ti/k3-udma-private.c |  22 +++-
- drivers/dma/ti/k3-udma-v2.c      | 236 ++++++++++++++++++++++++++++++++++++---
- drivers/dma/ti/k3-udma.h         |   3 +
- 5 files changed, 291 insertions(+), 26 deletions(-)
+ drivers/dma/ti/k3-udma-common.c | 196 ++++++++++++++++++++++++++++++++++++++++
+ drivers/dma/ti/k3-udma.c        | 174 ++---------------------------------
+ drivers/dma/ti/k3-udma.h        |   6 ++
+ 3 files changed, 209 insertions(+), 167 deletions(-)
 
 diff --git a/drivers/dma/ti/k3-udma-common.c b/drivers/dma/ti/k3-udma-common.c
-index 1199196b39c70..eaedb32072776 100644
+index 3cf6457895f1b..5ef111b7b2cdf 100644
 --- a/drivers/dma/ti/k3-udma-common.c
 +++ b/drivers/dma/ti/k3-udma-common.c
-@@ -2499,8 +2499,15 @@ static int pktdma_setup_resources(struct udma_dev *ud)
+@@ -9,7 +9,9 @@
+ #include <linux/dmaengine.h>
+ #include <linux/dma-mapping.h>
+ #include <linux/dmapool.h>
++#include <linux/of.h>
+ #include <linux/platform_device.h>
++#include <linux/soc/ti/ti_sci_inta_msi.h>
+ #include <linux/soc/ti/k3-ringacc.h>
+ #include <linux/slab.h>
  
- 	ud->tchan_map = devm_bitmap_zalloc(dev, ud->tchan_cnt, GFP_KERNEL);
- 	ud->tchans = devm_kzalloc_objs(dev, *ud->tchans, ud->tchan_cnt);
--	ud->rchan_map = devm_bitmap_zalloc(dev, ud->rchan_cnt, GFP_KERNEL);
--	ud->rchans = devm_kzalloc_objs(dev, *ud->rchans, ud->rchan_cnt);
-+	if (ud->match_data->version == K3_UDMA_V1) {
-+		ud->rchan_map = devm_bitmap_zalloc(dev, ud->rchan_cnt, GFP_KERNEL);
-+		ud->rchans = devm_kzalloc_objs(dev, *ud->rchans, ud->rchan_cnt);
+@@ -2341,5 +2343,199 @@ void bcdma_free_bchan_resources(struct udma_chan *uc)
+ }
+ EXPORT_SYMBOL_GPL(bcdma_free_bchan_resources);
+ 
++static int bcdma_setup_resources(struct udma_dev *ud)
++{
++	int ret;
++	struct device *dev = ud->dev;
++	u32 cap;
++
++	/* Set up the throughput level start indexes */
++	cap = udma_read(ud->mmrs[MMR_GCFG], 0x2c);
++	if (BCDMA_CAP3_UBCHAN_CNT(cap)) {
++		ud->bchan_tpl.levels = 3;
++		ud->bchan_tpl.start_idx[1] = BCDMA_CAP3_UBCHAN_CNT(cap);
++		ud->bchan_tpl.start_idx[0] = BCDMA_CAP3_HBCHAN_CNT(cap);
++	} else if (BCDMA_CAP3_HBCHAN_CNT(cap)) {
++		ud->bchan_tpl.levels = 2;
++		ud->bchan_tpl.start_idx[0] = BCDMA_CAP3_HBCHAN_CNT(cap);
 +	} else {
-+		ud->rchan_map = ud->tchan_map;
-+		ud->rchans = ud->tchans;
-+		ud->chan_map = ud->tchan_map;
-+		ud->chans = ud->tchans;
++		ud->bchan_tpl.levels = 1;
 +	}
- 	ud->rflow_in_use = devm_kzalloc_objs(dev, unsigned long,
- 					     BITS_TO_LONGS(ud->rflow_cnt));
- 	ud->rflows = devm_kzalloc_objs(dev, *ud->rflows, ud->rflow_cnt);
-@@ -2603,13 +2610,21 @@ int k3_udma_setup_resources(struct udma_dev *ud)
- 		}
- 		break;
- 	case DMA_TYPE_PKTDMA:
++
++	cap = udma_read(ud->mmrs[MMR_GCFG], 0x30);
++	if (BCDMA_CAP4_URCHAN_CNT(cap)) {
++		ud->rchan_tpl.levels = 3;
++		ud->rchan_tpl.start_idx[1] = BCDMA_CAP4_URCHAN_CNT(cap);
++		ud->rchan_tpl.start_idx[0] = BCDMA_CAP4_HRCHAN_CNT(cap);
++	} else if (BCDMA_CAP4_HRCHAN_CNT(cap)) {
++		ud->rchan_tpl.levels = 2;
++		ud->rchan_tpl.start_idx[0] = BCDMA_CAP4_HRCHAN_CNT(cap);
++	} else {
++		ud->rchan_tpl.levels = 1;
++	}
++
++	if (BCDMA_CAP4_UTCHAN_CNT(cap)) {
++		ud->tchan_tpl.levels = 3;
++		ud->tchan_tpl.start_idx[1] = BCDMA_CAP4_UTCHAN_CNT(cap);
++		ud->tchan_tpl.start_idx[0] = BCDMA_CAP4_HTCHAN_CNT(cap);
++	} else if (BCDMA_CAP4_HTCHAN_CNT(cap)) {
++		ud->tchan_tpl.levels = 2;
++		ud->tchan_tpl.start_idx[0] = BCDMA_CAP4_HTCHAN_CNT(cap);
++	} else {
++		ud->tchan_tpl.levels = 1;
++	}
++
++	ud->bchan_map = devm_bitmap_zalloc(dev, ud->bchan_cnt, GFP_KERNEL);
++	ud->bchans = devm_kzalloc_objs(dev, *ud->bchans, ud->bchan_cnt);
++	ud->tchan_map = devm_bitmap_zalloc(dev, ud->tchan_cnt, GFP_KERNEL);
++	ud->tchans = devm_kzalloc_objs(dev, *ud->tchans, ud->tchan_cnt);
++	ud->rchan_map = devm_bitmap_zalloc(dev, ud->rchan_cnt, GFP_KERNEL);
++	ud->rchans = devm_kzalloc_objs(dev, *ud->rchans, ud->rchan_cnt);
++	/* BCDMA do not really have flows, but the driver expect it */
++	ud->rflow_in_use = devm_kzalloc_objs(dev, unsigned long,
++					     BITS_TO_LONGS(ud->rchan_cnt));
++	ud->rflows = devm_kzalloc_objs(dev, *ud->rflows, ud->rchan_cnt);
++
++	if (!ud->bchan_map || !ud->tchan_map || !ud->rchan_map ||
++	    !ud->rflow_in_use || !ud->bchans || !ud->tchans || !ud->rchans ||
++	    !ud->rflows)
++		return -ENOMEM;
++
++	if (!ud->bcdma_setup_sci_resources) {
++		dev_err(dev, "bcdma_setup_sci_resources is required\n");
++		return -EINVAL;
++	}
++
++	ret = ud->bcdma_setup_sci_resources(ud);
++	if (ret)
++		return ret;
++
++	return 0;
++}
++
++static int pktdma_setup_resources(struct udma_dev *ud)
++{
++	int ret;
++	struct device *dev = ud->dev;
++	u32 cap3;
++
++	/* Set up the throughput level start indexes */
++	cap3 = udma_read(ud->mmrs[MMR_GCFG], 0x2c);
++	if (UDMA_CAP3_UCHAN_CNT(cap3)) {
++		ud->tchan_tpl.levels = 3;
++		ud->tchan_tpl.start_idx[1] = UDMA_CAP3_UCHAN_CNT(cap3);
++		ud->tchan_tpl.start_idx[0] = UDMA_CAP3_HCHAN_CNT(cap3);
++	} else if (UDMA_CAP3_HCHAN_CNT(cap3)) {
++		ud->tchan_tpl.levels = 2;
++		ud->tchan_tpl.start_idx[0] = UDMA_CAP3_HCHAN_CNT(cap3);
++	} else {
++		ud->tchan_tpl.levels = 1;
++	}
++
++	ud->rchan_tpl.levels = ud->tchan_tpl.levels;
++	ud->rchan_tpl.start_idx[0] = ud->tchan_tpl.start_idx[0];
++	ud->rchan_tpl.start_idx[1] = ud->tchan_tpl.start_idx[1];
++
++	ud->tchan_map = devm_bitmap_zalloc(dev, ud->tchan_cnt, GFP_KERNEL);
++	ud->tchans = devm_kzalloc_objs(dev, *ud->tchans, ud->tchan_cnt);
++	ud->rchan_map = devm_bitmap_zalloc(dev, ud->rchan_cnt, GFP_KERNEL);
++	ud->rchans = devm_kzalloc_objs(dev, *ud->rchans, ud->rchan_cnt);
++	ud->rflow_in_use = devm_kzalloc_objs(dev, unsigned long,
++					     BITS_TO_LONGS(ud->rflow_cnt));
++	ud->rflows = devm_kzalloc_objs(dev, *ud->rflows, ud->rflow_cnt);
++	ud->tflow_map = devm_bitmap_zalloc(dev, ud->tflow_cnt, GFP_KERNEL);
++
++	if (!ud->tchan_map || !ud->rchan_map || !ud->tflow_map || !ud->tchans ||
++	    !ud->rchans || !ud->rflows || !ud->rflow_in_use)
++		return -ENOMEM;
++
++	if (!ud->pktdma_setup_sci_resources) {
++		dev_err(dev, "pktdma_setup_sci_resources is required\n");
++		return -EINVAL;
++	}
++
++	ret = ud->pktdma_setup_sci_resources(ud);
++	if (ret)
++		return ret;
++
++	return 0;
++}
++
++int k3_udma_setup_resources(struct udma_dev *ud)
++{
++	struct device *dev = ud->dev;
++	int ch_count, ret;
++
++	switch (ud->match_data->type) {
++	case DMA_TYPE_UDMA:
++		if (!ud->udma_setup_resources)
++			return -EINVAL;
++		ret = ud->udma_setup_resources(ud);
++		break;
++	case DMA_TYPE_BCDMA:
++		ret = bcdma_setup_resources(ud);
++		break;
++	case DMA_TYPE_PKTDMA:
++		ret = pktdma_setup_resources(ud);
++		break;
++	default:
++		return -EINVAL;
++	}
++
++	if (ret)
++		return ret;
++
++	ch_count  = ud->bchan_cnt + ud->tchan_cnt + ud->rchan_cnt;
++	if (ud->bchan_cnt)
++		ch_count -= bitmap_weight(ud->bchan_map, ud->bchan_cnt);
++	ch_count -= bitmap_weight(ud->tchan_map, ud->tchan_cnt);
++	ch_count -= bitmap_weight(ud->rchan_map, ud->rchan_cnt);
++	if (!ch_count)
++		return -ENODEV;
++
++	ud->channels = devm_kzalloc_objs(dev, *ud->channels, ch_count);
++	if (!ud->channels)
++		return -ENOMEM;
++
++	switch (ud->match_data->type) {
++	case DMA_TYPE_UDMA:
++		dev_info(dev,
++			 "Channels: %d (tchan: %u, rchan: %u, gp-rflow: %u)\n",
++			 ch_count,
++			 ud->tchan_cnt - bitmap_weight(ud->tchan_map,
++						       ud->tchan_cnt),
++			 ud->rchan_cnt - bitmap_weight(ud->rchan_map,
++						       ud->rchan_cnt),
++			 ud->rflow_cnt - bitmap_weight(ud->rflow_gp_map,
++						       ud->rflow_cnt));
++		break;
++	case DMA_TYPE_BCDMA:
++		dev_info(dev,
++			 "Channels: %d (bchan: %u, tchan: %u, rchan: %u)\n",
++			 ch_count,
++			 ud->bchan_cnt - bitmap_weight(ud->bchan_map,
++						       ud->bchan_cnt),
++			 ud->tchan_cnt - bitmap_weight(ud->tchan_map,
++						       ud->tchan_cnt),
++			 ud->rchan_cnt - bitmap_weight(ud->rchan_map,
++						       ud->rchan_cnt));
++		break;
++	case DMA_TYPE_PKTDMA:
++		dev_info(dev,
++			 "Channels: %d (tchan: %u, rchan: %u)\n",
++			 ch_count,
++			 ud->tchan_cnt - bitmap_weight(ud->tchan_map,
++						       ud->tchan_cnt),
++			 ud->rchan_cnt - bitmap_weight(ud->rchan_map,
++						       ud->rchan_cnt));
++		break;
++	default:
++		break;
++	}
++
++	return ch_count;
++}
++EXPORT_SYMBOL_GPL(k3_udma_setup_resources);
++
+ MODULE_DESCRIPTION("Texas Instruments K3 UDMA Common Library");
+ MODULE_LICENSE("GPL v2");
+diff --git a/drivers/dma/ti/k3-udma.c b/drivers/dma/ti/k3-udma.c
+index 9805650df3d09..c5de54d2a24a6 100644
+--- a/drivers/dma/ti/k3-udma.c
++++ b/drivers/dma/ti/k3-udma.c
+@@ -2083,7 +2083,7 @@ static const char * const range_names[] = {
+ 	[RM_RANGE_TFLOW] = "ti,sci-rm-range-tflow",
+ };
+ 
+-static int udma_setup_resources(struct udma_dev *ud)
++int udma_setup_resources(struct udma_dev *ud)
+ {
+ 	int ret, i, j;
+ 	struct device *dev = ud->dev;
+@@ -2238,69 +2238,13 @@ static int udma_setup_resources(struct udma_dev *ud)
+ 	return 0;
+ }
+ 
+-static int bcdma_setup_resources(struct udma_dev *ud)
++static int bcdma_setup_sci_resources(struct udma_dev *ud)
+ {
+ 	int ret, i, j;
+ 	struct device *dev = ud->dev;
+ 	struct ti_sci_resource *rm_res, irq_res;
+ 	struct udma_tisci_rm *tisci_rm = &ud->tisci_rm;
+ 	const struct udma_oes_offsets *oes = &ud->soc_data->oes;
+-	u32 cap;
+-
+-	/* Set up the throughput level start indexes */
+-	cap = udma_read(ud->mmrs[MMR_GCFG], 0x2c);
+-	if (BCDMA_CAP3_UBCHAN_CNT(cap)) {
+-		ud->bchan_tpl.levels = 3;
+-		ud->bchan_tpl.start_idx[1] = BCDMA_CAP3_UBCHAN_CNT(cap);
+-		ud->bchan_tpl.start_idx[0] = BCDMA_CAP3_HBCHAN_CNT(cap);
+-	} else if (BCDMA_CAP3_HBCHAN_CNT(cap)) {
+-		ud->bchan_tpl.levels = 2;
+-		ud->bchan_tpl.start_idx[0] = BCDMA_CAP3_HBCHAN_CNT(cap);
+-	} else {
+-		ud->bchan_tpl.levels = 1;
+-	}
+-
+-	cap = udma_read(ud->mmrs[MMR_GCFG], 0x30);
+-	if (BCDMA_CAP4_URCHAN_CNT(cap)) {
+-		ud->rchan_tpl.levels = 3;
+-		ud->rchan_tpl.start_idx[1] = BCDMA_CAP4_URCHAN_CNT(cap);
+-		ud->rchan_tpl.start_idx[0] = BCDMA_CAP4_HRCHAN_CNT(cap);
+-	} else if (BCDMA_CAP4_HRCHAN_CNT(cap)) {
+-		ud->rchan_tpl.levels = 2;
+-		ud->rchan_tpl.start_idx[0] = BCDMA_CAP4_HRCHAN_CNT(cap);
+-	} else {
+-		ud->rchan_tpl.levels = 1;
+-	}
+-
+-	if (BCDMA_CAP4_UTCHAN_CNT(cap)) {
+-		ud->tchan_tpl.levels = 3;
+-		ud->tchan_tpl.start_idx[1] = BCDMA_CAP4_UTCHAN_CNT(cap);
+-		ud->tchan_tpl.start_idx[0] = BCDMA_CAP4_HTCHAN_CNT(cap);
+-	} else if (BCDMA_CAP4_HTCHAN_CNT(cap)) {
+-		ud->tchan_tpl.levels = 2;
+-		ud->tchan_tpl.start_idx[0] = BCDMA_CAP4_HTCHAN_CNT(cap);
+-	} else {
+-		ud->tchan_tpl.levels = 1;
+-	}
+-
+-	ud->bchan_map = devm_kmalloc_objs(dev, unsigned long,
+-					  BITS_TO_LONGS(ud->bchan_cnt));
+-	ud->bchans = devm_kzalloc_objs(dev, *ud->bchans, ud->bchan_cnt);
+-	ud->tchan_map = devm_kmalloc_objs(dev, unsigned long,
+-					  BITS_TO_LONGS(ud->tchan_cnt));
+-	ud->tchans = devm_kzalloc_objs(dev, *ud->tchans, ud->tchan_cnt);
+-	ud->rchan_map = devm_kmalloc_objs(dev, unsigned long,
+-					  BITS_TO_LONGS(ud->rchan_cnt));
+-	ud->rchans = devm_kzalloc_objs(dev, *ud->rchans, ud->rchan_cnt);
+-	/* BCDMA do not really have flows, but the driver expect it */
+-	ud->rflow_in_use = devm_kzalloc_objs(dev, unsigned long,
+-					     BITS_TO_LONGS(ud->rchan_cnt));
+-	ud->rflows = devm_kzalloc_objs(dev, *ud->rflows, ud->rchan_cnt);
+-
+-	if (!ud->bchan_map || !ud->tchan_map || !ud->rchan_map ||
+-	    !ud->rflow_in_use || !ud->bchans || !ud->tchans || !ud->rchans ||
+-	    !ud->rflows)
+-		return -ENOMEM;
+ 
+ 	/* Get resource ranges from tisci */
+ 	for (i = 0; i < RM_RANGE_LAST; i++) {
+@@ -2464,47 +2408,13 @@ static int bcdma_setup_resources(struct udma_dev *ud)
+ 	return 0;
+ }
+ 
+-static int pktdma_setup_resources(struct udma_dev *ud)
++static int pktdma_setup_sci_resources(struct udma_dev *ud)
+ {
+ 	int ret, i, j;
+ 	struct device *dev = ud->dev;
+ 	struct ti_sci_resource *rm_res, irq_res;
+ 	struct udma_tisci_rm *tisci_rm = &ud->tisci_rm;
+ 	const struct udma_oes_offsets *oes = &ud->soc_data->oes;
+-	u32 cap3;
+-
+-	/* Set up the throughput level start indexes */
+-	cap3 = udma_read(ud->mmrs[MMR_GCFG], 0x2c);
+-	if (UDMA_CAP3_UCHAN_CNT(cap3)) {
+-		ud->tchan_tpl.levels = 3;
+-		ud->tchan_tpl.start_idx[1] = UDMA_CAP3_UCHAN_CNT(cap3);
+-		ud->tchan_tpl.start_idx[0] = UDMA_CAP3_HCHAN_CNT(cap3);
+-	} else if (UDMA_CAP3_HCHAN_CNT(cap3)) {
+-		ud->tchan_tpl.levels = 2;
+-		ud->tchan_tpl.start_idx[0] = UDMA_CAP3_HCHAN_CNT(cap3);
+-	} else {
+-		ud->tchan_tpl.levels = 1;
+-	}
+-
+-	ud->rchan_tpl.levels = ud->tchan_tpl.levels;
+-	ud->rchan_tpl.start_idx[0] = ud->tchan_tpl.start_idx[0];
+-	ud->rchan_tpl.start_idx[1] = ud->tchan_tpl.start_idx[1];
+-
+-	ud->tchan_map = devm_kmalloc_objs(dev, unsigned long,
+-					  BITS_TO_LONGS(ud->tchan_cnt));
+-	ud->tchans = devm_kzalloc_objs(dev, *ud->tchans, ud->tchan_cnt);
+-	ud->rchan_map = devm_kmalloc_objs(dev, unsigned long,
+-					  BITS_TO_LONGS(ud->rchan_cnt));
+-	ud->rchans = devm_kzalloc_objs(dev, *ud->rchans, ud->rchan_cnt);
+-	ud->rflow_in_use = devm_kzalloc_objs(dev, unsigned long,
+-					     BITS_TO_LONGS(ud->rflow_cnt));
+-	ud->rflows = devm_kzalloc_objs(dev, *ud->rflows, ud->rflow_cnt);
+-	ud->tflow_map = devm_kmalloc_objs(dev, unsigned long,
+-					  BITS_TO_LONGS(ud->tflow_cnt));
+-
+-	if (!ud->tchan_map || !ud->rchan_map || !ud->tflow_map || !ud->tchans ||
+-	    !ud->rchans || !ud->rflows || !ud->rflow_in_use)
+-		return -ENOMEM;
+ 
+ 	/* Get resource ranges from tisci */
+ 	for (i = 0; i < RM_RANGE_LAST; i++) {
+@@ -2615,79 +2525,6 @@ static int pktdma_setup_resources(struct udma_dev *ud)
+ 	return 0;
+ }
+ 
+-static int setup_resources(struct udma_dev *ud)
+-{
+-	struct device *dev = ud->dev;
+-	int ch_count, ret;
+-
+-	switch (ud->match_data->type) {
+-	case DMA_TYPE_UDMA:
+-		ret = udma_setup_resources(ud);
+-		break;
+-	case DMA_TYPE_BCDMA:
+-		ret = bcdma_setup_resources(ud);
+-		break;
+-	case DMA_TYPE_PKTDMA:
+-		ret = pktdma_setup_resources(ud);
+-		break;
+-	default:
+-		return -EINVAL;
+-	}
+-
+-	if (ret)
+-		return ret;
+-
+-	ch_count  = ud->bchan_cnt + ud->tchan_cnt + ud->rchan_cnt;
+-	if (ud->bchan_cnt)
+-		ch_count -= bitmap_weight(ud->bchan_map, ud->bchan_cnt);
+-	ch_count -= bitmap_weight(ud->tchan_map, ud->tchan_cnt);
+-	ch_count -= bitmap_weight(ud->rchan_map, ud->rchan_cnt);
+-	if (!ch_count)
+-		return -ENODEV;
+-
+-	ud->channels = devm_kzalloc_objs(dev, *ud->channels, ch_count);
+-	if (!ud->channels)
+-		return -ENOMEM;
+-
+-	switch (ud->match_data->type) {
+-	case DMA_TYPE_UDMA:
+-		dev_info(dev,
+-			 "Channels: %d (tchan: %u, rchan: %u, gp-rflow: %u)\n",
+-			 ch_count,
+-			 ud->tchan_cnt - bitmap_weight(ud->tchan_map,
+-						       ud->tchan_cnt),
+-			 ud->rchan_cnt - bitmap_weight(ud->rchan_map,
+-						       ud->rchan_cnt),
+-			 ud->rflow_cnt - bitmap_weight(ud->rflow_gp_map,
+-						       ud->rflow_cnt));
+-		break;
+-	case DMA_TYPE_BCDMA:
+-		dev_info(dev,
+-			 "Channels: %d (bchan: %u, tchan: %u, rchan: %u)\n",
+-			 ch_count,
+-			 ud->bchan_cnt - bitmap_weight(ud->bchan_map,
+-						       ud->bchan_cnt),
+-			 ud->tchan_cnt - bitmap_weight(ud->tchan_map,
+-						       ud->tchan_cnt),
+-			 ud->rchan_cnt - bitmap_weight(ud->rchan_map,
+-						       ud->rchan_cnt));
+-		break;
+-	case DMA_TYPE_PKTDMA:
 -		dev_info(dev,
 -			 "Channels: %d (tchan: %u, rchan: %u)\n",
 -			 ch_count,
@@ -171,416 +556,60 @@ index 1199196b39c70..eaedb32072776 100644
 -						       ud->tchan_cnt),
 -			 ud->rchan_cnt - bitmap_weight(ud->rchan_map,
 -						       ud->rchan_cnt));
-+		if (ud->match_data->version == K3_UDMA_V1) {
-+			dev_info(dev,
-+				 "Channels: %d (tchan: %u, rchan: %u)\n",
-+				 ch_count,
-+				 ud->tchan_cnt - bitmap_weight(ud->tchan_map,
-+							       ud->tchan_cnt),
-+				 ud->rchan_cnt - bitmap_weight(ud->rchan_map,
-+							       ud->rchan_cnt));
-+		} else {
-+			dev_info(dev,
-+				 "Channels: %d (tchan + rchan: %u)\n",
-+				 ch_count,
-+				 ud->chan_cnt - bitmap_weight(ud->chan_map,
-+							      ud->chan_cnt));
-+		}
- 		break;
- 	default:
- 		break;
-diff --git a/drivers/dma/ti/k3-udma-glue.c b/drivers/dma/ti/k3-udma-glue.c
-index 34b282d9a727a..d25f8f46a4301 100644
---- a/drivers/dma/ti/k3-udma-glue.c
-+++ b/drivers/dma/ti/k3-udma-glue.c
-@@ -166,6 +166,29 @@ static int of_k3_udma_glue_parse_chn(struct device_node *chn_np,
- 		goto out_put_spec;
- 
- 	thread_id = dma_spec.args[0];
-+
-+	/*
-+	 * V2 PKTDMA DT specifiers encode the hardware flow/channel ID in
-+	 * args[0] rather than the PSI-L thread ID used by V1. Resolve the
-+	 * PSI-L thread ID before the common path checks the direction bit.
-+	 */
-+	if (common->udmax->match_data->version == K3_UDMA_V2 &&
-+	    xudma_is_pktdma(common->udmax)) {
-+		struct psil_endpoint_config *ep_cfg;
-+		u32 psil_thread_id;
-+		bool dev_to_mem;
-+
-+		ep_cfg = psil_get_ep_config_by_id(thread_id, true,
-+						  &psil_thread_id, &dev_to_mem);
-+		if (IS_ERR(ep_cfg)) {
-+			dev_err(common->dev,
-+				"No PSI-L config for flow %u\n", thread_id);
-+			ret = PTR_ERR(ep_cfg);
-+			goto out_put_spec;
-+		}
-+		thread_id = psil_thread_id;
-+	}
-+
- 	if (dma_spec.args_count == 2) {
- 		if (dma_spec.args[1] > 2 && !xudma_is_pktdma(common->udmax)) {
- 			dev_err(common->dev, "Invalid channel atype: %u\n",
-diff --git a/drivers/dma/ti/k3-udma-private.c b/drivers/dma/ti/k3-udma-private.c
-index 2f40dc1b01a73..dcc70888c6bf3 100644
---- a/drivers/dma/ti/k3-udma-private.c
-+++ b/drivers/dma/ti/k3-udma-private.c
-@@ -193,16 +193,30 @@ EXPORT_SYMBOL(xudma_is_pktdma);
- 
- int xudma_pktdma_tflow_get_irq(struct udma_dev *ud, int udma_tflow_id)
+-		break;
+-	default:
+-		break;
+-	}
+-
+-	return ch_count;
+-}
+-
+ static int udma_probe(struct platform_device *pdev)
  {
--	const struct udma_oes_offsets *oes = &ud->soc_data->oes;
-+	if (ud->match_data->version == K3_UDMA_V1) {
-+		const struct udma_oes_offsets *oes = &ud->soc_data->oes;
+ 	struct device_node *navss_node = pdev->dev.parent->of_node;
+@@ -2730,6 +2567,9 @@ static int udma_probe(struct platform_device *pdev)
+ 	ud->decrement_byte_counters = udma_decrement_byte_counters;
+ 	ud->psil_pair = navss_psil_pair;
+ 	ud->psil_unpair = navss_psil_unpair;
++	ud->udma_setup_resources = udma_setup_resources;
++	ud->bcdma_setup_sci_resources = bcdma_setup_sci_resources;
++	ud->pktdma_setup_sci_resources = pktdma_setup_sci_resources;
  
--	return msi_get_virq(ud->dev, udma_tflow_id + oes->pktdma_tchan_flow);
-+		return msi_get_virq(ud->dev, udma_tflow_id + oes->pktdma_tchan_flow);
-+	}
-+	struct platform_device *pdev = to_platform_device(ud->dev);
-+	char irq_name[10];
-+
-+	snprintf(irq_name, sizeof(irq_name), "tx-%u", udma_tflow_id);
-+	return platform_get_irq_byname(pdev, irq_name);
- }
- EXPORT_SYMBOL(xudma_pktdma_tflow_get_irq);
- 
- int xudma_pktdma_rflow_get_irq(struct udma_dev *ud, int udma_rflow_id)
- {
--	const struct udma_oes_offsets *oes = &ud->soc_data->oes;
-+	if (ud->match_data->version == K3_UDMA_V1) {
-+		const struct udma_oes_offsets *oes = &ud->soc_data->oes;
- 
--	return msi_get_virq(ud->dev, udma_rflow_id + oes->pktdma_rchan_flow);
-+		return msi_get_virq(ud->dev, udma_rflow_id + oes->pktdma_rchan_flow);
-+	}
-+	struct platform_device *pdev = to_platform_device(ud->dev);
-+	char irq_name[10];
-+
-+	snprintf(irq_name, sizeof(irq_name), "rx-%u", udma_rflow_id);
-+	return platform_get_irq_byname(pdev, irq_name);
- }
- EXPORT_SYMBOL(xudma_pktdma_rflow_get_irq);
-diff --git a/drivers/dma/ti/k3-udma-v2.c b/drivers/dma/ti/k3-udma-v2.c
-index 143237139b1ab..ec604e9db8f4f 100644
---- a/drivers/dma/ti/k3-udma-v2.c
-+++ b/drivers/dma/ti/k3-udma-v2.c
-@@ -614,7 +614,7 @@ static int udma_v2_alloc_rx_resources(struct udma_chan *uc)
- 
- 	rflow = uc->rflow;
- 	if (ud->tflow_cnt)
--		fd_ring_id = ud->tflow_cnt + rflow->id;
-+		fd_ring_id = rflow->id;
- 	else
- 		fd_ring_id = uc->rchan->id;
- 	ret = k3_ringacc_request_rings_pair(ud->ringacc, fd_ring_id, -1,
-@@ -807,6 +807,155 @@ static int bcdma_v2_alloc_chan_resources(struct dma_chan *chan)
- 	return ret;
- }
- 
-+static int pktdma_v2_alloc_chan_resources(struct dma_chan *chan)
-+{
-+	struct udma_chan *uc = to_udma_chan(chan);
-+	struct udma_dev *ud = to_udma_dev(chan->device);
-+	struct platform_device *pdev = to_platform_device(ud->dev);
-+	char irq_name[10];
-+	u32 irq_ring_idx;
-+	int ret;
-+
-+	/*
-+	 * Make sure that the completion is in a known state:
-+	 * No teardown, the channel is idle
-+	 */
-+	reinit_completion(&uc->teardown_completed);
-+	complete_all(&uc->teardown_completed);
-+	uc->state = UDMA_CHAN_IS_IDLE;
-+
-+	switch (uc->config.dir) {
-+	case DMA_MEM_TO_DEV:
-+		/* Slave transfer synchronized - mem to dev (TX) transfer */
-+		dev_dbg(uc->ud->dev, "%s: chan%d as MEM-to-DEV\n", __func__,
-+			uc->id);
-+
-+		ret = udma_v2_alloc_tx_resources(uc);
-+		if (ret) {
-+			uc->config.remote_thread_id = -1;
-+			goto err_res_free;
-+		}
-+
-+		uc->config.src_thread = ud->psil_base + uc->tchan->id;
-+		uc->config.dst_thread = uc->config.remote_thread_id;
-+		uc->config.dst_thread |= K3_PSIL_DST_THREAD_ID_OFFSET;
-+
-+		/*
-+		 * Use the tx flow ID here, matching how the TX ring itself
-+		 * was addressed in udma_v2_alloc_tx_resources() and how the
-+		 * glue layer (xudma_pktdma_tflow_get_irq()) looks up this
-+		 * same IRQ, instead of mapped_channel_id.
-+		 */
-+		irq_ring_idx = uc->tchan->tflow_id;
-+		break;
-+	case DMA_DEV_TO_MEM:
-+		/* Slave transfer synchronized - dev to mem (RX) transfer */
-+		dev_dbg(uc->ud->dev, "%s: chan%d as DEV-to-MEM\n", __func__,
-+			uc->id);
-+
-+		ret = udma_v2_alloc_rx_resources(uc);
-+		if (ret) {
-+			uc->config.remote_thread_id = -1;
-+			goto err_res_free;
-+		}
-+
-+		uc->config.src_thread = uc->config.remote_thread_id;
-+		uc->config.dst_thread = (ud->psil_base + uc->rchan->id) |
-+					K3_PSIL_DST_THREAD_ID_OFFSET;
-+
-+		/* Use the rx flow ID here, see the DMA_MEM_TO_DEV case above */
-+		irq_ring_idx = uc->rflow->id;
-+		udma_write(uc->rflow->reg_rt, UDMA_RX_FLOWRT_RFA, BIT(28));
-+		break;
-+	default:
-+		/* Can not happen */
-+		dev_err(uc->ud->dev, "%s: chan%d invalid direction (%u)\n",
-+			__func__, uc->id, uc->config.dir);
-+		return -EINVAL;
-+	}
-+
-+	/* check if the channel configuration was successful */
-+	if (ret)
-+		goto err_res_free;
-+
-+	if (udma_is_chan_running(uc)) {
-+		dev_warn(ud->dev, "chan%d: is running!\n", uc->id);
-+		ud->reset_chan(uc, false);
-+		if (udma_is_chan_running(uc)) {
-+			dev_err(ud->dev, "chan%d: won't stop!\n", uc->id);
-+			ret = -EBUSY;
-+			goto err_res_free;
-+		}
-+	}
-+
-+	uc->dma_dev = dmaengine_get_dma_device(chan);
-+	uc->hdesc_pool = dma_pool_create(uc->name, uc->dma_dev,
-+					 uc->config.hdesc_size, ud->desc_align,
-+					 0);
-+	if (!uc->hdesc_pool) {
-+		dev_err(ud->ddev.dev,
-+			"Descriptor pool allocation failed\n");
-+		uc->use_dma_pool = false;
-+		ret = -ENOMEM;
-+		goto err_res_free;
-+	}
-+
-+	uc->use_dma_pool = true;
-+
-+	uc->psil_paired = true;
-+
-+	INIT_DELAYED_WORK(&uc->tx_drain.work, udma_check_tx_completion);
-+
-+	udma_reset_rings(uc);
-+
-+	if (uc->config.dir == DMA_MEM_TO_DEV)
-+		snprintf(irq_name, sizeof(irq_name), "tx-%u", irq_ring_idx);
-+	else
-+		snprintf(irq_name, sizeof(irq_name), "rx-%u", irq_ring_idx);
-+	uc->irq_num_ring = platform_get_irq_byname(pdev, irq_name);
-+	if (uc->irq_num_ring < 0) {
-+		ret = uc->irq_num_ring;
-+		goto err_res_free;
-+	}
-+
-+	ret = request_irq(uc->irq_num_ring, udma_v2_ring_irq_handler,
-+			  IRQF_SHARED | IRQF_TRIGGER_HIGH, uc->name, uc);
-+
-+	if (ret) {
-+		dev_err(ud->dev, "chan%d: ring irq request failed\n", uc->id);
-+		goto err_irq_free;
-+	}
-+
-+	uc->irq_num_udma = 0;
-+
-+	if (uc->tchan)
-+		dev_dbg(ud->dev,
-+			"chan%d: tchan%d, tflow%d, Remote thread: 0x%04x\n",
-+			uc->id, uc->tchan->id, uc->tchan->tflow_id,
-+			uc->config.remote_thread_id);
-+	else if (uc->rchan)
-+		dev_dbg(ud->dev,
-+			"chan%d: rchan%d, rflow%d, Remote thread: 0x%04x\n",
-+			uc->id, uc->rchan->id, uc->rflow->id,
-+			uc->config.remote_thread_id);
-+	return 0;
-+
-+err_irq_free:
-+	uc->irq_num_ring = 0;
-+err_res_free:
-+	udma_free_tx_resources(uc);
-+	udma_free_rx_resources(uc);
-+
-+	udma_reset_uchan(uc);
-+
-+	if (uc->use_dma_pool) {
-+		dma_pool_destroy(uc->hdesc_pool);
-+		uc->use_dma_pool = false;
-+	}
-+
-+	return ret;
-+}
-+
- static enum dma_status udma_v2_tx_status(struct dma_chan *chan,
- 					 dma_cookie_t cookie,
- 					 struct dma_tx_state *txstate)
-@@ -1069,11 +1218,34 @@ static struct udma_match_data bcdma_v2_am62l_data = {
- 	.rchan_cnt = 128,
- };
- 
-+static struct udma_match_data pktdma_v2_am62l_data = {
-+	.type = DMA_TYPE_PKTDMA,
-+	.version = K3_UDMA_V2,
-+	.psil_base = 0x1000,
-+	.enable_memcpy_support = false, /* PKTDMA does not support MEM_TO_MEM */
-+	.flags = UDMA_FLAGS_J7_CLASS,
-+	.statictr_z_mask = GENMASK(23, 0),
-+	.burst_size = {
-+		TI_SCI_RM_UDMAP_CHAN_BURST_SIZE_64_BYTES, /* Normal Channels */
-+		0, /* No H Channels */
-+		0, /* No UH Channels */
-+	},
-+	.tchan_cnt = 97,
-+	.rchan_cnt = 97,
-+	.chan_cnt = 97,
-+	.tflow_cnt = 112,
-+	.rflow_cnt = 112,
-+};
-+
- static const struct of_device_id udma_of_match[] = {
- 	{
- 		.compatible = "ti,am62l-dmss-bcdma",
- 		.data = &bcdma_v2_am62l_data,
- 	},
-+	{
-+		.compatible = "ti,am62l-dmss-pktdma",
-+		.data = &pktdma_v2_am62l_data,
-+	},
- 	{ /* Sentinel */ },
- };
- 
-@@ -1092,15 +1264,23 @@ static int udma_v2_get_mmrs(struct platform_device *pdev, struct udma_dev *ud)
- 	if (IS_ERR(ud->mmrs[V2_MMR_GCFG]))
- 		return PTR_ERR(ud->mmrs[V2_MMR_GCFG]);
- 
--	ud->bchan_cnt = ud->match_data->bchan_cnt;
--	/* There are no tchan and rchan in BCDMA_V2.
-+	/* There are no tchan and rchan in BCDMA_V2 and PKTDMA_V2.
- 	 * Duplicate chan as tchan and rchan to keep the common code
--	 * in k3-udma-common.c functional for BCDMA_V2.
-+	 * in k3-udma-common.c functional.
- 	 */
--	ud->chan_cnt = ud->match_data->chan_cnt;
--	ud->tchan_cnt = ud->match_data->chan_cnt;
--	ud->rchan_cnt = ud->match_data->chan_cnt;
--	ud->rflow_cnt = ud->chan_cnt;
-+	if (ud->match_data->type == DMA_TYPE_BCDMA) {
-+		ud->bchan_cnt = ud->match_data->bchan_cnt;
-+		ud->chan_cnt = ud->match_data->chan_cnt;
-+		ud->tchan_cnt = ud->match_data->chan_cnt;
-+		ud->rchan_cnt = ud->match_data->chan_cnt;
-+		ud->rflow_cnt = ud->chan_cnt;
-+	} else if (ud->match_data->type == DMA_TYPE_PKTDMA) {
-+		ud->chan_cnt = ud->match_data->chan_cnt;
-+		ud->tchan_cnt = ud->match_data->tchan_cnt;
-+		ud->rchan_cnt = ud->match_data->rchan_cnt;
-+		ud->tflow_cnt = ud->match_data->tflow_cnt;
-+		ud->rflow_cnt = ud->match_data->rflow_cnt;
-+	}
- 
- 	for (i = 1; i < V2_MMR_LAST; i++) {
- 		if (i == V2_MMR_BCHANRT && ud->bchan_cnt == 0)
-@@ -1154,6 +1334,7 @@ static int udma_v2_probe(struct platform_device *pdev)
- 	ud->reset_chan = udma_v2_reset_chan;
- 	ud->decrement_byte_counters = udma_v2_decrement_byte_counters;
- 	ud->bcdma_setup_sci_resources = NULL;
-+	ud->pktdma_setup_sci_resources = NULL;
- 
- 	ret = udma_v2_get_mmrs(pdev, ud);
+ 	ret = udma_get_mmrs(pdev, ud);
  	if (ret)
-@@ -1161,7 +1342,24 @@ static int udma_v2_probe(struct platform_device *pdev)
+@@ -2859,7 +2699,7 @@ static int udma_probe(struct platform_device *pdev)
+ 	INIT_LIST_HEAD(&ud->ddev.channels);
+ 	INIT_LIST_HEAD(&ud->desc_to_purge);
  
- 	struct k3_ringacc_init_data ring_init_data = {0};
- 
--	ring_init_data.num_rings = ud->bchan_cnt + ud->chan_cnt;
-+	if (ud->match_data->type == DMA_TYPE_BCDMA) {
-+		ring_init_data.num_rings = ud->bchan_cnt + ud->chan_cnt;
-+	} else if (ud->match_data->type == DMA_TYPE_PKTDMA) {
-+		/*
-+		 * tflow_cnt == rflow_cnt on this hardware and tx/rx flow IDs
-+		 * for a given channel coincide, so a single ring array sized
-+		 * to rflow_cnt covers both; any extra flow indices beyond a
-+		 * channel's own ID are reserved for that channel and not
-+		 * reused elsewhere, so there is no collision.
-+		 */
-+		ring_init_data.num_rings = ud->rflow_cnt;
-+
-+		ud->rflow_rt = devm_platform_ioremap_resource_byname(pdev, "ringrt");
-+		if (IS_ERR(ud->rflow_rt))
-+			return PTR_ERR(ud->rflow_rt);
-+
-+		ring_init_data.base_rt = ud->rflow_rt;
-+	}
- 
- 	ud->ringacc = k3_ringacc_dmarings_init(pdev, &ring_init_data);
- 
-@@ -1170,8 +1368,10 @@ static int udma_v2_probe(struct platform_device *pdev)
- 
- 	dma_cap_set(DMA_SLAVE, ud->ddev.cap_mask);
- 
--	dma_cap_set(DMA_CYCLIC, ud->ddev.cap_mask);
--	ud->ddev.device_prep_dma_cyclic = udma_prep_dma_cyclic;
-+	if (ud->match_data->type != DMA_TYPE_PKTDMA) {
-+		dma_cap_set(DMA_CYCLIC, ud->ddev.cap_mask);
-+		ud->ddev.device_prep_dma_cyclic = udma_prep_dma_cyclic;
-+	}
- 
- 	ud->ddev.device_config = udma_slave_config;
- 	ud->ddev.device_prep_slave_sg = udma_prep_slave_sg;
-@@ -1185,8 +1385,18 @@ static int udma_v2_probe(struct platform_device *pdev)
- 	ud->ddev.dbg_summary_show = udma_dbg_summary_show;
- #endif
- 
--	ud->ddev.device_alloc_chan_resources =
--		bcdma_v2_alloc_chan_resources;
-+	switch (ud->match_data->type) {
-+	case DMA_TYPE_BCDMA:
-+		ud->ddev.device_alloc_chan_resources =
-+			bcdma_v2_alloc_chan_resources;
-+		break;
-+	case DMA_TYPE_PKTDMA:
-+		ud->ddev.device_alloc_chan_resources =
-+			pktdma_v2_alloc_chan_resources;
-+		break;
-+	default:
-+		return -EINVAL;
-+	}
- 
- 	ud->ddev.device_free_chan_resources = udma_free_chan_resources;
+-	ch_count = setup_resources(ud);
++	ch_count = k3_udma_setup_resources(ud);
+ 	if (ch_count <= 0)
+ 		return ch_count;
  
 diff --git a/drivers/dma/ti/k3-udma.h b/drivers/dma/ti/k3-udma.h
-index 7249669589bdd..337f4a099ffc7 100644
+index 9c7866cec203e..67800d4a7815a 100644
 --- a/drivers/dma/ti/k3-udma.h
 +++ b/drivers/dma/ti/k3-udma.h
-@@ -28,8 +28,11 @@
- #define UDMA_RX_FLOW_ID_FW_OES_REG	0x80
- #define UDMA_RX_FLOW_ID_FW_STATUS_REG	0x88
+@@ -358,6 +358,9 @@ struct udma_dev {
+ 			 u32 dst_thread);
+ 	int (*psil_unpair)(struct udma_dev *ud, u32 src_thread,
+ 			   u32 dst_thread);
++	int (*udma_setup_resources)(struct udma_dev *ud);
++	int (*bcdma_setup_sci_resources)(struct udma_dev *ud);
++	int (*pktdma_setup_sci_resources)(struct udma_dev *ud);
+ };
  
-+#define UDMA_RX_FLOWRT_RFA             0x8
+ struct udma_desc {
+@@ -641,6 +644,9 @@ struct udma_bchan *__udma_reserve_bchan(struct udma_dev *ud, enum udma_tp_level
+ struct udma_tchan *__udma_reserve_tchan(struct udma_dev *ud, enum udma_tp_level tpl, int id);
+ struct udma_rchan *__udma_reserve_rchan(struct udma_dev *ud, enum udma_tp_level tpl, int id);
+ 
++int udma_setup_resources(struct udma_dev *ud);
++int k3_udma_setup_resources(struct udma_dev *ud);
 +
- /* BCHANRT/TCHANRT/RCHANRT registers */
- #define UDMA_CHAN_RT_CTL_REG		0x0
-+#define UDMA_CHAN_RT_CFG_REG		0x4
- #define UDMA_CHAN_RT_SWTRIG_REG		0x8
- #define UDMA_CHAN_RT_STDATA_REG		0x80
- 
+ /* Direct access to UDMA low lever resources for the glue layer */
+ int xudma_navss_psil_pair(struct udma_dev *ud, u32 src_thread, u32 dst_thread);
+ int xudma_navss_psil_unpair(struct udma_dev *ud, u32 src_thread,
 
 -- 
 2.56.1
