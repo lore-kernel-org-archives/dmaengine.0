@@ -1,99 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.16
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796980639;
-	b=ICeAWOwFFtH9xEeAzJzFaz6NccCPyOjdobiVUnMCjsPPyd4S5NPXAndDUKNfrEPVlB7G
-	 WWAeY+8LTVS8W76RY+R21i8C/rvTlnIRS+IOV/sGJDpIycn/SI5rqvjKv5oH3TvdSvl8K
-	 BD6IPYfybNAzgxgrOdfFd/fPn1qJm1hW/1Ek23pmlJBMbw+TbrWh/40UC+aeFmkwUjpit
-	 Z9FfeQUCVljyQiqEuGRdnTpp3+v5fnQtN68sdfjkD/E2xPRNMg1UyoUm+IbM0L2dgDdBh
-	 H8j9z6r1fYs962RxyO0togc/K2Y3AcsSsDuYwJ3Hzf0kywf95iKHI+kmOHuDX9yblog==
+	t=1796980647;
+	b=KZ8vIOr6ms9jWIVF4LOtVr1h/n5erseVN7sUXK3xeqdCbAyAAv2e5LNiMxvkRr9Cd5fL
+	 LcF1N5pusKd3qfkw2KTgyowAzI2KfRHHmHiSjCHiZfmGk27KVWWSbU99egeCWJ0xUynFS
+	 wuEfAUo8RfO4AZE/0BbY2SvqT6zBq3WPt/5OytauEd68gX9R4DoblB2ydEImVRetnWdwT
+	 N5RZwQKyvSJpX9QOTs1QC3VT0+TVHC4YX+pGKNhG6wfgFnh8QW+b7Hrjkvl9F+G4Br7dj
+	 54g+/++t9raTultYLtr7wzKLrcBmVR4/ylNtalKSyj4Q3FZtBqSWZEfvGQTgpgJg8CQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796980639;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Subject:
-	 From:To:Cc:Date:In-Reply-To:References:Organization:Content-Type:
-	 Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=F6iwOAkBDRHLTS5tLNK3iGjwFDKvxY999IKu8IJ9jOc=;
-	b=s4UyE7VQ9yY54lizjfBjULzjx21vxctA+KSKiBKfYFKQsLdBgrvDsOvyl1xvxFx4+P3Q
-	 Tl0G6GPFRbNT9ri85n7aig/8UpCs6N02tGXyV9hSjXd09BWGQNnZRBKMKKh5fSF5Wo+SG
-	 j41HxTneZB7g5/mu4gbzHJOLowbMmJvPu+1XuU+vDQU+M0Kat1URjCJcUFWjnhj3bZ20Z
-	 GlSAbKGIqVlOWvIFsxCENGUQEQwtvl90JnmUsTTeLa4OcU+rcchHV9X+/xDibMkJFnK8T
-	 CqUVtt8jIneXmogdvGJar36I2qNl2rP8WXuUEMjrF5b1tJQObXG3GIoSV/oKM8Qphnw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796980647;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=owG6ytAn2Mwqf6gABhfPj5MNH5NZPJCG41UrmYayRY4=;
+	b=XrJCGDjX7plpS5q1U6t94hAxnNkzZgHppmbdJF6TVDZs2BC1VOKm7DNPLFn4gnXh7Yc2
+	 nvpvhniiJ7/u+t/SHDk8egPqoEzQex8+SAuMVxZqw9v7TnpxwPHZxbSmc2GMrS/UcNVyh
+	 8w3yaAvwsWQQ3Oi0+YSQOQuKqSK1vL6kZ3LrlnKO8shGCrRiXSBTKJZeYzQx4SEmOUOLr
+	 unn7/9GS6j6rVQBI/kBkppPY80uLHZ1Fl4plyw+gh00aS9K77CNlctb3sFVnp5gIwkB5s
+	 hzVDZwvoi9VE9n7iNGhiY6qbCelP11PZo2sht0e0GWTQNCiDg3WJpQGFAbTChHFT0GQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Wkq3ewXV;
-	arc=none smtp.remote-ip=192.198.163.16
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.16])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=stu.pku.edu.cn;
+	spf=pass smtp.mailfrom=stu.pku.edu.cn;
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b="XwK/JEwB";
+	arc=none smtp.remote-ip=45.254.49.197
+Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 473CF606A31A;
-	Fri, 11 Dec 2026 09:17:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 473CF606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64D12606A680;
+	Fri, 11 Dec 2026 09:17:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 64D12606A680
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Wkq3ewXV
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796980640; x=1828516640;
-  h=message-id:subject:from:to:cc:date:in-reply-to:
-   references:content-transfer-encoding:mime-version;
-  bh=F6iwOAkBDRHLTS5tLNK3iGjwFDKvxY999IKu8IJ9jOc=;
-  b=Wkq3ewXV8Q0Fy+yP7wdpjpaHBWrdHMFzwZdEfZhcMo20EeJpHIFKjWRP
-   D5bWtHJXkx/sI6hqfVG24iA0tq0q/Czlc13mu51aYUjed4w6fAIGKCgHP
-   asmA0RwztOPtCh2ZgncC3JLEOKv1804uAL00+h0PhscYBajQaH+t00P1r
-   BBJaTiPKNtlPMOU2jGNlnbFZPM+ZKWjN/qqpoFj99OviE1EulR9IfgIpc
-   PuObL1YfZN8dXR/Co9BjgXisSt4fK+JlhBpis/VEKdmXsxTn7fjp2A/yx
-   IBxLEFgGj/r2XURtqbDxYjqzntOx9YY94KCiZK3gIGAcaxqAPl1QmWFZb
-   w==;
-X-CSE-ConnectionGUID: H1oIUa9tQqCrnYDLx8g6BQ==
-X-CSE-MsgGUID: h1S4XNgcQN+7jcz0fAIUGQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11992"; a="6007190"
-X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
-   d="scan'208";a="6007190"
-Received: from fmviesa001.fm.intel.com ([10.60.135.141])
-  by fmvoesa110.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 01:17:19 -0800
-X-CSE-ConnectionGUID: ylZPUTV7T+qcEU8TUbqnsw==
-X-CSE-MsgGUID: kkDhY6CiSoOg+QbcV8BdAg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
-   d="scan'208";a="16003824"
-Received: from klitkey1-mobl1.ger.corp.intel.com (HELO [10.245.244.175]) ([10.245.244.175])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 01:17:11 -0800
-Message-ID: <429082c4b6a5f340439c77b864eb01df518cec56.camel@linux.intel.com>
-Subject: Re: [PATCH 00/17] dma-buf: Introduce dma_shared_buf and
- dma_addr_list to replace sg_table
-From: Thomas =?ISO-8859-1?Q?Hellstr=F6m?= <thomas.hellstrom@linux.intel.com>
-To: Alistair Popple <apopple@nvidia.com>, Karol Wachowski	
- <karol.wachowski@linux.intel.com>, Sumit Semwal <sumit.semwal@linaro.org>, 
- Christian =?ISO-8859-1?Q?K=F6nig?=	 <christian.koenig@amd.com>, Philipp
- Stanner <phasta@kernel.org>, David Airlie	 <airlied@gmail.com>, Simona
- Vetter <simona@ffwll.ch>, Rodrigo Vivi	 <rodrigo.vivi@intel.com>, Matthew
- Brost <matthew.brost@intel.com>, Jason Gunthorpe <jgg@ziepe.ca>, Leon
- Romanovsky <leon@kernel.org>, Kees Cook <kees@kernel.org>, "Gustavo A. R.
- Silva" <gustavoars@kernel.org>, Alex Williamson <alex@shazbot.org>, Kevin
- Tian <kevin.tian@intel.com>,  "Joerg Roedel (AMD)"	 <joro@8bytes.org>, Will
- Deacon <will@kernel.org>, Robin Murphy	 <robin.murphy@arm.com>
-Cc: dri-devel@lists.freedesktop.org, linux-media@vger.kernel.org, 
-	linaro-mm-sig@lists.linaro.org, intel-xe@lists.freedesktop.org, 
-	linux-rdma@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-hardening@vger.kernel.org, kvm@vger.kernel.org,
- iommu@lists.linux.dev,  Alexey Kardashevskiy	 <aik@amd.com>, Mina Almasry
- <almasrymina@google.com>, Baolu Lu	 <baolu.lu@linux.intel.com>,
- chaitanyak@nvidia.com, Dongwon Kim	 <dongwon.kim@intel.com>, Felix Kuehling
- <felix.kuehling@amd.com>, 	jhubbard@nvidia.com, Karl Mehltretter
- <kmehltretter@gmail.com>, Vivek Kasireddy	 <vivek.kasireddy@intel.com>, Xu
- Yilun <yilun.xu@linux.intel.com>, 	zhipingz@meta.com, Danilo Krummrich
- <dakr@kernel.org>, Vinod Koul	 <vkoul@kernel.org>, Frank Li
- <Frank.Li@kernel.org>, dmaengine@vger.kernel.org
-Date: Fri, 11 Dec 2026 10:17:08 +0100
-In-Reply-To: <20261211-dmabuf_shared_buf-v1-0-7bb2331c1de5@nvidia.com>
-References: <20261211-dmabuf_shared_buf-v1-0-7bb2331c1de5@nvidia.com>
-Organization: Intel Sweden AB, Registration Number: 556189-6027
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.58.3 (3.58.3-2.fc43) 
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=XwK/JEwB
+Received: from AAStation.lan (unknown [58.206.232.49])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 70963b231;
+	Fri, 11 Dec 2026 17:17:23 +0800 (GMT+08:00)
+From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+To: Basavaraj Natikar <Basavaraj.Natikar@amd.com>,
+	Vinod Koul <vkoul@kernel.org>,
+	dmaengine@vger.kernel.org
+Cc: Frank Li <Frank.Li@kernel.org>,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] dmaengine: ae4dma: initialize queue state before requesting IRQs
+Date: Fri, 11 Dec 2026 17:17:21 +0800
+Message-ID: <20261211091722.553790-1-yuanfuxie@stu.pku.edu.cn>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: dmaengine@vger.kernel.org
 List-Id: <dmaengine.vger.kernel.org>
 List-Post: <mailto:dmaengine@vger.kernel.org>
@@ -103,27 +55,94 @@ List-Unsubscribe: <mailto:dmaengine+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:dmaengine+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa2646496fa03a1kunme68b5ba2cf6dd
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDGksYVkNCTx1CHx9OT0odS1YeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
+	NMVUpLS1VLWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=XwK/JEwBHjEqLvt3QQun1bM5ezLFZA568aTO+W86aj2FEu6xwD/YFffxl8TMxSjd0fNYrf9MbviQ35wrybL79ZOnH+IK+4ddsM60GdPmOxByQcwqu0NW/XPeo9/3sbnwnia4oi1jjmG6j0lvwFIH3bL29D7Cx6Vp+U4Y9QQiO30=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=owG6ytAn2Mwqf6gABhfPj5MNH5NZPJCG41UrmYayRY4=;
+	h=date:mime-version:subject:message-id:from;
 
-Hi, Alistair.
+ae4_core_init() requests each queue interrupt before the per-queue wait
+queue, command list and completion are initialized. request_irq() starts
+the line, and ae4_core_irq_handler() unconditionally calls
+wake_up(&ae4cmd_q->q_w), so an interrupt delivered in that window walks a
+zero-initialized wait queue head and dereferences a NULL entry in hardirq
+context.
 
-On Fri, 2026-12-11 at 19:31 +1100, Alistair Popple wrote:
-> This series is a continuation and rework of the DMA-buf mapping types
-> series based on feedback from the DMA-buf maintainers.
->=20
-> It aims to allow removing sg_table usage from dma-buf whilst also
-> removing the private interconnect hack in iommufd. This also allows
-> iommufd to map other dma-bufs. The aim of this initial version is to
-> gather further feedback on the design direction.
->=20
-> It is a simplification of the dma mapping types series [1]. Instead
-> of
-> trying to solve both the data-type and buffer placement problem in a
-> single series it focusses on the data-types and the usage model for
-> those. Buffer placement can be dealt with at a later time.
+The controller is not reset and its interrupts are not masked before the
+requests either, so stale status left by kexec or by a previous user of
+the engine reaches the handler immediately.
 
-Does this mean that any interconnect negotiation and re-negotiation is
-intended to bolted on top of this if implemented? That is, included in
-"Buffer placement" in the above sentence?
+Initialize the queue state before the interrupt is published.
 
-Thanks,
-Thomas
+The crash seen when the injected interrupt arrives during the window:
+
+ BUG: KASAN: null-ptr-deref in __wake_up_common+0x62/0x110
+ Read of size 8 at addr 0000000000000000 by task sh/304
+ Call Trace:
+  <IRQ>
+  __wake_up_common+0x62/0x110
+  __wake_up+0x36/0x60
+  ae4_core_irq_handler+0x99/0xb0 [ae4dma]
+  __handle_irq_event_percpu+0x115/0x430
+  handle_irq_event+0x59/0xc0
+  handle_edge_irq+0x1a1/0x360
+  </IRQ>
+
+Fixes: 90a30e268d9bd29dac63fece0509f9f8d4835d57 ("dmaengine: ae4dma: Add AMD ae4dma controller driver")
+Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+---
+ drivers/dma/amd/ae4dma/ae4dma-dev.c | 9 ++++-----
+ 1 file changed, 4 insertions(+), 5 deletions(-)
+
+Tested on v7.3 (KASAN + LOCKDEP) in QEMU. The unmodified driver was built
+out-of-tree and bound to a QEMU edu PCI device through driver_override;
+the MSI vector was injected in the window after devm_request_irq().
+Before the patch the guest reports "BUG: KASAN: null-ptr-deref in
+__wake_up_common+0x62/0x110" with ae4_core_irq_handler() on the stack
+(3/3 runs); with the patch the same injection produces no splat. Builds
+with W=1 and default options are warning-free.
+
+
+diff --git a/drivers/dma/amd/ae4dma/ae4dma-dev.c b/drivers/dma/amd/ae4dma/ae4dma-dev.c
+index 8de3bef41b58..6cf266280805 100644
+--- a/drivers/dma/amd/ae4dma/ae4dma-dev.c
++++ b/drivers/dma/amd/ae4dma/ae4dma-dev.c
+@@ -106,6 +106,10 @@ int ae4_core_init(struct ae4_device *ae4)
+ 
+ 		cmd_q->reg_control = pt->io_regs + ((i + 1) * AE4_Q_SZ);
+ 
++		INIT_LIST_HEAD(&ae4cmd_q->cmd);
++		init_waitqueue_head(&ae4cmd_q->q_w);
++		init_completion(&ae4cmd_q->cmp);
++
+ 		ret = devm_request_irq(dev, ae4->ae4_irq[i], ae4_core_irq_handler, 0,
+ 				       dev_name(pt->dev), ae4cmd_q);
+ 		if (ret)
+@@ -133,9 +137,6 @@ int ae4_core_init(struct ae4_device *ae4)
+ 		writel(lower_32_bits(cmd_q->qdma_tail), cmd_q->reg_control + AE4_Q_BASE_L_OFF);
+ 		writel(upper_32_bits(cmd_q->qdma_tail), cmd_q->reg_control + AE4_Q_BASE_H_OFF);
+ 
+-		INIT_LIST_HEAD(&ae4cmd_q->cmd);
+-		init_waitqueue_head(&ae4cmd_q->q_w);
+-
+ 		ae4cmd_q->pws = alloc_ordered_workqueue("ae4dma_%d", WQ_MEM_RECLAIM, ae4cmd_q->id);
+ 		if (!ae4cmd_q->pws) {
+ 			ae4_destroy_work(ae4);
+@@ -143,8 +144,6 @@ int ae4_core_init(struct ae4_device *ae4)
+ 		}
+ 		INIT_DELAYED_WORK(&ae4cmd_q->p_work, ae4_pending_work);
+ 		queue_delayed_work(ae4cmd_q->pws, &ae4cmd_q->p_work,  usecs_to_jiffies(100));
+-
+-		init_completion(&ae4cmd_q->cmp);
+ 	}
+ 
+ 	ret = pt_dmaengine_register(pt);
+-- 
+2.43.0
+
