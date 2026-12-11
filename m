@@ -1,54 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797024407;
-	b=PLeGFWOf2cT7MaN65BiVZf38fpuDCR5T1bAwa18whAp2Xk/HU2oaCfv/5TX8iz91u9+y
-	 a9rzsh5tPtc3ZhSY1fZU8hm7fJvGQZUgK6YryymprfkE+n8BD+rSudNbV16z38MxN66qZ
-	 9h1ADVGOq7v3jbjBlX8re90T0T1Hw7DI3cJmdtj5aazXzeFdlGHLlK10RaiUKg+DuyW6N
-	 GKd9oz9Go8uFoaB6CGiLSysF+s0YBZKA6993LH6KpoH7HhBM28J7V4YdM5BCiPVLQG29O
-	 aqGm/AWdM43smaGGQ5xIKjcr4RHNzysIOPuSehpAMJ1unC7XxcXYdGP6blnycwnAlTg==
+	t=1797024412;
+	b=xxlkcQYGLUaZishdb3Oa3cQEwm5TpZaRAYo6W437OV8zWDSoRXIN/QFWKJm7o8XvpIjj
+	 4nC4s8ybI2Bdxy9B2Nu77XTw+J1U4WCvRYr8CUZMAuO8l7jHxtwN48Vh+3PgeeeTlhfjj
+	 kzpGiBrC1MN7bdgu7rnMSHl2ZZYAGuB2ZvLsC6kVq0SWK7/bZkjTEBAraGCcvjsY+t90w
+	 u65qmFIbT+5yZ9ecWWlUx2V2+6qG9qRUvwYhKvFHHFhKyqfW6sFjwzGjAgJg/vFjH0wed
+	 +Qmu3n5Zysrmvp6LJVMFHAh98/XOVdokkzzIngV8Kod5UCeTmemObmOaAhOlznp6GCg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797024407;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797024412;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=X5QqbUP7V7kgRrj5Z3oX3iu+cp1fGHD4uhNwSDlYvoY=;
-	b=Qw+0XcnHpPxXrE4vkq2SlmzJMFenrgqBY1PustZbHTu9Q8n8OA3rIA4IqdPRQBAafqSg
-	 M3/au6EiQEDEjzGs5wXZ+xwpZSPZFzhdPbGsb4k2HVfiZaJ4HCoOa/TC3i4sywkptbE+N
-	 DoO0/us/WsnFy9+oG03zRVGeKQOX9U8QPZ7fQjIW8BmRlue0JTYrJX1FLeIoxBDHiKz4N
-	 jNt0lBmtNcEj4EcBo7Bzuvd6IFdUGFbkDTnIuRVIdSeFOBCHlnYfNG+jDdADsQPkkj8tM
-	 r92P+hG9WR7t4wQBBtuhkSXcaHCJyoTvlLjpmpWmlrw7J9RFktX4noSMtDcaB+5P1pQ==
+	bh=hewPSOO3GNf35pNo9cb3QnAT1sTFo+9+ZsPOT02A5u8=;
+	b=mBIHSUWE/x9UI+Q4FNRUZyvhhI1QA/cFqtAGeiInZLTKZ/x0My6dzNiYs88oLlZ7O4bh
+	 4fFhJ5phFo0N5BWNNDEXjGuN6pjJSfHAIvxtawsqoRivmrpWiHsA9rQsU9v+i3SC8wjDk
+	 o5QgKOde06jWkwQS9Pzs9s35CRmZGtTTWxBJA2D3k2EUM7QROn1PwWdmACusdp9pQqqXK
+	 U1VDhwbWWcBfZUlgbL7lg3Ysu/0ewSgInHPz7A/IuV1pT98DpG7lcTJayG8p7/Rw0qGLS
+	 MBUNCRyCv6hU6DTpc9VGxjhbFCDvkOg/3N8uyBvtMevXfCwQYOx3MpoxuxebCt2oFeA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TcVpOkXx;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UoeTjLMr;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ECC42606A325;
-	Fri, 11 Dec 2026 21:26:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D939606A327;
+	Fri, 11 Dec 2026 21:26:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TcVpOkXx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EB0281F01562;
-	Fri, 11 Dec 2026 21:26:45 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UoeTjLMr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C96D61F01562;
+	Fri, 11 Dec 2026 21:26:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797024406;
-	bh=X5QqbUP7V7kgRrj5Z3oX3iu+cp1fGHD4uhNwSDlYvoY=;
+	s=k20260515; t=1797024412;
+	bh=hewPSOO3GNf35pNo9cb3QnAT1sTFo+9+ZsPOT02A5u8=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=TcVpOkXxZ/E0fwkOOPsO6yjVxlnN2Mm5BUyVNGeduR4cQHZJkIGcP2B9XFypWGBgB
-	 GybUXNsWxTxgTHRqYfgKqlPAQAyJrvpfh79u/Sa/KtcGwaU8ik2Xp1G6CABvDjjN18
-	 a9ZKuEFECaxBjl+NGf2dvDgy+sX+uFwZiqglApPngskDelNW5qLfSDmZQFKc6ZXjMi
-	 yWDzYxqt875thZOOojcBRO7cskI/mGzdxGCE3k8dsyTvQG/Pqh4MijdIo0+xniFAtO
-	 9y3xE/CiORr5CVQqS/YkvRKllrqMUAGOPSYFhAmFlz0YUrIsx7XlkKKhWfazB9+J2+
-	 U9+hxk6Luoixw==
-Message-ID: <sashiko-outbox-264630@kernel.org>
+	b=UoeTjLMrT93gFjhv/+lwoZaqqar8+6ltFAa02J2TYRhFqW57GKC0GTgf2uwLDEM5J
+	 YOSRhDVmOTNxM5kolOoTP6AqJPqiVVyn1OWJr6lfQ7MMRUxTkpjLEmKVZTkNHF9M8p
+	 Z9HetkCcFLccwKpskFXnWy82K9nQ0A/jB4Mfe5X07CcOu3MJ/jioM5+edCQo3EGEmo
+	 37gESTLQg2lfXEIABtTx1wtQcY/4uSLiI42KbMOQaJiM9SAgNUANHekidwGK6AiUPP
+	 23RRTI1eBXhIFBEhAu1ZlUCZApANtAtCUoLEWRk6YpjV7u5xQlBIEK3b26OID9vy5e
+	 w+jyibd+um9uA==
+Message-ID: <sashiko-outbox-264635@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 07/14] net: ipa: add support for IPA v2.x endpoints
+Subject: Re: [PATCH v2 12/14] dt-bindings: net: qcom,ipa: add support for
+ MSM8953 and MSM8996 IPA
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Nickolay Goppen" <setotau@mainlining.org>
 Cc: dmaengine@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, vkoul@kernel.org, Frank.Li@kernel.org
-In-Reply-To: <20261211-qcom-ipa2-support-v2-7-262afa3b27bc@mainlining.org>
+In-Reply-To: <20261211-qcom-ipa2-support-v2-12-262afa3b27bc@mainlining.org>
 References: <20261211-qcom-ipa2-support-v2-0-262afa3b27bc@mainlining.org>
- <20261211-qcom-ipa2-support-v2-7-262afa3b27bc@mainlining.org>
+ <20261211-qcom-ipa2-support-v2-12-262afa3b27bc@mainlining.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: dmaengine@vger.kernel.org
@@ -60,97 +61,134 @@ List-Unsubscribe: <mailto:dmaengine+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:dmaengine+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 21:26:45 +0000
+Date: Fri, 11 Dec 2026 21:26:51 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [High] net: ipa: swapped v2.x tag decoding in ipa_status_extract()
-- [Medium] net: ipa: TX pipe used for ROUTE_FRAG_DEF_PIPE on v2.x
+- [Medium] dt-bindings: net: qcom,ipa: missing minItems on top-level
+  interrupts
+- [Medium] dt-bindings: net: qcom,ipa: GSI else branch relaxes
+  interrupts to minItems 2
+- [Low] dt-bindings: net: qcom,ipa: memory-region description omits IPA
+  v2.x usage
 --
 
-commit 4f12004e2ee722789d61c42095cb44bbb8c28cbe
+commit e18620c19a14caef5c930f15b5c122a16efae31f
 Author: Nickolay Goppen <setotau@mainlining.org>
 
-net: ipa: add support for IPA v2.x endpoints
+dt-bindings: net: qcom,ipa: add support for MSM8953 and MSM8996 IPA
 
-This commit adds IPA v2.x support to the endpoint status decoder,
-register programming, aggregation handling, and filter map setup in
-ipa_endpoint.c, and fixes the zero-maximum check in ipa_endpoint_init().
+This patch adds the qcom,msm8953-ipa and qcom,msm8996-ipa compatibles to
+the Qualcomm IPA devicetree binding and splits the schema constraints
+between BAM-based IPA v2.x and GSI-based revisions.
 
-> diff --git a/drivers/net/ipa/ipa_endpoint.c b/drivers/net/ipa/ipa_endpoin=
-t.c
-> index eff6d9770de64..51817b92cf703 100644
-> --- a/drivers/net/ipa/ipa_endpoint.c
-> +++ b/drivers/net/ipa/ipa_endpoint.c
-> @@ -156,46 +163,81 @@ static u32 ipa_status_extract(struct ipa *ipa, cons=
-t void *data,
+> diff --git a/Documentation/devicetree/bindings/net/qcom,ipa.yaml b/Docume=
+ntation/devicetree/bindings/net/qcom,ipa.yaml
+> index 38e3830512feb..8aa0f27023904 100644
+> --- a/Documentation/devicetree/bindings/net/qcom,ipa.yaml
+> +++ b/Documentation/devicetree/bindings/net/qcom,ipa.yaml
 
 [ ... ]
 
->  	case STATUS_TAG_LOW32:
-> +		/* IPA v2.x: word 5 is the full 32-bit time of day, and the
-> +		 * 48-bit tag is in word 3 bits 16-31 (high) and word 4 (low).
-> +		 */
-> +		if (version <=3D IPA_VERSION_2_6L)
-> +			return le32_to_cpu(word[4]);
->  		return le32_get_bits(word[4], GENMASK(31, 16)) |
->  			(le32_get_bits(word[5], GENMASK(15, 0)) << 16);
->  	case STATUS_TAG_HIGH16:
-> +		if (version <=3D IPA_VERSION_2_6L)
-> +			return le32_get_bits(word[3], GENMASK(31, 16));
->  		return le32_get_bits(word[5], GENMASK(31, 16));
-
-[Severity: High]
-Are STATUS_TAG_LOW32 and STATUS_TAG_HIGH16 swapped for IPA v2.x?
-
-On IPA v2.x, the 48-bit tag sits one word earlier than on v3+: word[3]
-bits 31:16 hold tag_f_1 (low 16 bits) and word[4] holds tag_f_2 (high 32
-bits), matching IPA_IP_PACKET_TAG_FMASK_V2 in ipa_cmd.c.  Here those two
-fields are swapped.
-
-In ipa_endpoint_status_tag_valid(), the check compares tag_high16 to
-(IPA_COOKIE >> 16) and (tag_low32 >> 16) to (IPA_COOKIE & 0xffff).  With
-the swapped fields, a pipeline sync status carrying IPA_COOKIE in word[4]
-from a non-command endpoint never matches and is delivered as RX data.
-
-Mirroring the v3+ split one word earlier (combining word[3] bits 31:16
-with word[4] bits 15:0 shifted left by 16 for STATUS_TAG_LOW32, and
-word[4] bits 31:16 for STATUS_TAG_HIGH16) would match the hardware layout.
-
-[ ... ]
-
-> @@ -1665,8 +1797,19 @@ void ipa_endpoint_default_route_set(struct ipa *ip=
-a, u32 endpoint_id)
->  	val =3D reg_encode(reg, ROUTE_DEF_PIPE, endpoint_id);
->  	val |=3D reg_bit(reg, ROUTE_DEF_HDR_TABLE);
->  	/* ROUTE_DEF_HDR_OFST is 0 */
-> -	val |=3D reg_encode(reg, ROUTE_FRAG_DEF_PIPE, endpoint_id);
-> -	val |=3D reg_bit(reg, ROUTE_DEF_RETAIN_HDR);
-> +	if (ipa->version <=3D IPA_VERSION_2_6L) {
-> +		/* Stock v2.5/2.6L: fragments go to the AP's modem TX pipe
-> +		 * and the default route does not retain the header.
-> +		 * ipa_endpoint_default_route_clear() passes endpoint_id 0,
-> +		 * which also clears the fragment pipe.
-> +		 */
-> +		if (endpoint_id)
-> +			val |=3D reg_encode(reg, ROUTE_FRAG_DEF_PIPE,
-> +					  ipa->name_map[IPA_ENDPOINT_AP_MODEM_TX]->endpoint_id);
-> +	} else {
-> +		val |=3D reg_encode(reg, ROUTE_FRAG_DEF_PIPE, endpoint_id);
-> +		val |=3D reg_bit(reg, ROUTE_DEF_RETAIN_HDR);
-> +	}
+> @@ -191,43 +210,90 @@ properties:
+> =20
+>  required:
+>    - compatible
+> -  - iommus
+>    - reg
+>    - clocks
+>    - interrupts
+>    - interconnects
+> -  - qcom,smem-states
+> =20
+>  allOf:
+> -  # If qcom,gsi-loader is present, modem-init must not be present
+> +  # IPA v2.x has no GSI and no SMP2P interrupts; the AP uses BAM DMA
+> +  # channels (a separate qcom,bam-dma node) instead of GSI
+>    - if:
+> -      required:
+> -        - qcom,gsi-loader
+> +      properties:
+> +        compatible:
+> +          contains:
+> +            enum:
+> +              - qcom,msm8953-ipa
+> +              - qcom,msm8996-ipa
+>      then:
+>        properties:
+> +        reg:
+> +          maxItems: 2
+> +        reg-names:
+> +          maxItems: 2
+> +        interrupts:
+> +          minItems: 1
+> +          maxItems: 1
+> +        interrupt-names:
+> +          items:
+> +            - const: ipa
 
 [Severity: Medium]
-Can ROUTE_FRAG_DEF_PIPE target IPA_ENDPOINT_AP_MODEM_TX?
+Does this fail schema validation for every IPA v2.x node because the
+top-level interrupts and interrupt-names properties omit minItems?
 
-IPA_ENDPOINT_AP_MODEM_TX is an AP-to-IPA TX producer pipe (toward_ipa is
-true, configured as DMA_MEM_TO_DEV in bam.c), whereas ROUTE_FRAG_DEF_PIPE
-selects a destination consumer pipe for IPA output.
+Both top-level properties define a four-entry items list without
+minItems, so dtschema defaults them to minItems: 4.  Because allOf
+evaluates the top-level and branch schemas together, any qcom,msm8953-ipa
+or qcom,msm8996-ipa node must satisfy both minItems: 4 and maxItems: 1.
 
-Because IPA pipes are unidirectional, unmatched IP fragments routed here
-will be misrouted or dropped.  This should target an RX consumer endpoint
-such as endpoint_id (IPA_ENDPOINT_AP_LAN_RX) or IPA_ENDPOINT_AP_MODEM_RX.
+That makes every IPA v2.x node unsatisfiable under dtbs_check.  Adding
+minItems: 1 to the top-level interrupts and interrupt-names properties
+resolves the contradiction and makes minItems: 1 here redundant.
+
+[ ... ]
+
+> +        # memory-region is deliberately not disallowed: IPA v2.x uses
+> +        # it for IOVA-space reservations (a reserved-memory node with
+> +        # an iommu-addresses property), not for GSI firmware.
+
+[Severity: Low]
+Should the top-level memory-region description also be updated for IPA
+v2.x?
+
+Right now properties.memory-region still describes the property solely as
+a reserved memory area holding firmware passed to Trust Zone for
+authentication, which contradicts this new IOVA-space reservation use on
+IPA v2.x.
+
+[ ... ]
+
+>      else:
+
+[ ... ]
+
+> +      properties:
+> +        reg:
+> +          minItems: 3
+> +        reg-names:
+> +          minItems: 3
+> +        interrupts:
+> +          minItems: 2
+> +        interrupt-names:
+> +          minItems: 2
+
+[Severity: Medium]
+Should the GSI else branch keep requiring the SMP2P interrupts instead of
+relaxing interrupts and interrupt-names to minItems: 2?
+
+Once top-level minItems: 1 is added, minItems: 2 here allows GSI-based DT
+nodes to omit ipa-clock-query and ipa-setup-ready, regressing validation
+below what the driver requires.
+
+In drivers/net/ipa/ipa_smp2p.c, ipa_smp2p_init() unconditionally requires
+ipa-clock-query for revisions newer than IPA_VERSION_2_6L (and
+ipa-setup-ready when modem_init is true), failing probe if missing.
+
+Keeping minItems: 4 here (or 3 unconditionally and 4 when the modem loads
+GSI firmware) matches the driver contract and existing in-tree DT nodes.
+
+Also, the commit message states that the second interrupt may no longer
+be named "dma", but qcom,ipa.yaml never permitted a "dma" interrupt name.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211-qcom-ipa2-=
-support-v2-0-262afa3b27bc@mainlining.org?part=3D7
+support-v2-0-262afa3b27bc@mainlining.org?part=3D12
