@@ -1,83 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.13
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797003979;
-	b=H0YK/6jeAp0OlKeJtU6DD63FwGJ6lzkyrQV3EnUlmkPwhYC8Mhh6LKxQLOCUaxF8G1UO
-	 fGP7YmQzt80PVTnukf2vOMjW0rL3B9qpoW1YOKmpJB8J2VjVbdP3wNGRkSsM8jxfkVZzr
-	 WGeQ5iKEyQwhag8iE/8Ht6P71MPpLlKiy7vT6zlHNSi5sfoS/OyL1D8SJQnmusaEjGAL7
-	 UwTZoy1MqMDekq8QcOj1YQ5qZTygkP/R64LuXkcV5Ph9SFVRkKEkRNlni4N98RQkSbY+A
-	 VXRamLhJv0NltrMRL0XMGY/8or+jWaSP0lp72C8fz6vvMUcJZOc7TXmvt7v6AadrnUQ==
+	t=1797005870;
+	b=DE0m2bc9a6d0epaqdClFOFQ9HnGLoXKBI+3Bjj+x90hc4jaCJFVujJcXrC7nRh2i2VDa
+	 EohuagWa0rbIy9ijlifT0eUWjxWynQanKr3PfMG4Eh8AEDlCThQ1LFPxfCde+p5e3EJoG
+	 ngUOXdxI9KW8R1u4oieGNiIC68VhnS7oJbhgeawyNxkAH3gbRC493zNT/P6txOiLOvuxx
+	 Ll/sQblqG1hwo70D7uWSpsNQDbPGR+afcwT3P2v/D6nFw5u3AZ9x0EdUtLu+4XeEwOcsh
+	 4NTZsteYtn2zr09xgbeGWOoEAcS5og2BHrwUN2TyzLXWY/jvmoC59kxIzKljjFGtiUA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797003979;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=rJ1K1TCWJWH5Y8fO+g73c26QJsrihvDITLs/iiKyYdw=;
-	b=aZXUy248R6Qe5zs0S+MogWJleKqJvaNX3moFdw79pfcBYLd/CoW8QhPSNSULQ0+ec5Mg
-	 2czPwtf7+RKwabBLgtxBv2jt0JTXfzusHDoq0K+6lswa9UTBaDLd+RKr5fSIBMHnJ1Oxg
-	 VNUD4AmXra0qUPUaxynZaEM02HxAGHuwzdZMr2zJreAavAa7uUbpl5SlcRro9eJE9Khit
-	 2YUBEl0VMbfHlOwtraXqndFX6o/EvMM49DevY+zQTvVAmi9A6HX0JoJclMNoi7ZMhvAPF
-	 CJCuieXRM758ciHGF7tiikjGTB8mQuLIETI0o33ZuytH+8FM1b4KLR3abCSOwOr35jQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797005870;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=PgdBJpvdRJV7Zw2fOJhlvgi4l6xqWi5und0B8wbwVKw=;
+	b=eWm2dKulYjNrSIcFFzvBnr2uCXPpNicle74jXPFZKKdVLhXc7xMA/7WGD7PU1A3xubML
+	 V38C2V1vuAk7BpmpDlL8rLwpd1LBR+Gr28O7RtlhKWTjvxSlgcOJAEpXaoiqkXK2/7rqd
+	 Klv1WFg9hUhZUPaJVM3e4BlOTeCL+qVteJ5jHM6wU/b3DltWkVeHQDCWtuV82qzhlOhy0
+	 j20if1vgesF/6ptKDBN5RsmIVM824HRs+W02ZVzS95CQZjROcQ7TfYv/03tZ9lzoxyE1l
+	 IFd44Esrgx/XUlWaCPDHFAGGdhXhhjAOa16CwPqHaILPAMIkBh+GWJjDCgkwnwl8SQg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=PZgOrjjE;
-	arc=none smtp.remote-ip=192.198.163.13
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.13])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FK6ECyGG;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34F66606A69F;
-	Fri, 11 Dec 2026 15:46:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 34F66606A69F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD3B6606A31A
+	for <dmaengine@vger.kernel.org>; Fri, 11 Dec 2026 16:17:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=PZgOrjjE
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797003980; x=1828539980;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=rJ1K1TCWJWH5Y8fO+g73c26QJsrihvDITLs/iiKyYdw=;
-  b=PZgOrjjE+l0FdeNkZQaAqw+XhjWj1Cgf4ybO0dXVAdWvCz7BYvOIgVDQ
-   UmGSZJ39wlkisZX6FCdr69eylziO1A8r3Jq2TZRZxXhFVwN4ECyekk0bC
-   8Gbs+Hp8jNY9LlnXvL4PQO94/4VBf2peFQLh2aisGG7Nn/ohcLbMeiIC8
-   POezYt3koOf5w3FjqBIpSlQ8LGLazc0zNu8X37PMKhyE1kOuhIgcI3YZe
-   1+zG3me3BONb/frXM75PAdpURF+W2zFduKQFwoyWCxcU2c49OjFv3txzW
-   0kPeDKTbbhZvuBBVatIHqCBpdDZWjZXMh2gc8Th3Cs4JYdlRz7O21mcra
-   Q==;
-X-CSE-ConnectionGUID: XqEtOk+oRZ+cw8j038599Q==
-X-CSE-MsgGUID: bT9mba2WSjmHjHtUBSg+hw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="6005772"
-X-IronPort-AV: E=Sophos;i="6.29,93,1794902400"; 
-   d="scan'208";a="6005772"
-Received: from fmviesa008.fm.intel.com ([10.60.135.148])
-  by fmvoesa107.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 07:46:17 -0800
-X-CSE-ConnectionGUID: RICTyKxjTe2s5JHAxwuD3A==
-X-CSE-MsgGUID: 0r5oMM+6QcOwSx2sK/Doeg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,93,1794902400"; 
-   d="scan'208";a="16009961"
-Received: from jf5300-15a101203tc.jf.intel.com (HELO meta-crater2c.jf.intel.com) ([10.54.113.49])
-  by fmviesa008.fm.intel.com with ESMTP; 11 Dec 2026 07:27:03 -0800
-From: Daniel Byrne <daniel1.byrne@intel.com>
-To: Vinod Koul <vkoul@kernel.org>,
-	dmaengine@vger.kernel.org
-Cc: Vinicius Costa Gomes <vinicius.gomes@intel.com>,
-	Dave Jiang <dave.jiang@intel.com>,
-	Frank Li <Frank.Li@kernel.org>,
-	Fenghua Yu <fenghuay@nvidia.com>,
-	linux-kernel@vger.kernel.org,
-	Daniel Byrne <daniel1.byrne@intel.com>,
-	stable@vger.kernel.org,
-	Frank Li <Frank.Li@nxp.com>
-Subject: [PATCH v3 07/10] dmaengine: idxd: don't sleep for a descriptor in the prep callbacks
-Date: Fri, 11 Dec 2026 07:21:10 -0800
-Message-ID: <20261211152113.597556-8-daniel1.byrne@intel.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261211152113.597556-1-daniel1.byrne@intel.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FK6ECyGG
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CD9931F01563;
+	Fri, 11 Dec 2026 16:17:48 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797005870;
+	bh=PgdBJpvdRJV7Zw2fOJhlvgi4l6xqWi5und0B8wbwVKw=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=FK6ECyGGA0CNPzdtNTHdgH2MviSI4oSoKnSQMKBIggShBSLUiqlGzaOTppqnlesvh
+	 yixaYjL9XvpqyGmpMvegrMQt0FAFZmjPDyDs1AJJtQC810UXcheaQRvdjH53d5fZcM
+	 frQb55NVLTG55+yCcOnFd+5iOBJF1XuklPlcZBAHxHvjD4/Rx0Ths1U7vjF86NAfLu
+	 khliPoRSuKjUPxnZ22brSONImpNMoBYlhoE8PcM44sUBIvEIwuPD2DDeahUNcgbc1B
+	 ijXl1OJwIoYIqSDdDIUsvmnWEeSqUMwse/ZO7ExcK85ge1fdQ8pLLm2y8SIpUWBj2t
+	 1Vczq6xSDAxUg==
+Message-ID: <sashiko-outbox-263935@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3 10/10] dmaengine: idxd: test a queue under its lock
+ before quiescing it
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Daniel Byrne" <daniel1.byrne@intel.com>, dmaengine@vger.kernel.org
+Cc: vkoul@kernel.org, Frank.Li@kernel.org
+In-Reply-To: <20261211152113.597556-11-daniel1.byrne@intel.com>
 References: <20261211152113.597556-1-daniel1.byrne@intel.com>
+ <20261211152113.597556-11-daniel1.byrne@intel.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: dmaengine@vger.kernel.org
 List-Id: <dmaengine.vger.kernel.org>
 List-Post: <mailto:dmaengine@vger.kernel.org>
@@ -87,69 +61,66 @@ List-Unsubscribe: <mailto:dmaengine+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:dmaengine+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Fri, 11 Dec 2026 16:17:48 +0000
 
-The dmaengine prep callbacks may be called from atomic context, and
-ntb_transport calls idxd's memcpy prep from its receive tasklet and from
-ndo_start_xmit. Both idxd prep callbacks allocate their descriptor with
-IDXD_OP_BLOCK, which sleeps on the sbitmap wait queue while every slot
-of the work queue is in flight, so a queue pair that outruns the work
-queue schedules in atomic context.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] dmaengine: idxd: idxd_wqs_quiesce() comment contradicts
+  wq_active lifecycle
+--
 
-Allocate with IDXD_OP_NONBLOCK and return NULL on an exhausted pool, as
-ioat, plx_dma and mv_xor do when their rings are full. ntb_transport
-falls back to a CPU copy. A polled client needs this as well. Only its
-own query frees a polled descriptor's slot, so a prep that slept for a
-slot while that client held the whole pool would wait on itself.
+commit b40830e8721da1aac2ca05757de20193b330259d
+Author: Daniel Byrne <daniel1.byrne@intel.com>
 
-Clients that can sleep and do not fall back see the change. dmatest
-reports a prep error, sleeps 100 ms and counts a failure when
-threads_per_chan exceeds the queue's descriptor count, which is the size
-of a dedicated queue and the threshold of a shared one. It can also do
-so with exactly as many threads as descriptors, when a thread that its
-callback woke prepares again before the interrupt thread has freed that
-callback's slot. ntb_perf sleeps 10 ms each time it overruns the pool,
-which caps its reported bandwidth at about the pool size times the chunk
-size per 10 ms. iaa_crypto allocates outside the prep callbacks and
-keeps the blocking allocation.
+dmaengine: idxd: test a queue under its lock before quiescing it
 
-Fixes: 8f47d1a5e545 ("dmaengine: idxd: connect idxd to dmaengine subsystem")
-Fixes: 2112b8f4fb5c ("dmaengine: idxd: add missing callback function to support DMA_INTERRUPT")
-Cc: stable@vger.kernel.org # 5.6+
-Reviewed-by: Frank Li <Frank.Li@nxp.com>
-Signed-off-by: Daniel Byrne <daniel1.byrne@intel.com>
----
-v3: Reviewed-by from Frank Li added. No other change.
+This patch re-checks a workqueue's state and type under wq_lock in
+idxd_wqs_quiesce() before calling __idxd_wq_quiesce(), while keeping the
+unlocked check as a filter.
 
-New in v2 (was carried by v1 of the polled-status series).
+> diff --git a/drivers/dma/idxd/init.c b/drivers/dma/idxd/init.c
+> index 592651a965155..844a8d401894d 100644
+> --- a/drivers/dma/idxd/init.c
+> +++ b/drivers/dma/idxd/init.c
+> @@ -1251,8 +1251,29 @@ void idxd_wqs_quiesce(struct idxd_device *idxd)
+> =20
+>  	for (i =3D 0; i < idxd->max_wqs; i++) {
+>  		wq =3D idxd->wqs[i];
 
- drivers/dma/idxd/dma.c | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+[ ... ]
 
-diff --git a/drivers/dma/idxd/dma.c b/drivers/dma/idxd/dma.c
-index c116416e10e5..2f68fdad3f16 100644
---- a/drivers/dma/idxd/dma.c
-+++ b/drivers/dma/idxd/dma.c
-@@ -93,7 +93,8 @@ idxd_dma_prep_interrupt(struct dma_chan *c, unsigned long flags)
- 		return NULL;
- 
- 	op_flag_setup(flags, &desc_flags);
--	desc = idxd_alloc_desc(wq, IDXD_OP_BLOCK);
-+	/* Prep may run in atomic context: fail rather than wait for a slot. */
-+	desc = idxd_alloc_desc(wq, IDXD_OP_NONBLOCK);
- 	if (IS_ERR(desc))
- 		return NULL;
- 
-@@ -120,7 +121,8 @@ idxd_dma_submit_memcpy(struct dma_chan *c, dma_addr_t dma_dest,
- 		return NULL;
- 
- 	op_flag_setup(flags, &desc_flags);
--	desc = idxd_alloc_desc(wq, IDXD_OP_BLOCK);
-+	/* Prep may run in atomic context: fail rather than wait for a slot. */
-+	desc = idxd_alloc_desc(wq, IDXD_OP_NONBLOCK);
- 	if (IS_ERR(desc))
- 		return NULL;
- 
--- 
-2.43.0
+> +		/*
+> +		 * Test again under the lock. The enable and the disable of
+> +		 * a queue hold it from end to end, so a queue that reads
+> +		 * enabled here has its reference.
+> +		 */
+> +		mutex_lock(&wq->wq_lock);
+>  		if (wq->state =3D=3D IDXD_WQ_ENABLED && wq->type =3D=3D IDXD_WQT_KERNE=
+L)
+> -			idxd_wq_quiesce(wq);
+> +			__idxd_wq_quiesce(wq);
+> +		mutex_unlock(&wq->wq_lock);
 
+[Severity: Low]
+Is this comment (and the matching statement in the commit message)
+accurate about wq_lock guaranteeing that an enabled kernel queue has a
+live wq_active reference?
+
+idxd_device_reinit() calls idxd_wq_enable() without wq->wq_lock or
+idxd_wq_init_percpu_ref().  Because idxd_drv_disable_wq() exits
+wq->wq_active while leaving the queue set in idxd->wq_enable_map, a
+software reset can re-enable a queue with wq->wq_active.data NULL.
+
+An enabled kernel queue can also already have a killed wq->wq_active
+under wq->wq_lock, for instance after idxd_int_handle_revoke() or in
+the gap between idxd_wq_quiesce() and idxd_drv_disable_wq() in
+iaa_crypto_remove().
+
+Calling __idxd_wq_quiesce() in that state invokes percpu_ref_kill() a
+second time and blocks forever on wq->wq_dead with wq->wq_lock held.
+Narrowing the comment to the enable/disable paths that hold wq_lock
+would avoid misleading future readers.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211152113.5975=
+56-1-daniel1.byrne@intel.com?part=3D10
