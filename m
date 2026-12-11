@@ -1,68 +1,68 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.17
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797032222;
-	b=MI00jByBIX+A2RjrR85BZZrf2F8eTEyVQLk6suWPWwG8SlN7yZUxIDxmkBli3ThogpMe
-	 kzzQhPgw91fMvKSi1TztXhXohXpAQx+ViMt8tf2wVJUoz5CWJjmJtzEQdbbcRTrF5tQ9G
-	 ij2S2NArhvqNKaFMUQdVTIzJDzscr80JH0ZnEwrZ43qrDd7F1DukL7XpiLXgXYJF7nkzD
-	 CEk9AhFbMcWAW/MiYSUwoJJsB9syP+hEyEgh4New8G0LeF5wHN0SsXPl3Qbyv+fFafB8Q
-	 CXgsLCMywASNIm7CqaRBH0UDMM2Uwgp4W4rcNsJzPvHW2lwJADC4ULj1f/u5hzSuLcg==
+	t=1797032307;
+	b=vWnyMRC2DQyFiqQHb7PFcKZHfViS5hkLZdp2HnDoPuWF+PCUE/sWT2YhYQiaL28pJiZw
+	 zISaY2gYpBsmHcl3b667QE6IOOtVTr7Y+Ugowe9VpMbLi9413hZxJI+c6E1bJqUHBprZm
+	 wzuCQwzwY0BKzEde/kdQNfL5vDXu239f++Rg5FYVkBo0bMwAcCgGEww+yyYhm3RXCUx5I
+	 zckSJmk72iIx5ht1fGSZKsPlWp6R7RDjlWL9eH3yqJwvs5LrE0MpI0qStYiN4qIvUeSwX
+	 K3Z8cPjkRLU4S7bfKTryAUMLzjhFyVn1wBl1SICQvVy6AKP0W7aQAvp/uvXQAA+hoRQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797032222;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797032307;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
 	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
 	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=FC69ORe2gtv7Z2yskxerclhII5vlFu9zMmfcDD+nEb8=;
-	b=ePoiULFD075yIHgpTcTcj/cfzwOaQy0VyintqcKOFlGbF7dlhz/UIqv1+4vNxzx2JOBZ
-	 5wan4tP1uAUOkjv2DX0IP5ksLy7HM2uoWjwMzKSYxT8yot9pEzV6mFQkqZJ38OhsUDfMn
-	 z+r7UuRyKRUKNpmJu+WIpHC/UT9gpHwdpPoafYxcHZwh3xdaQ4FcN2R6CDTe7KzNymwzs
-	 +Xp0Tas7Ur67La8jo82/xymLp7cPWFPHwwvem214mGKsouVsvxEtjFM8NF/KQpBFRTz53
-	 GgnIVD+u/JtZs6czxAiCxLNlqmVQ4Sev+2UTfZZbM59yBm4QX6ZUrMwW0jmETXM1+Ow==
+	bh=Iy2kRc1ODFYm7GGFvvW6Rcv0ePTrjj6OX01xDVOYq18=;
+	b=dO7c33woLXSrqBNOaXM31CvvezVtaiA94KHXCGOasdzFjAm36irLPRdnxhQikd/7pwbo
+	 3SD3+V+aQTjq1DOOt70kARfMKNqxlnrkLJKczWVWc37fVHlyEeYDUMl6CTiQp17sdtrT7
+	 xSDsGcm/xF0FKW3hkBmBvbBL9hR4Fm9eQBXhpE87zRvWUlq5DzMQ6HbJqy1weIUXqPdgD
+	 V96QsTsWk70ehvKHAGkpVUUdSxIhh3HgOb/ZLjJN3VJ/rK4SPH5X6tyHx467CugY2/o30
+	 QwTuz/5QWtfveDWStQOssjK46WKVR2o7igeySAkTmwsJPfimHquj/nGc5wZJQXL9bew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=IeqfxZPo;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="kNxPAZ2/";
 	arc=none smtp.remote-ip=192.198.163.17
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7EC04606A31A;
-	Fri, 11 Dec 2026 23:37:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7EC04606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67331606A330;
+	Fri, 11 Dec 2026 23:38:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 67331606A330
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=IeqfxZPo
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=kNxPAZ2/
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797032222; x=1828568222;
+  t=1797032307; x=1828568307;
   h=message-id:date:mime-version:subject:to:cc:references:
    from:in-reply-to:content-transfer-encoding;
-  bh=FC69ORe2gtv7Z2yskxerclhII5vlFu9zMmfcDD+nEb8=;
-  b=IeqfxZPoz/JNJJk+RwFenpmsGQhkkV5H9y12X6mo5fbGxk9tBNmTv4ka
-   hgL/BZ5cSYLMZ4QaLfoSQmHAed6j0/ymTorods8fg5u4mftHB+Oqpf9IN
-   LJvlePZ+i2D+ZWSoRdVlSv6viiTW1fhrgwQ3PO8uVK0Acq23EPBGRPIVw
-   UMTTp7/o5eIvoWmKCZ4gJloY6yYGsZFNopKLrxe4tBPRwGnv5E2SJtB2R
-   mDmYr+SywAVevWIMgo+Dcj4b5XcI9wUrIh+u8Xz/eYQGFyor/NEWZQtUd
-   HpDcAGZv6nDDocIQ/AD98QvXmlhzvnUMKTJPaZKsQAWbiv7FqIuAei+Mg
+  bh=Iy2kRc1ODFYm7GGFvvW6Rcv0ePTrjj6OX01xDVOYq18=;
+  b=kNxPAZ2/nSZW69NGG5vzv9y7up072vaL7QA77gs2wukZWlLAFAd7dGLy
+   ky++uhO42FSH7upc7H0dXTr544uxSP0H6whVqrKQxoQn7VwrjPmz3IDJp
+   bmJTp24xVZIuPgqaEPwTsv330navvUjcPGa876+XVgOeg4zCnPIuFVZvR
+   hbMu8X1L+TNgsi9LvY9yJWL/BAOgDV6NiJK85aV+C27QNhRTCaKYuGlSG
+   HC2ffeKyO0MDM/WVqohRQc9837MnJOutZZS8Lx/fSaHuCwXH8Rap2t9hf
+   gwK2+bHzJEpNdgaI3Sb4Zw93UMs6e/4qREZ4PppjLgYD/vALAlCcLtkM9
    Q==;
-X-CSE-ConnectionGUID: wAv+ItrNTnaPsudxExJRGA==
-X-CSE-MsgGUID: Atugj20LRZiYG+VmxxXRjQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="6074856"
+X-CSE-ConnectionGUID: 8/bCYbgEQrakumb8LouyXg==
+X-CSE-MsgGUID: utkPGqjOSZ6iBLOfO3a7jw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="6074931"
 X-IronPort-AV: E=Sophos;i="6.29,94,1794902400"; 
-   d="scan'208";a="6074856"
+   d="scan'208";a="6074931"
 Received: from fmviesa012.fm.intel.com ([10.60.135.152])
-  by fmvoesa111.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 15:37:01 -0800
-X-CSE-ConnectionGUID: soxLKoXvQ1yjA5jmYgMTMQ==
-X-CSE-MsgGUID: s42d5TVyTAOwgcFcUnHSjw==
+  by fmvoesa111.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 15:38:26 -0800
+X-CSE-ConnectionGUID: dMnHwDHfSZ6sp4Z9TBGNNA==
+X-CSE-MsgGUID: SOIS8RxJQIy5bBBbuCK3hQ==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,94,1794902400"; 
-   d="scan'208";a="17636490"
+   d="scan'208";a="17636813"
 Received: from sghuge-mobl2.amr.corp.intel.com (HELO [10.125.109.121]) ([10.125.109.121])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 15:37:01 -0800
-Message-ID: <0e3d8ab5-9eac-4d87-95e0-bf785359ca4f@intel.com>
-Date: Fri, 11 Dec 2026 16:36:59 -0700
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 15:38:26 -0800
+Message-ID: <68495e21-75bc-48e7-98e8-88559efb80c4@intel.com>
+Date: Fri, 11 Dec 2026 16:38:24 -0700
 X-Mailing-List: dmaengine@vger.kernel.org
 List-Id: <dmaengine.vger.kernel.org>
 List-Post: <mailto:dmaengine@vger.kernel.org>
@@ -73,8 +73,8 @@ List-Owner: <mailto:dmaengine+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 06/10] dmaengine: idxd: read GENCFG before clearing the
- event log enable
+Subject: Re: [PATCH v3 07/10] dmaengine: idxd: don't sleep for a descriptor in
+ the prep callbacks
 To: Daniel Byrne <daniel1.byrne@intel.com>, Vinod Koul <vkoul@kernel.org>,
  dmaengine@vger.kernel.org
 Cc: Vinicius Costa Gomes <vinicius.gomes@intel.com>,
@@ -82,31 +82,43 @@ Cc: Vinicius Costa Gomes <vinicius.gomes@intel.com>,
  linux-kernel@vger.kernel.org, stable@vger.kernel.org,
  Frank Li <Frank.Li@nxp.com>
 References: <20261211152113.597556-1-daniel1.byrne@intel.com>
- <20261211152113.597556-7-daniel1.byrne@intel.com>
+ <20261211152113.597556-8-daniel1.byrne@intel.com>
 From: Dave Jiang <dave.jiang@intel.com>
 Content-Language: en-US
-In-Reply-To: <20261211152113.597556-7-daniel1.byrne@intel.com>
+In-Reply-To: <20261211152113.597556-8-daniel1.byrne@intel.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
 
 
 On 12/11/26 8:21 AM, Daniel Byrne wrote:
-> idxd_device_evl_free() clears the event log enable in a GENCFG value it
-> never read. The other 31 bits it writes back are whatever the stack
-> held, whereas the setup path and the GENCTRL update three lines below
-> read the register first. Every unbind of the device driver, and both of
-> its probe error paths, therefore program an arbitrary read buffer limit
-> and arbitrary reserved bits. The limit is rewritten on the next enable
-> only when one was configured, so with the default of none the arbitrary
-> one stays in effect until the next device reset. The read was dropped
-> with the evl_en test on the remove path when the log's memory leak was
-> fixed.
+> The dmaengine prep callbacks may be called from atomic context, and
+> ntb_transport calls idxd's memcpy prep from its receive tasklet and from
+> ndo_start_xmit. Both idxd prep callbacks allocate their descriptor with
+> IDXD_OP_BLOCK, which sleeps on the sbitmap wait queue while every slot
+> of the work queue is in flight, so a queue pair that outruns the work
+> queue schedules in atomic context.
 > 
-> Read the register before changing the bit.
+> Allocate with IDXD_OP_NONBLOCK and return NULL on an exhausted pool, as
+> ioat, plx_dma and mv_xor do when their rings are full. ntb_transport
+> falls back to a CPU copy. A polled client needs this as well. Only its
+> own query frees a polled descriptor's slot, so a prep that slept for a
+> slot while that client held the whole pool would wait on itself.
 > 
-> Fixes: ee66bc295783 ("dmaengine: idxd: Fix leaking event log memory")
-> Cc: stable@vger.kernel.org # 7.0+
+> Clients that can sleep and do not fall back see the change. dmatest
+> reports a prep error, sleeps 100 ms and counts a failure when
+> threads_per_chan exceeds the queue's descriptor count, which is the size
+> of a dedicated queue and the threshold of a shared one. It can also do
+> so with exactly as many threads as descriptors, when a thread that its
+> callback woke prepares again before the interrupt thread has freed that
+> callback's slot. ntb_perf sleeps 10 ms each time it overruns the pool,
+> which caps its reported bandwidth at about the pool size times the chunk
+> size per 10 ms. iaa_crypto allocates outside the prep callbacks and
+> keeps the blocking allocation.
+> 
+> Fixes: 8f47d1a5e545 ("dmaengine: idxd: connect idxd to dmaengine subsystem")
+> Fixes: 2112b8f4fb5c ("dmaengine: idxd: add missing callback function to support DMA_INTERRUPT")
+> Cc: stable@vger.kernel.org # 5.6+
 > Reviewed-by: Frank Li <Frank.Li@nxp.com>
 > Signed-off-by: Daniel Byrne <daniel1.byrne@intel.com>
 
@@ -115,21 +127,33 @@ Reviewed-by: Dave Jiang <dave.jiang@intel.com>
 > ---
 > v3: Reviewed-by from Frank Li added. No other change.
 > 
-> New in v2.
+> New in v2 (was carried by v1 of the polled-status series).
 > 
->  drivers/dma/idxd/device.c | 1 +
->  1 file changed, 1 insertion(+)
+>  drivers/dma/idxd/dma.c | 6 ++++--
+>  1 file changed, 4 insertions(+), 2 deletions(-)
 > 
-> diff --git a/drivers/dma/idxd/device.c b/drivers/dma/idxd/device.c
-> index 131138483b87..83665f7d8d6f 100644
-> --- a/drivers/dma/idxd/device.c
-> +++ b/drivers/dma/idxd/device.c
-> @@ -835,6 +835,7 @@ static void idxd_device_evl_free(struct idxd_device *idxd)
->  		return;
+> diff --git a/drivers/dma/idxd/dma.c b/drivers/dma/idxd/dma.c
+> index c116416e10e5..2f68fdad3f16 100644
+> --- a/drivers/dma/idxd/dma.c
+> +++ b/drivers/dma/idxd/dma.c
+> @@ -93,7 +93,8 @@ idxd_dma_prep_interrupt(struct dma_chan *c, unsigned long flags)
+>  		return NULL;
 >  
->  	mutex_lock(&evl->lock);
-> +	gencfg.bits = ioread32(idxd->reg_base + IDXD_GENCFG_OFFSET);
->  	gencfg.evl_en = 0;
->  	iowrite32(gencfg.bits, idxd->reg_base + IDXD_GENCFG_OFFSET);
+>  	op_flag_setup(flags, &desc_flags);
+> -	desc = idxd_alloc_desc(wq, IDXD_OP_BLOCK);
+> +	/* Prep may run in atomic context: fail rather than wait for a slot. */
+> +	desc = idxd_alloc_desc(wq, IDXD_OP_NONBLOCK);
+>  	if (IS_ERR(desc))
+>  		return NULL;
+>  
+> @@ -120,7 +121,8 @@ idxd_dma_submit_memcpy(struct dma_chan *c, dma_addr_t dma_dest,
+>  		return NULL;
+>  
+>  	op_flag_setup(flags, &desc_flags);
+> -	desc = idxd_alloc_desc(wq, IDXD_OP_BLOCK);
+> +	/* Prep may run in atomic context: fail rather than wait for a slot. */
+> +	desc = idxd_alloc_desc(wq, IDXD_OP_NONBLOCK);
+>  	if (IS_ERR(desc))
+>  		return NULL;
 >  
 
