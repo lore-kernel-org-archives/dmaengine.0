@@ -1,95 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.196.8
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796990194;
-	b=XJbMrABuVMnEJS3P9n8blXo/I7A5Ppl+qbRCHi8hooNTUqQlTd0nBslLaWzR+9BJKwKC
-	 I95t76liWfJTbmut595B8LjxUNKWUpGQrJGpY9paQ3Y5cUsxxUNaGkC+ICejDmCzsgiYO
-	 aKqi9Qzc0qq700KXqU2ljY1DQr/M00ywwETIcNWmaoBW/PlrVP/JFVO/fT5+Zcp/Ln/h9
-	 YZbsljmIBL8g3bSYk9SaLa0j39s/W5fnyeK6uzDgLdsidg+mqsSZoFOru+oM5BS6ZyuTg
-	 lfwfhl2hEMtxMaPtZD2uA/YPJA/A7JzJ8Z+eOVu4I0onzJQY0AUIBvT+4uzZBjDmvIQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796990194;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=0RhdA3YdC0ObH2eY296BzjLp1wTqP/8ez+dCYj6lnZA=;
-	b=xLVUPlu7hFKB/ovvOCvt7izmwNve6bMgea20wpDF9Wf2B/VgTRDXyAiUQe+y+A6GAWIm
-	 NsVsbeMy5Pc8WjERyrz6JvSmfxssPa4oa6320r0xOG38o1/FwxmF+/wEHOKYk2mi0BZT0
-	 +eys3Kkwrj1GvmJjBiEiKyzdzc0aZp9qY7jxCvZDPgppgM4ieuME26UEATvYxRik+A68P
-	 UHidSdGe7hgVDFYKZ++U8SCCXsCXd6TXNekIGsDkm8e4PO9//nwYyFA+UJnuXKlloFyGE
-	 9DlOWBsIrHrdzsDi0RmP0jm9/M8LxN10LtTIV9gOK8K3POOh3BlzSE69W+1Ingl/9jg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amd.com;
-	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=yPCJLtSb;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.196.8
-Received: from SA9PR02CU001.outbound.protection.outlook.com (mail-southcentralusazon11013008.outbound.protection.outlook.com [40.93.196.8])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.19
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796992537;
+	b=o6FXLvxAdwI6FLWXpV26Ize1/HfY9cPFIcSiinK+ozI5QmxoJ7VjWbK06MxOmWKIPf5R
+	 5kVwOlOT9zSQHNmvYsi3sjrxoEXvw8mXg0Gcxfz/2ejSCt8D/7H0MHk0RLeiqv8pTzc5u
+	 r9sMlfuBRDvAbMwRoB2SrznhBPDnbCKtEKDYo1oqZpx9D8vzWL+MRUQHV7EtfLI3WitD2
+	 T/jxPumby6132wr2BUqb1v5qkwZumV5xf8UxbN3g2DwAb9oC7YAjM/xpDh+FD4+RJzBGL
+	 MlhFlgjmbYds/7Ns81O/QKUfVEhicRcxLNbdoAi2PoJ6Kaeik+YK8K8GI4Bnd8Jytlg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796992537;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
+	 Organization;
+	bh=mUCE7EcsKuYEMDM4vdOXkSYzwcvv5LUdlW2C9/ghz6E=;
+	b=PcOC2PkkK7Hvd50gktjKdq4n8DTZsWZE7DW7d9dDyO8vizXDeZdGCgOHQ75ZEfCa0b/Q
+	 4V4MBH6aKWnqva7Lr1+VMlLeSFOFKUIVKpHcXw/i6Tz3Q6zewjGhcp4HGzXwk4aTRJbCf
+	 LigqWDIbjMiKgX16VxXpuyLTwVwIpbSwWIEyZify9DQkguX2UmvWawwZMXQPanTrZw2GF
+	 J5KGUTQxUtVssh2sN70mi9F73WisXVWYKFqwhgrszr5D5NypQv2AZQFCgrUlZEB5LhQHx
+	 DYRx6mOZTtxl4mvZCym0UZMWlBv1CkOBxwBZbzSDgQoFoSf9aFYbuSczQXFRMDiY0kw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=P5eO9naP;
+	arc=none smtp.remote-ip=198.175.65.19
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.19])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEB99606A31A;
-	Fri, 11 Dec 2026 11:56:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BEB99606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C18BC606A32E;
+	Fri, 11 Dec 2026 12:35:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C18BC606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=yPCJLtSb
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=WXnbQiAMlXvRn06FLDirDf7V4S8wOfp/JaGR01/hsVpwed03ZXuDmHM3WUzWcg/hIq3E7z99ZnxMuYVFP9no7LW3Drm/3suf4HXUAqte1GXnYGjVe4WjOFU9yl7F4eww5nm1qX80z4b+GM/OR+5oiQ9RxJ4mY+CilKvjTkc0X7NJ7WRi2HEXFYMoARzy52pREUJhfwrsvOVcB27OUG/iCsAOYZoKWl1v37HfhsH4JjT6ln9HSIwMRFVmWAKcxH8DtQB6JZIaCydG8ME0y7RIkFDyoQqvuCdAxzY94Lsq1ugbR92yXqI4oJRPtaAag78MA5F4LhkMg08xRrh8UVg3jA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=0RhdA3YdC0ObH2eY296BzjLp1wTqP/8ez+dCYj6lnZA=;
- b=N7PRSXj6WYME6vToRpwKKL7MRt7/H8Gvse5x7BSRdh7FcUVU5Ce4ps7FJmuEJkIsTQ9ygtrvO+7qnVQcSwxEfb8HWX8JMDYu9seXOYsD4TtfmtICytUjBXqCy0Gr+pXjrm+UnhQKZlbkDYAAKsrEf5CiEvbhgi0UvUiRbuDBjec08wx/+qT8oAoRWVmYZdytYq1mqxdEhtRXXidOsK+fzxd2XsLAXqJjKlG1jmRU9DVlQ/q9Ko/m4KN6PT3XFr1oLeBvNIjgIZ88pgoaJrgXfHUgObrPaDhWAODmQvQ4HXD7YO+cJTSXnL/5WM41bW/lAVlaDaXxrTHa4M5X8oxt2Q==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
- header.d=amd.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=0RhdA3YdC0ObH2eY296BzjLp1wTqP/8ez+dCYj6lnZA=;
- b=yPCJLtSbS3ysIex9FG8Job23ID2R6VW4R7Uo9XmWMGP+1D46e+ANTTTEmlo+wbyje6YvLoV7JtBQHkZxMa59zjyx53z0rJGOOLQfZfU3egrnoR2Yl5vkEUdNmScvN48Njv5COj6bL55eR76tdV7HQTBQVLcObbSwZEmRpI9VPYM=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=amd.com;
-Received: from CY8PR12MB7516.namprd12.prod.outlook.com (2603:10b6:930:94::9)
- by PH6PR12MB366721.namprd12.prod.outlook.com (2603:10b6:510:3de::20) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Fri, 11 Dec
- 2026 11:56:29 +0000
-Received: from CY8PR12MB7516.namprd12.prod.outlook.com
- ([fe80::b6cb:7a8c:fe0f:b9cd]) by CY8PR12MB7516.namprd12.prod.outlook.com
- ([fe80::b6cb:7a8c:fe0f:b9cd%3]) with mapi id 15.21.0709.009; Fri, 11 Dec 2026
- 11:56:29 +0000
-Message-ID: <23b9a326-3b49-4956-b37a-df7237a5e40d@amd.com>
-Date: Fri, 11 Dec 2026 17:26:23 +0530
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v9 3/4] dmaengine: zynqmp_dma: avoid duplicate probe error
- logging
-To: sashiko-reviews@lists.linux.dev, Frank.Li@kernel.org
-Cc: dmaengine@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org,
- conor+dt@kernel.org, vkoul@kernel.org
-References: <20261210-v7_reser_series_adma-v9-0-381e4198ffe3@amd.com>
- <20261210-v7_reser_series_adma-v9-3-381e4198ffe3@amd.com>
- <sashiko-outbox-260715@kernel.org>
-Content-Language: en-US
-From: "Golla, Nagendra" <Nagendra.Golla@amd.com>
-In-Reply-To: <sashiko-outbox-260715@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: PN4P287CA0094.INDP287.PROD.OUTLOOK.COM
- (2603:1096:c01:268::9) To CY8PR12MB7516.namprd12.prod.outlook.com
- (2603:10b6:930:94::9)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=P5eO9naP
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796992536; x=1828528536;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:content-transfer-encoding:in-reply-to;
+  bh=mUCE7EcsKuYEMDM4vdOXkSYzwcvv5LUdlW2C9/ghz6E=;
+  b=P5eO9naP/YKblcqXTZ43MjlMle7uZywzGy1jKgN1/VHBz2l68cIDPg//
+   lMYEnj6NpN0NXCfEpoRHufa9KwO535nGnhRAaaPOfaXWJRVML1gLGpiDv
+   aGndhlJ9BLYjhLFPjcHgjPN6sZ/3yVWqw5lMKyWYl5/WooAXkQPP/4YMT
+   +50Mr+/ZwklMJFml8BXWwmf8ly5ELQAEeh1k/bm63OKy5nAyTpmtLTzJC
+   Car752t43WnTcGcF4YWuqZ0o6mcC65hkdQtz0FQbk8NO2sg+2aKyg3H72
+   89b9w7LrQnknZmhWiXHGBAUOlEfDf38Jq8N5l99HSsAKSG5xpS0oZwTk3
+   g==;
+X-CSE-ConnectionGUID: NUve+rvHQKigA6DVCB3s8w==
+X-CSE-MsgGUID: TFSKq9SzS+u4lsg81yBkZw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="6084459"
+X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
+   d="scan'208";a="6084459"
+Received: from orviesa010.jf.intel.com ([10.64.159.150])
+  by orvoesa111.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 04:34:32 -0800
+X-CSE-ConnectionGUID: 9N906TvjTn2mjP3tNLad5Q==
+X-CSE-MsgGUID: sYQlFzReRwepLUUJNVRgKg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,93,1794902400"; 
+   d="scan'208";a="7351143"
+Received: from abityuts-desk1.ger.corp.intel.com (HELO localhost) ([10.245.244.222])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 04:34:30 -0800
+Date: Fri, 11 Dec 2026 14:34:28 +0200
+From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+To: Javier MV <javiermv@gmail.com>
+Cc: correctmost <cmlists@sent.com>,
+	Mika Westerberg <mika.westerberg@linux.intel.com>,
+	dmaengine@vger.kernel.org, regressions@lists.linux.dev,
+	vkoul@kernel.org, linux-i2c@vger.kernel.org,
+	linux-gpio@vger.kernel.org
+Subject: Re: [REGRESSION][BISECTED] Lenovo IdeaPad touchpad does not work
+ when idma64 is present in initramfs
+Message-ID: <axvt1Omu2s-thviH@ashevche-desk.local>
+References: <72c71247-8b54-4820-b25d-34f659e7f957@app.fastmail.com>
+ <20260204153402.GR2275908@black.igk.intel.com>
+ <0d13a547-5f4c-4d5b-83e2-3530469d36c1@app.fastmail.com>
+ <20260205103129.GT2275908@black.igk.intel.com>
+ <1654dd48-c86b-4756-82cf-d1fec5732d60@app.fastmail.com>
+ <179648820320.14288.1822100622136732138@gmail.com>
+ <axZ9L7RaWLgN6yt8@ashevche-desk.local>
+ <179675379010.7778.4448134525128150564@gmail.com>
+ <axhU0upicWj833pC@ashevche-desk.local>
+ <CAG6q6aXQvkFjXvVHjy6ZfNCBjqOWKzB6hOx8WD31AoBcqm5S5g@mail.gmail.com>
 X-Mailing-List: dmaengine@vger.kernel.org
 List-Id: <dmaengine.vger.kernel.org>
 List-Post: <mailto:dmaengine@vger.kernel.org>
@@ -99,132 +92,97 @@ List-Unsubscribe: <mailto:dmaengine+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:dmaengine+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CY8PR12MB7516:EE_|PH6PR12MB366721:EE_
-X-MS-Office365-Filtering-Correlation-Id: 040ffde1-d28e-4829-f9f9-08df577dcaa8
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|366016|23010399003|376014|22082099003|18002099003|10067099003|56012099006|261028144727099003|261102123227099003|261021121427099003|261026121527099003|261022075727099003|261026140227099003|261022113327099003|261009223027099003|261022105027099003|6133799003|11063799006|4143699003|3023799007;
-X-Microsoft-Antispam-Message-Info:
-	wASobmdocBYnRtVa+6/heUc0Sk73p20nWASwSN5kqGkDJKDqiLJLssej46dqs5PjDfZWKn/YHW7At9+YotZkjbDja0XEKhogMME6AmJ1gzKCap590s+s9Xt8sy79rmI2TNscAF8UagDqLg7jiSALyc46XqqfIFoENyzN/TIf38fyn9mHmYSawr8K+nPbCaMNljsUSVMLELJrL9oilwiogdD8pfIe9fAdKC8FkTZrYe87bTTPYOgeRFqHF4V7RBGlsEWbk2TwJuBlYlM1WjYWoDO/zhaiSdnBFy57HPGdsj24j2p7RBUWp/18+rMAduOcqQ1Go1i2xkFQCdZkbf4oep+VyZ+t1FcFQxw9sjTbmLbORqZQqGN2yQmBrrnHyXBQ6kfnPMhoNhJHzJqiV6qKJ72PTRGueG5FtPweuypEMTLa52YaGxVKOYhisK8yzk7vQWvKi2ax8cByjyxTNtBLMeMtEV2rcJThe2iJRiAJ3VljA2oH5XQ4hspkJcnoKHgcqbSzWys8rBkFHB5ZCOTyA822DJVxL6ciPa0A52DnY0WSeGLlyQZt0Snoaw/vHISQ+2X7oKN21nE234vgdQ+7JnqmJAFp8PwXYkibMkwwVYaixDuNb0Uil07Z/Y1gEHRTv4854sTPPSpAvmOK5efTDD65hGTg5o910sJWqtlIPbE=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CY8PR12MB7516.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(23010399003)(376014)(22082099003)(18002099003)(10067099003)(56012099006)(261028144727099003)(261102123227099003)(261021121427099003)(261026121527099003)(261022075727099003)(261026140227099003)(261022113327099003)(261009223027099003)(261022105027099003)(6133799003)(11063799006)(4143699003)(3023799007);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?cUdmVlVnR1ZIVlM2NDg5N09TWUdtSDdmRExDOTlnOTNrSlNyQ0R5WTVvaXdz?=
- =?utf-8?B?NHRFWjFMZzFKdGlNWXIxRWlWd01ERmZpYks1RUNURktraHZqa3RiOWRDNXoz?=
- =?utf-8?B?WG9Da2QwNE1hYUtyN2N3WFZlbDhsa1dEN2VyZ2VjYUI4NHpSYlBCdnRIS1Yr?=
- =?utf-8?B?WEN0QmVDaGZCT09zWlV2OTNCUjdUcFdKSFVIdGg2ZTBvN0kvdlFneTZ4d3Qv?=
- =?utf-8?B?MktJdk4xU3VGY25neERXZ29aeEZ0MGZ5aGRUdzVhcUNCa1dmdXk1R3Q2U3I2?=
- =?utf-8?B?RmhES2tTUkVMeHhwN3pvR09Kd3FpOUhodjJqSCtQelNLZ2l5NGsrOUtWMzhi?=
- =?utf-8?B?bU12S2YyQ01ML1MyN0g1RXAvR2F1Umpmb1FCazlBUDBDOXhzbXh3RG5VOHVp?=
- =?utf-8?B?M0tqNWh0NEhHdituMm5PQUMxbXdFZ1E4eUVKTVJ2ZEFPZ25JcWVhYU8vWDRT?=
- =?utf-8?B?VUFUVTFUcXpTNURWbitMUGFzamZCZkRjM242bHRtbFpOSmxYUHJ6ZjhwN0Zm?=
- =?utf-8?B?QndCN3cybEFsMHRrVEVta0RvKzBOVVdRRUlhU2hQRHc3SHh0TTZSdnk0Nlg2?=
- =?utf-8?B?WnlnVUt2NjlNSGEremIrOXc2VVZFL21ldER0ckVkaU1pSmU2Zys4a25qSWhp?=
- =?utf-8?B?anNpTE8yQ3p1UmVBRG1BNjN6bU1aLzJsWkRPbDE1S2dhUnl0WWJ4N2FZbTYy?=
- =?utf-8?B?QXNLY21yZ01wZFRVRWZ2bndDdURpVXZQODN1KzdyU2M4M25ucDROVnN4V095?=
- =?utf-8?B?UU50NXJ0emRDdmlFcWxnL1Z6cER4MHRQRDFXYjRobjBqRnpta0s0cWR6Y0l4?=
- =?utf-8?B?K1hqdzRCZldpdHhJeHZtZGRNdnNiUkdBRHVCSmFQR042NGZlVjNEanNWS3Vz?=
- =?utf-8?B?TjU4YVh6Y0J1VGpNbGFZdVNrUW1wVCtPdkY2L1MwUWRhczZ1S3YwR0JueWM3?=
- =?utf-8?B?RGhrN0hiMXBGOHl3QklML0JybjNNU3BseGFQOGFGS1h6dCtnY21ybVhhTTQx?=
- =?utf-8?B?N2dlZVROR3RKY1FPY3NGZWpQelQ0a25CV3JSOEJjMUNJbW90dEt2aVhjZFZD?=
- =?utf-8?B?MEFCOWhWNklZQ3k4b01SNmlML2x1bVI4K0lNZGhFNFJnWHhqOWQxNWxVckpk?=
- =?utf-8?B?RTlsTDlYUU5FODFUbzNtaFRNT2JiOWYzYU0vNjdIWFRSM2MzMG5tZk5NdFAx?=
- =?utf-8?B?VGJKaFpjbWRkUy9DczY1cXI0eXFnVXZCbUlsVlNHY0hRVFRsZWdHRmlzQTBq?=
- =?utf-8?B?ZC9tMjNJUFZ6MWZzZm1yZTNxYzEyT2J1ZWU1bTFXbVRmQ1VkY0xKa2N3K1ZD?=
- =?utf-8?B?MVptb0VSUXlTNVU1bWFhcUliR2pkbjdYQ3lWM2VwbHE5UzRidGJza0FyRW0r?=
- =?utf-8?B?SXlPNWFHK24veEZsSStVREhTamxLK1lZU2Z2RXdRSmFuZlBmYWg1NmIxRDdp?=
- =?utf-8?B?bmRGWXpzQlVpRkg1MHZnbGUrSld6ZmxqK2RML09UWmJKSm0zVkMyU0lBdkJ2?=
- =?utf-8?B?NkxrV2k4YWtoUExRcjlqM1NrNlBRM2tkWEpORDJxcC8wVjZuNEFNTFdQS2FM?=
- =?utf-8?B?NXFIT3RQOEtFQ291V1NNWEFWU2JoSTN3djhCTFJRMmROaHpZRmpvWmFPOW9w?=
- =?utf-8?B?a2lUR2RlaElodnZid21RMzJKaEpuN2xqZXpKUzlReXkrWmFaTHFLdE1OemUv?=
- =?utf-8?B?T1lmVXJZY20rZEFZbVFkYk9DbnNHUXJiK0xmWnVaMW10clJVVzZ0QzhVWjEz?=
- =?utf-8?B?ZFpNdS9wNTROeGdPbDFteURxR3c2Y1czV1BXWHlHWVVYeXRiQUhNSU5oVnkx?=
- =?utf-8?B?cEhVU0tpc3NWYi8vY0dieEx4ak90WmJ0dG1jZXA1ZWEydFQzU0lsU29QNE5W?=
- =?utf-8?B?Qy9CRW9ZYlM4VnFod2JXYWdvT1oxY0hkbWhwd1BhK1JkNnlGbzZ2ZzBmaWxR?=
- =?utf-8?B?TnVrUHBuRHEvNTcvaXBNay9iYVdLM0J3c2JhcjdSTVdUT0ExVitZTEg1N2dy?=
- =?utf-8?B?SFlVM3hjTUNXSnptRUtVSHlDWjJGY2J4Zi9pb01iaWhPZFhvY3ZDRDBPZjh1?=
- =?utf-8?B?V1Y4UnRlaFZlY0hxRlUyZnI0UE5wcjFSSzRoc3I3ZFVaZGxJdGZBaFlzY3NH?=
- =?utf-8?B?bmpWZFIwaXcvMlo1MWlNMDdrN29nVmI1WWRWK3JaZTRGMmt2Y2t5OTBIN2lp?=
- =?utf-8?B?SlVqUGtqSWNBMUlNQW80OWVtR0Zxd0FUdmNZUmcrdGRHQW1rcWsxeThiQ2Nq?=
- =?utf-8?B?c1VBbkYzazF4OS9hbjlNeGMrOFJRdmlrTmtRK3crRTFKRmkxYk9acHFKaUJU?=
- =?utf-8?B?dzlGTmhSeG1naUdaRHpJWHNOSFpiV2hNWHQ1YnkzL1ZQL2k3T1JIQT09?=
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 040ffde1-d28e-4829-f9f9-08df577dcaa8
-X-MS-Exchange-CrossTenant-AuthSource: CY8PR12MB7516.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 11 Dec 2026 11:56:29.6127
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: laqw6jHH18wDeyr741ZXwBy1UXslOkkRzq3SAfPB/PkyQh6xUSHYGqIZTRZ/hk9o9DASTCHdgULZaHXhqIrrCg==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH6PR12MB366721
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <CAG6q6aXQvkFjXvVHjy6ZfNCBjqOWKzB6hOx8WD31AoBcqm5S5g@mail.gmail.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-Hi,
+On Tue, Dec 08, 2026 at 04:41:38PM -0300, Javier MV wrote:
+> No problem
 
-On 12/10/2026 3:14 PM, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Low] dmaengine: zynqmp_dma: Fixes tag cites commit predating IRQ
->    error logging
-> --
-> 
-> commit 398d1cdebab01a73aa41beccf7e48fcf84fd99ac
-> Author: Golla Nagendra <nagendra.golla@amd.com>
-> 
->> dmaengine: zynqmp_dma: avoid duplicate probe error logging
->>
->> Failures from zynqmp_dma_chan_probe() are already reported at the
->> failure site. request_irq failures are covered via devm_request_irq()
->> internal dev_err_probe() reporting. Logging the same failure
->> again in zynqmp_dma_probe() adds a generic duplicate message.
->>
->> For -EPROBE_DEFER, the second dev_err_probe() call can overwrite the
->> previously stored deferred-probe reason with a less specific string.
->> For other non -ENOMEM failures, it produces redundant error output.
->>
->> Drop the generic caller-side dev_err_probe() and keep error reporting
->> at the original failure site.
->>
->> Fixes: b0cc417c1637 ("dmaengine: Add Xilinx zynqmp dma engine driver support")
->> Signed-off-by: Golla Nagendra <nagendra.golla@amd.com>
-> 
-> [Severity: Low]
-> Does the Fixes tag point to the right commit?
-> 
-> Internal dev_err_probe() reporting in devm_request_irq() was added in
-> commit 55b48e23f5c4 ("genirq/devres: Add error handling in
-> devm_request_*_irq()").  Backporting this patch to older stable trees
-> without that commit would make devm_request_irq() failures silent.
-> 
-> Propagating -EPROBE_DEFER from platform_get_irq() out of
-> zynqmp_dma_chan_probe() was introduced later in commit 0266dac57019
-> ("dmaengine: zynqmp_dma: Fix chan probe/remove error handling").  Should
-> this cite that commit instead, or drop the Fixes tag?
-> 
-Thanks for the review
+While I'm still thinking on a better approach, can you test this one
+https://lore.kernel.org/r/20261211-pinctrl-intel-mask-before-irq-v1-1-362347f5f59b@gmail.com
+and tell if it anyhow helps in your case (it sounds familiar, but the
+case there is slightly different, I would like to sort out if these
+are for the same root cause)?
 
-The comment references incorrect Fixes tags, and those tags relate to 
-the devm_request_irq() implementation.
+> On Tue, Dec 8, 2026 at 4:04 PM Andy Shevchenko
+> <andriy.shevchenko@linux.intel.com> wrote:
+> >
+> > On Tue, Dec 08, 2026 at 03:16:30PM -0300, Javier MV wrote:
+> > > On Mon, Dec 07, 2026 at 11:32:31AM +0200, Andy Shevchenko wrote:
+> > > > On Sat, Dec 05, 2026 at 01:30:03PM -0300, Javier MV wrote:
+> > > > > Two things I couldn't verify, in case someone knows or can find out:
+> > > > > whether the ITSS inverts IRQ 27, which would make the idle line read
+> > > > > as asserted, and whether the firmware routes pad 82 to the IO-APIC on
+> > > > > purpose.
+> > > >
+> > > > You can add apic=debug to the kernel command line and check the flags.
+> > >
+> > > Thanks, I did:
+> > >
+> > >   IOAPIC[0]: Preconfigured routing entry (2-27 -> IRQ 27 Level:1 ActiveLow:1)
+> > >
+> > > The IO-APIC treats a low line 27 as asserted. With RXINV = 0 on pad 82
+> > > and the touchpad's line idle high, the line can only read as asserted
+> > > if the ITSS inverts it, so that step is consistent, even though I still
+> > > can't read the ITSS bit itself.
+> > >
+> > > > A missed one:
+> > > >
+> > > >  - Push OEM to fix the BIOS (unrealistic, I think)
+> > >
+> > > I gave it a try anyway. So far I know of three Lenovo product lines
+> > > with this storm on IRQ 27, each with its own BIOS:
+> > >
+> > >   - ThinkBook 14 G4 IAP (21DH), BIOS JFCN51WW, Alder Lake-P, FocalTech
+> > >   - IdeaPad Slim 5 16IRU9 (83FW), BIOS PFCN14WW, Raptor Lake, ELAN
+> > >     (correctmost's)
+> > >   - XiaoXin 14 IAH8 (83BF), BIOS LACN42WW, Alder Lake-P, ELAN
+> > >     (runzi.wang's report in this thread, 2026-06-27)
+> > >
+> > > The changelogs of the later releases (up to JFCN51WW, PFCN19WW and
+> > > LACN44WW) don't mention the touchpad, I2C or GPIO. I asked Lenovo on
+> > > their forum to clear GPIROUTIOXAPIC on the touchpad's interrupt pad,
+> > > and asked affected users to post their model and BIOS version there:
+> > >
+> > > https://forums.lenovo.com/t5/Other-Linux-Discussions/I2C-touchpad-fails-on-Linux-irq-27-nobody-cared/m-p/10056794
+> > >
+> > > runzi.wang reported that acpi_osi=Linux fixes it on the XiaoXin. On
+> > > the ThinkBook it changes nothing: pad 82 still reads 0x80100102 at boot
+> > > and IRQ 27 is still disabled.
+> > >
+> > > > >   - The same, limited by DMI to affected models, if a general change is
+> > > > >     too risky.
+> > > >
+> > > > Maybe. But it's already quite a long list of the machines and in some
+> > > > cases the IOxAPIC RTE is not #27.
+> > >
+> > > If Lenovo doesn't act, would a DMI quirk be acceptable as a stopgap? If
+> > > so, where would you want it, and what data per machine should I collect
+> > > from the people who report?
+> > >
+> > > One caveat on any fix in pinctrl-intel at probe time: on Arch-based
+> > > distributions pinctrl_tigerlake is a module loaded from disk. In my
+> > > failing boot it probed at 2.917 s and IRQ 27 was disabled at 2.980 s,
+> > > so the routing would be cleared only ~60 ms before the line is
+> > > disabled. It would only beat the storm reliably with the pinctrl driver
+> > > in the initramfs or built in.
+> >
+> > Hmm... This doesn't sound like a nice solution, but it might be the last resort.
+> > Nevertheless, I have one idea to test. Would you able to build a custom kernel
+> > with some patches I cook and give a try in different scenarios?
+> >
+> > --
+> > With Best Regards,
+> > Andy Shevchenko
+> >
+> >
 
-This patch does not modify or fix devm_request_irq() itself.
-devm_request_irq() already reports failures internally via dev_err_probe().
+-- 
+With Best Regards,
+Andy Shevchenko
 
-The change is limited to zynqmp_dma_probe(), where the additional
-dev_err_probe() call is removed to avoid duplicate reporting when
-zynqmp_dma_chan_probe() returns an error after a request_irq failure.
 
-The caller-side reporting path in zynqmp_dma_probe() originates from the 
-initial driver support commit:
-
-b0cc417c1637 ("dmaengine: Add Xilinx zynqmp dma engine driver support")
-
-For that reason, I used this commit in the Fixes tag, since this patch
-addresses redundant logging in the zynqmp driver path rather than in
-the devm_request_irq() implementation.
-
-Thanks,
-Nagendra
