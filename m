@@ -1,88 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.19
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796992537;
-	b=o6FXLvxAdwI6FLWXpV26Ize1/HfY9cPFIcSiinK+ozI5QmxoJ7VjWbK06MxOmWKIPf5R
-	 5kVwOlOT9zSQHNmvYsi3sjrxoEXvw8mXg0Gcxfz/2ejSCt8D/7H0MHk0RLeiqv8pTzc5u
-	 r9sMlfuBRDvAbMwRoB2SrznhBPDnbCKtEKDYo1oqZpx9D8vzWL+MRUQHV7EtfLI3WitD2
-	 T/jxPumby6132wr2BUqb1v5qkwZumV5xf8UxbN3g2DwAb9oC7YAjM/xpDh+FD4+RJzBGL
-	 MlhFlgjmbYds/7Ns81O/QKUfVEhicRcxLNbdoAi2PoJ6Kaeik+YK8K8GI4Bnd8Jytlg==
+	t=1796995549;
+	b=VE9gM0TnuP6RiMPrRicYdZoCtXn4ZsMdPxf8a1uHkHjoWYPtroCfReQviMaKStxcunaO
+	 NH/PWpWhiGeZTMbnYVKPgFS0ZqXO6886r984/FqtytXaHYiJ5PT049EBRgnVgypuR6O08
+	 ieXn4fhJHjojqaEy6EIfXQnQ9R2/DSRPK5/LaiveHo5hph8xtmMPQ3Hr6c8jKaQ919OIe
+	 JTBcTLW1Eq/sPvCZYZKyDlMSGK0CtTqKIA7vF4eZFZuFdPRtwU/OwqZLGiXe9TS0TRIau
+	 Ble+3OPYqHllXEfGfoC1S8GwKFnTAqkGJ0gdeVExFFTx9ASGumFsKjR86eup7g3UX4A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796992537;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
-	 Organization;
-	bh=mUCE7EcsKuYEMDM4vdOXkSYzwcvv5LUdlW2C9/ghz6E=;
-	b=PcOC2PkkK7Hvd50gktjKdq4n8DTZsWZE7DW7d9dDyO8vizXDeZdGCgOHQ75ZEfCa0b/Q
-	 4V4MBH6aKWnqva7Lr1+VMlLeSFOFKUIVKpHcXw/i6Tz3Q6zewjGhcp4HGzXwk4aTRJbCf
-	 LigqWDIbjMiKgX16VxXpuyLTwVwIpbSwWIEyZify9DQkguX2UmvWawwZMXQPanTrZw2GF
-	 J5KGUTQxUtVssh2sN70mi9F73WisXVWYKFqwhgrszr5D5NypQv2AZQFCgrUlZEB5LhQHx
-	 DYRx6mOZTtxl4mvZCym0UZMWlBv1CkOBxwBZbzSDgQoFoSf9aFYbuSczQXFRMDiY0kw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796995549;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=VRXqMdnG98Banu0ifDGjr0DShf8OpFP0dUZNFfVPSoA=;
+	b=40ucB893E2GPHLC0R1hvWicrA/CMaH+7BauSwMcV0jXQO40Y1lzwSprcaO6KFlw1+kRO
+	 cGCaQQ+pWQDlJ74+caewN5k3tU7eO5Q6KUN8OMkQKPADhVJf9Gowvx0Aci/8iDu3BuP2m
+	 gTq0eb/Tl6EFgGKScnJT5QheKcdcVubwlDvtgUPixQnjzDtLq91xDKnjhBJKvk9OoKwNy
+	 Ri10YQtBVCZqavUSONGQTZiuOEI9HPqQg9R9rOm7gSlulu4kwSjvDK0wC5lbg2swhctfo
+	 ohI3hKTkG2UBavbtPTc33FzTynFmJNXqCjuThSe/Ac2QXmZhdSCpcZ77jtWW7ZcXvpQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=P5eO9naP;
-	arc=none smtp.remote-ip=198.175.65.19
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.19])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=stu.pku.edu.cn;
+	spf=pass smtp.mailfrom=stu.pku.edu.cn;
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=D3fpvZRh;
+	arc=none smtp.remote-ip=45.254.49.197
+Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C18BC606A32E;
-	Fri, 11 Dec 2026 12:35:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C18BC606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F775606A31A;
+	Fri, 11 Dec 2026 13:25:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3F775606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=P5eO9naP
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796992536; x=1828528536;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:content-transfer-encoding:in-reply-to;
-  bh=mUCE7EcsKuYEMDM4vdOXkSYzwcvv5LUdlW2C9/ghz6E=;
-  b=P5eO9naP/YKblcqXTZ43MjlMle7uZywzGy1jKgN1/VHBz2l68cIDPg//
-   lMYEnj6NpN0NXCfEpoRHufa9KwO535nGnhRAaaPOfaXWJRVML1gLGpiDv
-   aGndhlJ9BLYjhLFPjcHgjPN6sZ/3yVWqw5lMKyWYl5/WooAXkQPP/4YMT
-   +50Mr+/ZwklMJFml8BXWwmf8ly5ELQAEeh1k/bm63OKy5nAyTpmtLTzJC
-   Car752t43WnTcGcF4YWuqZ0o6mcC65hkdQtz0FQbk8NO2sg+2aKyg3H72
-   89b9w7LrQnknZmhWiXHGBAUOlEfDf38Jq8N5l99HSsAKSG5xpS0oZwTk3
-   g==;
-X-CSE-ConnectionGUID: NUve+rvHQKigA6DVCB3s8w==
-X-CSE-MsgGUID: TFSKq9SzS+u4lsg81yBkZw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="6084459"
-X-IronPort-AV: E=Sophos;i="6.29,91,1794902400"; 
-   d="scan'208";a="6084459"
-Received: from orviesa010.jf.intel.com ([10.64.159.150])
-  by orvoesa111.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 04:34:32 -0800
-X-CSE-ConnectionGUID: 9N906TvjTn2mjP3tNLad5Q==
-X-CSE-MsgGUID: sYQlFzReRwepLUUJNVRgKg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,93,1794902400"; 
-   d="scan'208";a="7351143"
-Received: from abityuts-desk1.ger.corp.intel.com (HELO localhost) ([10.245.244.222])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 04:34:30 -0800
-Date: Fri, 11 Dec 2026 14:34:28 +0200
-From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-To: Javier MV <javiermv@gmail.com>
-Cc: correctmost <cmlists@sent.com>,
-	Mika Westerberg <mika.westerberg@linux.intel.com>,
-	dmaengine@vger.kernel.org, regressions@lists.linux.dev,
-	vkoul@kernel.org, linux-i2c@vger.kernel.org,
-	linux-gpio@vger.kernel.org
-Subject: Re: [REGRESSION][BISECTED] Lenovo IdeaPad touchpad does not work
- when idma64 is present in initramfs
-Message-ID: <axvt1Omu2s-thviH@ashevche-desk.local>
-References: <72c71247-8b54-4820-b25d-34f659e7f957@app.fastmail.com>
- <20260204153402.GR2275908@black.igk.intel.com>
- <0d13a547-5f4c-4d5b-83e2-3530469d36c1@app.fastmail.com>
- <20260205103129.GT2275908@black.igk.intel.com>
- <1654dd48-c86b-4756-82cf-d1fec5732d60@app.fastmail.com>
- <179648820320.14288.1822100622136732138@gmail.com>
- <axZ9L7RaWLgN6yt8@ashevche-desk.local>
- <179675379010.7778.4448134525128150564@gmail.com>
- <axhU0upicWj833pC@ashevche-desk.local>
- <CAG6q6aXQvkFjXvVHjy6ZfNCBjqOWKzB6hOx8WD31AoBcqm5S5g@mail.gmail.com>
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=D3fpvZRh
+Received: from AAStation.lan (unknown [58.206.232.49])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 709cf7a3f;
+	Fri, 11 Dec 2026 21:25:35 +0800 (GMT+08:00)
+From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+To: Vinicius Costa Gomes <vinicius.gomes@intel.com>,
+	Dave Jiang <dave.jiang@intel.com>,
+	dmaengine@vger.kernel.org
+Cc: Vinod Koul <vkoul@kernel.org>,
+	Frank Li <Frank.Li@kernel.org>,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] dmaengine: idxd: initialize perfmon before setting up interrupts
+Date: Fri, 11 Dec 2026 21:25:33 +0800
+Message-ID: <20261211132534.1369608-1-yuanfuxie@stu.pku.edu.cn>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: dmaengine@vger.kernel.org
 List-Id: <dmaengine.vger.kernel.org>
 List-Post: <mailto:dmaengine@vger.kernel.org>
@@ -92,97 +57,88 @@ List-Unsubscribe: <mailto:dmaengine+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:dmaengine+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <CAG6q6aXQvkFjXvVHjy6ZfNCBjqOWKzB6hOx8WD31AoBcqm5S5g@mail.gmail.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+X-HM-Tid: 0aa26547d3f303a1kunm335a7577ded66
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDQ05LVkxISUhMH0weTUwfQ1YeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
+	NMVUpLS1VLWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=D3fpvZRhXYl1+b4vUfNvF4sQulVKi+GzDHATCajiTFdPBEY18WhI57FXzkotSxlkYO9mN53uv21ZyG/K/0XDgxqMNhFtdyP1ooK9F9qf1kPQROroTpatJH03L/cKeWxcl6gsEt4liJimUGPIoFOq5N21RiWPG1rSSnaOaAcsFHA=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=VRXqMdnG98Banu0ifDGjr0DShf8OpFP0dUZNFfVPSoA=;
+	h=date:mime-version:subject:message-id:from;
 
-On Tue, Dec 08, 2026 at 04:41:38PM -0300, Javier MV wrote:
-> No problem
+idxd_probe() calls idxd_setup_interrupts() before perfmon_pmu_init().
+The former registers the MSI-X handler with request_threaded_irq(),
+which enables the interrupt immediately. idxd_misc_thread() calls
+perfmon_counter_overflow() when a performance-monitor overflow
+interrupt is reported, and that function dereferences idxd->idxd_pmu,
+which is only assigned by perfmon_pmu_init(). A pending perfmon
+overflow that survives a device reset, or any overflow reported
+during probe, crashes the kernel with a NULL pointer dereference in
+perfmon_counter_overflow().
 
-While I'm still thinking on a better approach, can you test this one
-https://lore.kernel.org/r/20261211-pinctrl-intel-mask-before-irq-v1-1-362347f5f59b@gmail.com
-and tell if it anyhow helps in your case (it sounds familiar, but the
-case there is slightly different, I would like to sort out if these
-are for the same root cause)?
+Initialize the perfmon PMU before the interrupts are set up, and tear
+it down on the error path after that point.
 
-> On Tue, Dec 8, 2026 at 4:04 PM Andy Shevchenko
-> <andriy.shevchenko@linux.intel.com> wrote:
-> >
-> > On Tue, Dec 08, 2026 at 03:16:30PM -0300, Javier MV wrote:
-> > > On Mon, Dec 07, 2026 at 11:32:31AM +0200, Andy Shevchenko wrote:
-> > > > On Sat, Dec 05, 2026 at 01:30:03PM -0300, Javier MV wrote:
-> > > > > Two things I couldn't verify, in case someone knows or can find out:
-> > > > > whether the ITSS inverts IRQ 27, which would make the idle line read
-> > > > > as asserted, and whether the firmware routes pad 82 to the IO-APIC on
-> > > > > purpose.
-> > > >
-> > > > You can add apic=debug to the kernel command line and check the flags.
-> > >
-> > > Thanks, I did:
-> > >
-> > >   IOAPIC[0]: Preconfigured routing entry (2-27 -> IRQ 27 Level:1 ActiveLow:1)
-> > >
-> > > The IO-APIC treats a low line 27 as asserted. With RXINV = 0 on pad 82
-> > > and the touchpad's line idle high, the line can only read as asserted
-> > > if the ITSS inverts it, so that step is consistent, even though I still
-> > > can't read the ITSS bit itself.
-> > >
-> > > > A missed one:
-> > > >
-> > > >  - Push OEM to fix the BIOS (unrealistic, I think)
-> > >
-> > > I gave it a try anyway. So far I know of three Lenovo product lines
-> > > with this storm on IRQ 27, each with its own BIOS:
-> > >
-> > >   - ThinkBook 14 G4 IAP (21DH), BIOS JFCN51WW, Alder Lake-P, FocalTech
-> > >   - IdeaPad Slim 5 16IRU9 (83FW), BIOS PFCN14WW, Raptor Lake, ELAN
-> > >     (correctmost's)
-> > >   - XiaoXin 14 IAH8 (83BF), BIOS LACN42WW, Alder Lake-P, ELAN
-> > >     (runzi.wang's report in this thread, 2026-06-27)
-> > >
-> > > The changelogs of the later releases (up to JFCN51WW, PFCN19WW and
-> > > LACN44WW) don't mention the touchpad, I2C or GPIO. I asked Lenovo on
-> > > their forum to clear GPIROUTIOXAPIC on the touchpad's interrupt pad,
-> > > and asked affected users to post their model and BIOS version there:
-> > >
-> > > https://forums.lenovo.com/t5/Other-Linux-Discussions/I2C-touchpad-fails-on-Linux-irq-27-nobody-cared/m-p/10056794
-> > >
-> > > runzi.wang reported that acpi_osi=Linux fixes it on the XiaoXin. On
-> > > the ThinkBook it changes nothing: pad 82 still reads 0x80100102 at boot
-> > > and IRQ 27 is still disabled.
-> > >
-> > > > >   - The same, limited by DMI to affected models, if a general change is
-> > > > >     too risky.
-> > > >
-> > > > Maybe. But it's already quite a long list of the machines and in some
-> > > > cases the IOxAPIC RTE is not #27.
-> > >
-> > > If Lenovo doesn't act, would a DMI quirk be acceptable as a stopgap? If
-> > > so, where would you want it, and what data per machine should I collect
-> > > from the people who report?
-> > >
-> > > One caveat on any fix in pinctrl-intel at probe time: on Arch-based
-> > > distributions pinctrl_tigerlake is a module loaded from disk. In my
-> > > failing boot it probed at 2.917 s and IRQ 27 was disabled at 2.980 s,
-> > > so the routing would be cleared only ~60 ms before the line is
-> > > disabled. It would only beat the storm reliably with the pinctrl driver
-> > > in the initramfs or built in.
-> >
-> > Hmm... This doesn't sound like a nice solution, but it might be the last resort.
-> > Nevertheless, I have one idea to test. Would you able to build a custom kernel
-> > with some patches I cook and give a try in different scenarios?
-> >
-> > --
-> > With Best Regards,
-> > Andy Shevchenko
-> >
-> >
+The crash seen when the interrupt arrives during the window:
 
--- 
-With Best Regards,
-Andy Shevchenko
+ BUG: KASAN: null-ptr-deref in perfmon_counter_overflow+0xb1/0x240 [idxd]
+ Read of size 4 at addr 0000000000000410 by task irq/24-idxd-mis/329
+ Call Trace:
+  <TASK>
+  perfmon_counter_overflow+0xb1/0x240 [idxd]
+  idxd_misc_thread+0x525/0xac0 [idxd]
+  irq_thread_fn+0x45/0xb0
+  irq_thread+0x275/0x470
+  kthread+0x1dc/0x220
+  ret_from_fork+0x3ca/0x530
+  </TASK>
 
+Fixes: 0bde4444ec44 ("dmaengine: idxd: Enable IDXD performance monitor support")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+---
+ drivers/dma/idxd/init.c | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
+Tested on a v7.3 kernel (x86_64, KASAN + LOCKDEP) with the unmodified
+driver bound to a QEMU virtio-serial-pci device through a dynamically
+added PCI ID and a stubbed register BAR. Injecting a perfmon overflow
+interrupt right after request_threaded_irq() dereferences the NULL
+idxd->idxd_pmu in perfmon_counter_overflow() (3/3 runs); with this
+change applied the same injection produces no warning. Both the
+unmodified and the patched module build with W=1 without new warnings;
+checkpatch --strict is clean.
+
+diff --git a/drivers/dma/idxd/init.c b/drivers/dma/idxd/init.c
+index 4b827a329756..ed7727de97f3 100644
+--- a/drivers/dma/idxd/init.c
++++ b/drivers/dma/idxd/init.c
+@@ -730,20 +730,21 @@ static int idxd_probe(struct idxd_device *idxd)
+ 			goto err_config;
+ 	}
+ 
++	rc = perfmon_pmu_init(idxd);
++	if (rc < 0)
++		dev_warn(dev, "Failed to initialize perfmon. No PMU support: %d\n", rc);
++
+ 	rc = idxd_setup_interrupts(idxd);
+ 	if (rc)
+ 		goto err_config;
+ 
+ 	idxd->major = idxd_cdev_get_major(idxd);
+ 
+-	rc = perfmon_pmu_init(idxd);
+-	if (rc < 0)
+-		dev_warn(dev, "Failed to initialize perfmon. No PMU support: %d\n", rc);
+-
+ 	dev_dbg(dev, "IDXD device %d probed successfully\n", idxd->id);
+ 	return 0;
+ 
+  err_config:
++	perfmon_pmu_remove(idxd);
+ 	idxd_cleanup_internals(idxd);
+  err:
+ 	if (device_pasid_enabled(idxd))
