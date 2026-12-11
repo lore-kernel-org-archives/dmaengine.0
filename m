@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797021120;
-	b=yHkgcPH2RndbIHWjUlwTAhLTkwTah4Po21H553DkssDBLXmzRGredaS2HH53Wdlp5GWM
-	 Sg86fQWie7MoYro/YGpT+UH6FbWJtyQLlxPRPoF3/yqjG5uzdtherD0eYKirJ1rzybQu6
-	 LsxkWn1LFq9jiR8Qy++f3H6Ehid4RC/9xstX0mZqFzASDpiZsEMVyH4P5zIIOge7zhkUY
-	 76TMoI+ZiUTgP6uS3MKyFgNAB9RYqiI869yYaiSo4QivH3rYlZo16MHwawR0vlFnt5L45
-	 NDFG2127HUohdDRdv0mTUSdwkFyByQ/8l7nUgwA99tPxBT8HVUfklO/DvwXT68Vdbvw==
+	t=1797021141;
+	b=ycfU5J7ivlr0P5ZcsOgMq4C1iUZv9S2IBeywLUnUx+Kxofnm7WP5NSHvmshf61F2LE8D
+	 arPKdAJrfX0dH7w/xzSOe4CoAwB5bt0FNoV3Nbb2I0NEIozAfTbST4X537wwlRqwqjFLy
+	 UgPCKm2aohBaMHnDfsZGEwey5hpXOrjVzfTFfQ+xSEgwGaB/Al5Jw7W/eqXdJHdFpUI3Q
+	 fdZiMVJKHFlZCbntvyXkOGasNb9yNR52W8fB9vusmHr174GFI6hdIuiThLkj7vqtifQNO
+	 rUP0J3U5Qx/dX2hGoIM1uM1BOxDMY83MBcb/5WpOYEEjq+P+S4YiYo4W1jODr/d+Hjg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797021120;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797021141;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=WP+TjkuaXy/gChTAaZny3qx2WHg/E7VH4i84w8F43JI=;
-	b=0eb+XJzZQ2MOXtM+uRZtT8Yt2hX4enXG1BWcNK3haIAwZrzJlJfSQxoEbXjA9Fnmzqpw
-	 tcqakAfEFr4+ihtC2BJlQD8gm2n6ripmgbAko8X4OtDzRrImJ3plWzMxhU8Oy58mpHJVE
-	 Q3UsuJtdd9yW+y6qjzf8TEneeQEvV7fW8sNbgfy4wcPg41fQSf0KzFE3YxSCJ2HTfcYHX
-	 6RyKt3wCP/q41qX6ox0v06lgynVR5bZVnq99pQTm4ZF+nzqGRM5n7n5/WZ0RvWFY02A59
-	 ISkPSi86HepijyuME2L2zqHFLjOsXDHBM3Rrk6qeBVXsC+JE+cIzHp8UsV3WfbljZCg==
+	bh=4+mEI37feTIseVPUavXsainAg88nwk97dlDatX8eTGs=;
+	b=AbN1a74bSkYHRtIza6PrcmUTP2aEp/FIsRWuuKTABcuWzS/LAJzgkVpMJZwe7MLAjJ06
+	 1Z9VXCobTzTuNwi7HP2I2IScsjbC+jyOlzHWEWl0TFlR6s9G8Ef5krZNL2S6W6cij3PFE
+	 BrVJl1W/gH6/JmxESCMzwFqMsPGB9Tgbb7GvUacwIi1ZhYc5dzfE382v62Oge/yjKc0iq
+	 5UB4wQRsdWSB/kT09HNd7iZHbtFTxjDlG2YXApxqyExYIDVIeIcRHl40zAuxDA5oh9MHv
+	 7LHNZVhwXGKSa9fg5TKNQSlXYXp8pT8xoB83+XwvV8CNLHCo1rg9vmYNziutrlwwd1g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kRvjqfVw;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cV7vXFoz;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29852606A31A;
-	Fri, 11 Dec 2026 20:31:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5AFED606A31A;
+	Fri, 11 Dec 2026 20:32:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kRvjqfVw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 730F61F01562;
-	Fri, 11 Dec 2026 20:31:59 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cV7vXFoz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 48C671F01562;
+	Fri, 11 Dec 2026 20:32:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797021119;
-	bh=WP+TjkuaXy/gChTAaZny3qx2WHg/E7VH4i84w8F43JI=;
+	s=k20260515; t=1797021141;
+	bh=4+mEI37feTIseVPUavXsainAg88nwk97dlDatX8eTGs=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=kRvjqfVwUS/eouwvGqHPdo/hAMoeUOamVAF8DW8pgO4sAG//2ullTuMW4Kmr4NzeY
-	 M65ZINh3CmgO7VSemFFSaH/DilNXu7zTXn5xxYuIpTWhjS/cqvPMp7F7DKvvVPJaxW
-	 9zwzyCmV2OlNwCti95pEU7PintdnyCc9HY1bmyzFZ1A20Hpg9u8sn5kFN/jhtFzXJU
-	 VUermhkmQEzxlBBFr9PKJqC46zpmml/iXciJzMstBzv2n/o7vPYHDWdBbuZFOGsZlL
-	 azBDtffqpXVO7QSrzJ06hJlDBjjtUzEs1q9NZxoUsgPpUYQdzhKKjWH6I81wVYEbil
-	 aHpLRaY6hkoUA==
-Message-ID: <sashiko-outbox-264545@kernel.org>
+	b=cV7vXFozARNemcoKdB+GLXXKNIHo6uKrIuXSvK4bS/7JnmMSKSMJ1YxShwmeTEIkE
+	 FFc365lXsdADa44yQeCoty/GtXLkeCoh661kIMnb+fCCWF6WZidmD4JeKDkK34Pctk
+	 gs7PcLXSRQM0U0R3V4G+SLCqRdpmomC+8ca2fKiW/u56mv8eWuWcp3Y1nfN4UxGh2c
+	 vyVlSyHKvTw/CRDm8mbQfj12EAIxYbLAGFL4MENSFUv76EqZFy7BFfvbHML8Q6t2ij
+	 x1+6uGXsgjIYZEpL5G9dALExI/7Ow0eDcTqgsFEa6c/2Oy8TC64fCAZXkx214PoVOB
+	 pWC11fBChPkDw==
+Message-ID: <sashiko-outbox-264547@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v14 01/20] dmaengine: ti: k3-udma: Fix sporadic crash on
- AM62x
+Subject: Re: [PATCH v14 07/20] dmaengine: ti: k3-udma: Add variant-specific
+ function pointers to udma_dev
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Sai Sree Kartheek Adivi" <s-adivi@ti.com>
 Cc: dmaengine@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, vkoul@kernel.org, Frank.Li@kernel.org
-In-Reply-To: <20261212-dma-upstream-v13-v14-1-016c68ce1fba@ti.com>
+In-Reply-To: <20261212-dma-upstream-v13-v14-7-016c68ce1fba@ti.com>
 References: <20261212-dma-upstream-v13-v14-0-016c68ce1fba@ti.com>
- <20261212-dma-upstream-v13-v14-1-016c68ce1fba@ti.com>
+ <20261212-dma-upstream-v13-v14-7-016c68ce1fba@ti.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: dmaengine@vger.kernel.org
@@ -61,90 +61,100 @@ List-Unsubscribe: <mailto:dmaengine+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:dmaengine+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 20:31:59 +0000
+Date: Fri, 11 Dec 2026 20:32:19 +0000
 
 Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Low] dmaengine: ti: k3-udma: invalid Fixes tag on preparatory no-op
-  commit
-- [Low] dmaengine: ti: k3-udma: sparse warning from { 0 } initializer in
-  udma_probe()
+- [Low] dmaengine: ti: k3-udma: unnecessary non-static
+  navss_psil_{un}pair() symbols
+- [Low] dmaengine: ti: k3-udma: dead NULL checks in
+  xudma_navss_psil_pair()/unpair()
 --
 
-commit 16caafb2a797780c68d317ccc27b2e1d71124431
-Author: Vignesh Raghavendra <vigneshr@ti.com>
+commit ee6675c24cb4195dc73c2102dacc1fb3a7a35500
+Author: Sai Sree Kartheek Adivi <s-adivi@ti.com>
 
-> dmaengine: ti: k3-udma: Fix sporadic crash on AM62x
->
-> ring_init_data is declared on stack and left uninitialized, so any
-> field not explicitly assigned afterwards carries garbage. Every field
-> that exists on struct k3_ringacc_init_data today (tisci, tisci_dev_id,
-> num_rings) is set immediately below, so this is currently a no-op, but
-> a later patch in this series adds a base_rt field to the same struct
-> that is not set by this call site. Without this fix, that field would
-> carry stack garbage here, and k3_ringacc_dmarings_init() could use a
-> junk address for the ringrt base, causing a crash during ring pop:
->
-> [    1.998239] cadence-qspi fc40000.spi: couldn't determine phase-detect-=
-selector
-> [    2.532106] Unable to handle kernel paging request at virtual address =
-ffff800081a84b98
-> [    2.540051] Mem abort info:
-> [...]
-> [    2.629987] Workqueue: events_unbound deferred_probe_work_func
-> [    2.635832] pstate: 800000c5 (Nzcv daIF -PAN -UAO -TCO -DIT -SSBS BTYP=
-E=3D--)
-> [    2.642787] pc : k3_ringacc_ring_pop+0x48/0x94
-> [    2.647234] lr : udma_pop_from_ring+0x7c/0xb4
-> [...]
-> [    2.726250] Call trace:
-> [    2.728691]  k3_ringacc_ring_pop+0x48/0x94
-> [    2.732786]  udma_ring_irq_handler+0x34/0x218
-> [    2.737141]  __handle_irq_event_percpu+0x60/0x14c
-> [    2.741846]  handle_irq_event+0x4c/0xa8
->
-> Fix this proactively by explicitly initializing the variable to 0,
-> before the base_rt field is introduced.
->
-> Fixes: 017794739702 ("dmaengine: ti: k3-udma: Initial support for K3 BCDM=
-A")
-> Signed-off-by: Vignesh Raghavendra <vigneshr@ti.com>
-> Reviewed-by: Frank Li <Frank.Li@nxp.com>
-> Signed-off-by: Sai Sree Kartheek Adivi <s-adivi@ti.com>
+dmaengine: ti: k3-udma: Add variant-specific function pointers to udma_dev
+
+This commit adds variant-specific operation function pointers to struct
+udma_dev and updates K3 UDMA call sites to dispatch through them.
+
+> diff --git a/drivers/dma/ti/k3-udma-private.c b/drivers/dma/ti/k3-udma-pr=
+ivate.c
+> index 624360423ef17..44c097fff5ee6 100644
+> --- a/drivers/dma/ti/k3-udma-private.c
+> +++ b/drivers/dma/ti/k3-udma-private.c
+> @@ -8,13 +8,19 @@
+> =20
+>  int xudma_navss_psil_pair(struct udma_dev *ud, u32 src_thread, u32 dst_t=
+hread)
+>  {
+> -	return navss_psil_pair(ud, src_thread, dst_thread);
+> +	if (ud->psil_pair)
+> +		return ud->psil_pair(ud, src_thread, dst_thread);
+> +
+> +	return 0;
+>  }
+>  EXPORT_SYMBOL(xudma_navss_psil_pair);
+> =20
+>  int xudma_navss_psil_unpair(struct udma_dev *ud, u32 src_thread, u32 dst=
+_thread)
+>  {
+> -	return navss_psil_unpair(ud, src_thread, dst_thread);
+> +	if (ud->psil_unpair)
+> +		return ud->psil_unpair(ud, src_thread, dst_thread);
+> +
+> +	return 0;
+>  }
+>  EXPORT_SYMBOL(xudma_navss_psil_unpair);
 
 [Severity: Low]
-Should the Fixes: tag and crash-fix framing be dropped from this commit?
+As reported by Vignesh Raghavendra on v10 [1], are these NULL checks on
+ud->psil_pair and ud->psil_unpair needed?  udma_probe() always populates
+both callbacks on v1, and k3-udma-glue.c never calls either wrapper on v2.
 
-Commit 017794739702 ("dmaengine: ti: k3-udma: Initial support for K3 BCDMA")
-already assigns all existing fields of struct k3_ringacc_init_data (tisci,
-tisci_dev_id, num_rings), so this change is a no-op until commit "drivers:
-soc: ti: k3-ringacc: handle absence of tisci" adds base_rt.
-
-Keeping the Fixes: tag and crash trace can mislead stable-tree automation
-into backporting a preparatory no-op.  Reframing this as a preparatory
-zero-initialization without the Fixes: tag (or folding it into the patch
-that adds base_rt) would avoid that.
+If guarding the exported wrappers against misuse on v2 is intended,
+returning -EOPNOTSUPP would avoid silently reporting success.
 
 > diff --git a/drivers/dma/ti/k3-udma.c b/drivers/dma/ti/k3-udma.c
-> index 75bd1977fb423..6f3f0467fd5e0 100644
+> index 2fba734616272..fbcf976d7a668 100644
 > --- a/drivers/dma/ti/k3-udma.c
 > +++ b/drivers/dma/ti/k3-udma.c
-> @@ -5467,7 +5467,7 @@ static int udma_probe(struct platform_device *pdev)
->  	if (ud->match_data->type =3D=3D DMA_TYPE_UDMA) {
->  		ud->ringacc =3D of_k3_ringacc_get_by_phandle(dev->of_node, "ti,ringacc=
-");
->  	} else {
-> -		struct k3_ringacc_init_data ring_init_data;
-> +		struct k3_ringacc_init_data ring_init_data =3D { 0 };
+> @@ -40,7 +40,7 @@ static const char * const mmr_names[] =3D {
+>  	[MMR_TCHANRT] =3D "tchanrt",
+>  };
+> =20
+> -static int navss_psil_pair(struct udma_dev *ud, u32 src_thread, u32 dst_=
+thread)
+> +int navss_psil_pair(struct udma_dev *ud, u32 src_thread, u32 dst_thread)
+>  {
+>  	struct udma_tisci_rm *tisci_rm =3D &ud->tisci_rm;
+> =20
+> @@ -50,8 +50,8 @@ static int navss_psil_pair(struct udma_dev *ud, u32 src=
+_thread, u32 dst_thread)
+>  					      src_thread, dst_thread);
+>  }
+> =20
+> -static int navss_psil_unpair(struct udma_dev *ud, u32 src_thread,
+> -			     u32 dst_thread)
+> +int navss_psil_unpair(struct udma_dev *ud, u32 src_thread,
+> +		      u32 dst_thread)
+>  {
+>  	struct udma_tisci_rm *tisci_rm =3D &ud->tisci_rm;
 
 [Severity: Low]
-Does initializing ring_init_data with { 0 } trigger a sparse warning here?
+Do navss_psil_pair() and navss_psil_unpair() need to be non-static?
+Neither function is referenced outside drivers/dma/ti/k3-udma.c or
+exported, and k3-udma-private.c now dispatches through ud->psil_pair and
+ud->psil_unpair.
 
-The first member of struct k3_ringacc_init_data is the pointer tisci, so
-{ 0 } initializes a pointer with an integer literal and causes sparse
-(make C=3D1) to warn "Using plain integer as NULL pointer".  Using =3D {}
-zero-initializes the struct cleanly without the warning.
+Keeping both functions static like the other callbacks assigned in
+udma_probe() avoids exposing them in the global symbol namespace, and
+their declarations in drivers/dma/ti/k3-udma.h can be dropped.
+
+[1] https://lore.kernel.org/r/179058477448.77164.15500980311968373733.b4-re=
+view@b4
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261212-dma-upstre=
-am-v13-v14-0-016c68ce1fba@ti.com?part=3D1
+am-v13-v14-0-016c68ce1fba@ti.com?part=3D7
