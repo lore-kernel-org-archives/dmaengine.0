@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.72.9
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.159.60
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797026010;
-	b=Bnqu/E8Ehg3SvVTHBden6QI/1LTCOKXnaraWUOtu7AmZRTmOYl2B37YEGaOAQJPEj8PA
-	 tG/k18akAGH5lCTP66RwGjT5EPWdEqhCDhXuwVfeeuM6omDRKf1Yh3TbJ6enC+RzLepkx
-	 /tT/OCphQoew8gxeOivJIzGyZMOz2zyLF4Pn7yJy/RvDjlYJpWInyJUG776X5sEQLuLtq
-	 U9+o4XsfFhDjwUSpsvp9e/knHqeDoUCORodkehb5BuotWPUTCVtv6CH7rvT2XJNrWoR+v
-	 MCTG2TNtrDj4Lrg94IQe98JkovbMfreuInR3yW1x/ozxMEcTmLhNUhNX4VcNNsg1QFw==
+	t=1797026125;
+	b=yXyo/HjKM6h/8sO7i6PkdqZmXEq4vSIYoIVHkxQ8EsoKRIyoRuIt0U9Ohc0iJSlAjgkZ
+	 RjHwb56aqOSrlHPSfLApq5x8AYQGZoEpR27cZd4GxKHOx/e3YFSP0E5nU8lrDH2xOSbY3
+	 09YrJMhmKpmrguiltacs6YDD2QIm7mRoe8kI1yB6P1XOnEcwfkPKvcTCttAz6qfKIVb9H
+	 rR7eP/z4i1Q/KInCrvplNZO/+22AuGz2NoqxSDFW6J0fHIwhmlstAOLqQ45roxQI7z+6O
+	 cONdJZyDF21yiqr5XoPFeHVks8QTBVpfjQteTpVotdMvR9t0kNrQ+fcNeE6yUCF4O1g==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797026010;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797026125;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
 	 Subject:Message-ID:References:Content-Type:Content-Disposition:
 	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
@@ -24,53 +24,53 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
 	 X-MS-Exchange-CrossTenant-UserPrincipalName:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=mySX42IompA6KIu7Kdkz4kxK7KE1iboBDu4BpazuHbg=;
-	b=FCHfk7VpxA5UULU/KZaSCpnsA5K7U/7zykqmGSe8CAtNSQlKEHiimPuyghj2fTqqVTtP
-	 ygEw+EySMVfvmhyS+CcgMrZ7ltLjJ4Pe4MfTmTw7qOBXz902dbrMxNuGfJehuINcWoLjp
-	 9wmi6Ar0Qi1gZ6Bxe+vB4k1DhICn/XPmrMBO76Pr6c67i0m0MlNZcfn12mrlcOVh+8xD8
-	 Sa8YDuphu9oehLX5oLHuThTUbjhKfPbusW0LGvX9SuuPxUeRjmMxzQlNFiPlATx7MdP0U
-	 125iA3mia+dXC0U2ZFFFDy6WahVxTw5DVn7X4qFIsLc0JbB2+tyqeHcJtf8VqbFZHdg==
+	bh=uLGlwE2lHKksOEVYhlMeXni0GmGrhG2bBDGAqvtM+so=;
+	b=TAClqrCn7/DCMbp3zZdw2xxZld53scPqCnj4valmMYxnxpfQ8CEVfaDxFDPHHdv3y3a9
+	 6pvW8BP+p0fDHZdGSdNLgpMVVVZxk4rjlYKt5PF2igHDdkfN7nSBzXuU88FFW38nprN8z
+	 eNN0elMW7Fv5JiQnwxNjRiqsALp22OHy5I+MQaLIj+SUxngjKCjG9c8NSeyD3jsYnqi/d
+	 Z/NuCjJ2ELtPss8rzw7HacEWB2bhalA3G139Ipj0sL6WTntfSiGm8QBjFS6nkkff9iVYe
+	 W9aNBW90ccd4g7v1gp/LkR8CD9rUAAIFxVLHtDOtCnQbwD94Bmk5Co+XGGEl9Cf6Kcw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.nxp.com;
 	spf=pass smtp.mailfrom=oss.nxp.com;
-	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=lFPyX7U0;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.72.9
-Received: from AM0PR02CU008.outbound.protection.outlook.com (mail-westeuropeazon11013009.outbound.protection.outlook.com [52.101.72.9])
+	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=qET0diOA;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.159.60
+Received: from OSPPR02CU001.outbound.protection.outlook.com (mail-norwayeastazon11013060.outbound.protection.outlook.com [40.107.159.60])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4A9A606A31A;
-	Fri, 11 Dec 2026 21:53:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B4A9A606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DCF7F606A31A;
+	Fri, 11 Dec 2026 21:55:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DCF7F606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=lFPyX7U0
+	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=qET0diOA
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=vzBA+DLUgGBKHzpIbLy/gB68XrwcPyQL3ea+0izr1xwRajwVr72nXaNwliJF4/QjQgViBeBmeB9wKiFRAuVoQbZQaY6V3J6Q4Ty3knblCtkE5UgJUwcKlsjpuEXWY3EO3y/w7YWaMHyDIq11N1QrgkSB956JS3K0LK/aYE3mTlgVEUCbwKFcWXQvxiYgByX9i/T64h/Q1OW35S/xUAf7mReoEjw1+4PCujd0PJYArxiJ4d2xC9tzlztvsr31Z17baKjPV6nY+N9jftlwIC4nHQrEGs750zZ6aRbX7d7ifPiuVRpz8T70o56drNjR66ozx6XqR3oxy/4XXrDm5VB1Nw==
+ b=J2Oid729PIaanTQkU0+2gu972p/WrW4P6fMUmTlAX77LvS8SLt8RpG+1JFBP/T66MIMro1GAK3BF6yWeD0RM0Ope5ufEiDKApeV5BFV5nM/DS//edBa/94gnUATWzToaNpTtKL9Ex9ySPGE5ekRSNvHX1ZKVI03flfnuB231yp1aIe0ep8Jo6cctdc8RiDeVSvHhbOIwTsaz2QaMwx24QmPZvePL9IH5X1nd3shx5ZokRdh3e1RKUvtYRTdxRHeEO40pnbmglvhHK0BfsE0PHl8338ffq1/eIBTLvD4vZGzBzsoOZAIpT2gF4ZHvJh5j2p60wNjUU6EMcAQoeuCiZg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=mySX42IompA6KIu7Kdkz4kxK7KE1iboBDu4BpazuHbg=;
- b=VCsenl52QBmPSzewvxR+dz/7P6NP/XGmhprh69qstDe6qWbAXfteVpKUH6bJzwmKc+HLWyHNuk22zQ+m4enzvp/VwP6FQQJWeV75WFA+JWNtRkStaG3NnBeYnpg+NaB9HoJnN74wu461sLP/vRZSxG2Bx7pue6fRTFTTQ4TqV7lP0XeHr07hK9JO3W2qlGLz4V2gg4OFFa+7AHKIsNehGj2Asmwc8ik2Gos9Yex8PYBFa4EjI5CFV1IKnUAodKeX1fETp91wADgwS08kqz2YZ8zDDzVjdIMIiyk6LPqW4kY6+AKI62XgBoXJVisICIQM9s5v/5XNhCJuIYWdnvfY0g==
+ bh=uLGlwE2lHKksOEVYhlMeXni0GmGrhG2bBDGAqvtM+so=;
+ b=oKbE58wee+PfJusKVHVx6c924fvgAQ27ATArR06CcNMtCFEy4qapNM12/I4MmcdGSI0yAH26ROrG7Fl+3nQ3Bt3Q9wt1QjQrD6X7DzqcobWWf+AbmwgXNUT++2dn4/B1akWP64cYhoQgJ7p3Wc6l6fWdhJD9o6dhleRYEq7tvY5QUo5OLSE8IReoBxw9cKFHQJgeGjrGbnuBtIUQXVNGULAbaSt2q5QXkL9u3xJnc/pnF5fttPxuJCaSDwn5pt3bkf3H6twq9w6ptM3uemb7wvvZ2t/OPF3Ghiw7Nreyh2IjffYCEo2blmtzky6BLIpVMfohTCD3h8tBsNxOU9xqgg==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
  dkim=pass header.d=oss.nxp.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
  s=selector1-NXP1-onmicrosoft-com;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=mySX42IompA6KIu7Kdkz4kxK7KE1iboBDu4BpazuHbg=;
- b=lFPyX7U0+bZOnSDnoi/zJMz0hcVyj4G7ciGleeHjFp7LiWSIGYgzCUOuVR+bisM9sZM50X0BQl+Ckp0ftcMIH7Ey74iRBgj5Sd38zsyUmhqESNuy/goNNadfnxhDof3d5AiM92s71RL6rJISBtqc3K0NS5jlYL/0ge7pPlrJVcoahHnJaE6/EZw/lsIQTYKYhJElZVAM6AFFzSCiirts+kCDOCWpKk8o8Q14D1CqRjOiOz0zoiVZ7g7Ep/M7WtuPY1xdxtAki6/8Y0kpO8yu6x1TKM3p1RnDz3MnEANUnefvHaek0Pd0VkeNnxvoYOB5zRNlbqhQJzVHjwvJr3D6QA==
+ bh=uLGlwE2lHKksOEVYhlMeXni0GmGrhG2bBDGAqvtM+so=;
+ b=qET0diOA0lZJccJo09vqxLmRiYNzjGOx2rYkKLBt0cD2iqkjfzOPNMEKgYF5TsCL9mkZLFXbXv7Ypzv1H04f6YTO7rX5GxLXKL+lVj4MGUHuZZ8oZr+0JQI39vL1OhLQ9K8zuPDm4Nv8R/wOC2xe7xLMiMXqjmLPvCn9EQes1zxM2n7s41efA8GEndGPO/gjcy/MDZQ980hkGxikh9QRWIOO2u/woDW6CMSYU3pgCwhOCYPyF2Z2ev5KLtMnjO2fAorJgDM5BDJ2HYDIlKe0KCTgwuZIn7De14evwC3j6odvvrSpXgq6isSsJWtMXkvqNxAO6wfS7wPT/U7apE/+jQ==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=oss.nxp.com;
 Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
- by AS8PR04MB9096.eurprd04.prod.outlook.com with HTTP via P2P; Fri, 11 Dec
- 2026 21:53:26 +0000
+ by VI0PR04MB456242.eurprd04.prod.outlook.com with HTTP via P2P; Fri, 11 Dec
+ 2026 21:55:21 +0000
 Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
  ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
  ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0709.005; Fri, 11 Dec 2026
- 21:53:26 +0000
-Date: Fri, 11 Dec 2026 15:53:16 -0600
+ 21:55:21 +0000
+Date: Fri, 11 Dec 2026 15:55:11 -0600
 From: Frank Li <Frank.li@oss.nxp.com>
 To: Andrea della Porta <andrea.porta@suse.com>
 Cc: Vinod Koul <vkoul@kernel.org>, Frank Li <Frank.Li@kernel.org>,
@@ -89,18 +89,19 @@ Cc: Vinod Koul <vkoul@kernel.org>, Frank Li <Frank.Li@kernel.org>,
 	Robin Murphy <robin.murphy@arm.com>,
 	linux-rpi-kernel@lists.infradead.org,
 	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v4 05/28] dmaengine: bcm2835: Support dma flags for
- multi-beat burst
-Message-ID: <axxwzJPaGfaXOhBM@SMW015318>
+Subject: Re: [PATCH v4 04/28] dmaengine: bcm2835: Add NO_WAIT_RESP,
+ DMA_WIDE_SOURCE and DMA_WIDE_DEST flag
+Message-ID: <axxxP6H1wmOuK6mN@SMW015318>
 References: <20261127122236.4976-1-andrea.porta@suse.com>
- <20261127122236.4976-6-andrea.porta@suse.com>
- <axCioYSJjW4EAXd8@SMW015318>
- <axqVdCya06yQCp6s@apocalypse>
+ <20261127122236.4976-5-andrea.porta@suse.com>
+ <axChhqXuweWTVyNN@SMW015318>
+ <axliy_W_3n4D_MB-@apocalypse>
+ <axlqLPbuTvcK6c_t@apocalypse>
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <axqVdCya06yQCp6s@apocalypse>
-X-ClientProxiedBy: CPH2EPF00000136.DNKP307.PROD.OUTLOOK.COM
- (2603:10a6:388::617) To MI3PR04MB12438.eurprd04.prod.outlook.com
+In-Reply-To: <axlqLPbuTvcK6c_t@apocalypse>
+X-ClientProxiedBy: CPH1EPF0000054E.DNKP307.PROD.OUTLOOK.COM
+ (2603:10a6:388::654) To MI3PR04MB12438.eurprd04.prod.outlook.com
  (2603:10a6:290:76::14)
 X-Mailing-List: dmaengine@vger.kernel.org
 List-Id: <dmaengine.vger.kernel.org>
@@ -111,177 +112,144 @@ List-Unsubscribe: <mailto:dmaengine+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:dmaengine+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|AS8PR04MB9096:EE_
+X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|VI0PR04MB456242:EE_
 X-MS-PublicTrafficType: Email
-client-request-id: b65935b5-4748-42b9-80cc-e6524ec7c2b5
-request-id: 75e784be-779d-4580-d104-08df57d12f1d
-X-MS-Office365-Filtering-Correlation-Id: 75e784be-779d-4580-d104-08df57d12f1d
+client-request-id: a7a9229f-33a6-4880-ad4a-7ae2109c73a3
+request-id: 6827a917-05be-4e35-4c6a-08df57d173dc
+X-MS-Office365-Filtering-Correlation-Id: 6827a917-05be-4e35-4c6a-08df57d173dc
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|366016|23010399003|1800799024|376014|7416014|19092799006|261026140227099003|22082099003|18002099003|261028144727099003|261026121527099003|261026135527099003|261102123227099003|261021121427099003|261021133027099003|261022113327099003|261021123027099003|261022105027099003|261009223027099003|10067099003|261022115727099003|261021135927099003|261022075727099003|261021130227099003|261026130827099003|11063799006|56012099006|4143699003;
+	BCL:0;ARA:13230040|23010399003|1800799024|19092799006|7416014|366016|376014|18002099003|22082099003|261026121527099003|56012099006|261021123027099003|261026140227099003|261022075727099003|261026135527099003|261021121427099003|10067099003|261026130827099003|261022115727099003|261022105027099003|261021130227099003|261021135927099003|261022113327099003|261028144727099003|261021133027099003|261102123227099003|261009223027099003|11063799006|4143699003;
 X-Microsoft-Antispam-Message-Info:
-	ktLAeaZ9nGlbx1tnjMDWGV8f1Ox+ufHrFrbFy1tUxK1zvNV3y2qMuD2HsAUczZiga7IGdfxrCdoySoSIXbJZbLd3lklkQaw6urtSHRn6I9TcxTP+9isFnXKqsGNmTDCSwTVRN3UEgVYjVKftlLgcsdULb2lvBd+AVl/gZA5KFHoi2MNsoWnxxtBLz1MW97SWBfLK27jy8uIanOc8NhQ9QeyQgWzsowvpa+LY2Is42/kST/KLkEL08qoytEa1oUqxCZlHx1GvlNXEwpT1MpHrIUIdKXTBDjGRWRv9mCTm3PpnJIclFNAvjAlUjS6sATMFE2C5ok6YC0YpDXB/URmanxD7xOTC4DkMexLIRw+7zs+8wV18qPRwr17Zdn1LnMo4QX+7fwCf5q+BeN68EtUTLQrzp0R+IxIDWJVDxAPD9p4AAs8s6dOZPrbjRc/sjZATa/RclkRZiPjGKgHrRDmyGNIKvnD9sn92jzuyHM+9Ilv3quiduMnFmL+t1IsEHJrHIZpou7UgzOY2koej3wJ1DmnWYtfItTVtKiI9KBN9j7zDfbxt/p0I4M3Z5CZp2ZNe0xdKkARyAbDw4QBBgdEmfBK4bLXO8t98h6fXWolh2hFQYeJ+/edGIfQzOugH6+uM
+	Zn/2Zdcm0atCHV4Fh4kDMuNTMPvYLvWMeEGO6fusQC1cPM51iwGgSm6iif+RC7LiNdoVdXJkcByNILnVA/QfNu453K6hB5La81lFUAjOG9I8wIBOyDpnH4jPUhtlPLhjy8z4U1GP4a7b8kumaZYyZ901V4Q6vhw/TlKnpGC/zwtbkfLcarCYZ6tFcXhQj7ZyJKRl8UD9dY6X8fNn82QuI2ooPYdNI5LAdsS+GcgwvH6jOi97ZjG6P+rNkkN9NaKDSjvcFv1C3Zg+6zuRnFyVxr+2RdFx1PPUtv2YU9tgPeFVLl6N5iVr19G60TaXDwOWYrsFqQ0leBGULpDiEhYUSzHruxQLi0tI6mSSOnxDAsImgqqL346Rtq850nbMCYHxrUgVu1cem6fhSYz3aiUhNT+248APJJiGBXCVPeCyn68DwxQlTV9T2HbZJ3oXeeJvIGWlzrO4647BdjfQDQuojCEFvbITDW9iuz+NXif6VY6o5k6LVac1wUBrel87ORqxj8C+G4XgQEtuKvBsrPkMk0R946O0tr7KgJDtqS3E4LbBrcC2hHMzoiUXGkxL6sWnnK+hM6auXJj3G88EByOz7AyMGC1p/Bwp8FjgnkHaDAvopA+k5JEzu5e2rTqcoobBjARB+Un2xUlUwrULrbSg9lytfQavRSwBovqW5Dglxwk=
 X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(7416014)(19092799006)(261026140227099003)(22082099003)(18002099003)(261028144727099003)(261026121527099003)(261026135527099003)(261102123227099003)(261021121427099003)(261021133027099003)(261022113327099003)(261021123027099003)(261022105027099003)(261009223027099003)(10067099003)(261022115727099003)(261021135927099003)(261022075727099003)(261021130227099003)(261026130827099003)(11063799006)(56012099006)(4143699003);DIR:OUT;SFP:1101;
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(1800799024)(19092799006)(7416014)(366016)(376014)(18002099003)(22082099003)(261026121527099003)(56012099006)(261021123027099003)(261026140227099003)(261022075727099003)(261026135527099003)(261021121427099003)(10067099003)(261026130827099003)(261022115727099003)(261022105027099003)(261021130227099003)(261021135927099003)(261022113327099003)(261028144727099003)(261021133027099003)(261102123227099003)(261009223027099003)(11063799006)(4143699003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?moO1c6eMIwCNUkYwz/FG41lvhd24dQ094IwzcvxN0XW3TiSE+3+UqU6vCqU5?=
- =?us-ascii?Q?7Kx3kk0Xc6+e80bKtH4AjfWfC6CSucmLPUnnFF1GhwRlFcic97hCnl1GnI5x?=
- =?us-ascii?Q?A1Z3syZledfKfwUPMy9xZvPimySNmWpb4lAKoqwyU0ewKohmGQUj6aavV/pL?=
- =?us-ascii?Q?WvGK6a/eeOGY4nCxAyDtEPUFkew3vvATVc8JgZ8It88hmdmkd+ZpsXVmXz60?=
- =?us-ascii?Q?XA+nN2qMu+HnmoXbKa+B8ODQ9T1oUOG5ZyggkY3zaqArkvqcO/+OHmFNs8pF?=
- =?us-ascii?Q?HGNwfVemmK+kTlH6N6g9FOQDxh5ATMcMC7uxIqTiUbsgb5t0pD9wb13TYeSQ?=
- =?us-ascii?Q?N+93PLeCYG2fma+5DAZCEIOSj+ymyAGY1/d4anZ3bQ5tba2/HiF0NjLBwgqq?=
- =?us-ascii?Q?J88wI+TEwy7X2abuhnWBRjzimy5JLe5KW7yd2SyiHoWI9YmQcH5iF9ioS+KB?=
- =?us-ascii?Q?er+cqCE0+BZt+F5frl4hn0euXTQT3Cu3Ub7ZDg08AHR/Ue3stsV2UCfOoqwY?=
- =?us-ascii?Q?XgiRqSwjvwGMgQOG5mmu4YMEm8FzdCV+cS+RajfZL1bWFdJPp7kWfh832LzY?=
- =?us-ascii?Q?Kp9ZNfl3K+2iqwwOhFdDJe7z9VYOYh0maagb8JD0KXAHNsBOmgKaUd8Qv2pg?=
- =?us-ascii?Q?8VL2831occhFRQf4yc2wTm5uKhlz7p7Ub/XMcGnpXUKNHQbyny18jl+sojds?=
- =?us-ascii?Q?EPGgpP01sVkCuBunY0mF43HLKSW1vCLaVvkH/mIqldT5JwW6WBFHeSSzpyTA?=
- =?us-ascii?Q?rGoI+XAFPn73r5KGE4TaxYtgeG5vsF1dSTpif6pCusYsLpE1sU+NnaRq4Kfh?=
- =?us-ascii?Q?7NrA8RUxeFh/jcSQOz1vv4t1DLwC2hDEydOepMmxHZK5LbOK3dQx4O8PiIWq?=
- =?us-ascii?Q?8o3EDXhFQ+cR85UaJo4i9U6rYdos62Q/0gX2naw38CSwrYD9GQs13R5qUQGr?=
- =?us-ascii?Q?dWByBMlZ318tVeYZDeTMRumvJjhk/lP1Gx/AhmWNqMclrcCyIVfTTZzzdaZC?=
- =?us-ascii?Q?FE3AFO5UHVNdvHactmiAl5qJYEtECqc6NgmJ/26ELa5jYrYG9gTbS2E2+R7q?=
- =?us-ascii?Q?LMphFKBWKhzkC4mtrd/1rgkjY1JkOWy47T4ONH2UumAU3IDkc61Ta4RrseM6?=
- =?us-ascii?Q?a9/oH9qiiHTMEapsdA1tECs/TwZ56PHPkGFRdY9Upr4eVcilKx5xLDbTG8Tl?=
- =?us-ascii?Q?wu7kmosbwKWQbSzweDAkzUUQQpTKYCVFUfO8cojlOG9/Y40cIN1rWGbJ8Sb6?=
- =?us-ascii?Q?UG2vwlwDsGsj4mUTb+Gq7UsWuJ95rAlXwt5loE3b67xs1czkVopleASF3pBR?=
- =?us-ascii?Q?jhFDv5E3wBvmasKZNzsxhFDoZ806zamX6UtCEXL1+JTbj2wBN5iHq1Po8hAW?=
- =?us-ascii?Q?qRoZTV92Jgr7jkyz9gsYLqunlJ4Z9WVntF8ggmJ9RkPkSCpVgseuAsMGUlWy?=
- =?us-ascii?Q?oDPcygCuApzcexYmO4Fitky786Ix8UURrhQtlNqADdQPnW7sRbJSOTCyJ1Ne?=
- =?us-ascii?Q?joUshKAfboMC5cMPx9mqFBmHw06a51z9a+87dtCrZdQZOpPrJnYGG4k0pWHR?=
- =?us-ascii?Q?JV2y+pDJpVXitnXM4YKH8Y+evxky2fkA6tHKUtbLduEv9mQcCAgCEq4u3dXD?=
- =?us-ascii?Q?yZX4xELEI0xw0hBJqdXAEn9MrLt5U2NsU+sH/0NC5oDyEywOm3XZzmS4UpXs?=
- =?us-ascii?Q?eS8GTg6JPDJ3vfpE3gGaZe5n7508sFzZXmZOAzvedk04+SyF+iFRUl9dBSse?=
- =?us-ascii?Q?oms01wsQbRQPNHa/IMKusVeJcKzNebbil3pBZozck12oC3lD66Zb?=
+	=?us-ascii?Q?l53fY9qloSZhHgiaZY+18+2be8/OZwa32v9HaVw8gqlY+s9Pii8nxUJHNMwj?=
+ =?us-ascii?Q?LE0MlWE7ifXDMpMHHMXVCHrRzOsWgXcxCOj0+pFYdSCc1rBeeUF3ZakoBjdm?=
+ =?us-ascii?Q?V+0LAtLfCAnw34s+1bHGrwqFQ7M9noepylCE3DJ1qFkw0/pEGZTSzKkgKHtY?=
+ =?us-ascii?Q?RIT5G2TowfCNeKikFeCPBv5jabzu9/Dp/QGxi4tuj1OCK1YHJqmB9Fkg6TQd?=
+ =?us-ascii?Q?DJaiyihmY5kUIhcJXuX8bSV5yYfPmKe6vEjolfsC4yx5KSFK9yg7FacayRZy?=
+ =?us-ascii?Q?793q84KzMeRskif3xM6NL76wABhwyOyrF2h+7sVlbYuLFwLnsbiz7Xt88Rsb?=
+ =?us-ascii?Q?VQuzgtwOi4Az8DPo/oyUDN5GdyUNaCnIQClI4Mr+70O0mH/JIjErk0VYqT5y?=
+ =?us-ascii?Q?wJvvozFxQrpOly+HNSUltXK/ZPcMqEwEHSLwRQKJteQ/dqgaFZ9OJGPjk3K1?=
+ =?us-ascii?Q?LUA7OwU8pd6Ln08XrCux1rXmxgzmbGI6/AmoPL4mbLOGkRnUPHTrzvtr9fXr?=
+ =?us-ascii?Q?zWgXMoZTv8YWkWtZchxRdL2ASWakNbHMsvtG00Yy4U3stOKLARhV3VLQUsA5?=
+ =?us-ascii?Q?6oaZia0n/224Rz7AyxUcog+YhrlPAOFrXkzrjhqOFDLhMph0bh8s92ubllGp?=
+ =?us-ascii?Q?c7xjMNh17wavV7OA6OQUUPV5yCVa9Ap7k8zx6CwLen7O3k/1/TrL2YWCE0xi?=
+ =?us-ascii?Q?2kOwlc3+FupW+jFmQADc9qr+y83L6M17ym0I12vG52r4ifFcV4oMDdudqxxI?=
+ =?us-ascii?Q?25HcjSTvB51HgxzJ4q5smeejO8X00S7Fk1cxFdcbv+l6NwS0Q3C14RrpuJ/k?=
+ =?us-ascii?Q?HpRgvpnapsLIZplPCvsiwebRvtTbv9sKCQOoyzlr6oEOI5uIy5SF3E2WLG6Q?=
+ =?us-ascii?Q?2ldAcYIY+M8JlL6YFfdAIQSHOn+6J6+xRR4ZUPrib5v0ahg8HixSvkVHgKUo?=
+ =?us-ascii?Q?HcC/UyQ2OIterI4mgN+4g0gpkjbzXmG4yV00gu27rXfKWZOIGw3WMsHFTZp/?=
+ =?us-ascii?Q?1X91Y6kwHLRsqEwNYegn2V9hkg0Yu4ZJp9V52qtjTE/qDtIuGfa6nFJLRvOW?=
+ =?us-ascii?Q?jOQJxbLr48IEoCuqQ7BUWFLfEqMKT6sPzSMlgE+0QMVwY9YApjXC3kWhWlTH?=
+ =?us-ascii?Q?3z0HBA5Toas7E4Dxd6+fZ94BdJX+G/tjQD8KcGEaC7bjALoVZbcxB3e4qaPx?=
+ =?us-ascii?Q?uSZUbOL6YGgj0uAZpj8vpT3N6PX+vGc6jZX/bNuP41AkAy7F4g++exnHvnJd?=
+ =?us-ascii?Q?vk9BgPddhJYXDMHX8N8Fy++PSAWA/Mz4u0KWmAf1OKa/9rab8POKTmTkUxlV?=
+ =?us-ascii?Q?nV4xagsgFPFx7hJvQwBEHEE8M32xf7Evlunrtj2J4KX05eEkkiWMpMdBRptX?=
+ =?us-ascii?Q?rg5rjLBWKwXVZdzIRcxPxHWex+VZah2fG+F7vEL9/wThubO0tODb8DdeafwB?=
+ =?us-ascii?Q?pZwOQAJ0HObiC/xc73/oq1PM1h8NI1A0krbd0SLEA3rGMdZ0yxOkkyvaqz6D?=
+ =?us-ascii?Q?D/9ni6xfeD3aY/cFEVZBiCdl3NE3HCfSSujSnfEdM/rdmqMjysgY7OAjEGEu?=
+ =?us-ascii?Q?cagIXgYrzUEhTgfQsTmesVLXNX1NS1e4psq34HmgKTnOpS+Nh9p8g21ulL1M?=
+ =?us-ascii?Q?g1H6IxtynQaJwX8waRoC61Kn7FrXvtTPUceK+i6O3zRIKArjqbCe9+VT3KRL?=
+ =?us-ascii?Q?Xt0Mm1lNMhsD8tMh6VSiLAY9zpc9m127cbBPlPbHHbO1u4qUUaRk7psZ1VTs?=
+ =?us-ascii?Q?kHc66LdFl1pIgj9s520Bpz6yPOlqattgxVVQvTZyqf1x7Cf4BmDG?=
 X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 75e784be-779d-4580-d104-08df57d12f1d
+X-MS-Exchange-CrossTenant-Network-Message-Id: 6827a917-05be-4e35-4c6a-08df57d173dc
 X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 11 Dec 2026 21:53:26.2758
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 11 Dec 2026 21:55:21.5882
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 4Yp83K/bnkHuIPDabnbOG1Zk5E5G3nncEog79Er0OtQufBGv1FCS5EPl/ZK64PKbYy9j94eASsiMQmrpSllpHXpZS4nG84hAECpSbnroibSfAIuciLf2DuY5UPu0pWjG
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: AS8PR04MB9096
+X-MS-Exchange-CrossTenant-UserPrincipalName: qCkxSiY9SH9v9waEkcL5LfauzYGKywMBAUWHT/Dz0kwfScbh/2TC9lZIMMpq8IEEWvpaalfN/SqRL1Kgxzb5wc5PAMxeK7Xwmj0VcDD9j19sPcNILaecPvCmU1+RAul1
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: VI0PR04MB456242
 
-On Thu, Dec 10, 2026 at 01:05:08PM +0100, Andrea della Porta wrote:
-> Hi Frank,
+On Wed, Dec 09, 2026 at 03:48:12PM +0100, Andrea della Porta wrote:
+> Hi again,
 >
-> On 16:58 Wed 02 Dec     , Frank Li wrote:
-> > On Fri, Nov 27, 2026 at 01:21:55PM +0100, Andrea della Porta wrote:
-> > > From: Dom Cobley <popcornmix@gmail.com>
-> > >
-> > > Use bit 30 of the dreq value to enable multi-beat bursts on a channel.
-> > > This improves DMA performance and is required for HDMI audio.
-> > >
-> > > Signed-off-by: Dom Cobley <popcornmix@gmail.com>
-> > > Signed-off-by: Andrea della Porta <andrea.porta@suse.com>
-> > > ---
-> > >  drivers/dma/bcm2835-dma.c | 12 ++++++++----
-> > >  1 file changed, 8 insertions(+), 4 deletions(-)
-> > >
-> > > diff --git a/drivers/dma/bcm2835-dma.c b/drivers/dma/bcm2835-dma.c
-> > > index 7bd1fbb2c36d..d65a93be5fa1 100644
-> > > --- a/drivers/dma/bcm2835-dma.c
-> > > +++ b/drivers/dma/bcm2835-dma.c
-> > > @@ -165,6 +165,8 @@ struct bcm2835_desc {
-> > >  			BCM2835_DMA_S_WIDTH : 0)
-> > >  #define WIDE_DEST(x) (((x) & BCM2835_DMA_FLAG_WIDE_DEST) ? \
-> > >  		      BCM2835_DMA_D_WIDTH : 0)
-> > > +#define BURST_LENGTH(x) (((x) & BCM2835_DMA_FLAG_BURST) ? \
-> > > +			 BCM2835_DMA_BURST_LENGTH(3) : 0)
+> On 15:16 Wed 09 Dec     , Andrea della Porta wrote:
+> > Hi Frank,
 > >
-> > look like burst length is 2bit, why only use at bit30 to controller it?
->
-> Actually, the burst length is 4 bits. I agree this is a little ackish (just
-> like all the other flags added to the DREQ cell of the DMA node, as already
-> pointed out by Stefan), and we should change thisi to allow for all the possible
-> burst values.
-> Moreover, this is the right moment to do the changes, before freezing the DT
-> bindings which are ABI: those flags are documented there. Regarding this, it
-> would be great to have a feedback from a maintainer to this:
-> https://lore.kernel.org/all/axa_JW8F6yQPeZHX@apocalypse/ - should we move the
-> flags out of DREQ cell adding a new dma cell? And in case we want to add the
-> new cell, should we maintain the downstream encoding as a (undocumented) fallback?
-
-New cell look better.
-
->
-> We should also ponder about the cons, and I'm not only referring to
-> compatibility with downstream, which is a desirable 'feature' from the
-> user perspective. Please see below.
->
+> > On 16:53 Wed 02 Dec     , Frank Li wrote:
+> > > On Fri, Nov 27, 2026 at 01:21:54PM +0100, Andrea della Porta wrote:
+> > > > From: Phil Elwell <phil@raspberrypi.com>
+> > > >
+> > > > Use bit 27 of the dreq value (the DREQ cell of the DT DMA specifier) to
+> > > > request that the WAIT_RESP bit is not set.
+> > > >
+> > > > Use bits 24 and 25 of the dreq value to request that wide source reads
+> > > > or wide dest writes are required.
+> > > >
+> > > > These bits are only interpreted by the driver, which translates them
+> > > > into the corresponding bits of the TI register (or of the info field of
+> > > > the control blocks): they are never written to the hardware as they
+> > > > are.
+> > > >
+> > > > Signed-off-by: Dom Cobley <popcornmix@gmail.com>
+> > > > Signed-off-by: Phil Elwell <phil@raspberrypi.com>
+> > > > Co-developed-by: Andrea della Porta <andrea.porta@suse.com>
+> > > > Signed-off-by: Andrea della Porta <andrea.porta@suse.com>
+> > > > ---
+> > > >  drivers/dma/bcm2835-dma.c | 22 ++++++++++++++++++----
+> > > >  1 file changed, 18 insertions(+), 4 deletions(-)
+> > > >
+> > > > diff --git a/drivers/dma/bcm2835-dma.c b/drivers/dma/bcm2835-dma.c
+> > > > index 5a9854a3c08e..7bd1fbb2c36d 100644
+> > > > --- a/drivers/dma/bcm2835-dma.c
+> > > > +++ b/drivers/dma/bcm2835-dma.c
+> > > > @@ -154,6 +154,18 @@ struct bcm2835_desc {
+> > > >  				      BCM2835_DMA_FLAG_WAIT_FOR_WRITES | \
+> > > >  				      BCM2835_DMA_FLAG_DIS_DEBUG))
+> > > >
+> > > > +/*
+> > > > + * Flags of the DMA specifier to be translated into TI register bits. They
+> > > > + * are never written to the TI register as they are, as they occupy bits
+> > > > + * which are either reserved or have a different meaning there.
+> > > > + */
+> > > > +#define WAIT_RESP(x) (((x) & BCM2835_DMA_FLAG_NO_WAIT_RESP) ? \
+> > > > +		      0 : BCM2835_DMA_WAIT_RESP)
+> > > > +#define WIDE_SOURCE(x) (((x) & BCM2835_DMA_FLAG_WIDE_SOURCE) ? \
+> > > > +			BCM2835_DMA_S_WIDTH : 0)
+> > > > +#define WIDE_DEST(x) (((x) & BCM2835_DMA_FLAG_WIDE_DEST) ? \
+> > > > +		      BCM2835_DMA_D_WIDTH : 0)
+> > > > +
+> > > >  /* debug register bits */
+> > > >  #define BCM2835_DMA_DEBUG_LAST_NOT_SET_ERR	BIT(0)
+> > > >  #define BCM2835_DMA_DEBUG_FIFO_ERR		BIT(1)
+> > > > @@ -617,8 +629,9 @@ static struct dma_async_tx_descriptor *bcm2835_dma_prep_dma_memcpy(
+> > > >  {
+> > > >  	struct bcm2835_chan *c = to_bcm2835_dma_chan(chan);
+> > > >  	struct bcm2835_desc *d;
+> > > > -	u32 info = BCM2835_DMA_D_INC | BCM2835_DMA_S_INC;
+> > > > -	u32 extra = BCM2835_DMA_INT_EN | BCM2835_DMA_WAIT_RESP;
+> > > > +	u32 info = BCM2835_DMA_D_INC | BCM2835_DMA_S_INC |
+> > > > +		   WAIT_RESP(c->dreq) | WIDE_SOURCE(c->dreq) | WIDE_DEST(c->dreq);
+> > > > +	u32 extra = BCM2835_DMA_INT_EN;
+> > >
+> > > why remove BCM2835_DMA_WAIT_RESP?  or previous is wrong for extra?
 > >
-> > why not use dma_slave_config to set burst length?
+> > You're right, there's no point in moving WAIT_RESP in info. Even though
+> > it should only result in a performance issue (waiting for the response
+> > on all frames instead of only on the last one), there's no point in doing
+> > that.
 >
-> We can easily implement the maxburst field passed via dma_slave_config, maybe
-> falling back to the proposed ackish beahaviour (if we decide compatibility
-> is important) in case maxburst is not set by the consumer.
+> ... or so I thought. Checking downstream though, I've found that
+> there is one specific commit that fixes exactly this (moving the WAIT_RESP
+> flag from extra to info), for no spcified reason.
+> I guess that not waiting for the response from every frame on a multi
+> frames mem2mem transaction could led to instability (or maybe saturation)
+> on the bus. After all, waiting for the response is already done in slave_sg
+> and cyclica as well.
+>
+> This fix is needed though, maybe it's better to split this patch into a
+> separate one dealing with only this bug.
 
-I perfer use standard dma_slave_config()
+Yes, don't mix change, otherwise we don't know the reason why need such
+change.
 
 Frank
-
->
-> In that case though, we'll have to fix all the consumer drivers:
->
-> - bcm2835-i2s.c: it sets maxburst=2 but DREQ threshold to 1, which is a bug
->   to be fixed.
-> - spi-bcm2835.c: dma_slave_config is allocated on stack and maxburst field
->   are not initialized, so the DMA controller will set arbitrary value for
->   the burst, causing all sorts of havoc.
-> - vc4_hdmi.c: it also currently sets maxburst=2, we should adjust that value
->   based on the SoC: 1 beat on BCM28* and 4 beats on BCM27*, presumably
->   discriminating based on compatible.
->
->
-> I think all the aforementioned issue are quite easy to be fixed, please let
-> me know what your preferences are.
->
-> Many thanks,
-> Andrea
->
-> >
-> > Frank
-> >
-> > >
-> > >  /* debug register bits */
-> > >  #define BCM2835_DMA_DEBUG_LAST_NOT_SET_ERR	BIT(0)
-> > > @@ -630,7 +632,8 @@ static struct dma_async_tx_descriptor *bcm2835_dma_prep_dma_memcpy(
-> > >  	struct bcm2835_chan *c = to_bcm2835_dma_chan(chan);
-> > >  	struct bcm2835_desc *d;
-> > >  	u32 info = BCM2835_DMA_D_INC | BCM2835_DMA_S_INC |
-> > > -		   WAIT_RESP(c->dreq) | WIDE_SOURCE(c->dreq) | WIDE_DEST(c->dreq);
-> > > +		   WAIT_RESP(c->dreq) | WIDE_SOURCE(c->dreq) |
-> > > +		   WIDE_DEST(c->dreq) | BURST_LENGTH(c->dreq);
-> > >  	u32 extra = BCM2835_DMA_INT_EN;
-> > >  	size_t max_len = bcm2835_dma_max_frame_length(c);
-> > >  	size_t frames;
-> > > @@ -661,8 +664,8 @@ static struct dma_async_tx_descriptor *bcm2835_dma_prep_slave_sg(
-> > >  	struct bcm2835_chan *c = to_bcm2835_dma_chan(chan);
-> > >  	struct bcm2835_desc *d;
-> > >  	dma_addr_t src = 0, dst = 0;
-> > > -	u32 info = WAIT_RESP(c->dreq) |
-> > > -		   WIDE_SOURCE(c->dreq) | WIDE_DEST(c->dreq);
-> > > +	u32 info = WAIT_RESP(c->dreq) | WIDE_SOURCE(c->dreq) |
-> > > +		   WIDE_DEST(c->dreq) | BURST_LENGTH(c->dreq);
-> > >  	u32 extra = BCM2835_DMA_INT_EN;
-> > >  	size_t frames;
-> > >
-> > > @@ -714,7 +717,8 @@ static struct dma_async_tx_descriptor *bcm2835_dma_prep_dma_cyclic(
-> > >  	struct bcm2835_chan *c = to_bcm2835_dma_chan(chan);
-> > >  	struct bcm2835_desc *d;
-> > >  	dma_addr_t src, dst;
-> > > -	u32 info = WAIT_RESP(c->dreq) | WIDE_SOURCE(c->dreq) | WIDE_DEST(c->dreq);
-> > > +	u32 info = WAIT_RESP(c->dreq) | WIDE_SOURCE(c->dreq) |
-> > > +		   WIDE_DEST(c->dreq) | BURST_LENGTH(c->dreq);
-> > >  	u32 extra = 0;
-> > >  	size_t max_len = bcm2835_dma_max_frame_length(c);
-> > >  	size_t frames;
-> > > --
-> > > 2.51.0
-> > >
