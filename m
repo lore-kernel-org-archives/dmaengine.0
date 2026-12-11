@@ -1,54 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797017731;
-	b=x2VUz0ZIYv38CT8WgNM5tSK7yLp3gs1G6YMwz6C7SUDF+wg+CnWxwrtPft3cHRQBiifi
-	 Mfz3PP+sG898LKbF4vIELKDy067j4C46pGaHMGW9Neu/TW9MgS2MqNxN42naYBiKIjwB2
-	 MME+KEXCtLuW/UFN5/7kxXja43wRtGY1p+3xyf3sCsa0klj5qMfp8Fjt9n6WiHckXYxcX
-	 zdMZf/y+wLp0dRsv+ls1hZtWCDX82zNE99e9eK29rYCteyOnrRbXnKe8ykfPFaUR+MgzB
-	 9LxJ8O65F1p+Yk4Chvp45RYBzBmVYfPFM6hDrAtY6AP5klE+RbcHdTX+6NGr7rQqzOg==
+	t=1797017796;
+	b=z9lLCoN3UUQH7KjYuebUrQltVgBpU3VdpXs2Q1Bybz4TFOuoGg+d31TJG7xl0SmzqIOE
+	 2Ji+nt1sZopVpRhpc3v4e/oiXmvoGdAns0dJyD626PUVj1x6rYjfYW8GDx+txOoJy/1xp
+	 rdHKQHFp/tG0Y5PzvMKDI9pWQExBcViluT3Y8QcAW4oO3zuoJrVaIVDm2wXDALwGExuz6
+	 jcQUezA10g4kIU1pbyKLtEAXVAfxelshuEPRS41w6QVvlZNoWVTQfY81ZOkSHD9Vp6E6R
+	 tUymla9N4W5/j5jtgXbuhi+xcHN/7ChlOO4F4aDzeRaA+yAy4L0/9prfVysqbNFU3AQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797017731;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797017796;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=YUAEf6151XH+HxT7j+iNW+Qk4D5nQ49JZSIDjE0gNJ0=;
-	b=QUfl+GSQQlNuXo/BBW0cf2sJOp88L1uRSXFKYvuwEyP3Jp9GDXvY4Vn4ZrB5LOyctbU7
-	 FGYHI+Dg7RX1NOi7I7HtVW9jiIhWYhxGj2KbipM3tH9CAB2rHLkOcyI2vXgolZvO8EoH3
-	 RBkKaopzzt0FIGMpvWuRrnYhhv9nlqtpbc+Rxl1rWsiZnoJLNnU0FDjFI6AYq3Rw1j56w
-	 IC2hlimyNyTucF7EkQyAwgaNQyB6zpjYF6cubOThoWrWGUXwIqplFK2VcJ/X+LRcDZb39
-	 BxkKqVWwE4n7tkmItrcfcOgw86Q5IQ+twiqkd7n7uu9MNhYEWtO1bdyZLiFEPtnlwJA==
+	bh=iGfwT+VPOb4OwNNXCLFTfk8tqLlFbqgYTA5y1Me9CME=;
+	b=GaXpOtPqNNZE8H0/1nBCEITkvL0tlC6KkAimC8p/A4Y9zwtKGVMaPR434GHTHG62ZJqA
+	 luDdi6+LWOD9+PkALTGXguXOSbt+pLx9zeNeNbLQm7xbq2n+KMu+ybsVu53fcdTluMt0E
+	 MPTWHIx+zoxt/AEN8EIU11NBFrmpQcfKEt9Dw17DAAZLADp9MCrKtai1gmbKOKIBZ4Z+J
+	 dkE2xnB9kYvomMGugaGw1Pl8bVHVvWmdqfsO5PFLnQXkGd23p7o5Y+9ZbYn8pFa0hWxQ6
+	 hxWQdxGdkKBtGv/F83jiqZVNAUQprmyS8k/6/IIm6vkJ9W9pvTRGcx6BPoiNjGr2ekw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mibS4zhH;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mti2P61W;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0166A606A31A
-	for <dmaengine@vger.kernel.org>; Fri, 11 Dec 2026 19:35:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B710E606A31A
+	for <dmaengine@vger.kernel.org>; Fri, 11 Dec 2026 19:36:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mibS4zhH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 751EB1F01562;
-	Fri, 11 Dec 2026 19:35:30 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mti2P61W
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2F72C1F01562;
+	Fri, 11 Dec 2026 19:36:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797017730;
-	bh=YUAEf6151XH+HxT7j+iNW+Qk4D5nQ49JZSIDjE0gNJ0=;
+	s=k20260515; t=1797017796;
+	bh=iGfwT+VPOb4OwNNXCLFTfk8tqLlFbqgYTA5y1Me9CME=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=mibS4zhHLidTChtUeDP66iK1NLz5w/No6ifz7ZaOMuX5M9X5nLfon4EZi7R6yxR5j
-	 eH3kcqyot+7aiPhmO0w6dG8pzPZRRqY5pAFj8PPqQo1O9mQKgOiT2iu4v4PDsr3TNx
-	 k6aHmkvIn9jk0pH5Wo6BgQRvaRPG5kLbh2nzP6tpZv1LGh3IsyxPq3UWTXrr1TVJ+t
-	 gLG2js9n6tK7JqZuKJw1YQacsafwNqozDhQE8ql+qxuhtqCbGFO47VhQrv7h9twJ1t
-	 Kj/h7URdMNuDftidmntMnXDhvnv5ugh7BzABMXK6NDrY+++5cV7xWZZDJ1Fnetmn2y
-	 IemtitbkOiwpw==
-Message-ID: <sashiko-outbox-264425@kernel.org>
+	b=mti2P61WCVNMLh7VeJOy8SWUwdMGCKO5orq9rjckNSWOj6XWDgbt5ZWkcvsMXN+Cq
+	 tmeChsy/ccaRMxMJnAx1DjV12x3SEzjZ7LbdfJmxXL93bEsaGN9HzFe3B87c/zpAV8
+	 uFwB6h1Q00oZuapPcDofDcldQURUfIRKp6RqkYBSepWfEoVxk/vLw+OWPjCW4+WfPc
+	 /A97ibiq5NJ8e2gAVKN3sj8HFO+0oDP8RvmBuTXkQLj0ESyN618GtpZ2WY1HnPTpwP
+	 f30CBNqwiT1QptZfB105tTxYan4lbrW17FDEB2rngCJEEKJsr2l8ahKauFn2a0oUSP
+	 DH+nUyEazX7Jg==
+Message-ID: <sashiko-outbox-264428@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] dmaengine: mv_xor_v2: fix NULL tasklet on early
- interrupt
+Subject: Re: [PATCH] dmaengine: mpc512x: request IRQ after channel setup
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Yuanfu Xie" <yuanfuxie@stu.pku.edu.cn>, dmaengine@vger.kernel.org
 Cc: vkoul@kernel.org, Frank.Li@kernel.org
-In-Reply-To: <20261211192248.2240908-1-yuanfuxie@stu.pku.edu.cn>
-References: <20261211192248.2240908-1-yuanfuxie@stu.pku.edu.cn>
+In-Reply-To: <20261211192227.2240386-1-yuanfuxie@stu.pku.edu.cn>
+References: <20261211192227.2240386-1-yuanfuxie@stu.pku.edu.cn>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: dmaengine@vger.kernel.org
@@ -60,87 +59,68 @@ List-Unsubscribe: <mailto:dmaengine+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:dmaengine+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 19:35:30 +0000
+Date: Fri, 11 Dec 2026 19:36:35 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [High] dmaengine: mv_xor_v2: early IRQ still corrupts free_sw_desc
-  without quiescing
+- [Medium] dmaengine: mpc512x: missing tasklet_kill() on probe error
+  paths
 --
 
-commit a2dac6b3fc0490ca7613c59d1625674714182b60
+commit 7d66c10af298517366ed758691afea684c8ab385
 Author: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 
-dmaengine: mv_xor_v2: fix NULL tasklet on early interrupt
+dmaengine: mpc512x: request IRQ after channel setup
 
-This commit moves devm_request_irq() in mv_xor_v2_probe() to after the
-tasklet, descriptor rings, lock, free list, and channel are set up, right
-before enabling interrupt messaging and the descriptor queue.
+This commit moves the request_irq() calls in mpc_dma_probe() after the
+lock, channel list, and tasklet initialization so mpc_dma_irq() does not
+run against zeroed state.
 
-> diff --git a/drivers/dma/mv_xor_v2.c b/drivers/dma/mv_xor_v2.c
-> index 1920dcd5886e7..6b91ab42b3e7d 100644
-> --- a/drivers/dma/mv_xor_v2.c
-> +++ b/drivers/dma/mv_xor_v2.c
+> diff --git a/drivers/dma/mpc512x_dma.c b/drivers/dma/mpc512x_dma.c
+> index f67421f2d6d3e..094d420d1aa91 100644
+> --- a/drivers/dma/mpc512x_dma.c
+> +++ b/drivers/dma/mpc512x_dma.c
 
 [ ... ]
 
-> @@ -833,6 +827,12 @@ static int mv_xor_v2_probe(struct platform_device *p=
-dev)
->  	list_add_tail(&xor_dev->dmachan.device_node,
->  		      &dma_dev->channels);
+> @@ -1012,6 +995,23 @@ static int mpc_dma_probe(struct platform_device *op)
 > =20
-> +	ret =3D devm_request_irq(&pdev->dev, xor_dev->irq,
-> +			       mv_xor_v2_interrupt_handler, 0,
-> +			       dev_name(&pdev->dev), xor_dev);
-> +	if (ret)
-> +		goto free_hw_desq;
+>  	tasklet_setup(&mdma->tasklet, mpc_dma_tasklet);
+> =20
+> +	retval =3D request_irq(mdma->irq, &mpc_dma_irq, 0, DRV_NAME, mdma);
+> +	if (retval) {
+> +		dev_err(dev, "Error requesting IRQ!\n");
+> +		retval =3D -EINVAL;
+> +		goto err_dispose2;
+> +	}
 > +
->  	mv_xor_v2_enable_imsg_thrd(xor_dev);
-> =20
->  	mv_xor_v2_descq_init(xor_dev);
+> +	if (mdma->is_mpc8308) {
+> +		retval =3D request_irq(mdma->irq2, &mpc_dma_irq, 0,
+> +				     DRV_NAME, mdma);
+> +		if (retval) {
+> +			dev_err(dev, "Error requesting IRQ2!\n");
+> +			retval =3D -EINVAL;
+> +			goto err_free1;
+> +		}
+> +	}
 
-[Severity: High]
-Can an early interrupt still corrupt xor_dev->free_sw_desc here?
+[Severity: Medium]
+Can err_free1 or err_free2 leave mdma->tasklet scheduled after mdma is
+freed?
 
-By this point in mv_xor_v2_probe(), all entries of xor_dev->sw_desq are
-already linked onto xor_dev->free_sw_desc, and xor_dev->hw_desq_virt is
-zeroed from dma_alloc_coherent().  Nothing has stopped the engine or
-drained stale completions in DESQ_DONE yet.
+With tasklet_setup() now before request_irq(), an early interrupt on
+mdma->irq can schedule mdma->tasklet in mpc_dma_irq() before
+request_irq(mdma->irq2, ...) fails on MPC8308.  free_irq() does not
+cancel a pending tasklet, and err_free1 never calls tasklet_kill().
 
-If an early interrupt fires with pending descriptors in DESQ_DONE,
-mv_xor_v2_tasklet() runs:
+Because mdma comes from devm_kzalloc_obj(), returning an error frees mdma
+and unmaps mdma->regs while mdma->tasklet may still be queued or running
+mpc_dma_tasklet(), causing a use-after-free.
 
-drivers/dma/mv_xor_v2.c:mv_xor_v2_tasklet() {
-	...
-	for (i =3D 0; i < num_of_pending; i++) {
-		struct mv_xor_v2_descriptor *next_pending_hw_desc =3D
-			xor_dev->hw_desq_virt + pending_ptr;
-
-		/* get the SW descriptor related to the HW descriptor */
-		next_pending_sw_desc =3D
-			&xor_dev->sw_desq[next_pending_hw_desc->desc_id];
-		...
-		list_add(&next_pending_sw_desc->free_list,
-			 &xor_dev->free_sw_desc);
-	...
-}
-
-Reading desc_id =3D=3D 0 from the zeroed descriptor causes list_add() to
-re-insert sw_desq[0] onto free_sw_desc without removing it first, forming
-a cycle that triggers list corruption or an infinite loop under
-spin_lock_bh(&xor_dev->lock) in mv_xor_v2_prep_sw_desc().
-
-Because mv_xor_v2_get_pending_params() extracts a 13-bit pending_ptr
-before any wrap check against MV_XOR_V2_DESC_NUM (1024), a stale read
-pointer >=3D 1024 also reads out of bounds past hw_desq_virt and may index
-out of bounds into sw_desq.  In addition, mv_xor_v2_free_desc_from_desq()
-in the tasklet writes MV_XOR_V2_DMA_DESQ_DEALLOC_OFF concurrently with
-mv_xor_v2_enable_imsg_thrd() and mv_xor_v2_descq_init().
-
-Stopping the engine via MV_XOR_V2_DMA_DESQ_STOP_OFF, draining any stale
-DESQ_DONE count, and initializing the descriptor queue before requesting
-the IRQ would avoid all three.
+Calling tasklet_kill(&mdma->tasklet) after free_irq(mdma->irq, mdma)
+under err_free1, matching mpc_dma_remove(), would cover both err_free2
+and err_free1.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211192248.2240=
-908-1-yuanfuxie@stu.pku.edu.cn?part=3D1
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211192227.2240=
+386-1-yuanfuxie@stu.pku.edu.cn?part=3D1
