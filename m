@@ -1,54 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796995625;
-	b=BgRPv0g2mkunv0qihCqD4DlLq8Jk25TUoy1gwhbo0j9A4Y5lt7yFy0JWPdxz8vWkrEI9
-	 g/8tivPoEv65OTFWO6wDGKkPFW5TmBIZTuiQuZ60VWvJucYCzVDPVi/GyWXUBiBCgKhcC
-	 5M8pKcva7sCSy9ECrF+0879FeKu8QmHKnRLIhQYLdnkodbsdZYQnT4aywSbqgu88Bo8Hq
-	 MMgG4SlpYQpFqu80O0mt8bmSZzinbMuzADwkzWVYYawmry2MfEvQTCMhcXtgoyXqXS/0l
-	 2l0w2DMKCy1W1xcoFlHauK7NAVjosFawoDFywrmsStwS4K4Zj30hZVeezHkDjJDmRYQ==
+	t=1796996292;
+	b=zbaGtVuPNpHDqLNcqwvaSStxt+zS/z7U4DkngLhUVrJBSGX7V4Yov6FEXXk7zRq27XVM
+	 8umS6/5yqFGOACCESz2/TkdtmFoy4AIiJFx+EcRcB2szcWoD4nofC0KnI4hI3/T4vlLRF
+	 ER94ZGnXNiSqhPoeWZFkzrVu3fuS/OkhCzNY/cTQ8VsQmylUHEyk0/7/iz+8zFNQqqKKo
+	 nfWtgM+h3FZFBac8QL9MRFxZKOilUYxVz8RqEYN17KvtbHR8efPLQ0dZYYDd/4vvVg5v1
+	 lnySwy1onKH7HGGcOnq5CqG7YMsHk51y5Ba5cSL6fthQ4pQ5sc3zOQ0B9jDZij4ZDLw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796995625;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
-	 X-HM-Spam-Status:DKIM-Signature;
-	bh=wPPkmPcTUF7rPnti4a3q6Ybn3WneIkbPEYd2em1cOSQ=;
-	b=wfFDoN2FiTHDAmPgIXyAttnYxJBKNrzgWwmt+bwN4gv831rhlMySCJqslz62UW7AEByP
-	 HjVcHZq2tkr9imjEe+RVUzgbQB97LrcL8Bq1F7XDC841RaKU9EgbPIzT8ZW7fbfQ6rXOM
-	 QLijGrWtHMqAM9QCx9VWFam9cB7ilpsnvATJLrYtn6uIwT6tYT/WiChaxFxOtYCM8NZKv
-	 ViXG3aODjI54Vu2zbVshBj5PNgnjkAIcNpyjUJ+rvuQs/Uk3+kU2xQF1kbqFchZZ5bBbc
-	 GwP2RxU+geypIQ+OOMRSDMvxyDx2OHruXJaFuAZ9KsSPnsHkBW2M9CJ8d9BQd+t10JQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796996292;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=N/BMKF4taJ9Z84jhOV3S6SlhKZcc6mmoc0CfJAEGsVA=;
+	b=Fod4kYVq3fvS65jizpAdvusMxwGBHCRDMf44GBWgzTXE3D+14elYKsi0duFCtv4Ka4ny
+	 she8TMjhObHIW/0hTwZEmzuD075gnpCU86U4ZZnYDwdIcDUlsyAqkJIqKP5AUBRyUzkOU
+	 +lKKOxkNiMKVjC0DTo+n+0OkYIvFwfMaRiGfYSiwJCL6QgH373MUQx11vDY8K2mWLMbv5
+	 t/wQcWumCeoiYikcqJcrutR5DvfHgbo7Rlt8HJEvOEsAzYCP80f8CCji5GZxuJjKY2H4V
+	 2iphSyCWVWqcan8G4WjZZSMXzoTRnlV6GkxkD2409e1nB7CcXxC5ruGe5kiYYaLO5vQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.pku.edu.cn;
-	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=YZNue3oN;
-	arc=none smtp.remote-ip=45.254.49.197
-Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YFtlnYsn;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A280C606A695;
-	Fri, 11 Dec 2026 13:26:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A280C606A695
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0355D606A33A
+	for <dmaengine@vger.kernel.org>; Fri, 11 Dec 2026 13:38:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=YZNue3oN
-Received: from AAStation.lan (unknown [58.206.232.49])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 709cfd292;
-	Fri, 11 Dec 2026 21:26:54 +0800 (GMT+08:00)
-From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-To: Paul Walmsley <pjw@kernel.org>,
-	Samuel Holland <samuel.holland@sifive.com>,
-	dmaengine@vger.kernel.org
-Cc: Vinod Koul <vkoul@kernel.org>,
-	Frank Li <Frank.Li@kernel.org>,
-	linux-riscv@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] dmaengine: sf-pdma: initialize channels before requesting interrupts
-Date: Fri, 11 Dec 2026 21:26:51 +0800
-Message-ID: <20261211132652.1375352-1-yuanfuxie@stu.pku.edu.cn>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YFtlnYsn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6B3A61F0093B;
+	Fri, 11 Dec 2026 13:38:11 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796996291;
+	bh=N/BMKF4taJ9Z84jhOV3S6SlhKZcc6mmoc0CfJAEGsVA=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=YFtlnYsnoYAEjR9eFJxU42B2QVOjSl6L/RUB+AThN9WI7cDsx89awv8x4vN+314Hk
+	 YSsI3LUkcXiRlZ//geEKd0wWi7YD6KnJxr2jBboI2bn1T/Vt1JD5BYoUpgycCH8mPw
+	 /SOEmZgFB6gCMSph8AJIpVNbIPWCE92FNeyBd8m4xwYt7UmTRLO2Wb6DOuCywfVj6w
+	 GptRFOMYDR/cusXyQllaPSV4JX8TKi1mjlDL18CnmOLzXcjSBRcl9YiXyw9F/AFgeM
+	 JkoDFOpZKzxAW3g8FM89Exq5fUM9mRoYS24lmuHlcWLpkPwXQoE6gmIWckCTCcJ1Gt
+	 rMRhUkGs0q/NQ==
+Message-ID: <sashiko-outbox-263533@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] dmaengine: sf-pdma: initialize channels before
+ requesting interrupts
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Yuanfu Xie" <yuanfuxie@stu.pku.edu.cn>, dmaengine@vger.kernel.org
+Cc: vkoul@kernel.org, Frank.Li@kernel.org
+In-Reply-To: <20261211132652.1375352-1-yuanfuxie@stu.pku.edu.cn>
+References: <20261211132652.1375352-1-yuanfuxie@stu.pku.edu.cn>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: dmaengine@vger.kernel.org
 List-Id: <dmaengine.vger.kernel.org>
 List-Post: <mailto:dmaengine@vger.kernel.org>
@@ -58,70 +60,67 @@ List-Unsubscribe: <mailto:dmaengine+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:dmaengine+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa26549050603a1kunmd526e738dee53
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDHh9CVh4YSUtOTUtLSx5NGFYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
-	NMVUpLS1VLWQY+
-DKIM-Signature: a=rsa-sha256;
-	b=YZNue3oNLC+EW51+zV0H+Wgd1PECF8kizXqgPzReKUsrL76Due4tbEyGzF4pAbEh75DOgS+ToJb+jXwCkQgS5ZMJWVfDoTdyY5AUFGErBp06rUJHJceizSD7HLy6aDMpreJnusCTQuCGzbxlatFEpUfa/yHfOnzNXxfKmHu6Ayc=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=wPPkmPcTUF7rPnti4a3q6Ybn3WneIkbPEYd2em1cOSQ=;
-	h=date:mime-version:subject:message-id:from;
+Date: Fri, 11 Dec 2026 13:38:11 +0000
 
-sf_pdma_probe() requests the done and error interrupts before
-sf_pdma_setup_chans() initializes chan->regs, the spinlocks and the
-tasklets, and before PDMA_CTRL is cleared. A pending interrupt left
-by firmware or a previous user fires as soon as the IRQ is enabled,
-and sf_pdma_done_isr()/sf_pdma_err_isr() dereference a NULL
-regs->ctrl.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [High] dmaengine: sf-pdma: unchecked NULL chan->desc in ISR/tasklets
+  on pending IRQ
+--
 
-Initialize the channels first, then register the interrupt handlers.
+commit bf680ac62acaf6207c978b7fe74418291e488d18
+Author: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 
-The crash seen when the interrupt arrives during the window:
+dmaengine: sf-pdma: initialize channels before requesting interrupts
 
- BUG: kernel NULL pointer dereference, address: 0000000000000000
- RIP: 0010:sf_pdma_done_isr+0x38/0x100 [sf_pdma]
- Call Trace:
-  <IRQ>
-  sf_pdma_done_isr+0x38/0x100 [sf_pdma]
-  __handle_irq_event_percpu+0x115/0x430
-  handle_irq_event+0x59/0xc0
-  handle_simple_irq+0xdf/0x100
+This commit moves sf_pdma_setup_chans() ahead of sf_pdma_irq_init() in
+sf_pdma_probe() so channel registers, locks, and tasklets are initialized
+and PDMA_CTRL is cleared before the interrupt handlers are registered.
 
-Fixes: 6973886ad58e ("dmaengine: sf-pdma: add platform DMA support for HiFive Unleashed A00")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
----
- drivers/dma/sf-pdma/sf-pdma.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/drivers/dma/sf-pdma/sf-pdma.c b/drivers/dma/sf-pdma/sf-pdma.c
+> index 4770ec3470cb9..bb98a6388b3e6 100644
+> --- a/drivers/dma/sf-pdma/sf-pdma.c
+> +++ b/drivers/dma/sf-pdma/sf-pdma.c
+> @@ -531,12 +531,12 @@ static int sf_pdma_probe(struct platform_device *pd=
+ev)
+>  	if (IS_ERR(pdma->membase))
+>  		return PTR_ERR(pdma->membase);
+> =20
+> +	sf_pdma_setup_chans(pdma);
+> +
+>  	ret =3D sf_pdma_irq_init(pdev, pdma);
+>  	if (ret)
+>  		return ret;
+> =20
+> -	sf_pdma_setup_chans(pdma);
+> -
+>  	pdma->dma_dev.dev =3D &pdev->dev;
+> =20
+>  	/* Setup capability */
 
-Tested on a v7.3 kernel (x86_64, KASAN + LOCKDEP) with the unmodified
-driver bound to a stub platform device and a memmap register page.
-Injecting the done interrupt right after devm_request_irq() crashes in
-sf_pdma_done_isr() on the NULL regs->ctrl (4/4 runs); with this change
-applied the same PoC produces no warning, because the controller is
-quiesced before the handler is registered. Both the unmodified and the
-patched module build with W=1 without new warnings; checkpatch
---strict is clean.
+[Severity: High]
+Can a pending interrupt left by firmware still crash on a NULL chan->desc
+here?
 
-diff --git a/drivers/dma/sf-pdma/sf-pdma.c b/drivers/dma/sf-pdma/sf-pdma.c
-index 4770ec3470cb..bb98a6388b3e 100644
---- a/drivers/dma/sf-pdma/sf-pdma.c
-+++ b/drivers/dma/sf-pdma/sf-pdma.c
-@@ -531,12 +531,12 @@ static int sf_pdma_probe(struct platform_device *pdev)
- 	if (IS_ERR(pdma->membase))
- 		return PTR_ERR(pdma->membase);
- 
-+	sf_pdma_setup_chans(pdma);
-+
- 	ret = sf_pdma_irq_init(pdev, pdma);
- 	if (ret)
- 		return ret;
- 
--	sf_pdma_setup_chans(pdma);
--
- 	pdma->dma_dev.dev = &pdev->dev;
- 
- 	/* Setup capability */
+Writing PDMA_CLEAR_CTRL in sf_pdma_setup_chans() lacks a readback barrier
+and cannot clear an interrupt already latched in the SiFive PLIC gateway.
+Neither plic_probe() nor plic_irq_enable() drains latched pending bits, so
+devm_request_irq() can still fire immediately while chan->desc is NULL.
+
+Neither ISR checks the hardware status bit or chan->desc.  In
+sf_pdma_done_isr(), a non-zero residue dereferences NULL desc in hardirq
+context, and a zero residue schedules sf_pdma_donebh_tasklet(), which
+dereferences NULL chan->desc in list_del(&chan->desc->vdesc.node).
+
+Similarly, sf_pdma_err_isr() unconditionally schedules
+sf_pdma_errbh_tasklet(), which reads chan->desc without holding
+chan->vchan.lock and dereferences NULL desc->async_tx because
+chan->retries is zero.
+
+Checking the status bits and returning early when chan->desc is NULL in
+the ISRs and tasklets, plus reading back chan->regs.ctrl after clearing
+it, would prevent these NULL pointer dereferences.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261211132652.1375=
+352-1-yuanfuxie@stu.pku.edu.cn?part=3D1
