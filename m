@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797021180;
-	b=LUq/jjXWx1o4lciYSnuN1A7XI+OeJo572ietKgRYPsQyIaGZcdHD0EAcDXiGROzGu8Rv
-	 yucrYMElLIk7JRQpIfjtnv71SyCgkpT6vDSenqHdtXq8bgZmptDQz9t6HdoyoUhpx3VAG
-	 ssFrVW+YnO16BUmReGskMI0r+tyFVikk1ehx6i693F/A6Gd3nXU17chMK+GBvlE4z4+Ir
-	 C/YvQYQyyWLajRfDuJ+b1YoYHYSppWc8RhdkFzcRPTPsipF1UkAQGk4R+JlrU8NcNu1yV
-	 J0Nz2amoE8M68ZyUbcQ8DhfgVUeCeDkVGUf2oX7zdPuI1m5mjSj6Gtf8dtMI7zSm9kA==
+	t=1797021378;
+	b=zQZgfHMO9k9YoDfOUxqaS3jHn53cZ6KNLPINCPDW+nvje2Ux9M2YE28rt/ewbGA+3YJS
+	 a/l/tNWBO3x783ZRI518zqfzjmSwIfSnT0ThRqNCMqEnlQK5Ji+0wYj2P+6mqWQLKrQg5
+	 2ONGA+t1/GWdywiDtHVK+R5JfSnHMqjxUby8ErMdHrYx/6Oz7MR1y9OV8aFo0aw20A8eG
+	 OFCPgD3dzDuq1nlnGTjgBVmlsLpWdOhDX6s4I+9QyG+7Y1KmT23+eYC+n/jFLu+Wa91xq
+	 0y1bNkU3nZq1IC6kdQ8F/b0hZ5LdcO9yd9mgGYVluyGiKWBgjungx5g0FihrnAeqT8Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797021180;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797021378;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=zcn8flmOpNjCwzjtK1ctE6u7FH2Exnp3NYxvPy7i6ng=;
-	b=snDAHJmM+V81Z92SKQWB/wdGb5Nla54cbHOiuJ6Mk+qz5hwvLwYh+ZCrzodguUol5h9z
-	 R0neskW4NpePho7So3IkhgMXsWsiTnzKrhcwz35eWXkwA9msEJNZVS01mEGxtvHyN8xkz
-	 iLcu2BuhL4BVwnozYX7qYr7Up2IpDJ5O0kZaTYr3AfPl6B/Hk2l80cIO4EnMiZVCegBZ7
-	 V4rUwdJtqxGp5gp6B35BIU7PaXNAAHmt1vnNz4uggjpdqK0zfiwZTHRCqpgSTghlLO2Ep
-	 iWM533xC/nKgL12qVZSxddP6fXqjzFhgALmn0nQmBPtLqHuSDlXP1rmRA8PLlRsPK2A==
+	bh=8oiIaE8mKaN9tg4Y/YwQXnLZX8eYKHzSggnnLDgATIA=;
+	b=FEsEvpKn01CjS4+HLr0+8X/c8E5kxR8V+MGsmzW5w2cV4mxNnoJjo2/lmzuQwzK+ugkl
+	 /caaDBOP+qKgH7dKX10qHMOTC6UYHo/Z9T6Tu+YzkKzrO360CtPaZ8G+wFulePEvPHss4
+	 dZXRvmTq0mV3Kzs3lQ3CmUG5JY7VlLonSZonNwPBy237sOoIjoMEMpiPpi4GO7AWU7XrY
+	 qgcmCBV94mYAIdDsTwsHQP0CfTqSnJHpozbxN5KROP72kqqlzn/wPrkcEj68o0ouuCJKv
+	 byMeQRXPS+uPpagKkYOKSHQxPNef1+wE1tt1htKdRG0bVDKhxmx9Pp0IW3Lya1BIz+Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fPO2yOK8;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BUS70Jrv;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE92B606A31A;
-	Fri, 11 Dec 2026 20:33:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8295B606A31A;
+	Fri, 11 Dec 2026 20:36:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fPO2yOK8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6C8911F01563;
-	Fri, 11 Dec 2026 20:33:00 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BUS70Jrv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BA4831F01562;
+	Fri, 11 Dec 2026 20:36:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797021180;
-	bh=zcn8flmOpNjCwzjtK1ctE6u7FH2Exnp3NYxvPy7i6ng=;
+	s=k20260515; t=1797021378;
+	bh=8oiIaE8mKaN9tg4Y/YwQXnLZX8eYKHzSggnnLDgATIA=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=fPO2yOK8JXykuNKQ+6y5A+yyFHn+Xakkqn99TWz/JG9S/a7vnx4mrBZqL6bHDVB3r
-	 E3eY5eRyZcUmot4ZEq8SQcPI2WMY076dJGXv7XZ+Atw6L4uVaHDZXdvXGcjDTl5Mjg
-	 KAv0CAqZTfr+8u4wdD8XHZ+vpBYEhBlq1L85F/e37qKuO57CGRjdicWEpRN23G5utL
-	 ZoKNrWD3DuMmdsfhmQ9P/eTAeewdjQVnmh9YnnDaQm4P3RMPuTKezopJ4QqKxWjqGp
-	 0u4JneiLfx8eR88e6lWEkQreTJBPcx1tLzjqvmyQJMewWctNgNPih/wWKcDnPIdZcB
-	 foTB3zf4qjR7A==
-Message-ID: <sashiko-outbox-264549@kernel.org>
+	b=BUS70Jrv8MRJcRTdp5oKf0Gms1ehQSERUkWiK9Va3w7GFYGFZiTmt7dJqMSy3vO3T
+	 Y2usrN5JFnZmskB1oskGM48NjfMXQLHx8hy9fR18r+i/zbnpwCfak8HVGkZOpk+OEe
+	 zkN53RfhEtQZD/6RQi77C+SsmTuIq7ErBN2wlX3rjaQ7RT/yRZuyY7ntPa/XmKAW8c
+	 E/bF1ctKHsyYk3XnXH0h+iuN7ksWxXCsD3o7NeoRfR+54Tbv+wUjGBk7/2KqnHrLWC
+	 vAIIsrBdfoPyPDFdvygPGu18sjEDKO2h42G0c5ZEwN/3i/C5A8K3C2FmdgfzkbElEE
+	 WETrrh/0hXnXw==
+Message-ID: <sashiko-outbox-264557@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v14 12/20] dmaengine: ti: k3-udma: pin owning module
- while glue clients hold a udma_dev
+Subject: Re: [PATCH v14 11/20] dmaengine: ti: k3-udma: move inclusion of
+ k3-udma-private.c to k3-udma-common.c
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Sai Sree Kartheek Adivi" <s-adivi@ti.com>
 Cc: dmaengine@vger.kernel.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, vkoul@kernel.org, Frank.Li@kernel.org
-In-Reply-To: <20261212-dma-upstream-v13-v14-12-016c68ce1fba@ti.com>
+In-Reply-To: <20261212-dma-upstream-v13-v14-11-016c68ce1fba@ti.com>
 References: <20261212-dma-upstream-v13-v14-0-016c68ce1fba@ti.com>
- <20261212-dma-upstream-v13-v14-12-016c68ce1fba@ti.com>
+ <20261212-dma-upstream-v13-v14-11-016c68ce1fba@ti.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: dmaengine@vger.kernel.org
@@ -61,153 +61,99 @@ List-Unsubscribe: <mailto:dmaengine+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:dmaengine+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 11 Dec 2026 20:33:00 +0000
+Date: Fri, 11 Dec 2026 20:36:17 +0000
 
-Thank you for your contribution! Sashiko AI review found 3 potential
+Thank you for your contribution! Sashiko AI review found 2 potential
 issues to consider:
-- [Medium] dmaengine: ti: k3-udma: race in of_xudma_dev_get() without
-  device_lock()
-- [Medium] dmaengine: ti: k3-udma-glue: double module_put() on repeated
-  channel release
-- [Low] dmaengine: ti: k3-udma: dead ddev.owner assignment in
-  udma_probe()
+- [Medium] dmaengine: ti: k3-udma: unlocked of_xudma_dev_get() races
+  with module unload
+- [Low] dmaengine: ti: k3-udma-common: redundant exports for internal
+  helpers
 --
 
-commit 1485198a9ca5f63f6104b4b1778e85909884fc4b
+commit 9851f2222e3f952a9443d0ac0669c37e703b19bf
 Author: Sai Sree Kartheek Adivi <s-adivi@ti.com>
 
-dmaengine: ti: k3-udma: pin owning module while glue clients hold a udma_dev
+dmaengine: ti: k3-udma: move inclusion of k3-udma-private.c to k3-udma-comm=
+on.c
 
-This commit sets ud->ddev.owner in udma_probe(), takes a module reference
-in of_xudma_dev_get() with try_module_get(), and adds xudma_dev_put() to
-release it when glue clients release TX and RX channels.
+This commit moves the #include of k3-udma-private.c from k3-udma.c to
+k3-udma-common.c so the private interface can be shared across UDMA driver
+variants.
 
-> diff --git a/drivers/dma/ti/k3-udma-glue.c b/drivers/dma/ti/k3-udma-glue.c
-> index f10f61a40f914..34b282d9a727a 100644
-> --- a/drivers/dma/ti/k3-udma-glue.c
-> +++ b/drivers/dma/ti/k3-udma-glue.c
-> @@ -466,6 +466,9 @@ void k3_udma_glue_release_tx_chn(struct k3_udma_glue_=
-tx_channel *tx_chn)
->  		device_unregister(&tx_chn->common.chan_dev);
->  		tx_chn->common.chan_dev.parent =3D NULL;
->  	}
+> diff --git a/drivers/dma/ti/k3-udma-common.c b/drivers/dma/ti/k3-udma-com=
+mon.c
+> index 5ef111b7b2cdf..7db2680d8c2d1 100644
+> --- a/drivers/dma/ti/k3-udma-common.c
+> +++ b/drivers/dma/ti/k3-udma-common.c
+> @@ -2539,3 +2539,6 @@ EXPORT_SYMBOL_GPL(k3_udma_setup_resources);
+> =20
+>  MODULE_DESCRIPTION("Texas Instruments K3 UDMA Common Library");
+>  MODULE_LICENSE("GPL v2");
 > +
-> +	if (!IS_ERR_OR_NULL(tx_chn->common.udmax))
-> +		xudma_dev_put(tx_chn->common.udmax);
->  }
->  EXPORT_SYMBOL_GPL(k3_udma_glue_release_tx_chn);
-> =20
-> @@ -1258,6 +1261,8 @@ void k3_udma_glue_release_rx_chn(struct k3_udma_glu=
-e_rx_channel *rx_chn)
->  		device_unregister(&rx_chn->common.chan_dev);
->  		rx_chn->common.chan_dev.parent =3D NULL;
->  	}
-> +
-> +	xudma_dev_put(rx_chn->common.udmax);
->  }
->  EXPORT_SYMBOL_GPL(k3_udma_glue_release_rx_chn);
-
-[Severity: Medium]
-Should common.udmax be set to NULL after xudma_dev_put() in both
-k3_udma_glue_release_tx_chn() and k3_udma_glue_release_rx_chn()?
-
-am65_cpsw_nuss_free_rx_chns() releases rx_chn->rx_chn without clearing
-the pointer.  If am65_cpsw_nuss_update_tx_rx_chns() removes RX channels
-and returns early on a TX init failure, a later remove or ethtool -L
-retry calls k3_udma_glue_release_rx_chn() a second time.
-
-Because rx_chn->common.udmax is still non-NULL, the IS_ERR_OR_NULL()
-guard at the top of k3_udma_glue_release_rx_chn() is bypassed and
-module_put() runs twice for a single try_module_get(), underflowing the
-k3-udma module refcount or dropping another client's pin.
-
-> diff --git a/drivers/dma/ti/k3-udma-private.c b/drivers/dma/ti/k3-udma-pr=
-ivate.c
-> index 44c097fff5ee6..2f40dc1b01a73 100644
-> --- a/drivers/dma/ti/k3-udma-private.c
-> +++ b/drivers/dma/ti/k3-udma-private.c
-> @@ -48,16 +48,35 @@ struct udma_dev *of_xudma_dev_get(struct device_node =
-*np, const char *property)
->  	}
-> =20
->  	ud =3D platform_get_drvdata(pdev);
-> -	put_device(&pdev->dev);
->  	if (!ud) {
-> +		put_device(&pdev->dev);
->  		pr_debug("UDMA has not been probed\n");
->  		return ERR_PTR(-EPROBE_DEFER);
->  	}
-> =20
-> +	/*
-> +	 * Callers keep using ud (via function pointers stored in it, e.g.
-> +	 * ud->psil_pair) after this call returns, bypassing the dmaengine
-> +	 * core's own try_module_get() protection. Pin the owning driver's
-> +	 * module here so it can't be unloaded out from under a live glue
-> +	 * client; xudma_dev_put() releases it.
-> +	 */
-> +	if (!try_module_get(ud->ddev.owner)) {
-> +		put_device(&pdev->dev);
-> +		return ERR_PTR(-ENODEV);
-> +	}
-> +
-> +	put_device(&pdev->dev);
->  	return ud;
->  }
->  EXPORT_SYMBOL(of_xudma_dev_get);
-
-[Severity: Medium]
-Can of_xudma_dev_get() race with driver unbind and trigger a
-use-after-free on ud or ud->ddev.owner?
-
-of_find_device_by_node() only pins struct platform_device; it does not
-serialize against driver unbind or probe teardown.  Since ud is
-devm-allocated and device_unbind_cleanup() frees devres before clearing
-drvdata under device_lock(&pdev->dev), rmmod k3-udma can race with it:
-
-CPU0                              CPU1
-of_xudma_dev_get()                rmmod k3-udma
-  of_find_device_by_node()          delete_module()
-  ud =3D platform_get_drvdata(pdev)     driver_detach()
-                                        device_lock(&pdev->dev)
-                                        device_unbind_cleanup()
-                                          devres_release_all() (frees ud)
-                                          dev_set_drvdata(dev, NULL)
-                                        device_unlock(&pdev->dev)
-                                      free_module()
-  try_module_get(ud->ddev.owner)  <-- use-after-free
-
-The same missing lock lets of_xudma_dev_get() observe ud and pin the
-module right before udma_probe() fails in of_dma_controller_register()
-and frees ud, returning a dangling pointer.
-
-Holding device_lock(&pdev->dev) across platform_get_drvdata() and
-try_module_get() would serialize against both paths.
-
-[ ... ]
-
-> diff --git a/drivers/dma/ti/k3-udma.c b/drivers/dma/ti/k3-udma.c
-> index 8a8e2b5e0f473..1df869ecab2cb 100644
-> --- a/drivers/dma/ti/k3-udma.c
-> +++ b/drivers/dma/ti/k3-udma.c
-> @@ -2693,6 +2693,7 @@ static int udma_probe(struct platform_device *pdev)
->  	}
-> =20
->  	ud->ddev.dev =3D dev;
-> +	ud->ddev.owner =3D THIS_MODULE;
->  	ud->dev =3D dev;
->  	ud->psil_base =3D ud->match_data->psil_base;
+> +/* Private interfaces to UDMA */
+> +#include "k3-udma-private.c"
 
 [Severity: Low]
-Is setting ud->ddev.owner needed here?
+Can the EXPORT_SYMBOL_GPL() exports for the six internal helpers now be
+dropped?
 
-dma_async_device_register() unconditionally sets device->owner from
-device->dev->driver->owner (already THIS_MODULE via
-module_platform_driver()) before platform_set_drvdata() exposes ud.
+With k3-udma-private.c in the same translation unit as k3-udma-common.c,
+__udma_alloc_gp_rflow_range(), __udma_free_gp_rflow_range(),
+__udma_get_rflow(), __udma_put_rflow(), __udma_reserve_tchan(), and
+__udma_reserve_rchan() have no callers outside k3-udma-common.
 
-struct dma_device documents @owner as automatically populated by the
-core, so this assignment (and the corresponding commit message claim) can
-be dropped.
+Their declarations in k3-udma.h and EXPORT_SYMBOL_GPL() tags can be
+removed, making them static if k3-udma-private.c stays included, or
+k3-udma-private.o can be linked into k3-udma-common via the Makefile
+instead of #include-ing a .c file after MODULE_LICENSE().
+
+> diff --git a/drivers/dma/ti/k3-udma.c b/drivers/dma/ti/k3-udma.c
+> index c5de54d2a24a6..8a8e2b5e0f473 100644
+> --- a/drivers/dma/ti/k3-udma.c
+> +++ b/drivers/dma/ti/k3-udma.c
+> @@ -2850,5 +2850,3 @@ module_platform_driver(udma_driver);
+>  MODULE_DESCRIPTION("Texas Instruments UDMA support");
+>  MODULE_LICENSE("GPL v2");
+> =20
+> -/* Private interfaces to UDMA */
+> -#include "k3-udma-private.c"
+
+[Severity: Medium]
+Does removing k3-udma-private.c from k3-udma.c introduce a use-after-free
+when k3-udma is unloaded?
+
+Moving the xudma_* exports to k3-udma-common.ko drops k3-udma-glue.ko's
+module dependency on k3-udma.ko.  At this commit, of_xudma_dev_get() does
+not pin the owning module, so rmmod k3-udma can free ud and unmap
+ud->psil_pair while glue clients hold a reference.
+
+Follow-up commit "dmaengine: ti: k3-udma: pin owning module while glue
+clients hold a udma_dev" adds try_module_get(ud->ddev.owner), but without
+holding device_lock(&pdev->dev).  When no glue channel is open, rmmod can
+still free ud and struct module before try_module_get() runs:
+
+CPU0                                CPU1
+of_xudma_dev_get()
+  ud =3D platform_get_drvdata(pdev)
+                                    rmmod k3-udma
+                                      try_stop_module() /* refcnt =3D=3D 0 =
+*/
+                                      platform_driver_unregister()
+                                        ...
+                                        device_unbind_cleanup()
+                                          devres_release_all()
+                                          /* frees ud */
+                                      free_module(mod)
+  try_module_get(ud->ddev.owner)  <-- use-after-free
+
+The same unlocked read can also return a freed ud if udma_probe() fails
+after platform_set_drvdata(pdev, ud).
+
+Holding device_lock(&pdev->dev) across checking device_is_bound() and
+try_module_get(ud->ddev.owner) closes the race; applying the pinning
+change before or with this commit also avoids the bisect regression.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261212-dma-upstre=
-am-v13-v14-0-016c68ce1fba@ti.com?part=3D12
+am-v13-v14-0-016c68ce1fba@ti.com?part=3D11
