@@ -1,57 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797084593;
-	b=BrQBuoPy2WF/awhfshNVykqsGQCCS6U6OwqEkjzQcU3l/KRmIeMTQxrdOHLbi6LBS2CR
-	 pDYKBVkE8F1Tun1NwLMMl5jXWl2l0NevXSXAViaSAJM3/Y61+zQ03G5qWCUfnklmifL1N
-	 BZZ2faFC3+E01+oaAgdLcOgM0DvVowEQI5WGGoAdQkdkNtKT6Clxf4C2bWgDhfziHX9aV
-	 zrxqXem90wMDxgNr8I0CVzzYph/gNPCFN12w48yBz/doDzLbt5SMVZlpnRH81dznae/NH
-	 8eeF7cR9D7gTqt38DtaYFiLYb6AR2saRDNigMfFCxDzYRkpngSRHSlp1MKT64IhsBNw==
+	t=1797086762;
+	b=kl153MTxMQH5efdZDX7iP0oktu/g5FAAMQw3bvtp4mtsQ3uEi8/gbsYNQWzQHmqOZFKY
+	 J1dy3srVIB1KMc2/Y3REQkamfAJ2hnWaaFRVqVjpHiZFfAxVpW7OepQzTTsoa3ulUMb4C
+	 nmr0XOm7ofkuPBGHJ4Iuw3HeO0aczgJ3EMT6kzUJfam9/WiZTituQUVflRsqby7rQFDUZ
+	 oTMNF7nhw+zbW22FDeV9GPkr4f4sT3d8S+1Mg0pBv9x5hEHOFA10izNP1se1d8U/T00wr
+	 X93JDkmr4VoozgMuT629o13h4qWs5PZ6e0QpiSunwv2sW5ollQJKACq/LJjmo3hS6WA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797084593;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=sBd0lWiZtsH7F/J9To5GBQYJboZLtR7vEJpEFCYsbJo=;
-	b=FmEGeZd7/XIia4iH3uc3MdttA740uN7t7avR/6W0tfRWmjOkVOdvbHVmMqLfdQLtMVFW
-	 q599NE23KE+rpyhiF0dgIF4F6+p15ov8NdN8EItCGtHK7QNCWCRnEcB0NiUPinc3iXIwF
-	 oohBASiUK6Vvl4JoZuU8JE3UAuDUNIZ7JycVuhI0UIBjzMgjdqjdMJzUADHclrWCS+E6o
-	 x+H5puuTJnmN6VDzjyR/P+44VAYEMyyE6zcj4/wg4/PDfGWklyYzzxr2XXfB/deBkr4fn
-	 88K8JlHk+5WAqllqKTOh9/JNodgf3+fQu4O9RciOzLeDCOnpSrH+GusYsi6zjX+2pJw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797086762;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=zkdWbqSmpr7J8kyqUMBQG2gT+XXLkvMnaL33Lk1VWKE=;
+	b=TlZYJTHUrzkjMp9k3HH0jTKaGHFQAWXIeKm7czm/h+bC3ctDiIWVpv/tGW+3y9C4YZmu
+	 35XkKi71GzlAQwDwShrX5GLkj1WCDoGVIMNWeQ5AGgefLPmhbWFfbcjoDC2fPNv5Z49qZ
+	 lC3pFVW3oA2o20UwbuKl+fwneeU8/+KTZBu6FDud8Gdrpw74mAedWdILbsgwoUSQS10y5
+	 bCm+txw27hDfAW7tgQCnhuODfxFiOxabTlpz7osh/xGRw/Gm3i0R27tJbvyTGEbK1g6Bl
+	 LKkQasLB0SEZYakQO/T8rkVGXFf3x0rccydUnbh7eLZmHYEPZkbG/9apparmNbQUK+w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J29a1SIP;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=stu.pku.edu.cn;
+	spf=pass smtp.mailfrom=stu.pku.edu.cn;
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=RUu7qcEq;
+	arc=none smtp.remote-ip=45.254.49.198
+Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BA03606A329
-	for <dmaengine@vger.kernel.org>; Sat, 12 Dec 2026 14:09:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 664ED606A31A;
+	Sat, 12 Dec 2026 14:45:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 664ED606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J29a1SIP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 70D791F00936;
-	Sat, 12 Dec 2026 14:09:52 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797084592;
-	bh=sBd0lWiZtsH7F/J9To5GBQYJboZLtR7vEJpEFCYsbJo=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=J29a1SIP83Zdq6ziX72ILUtO01BlewflTmlHlzoGdc0jZnTNUjIAHipiymH2XmYqa
-	 C8tOOFG83Zwo5TMlqioLW294+dpbOgduV+sxFU7tEj0ExjdIoYTDgsiU+zVwv0dQGT
-	 KWwpA5HtcTyJztWgDu6EI2pBD1H92rGvwVzc55upqJul5eSc2ynsJz7IOPeobsqlQv
-	 0LtdsfS2EE+LMvGrG1SOedOyAvuoiK8rDiilc6rcBm1aKmB0rYbD/EkompDZfySPiY
-	 YKDRuY7p3R92IeAe2uMnlIQMljkdrZjQshUtWpfRyqy+XKVPnVkRT1GFelALcJBYmn
-	 du09j+dnQq+4Q==
-Message-ID: <sashiko-outbox-265638@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2] dmaengine: mv_xor_v2: fix NULL tasklet on early
- interrupt
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Yuanfu Xie" <yuanfuxie@stu.pku.edu.cn>, dmaengine@vger.kernel.org
-Cc: vkoul@kernel.org, Frank.Li@kernel.org
-In-Reply-To: <20261212-b180-v2-v2-1-fa6b6770d473@stu.pku.edu.cn>
-References: <20261211192248.2240908-1-yuanfuxie@stu.pku.edu.cn>
- <20261212-b180-v2-v2-1-fa6b6770d473@stu.pku.edu.cn>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=RUu7qcEq
+Received: from AAStation.lan (unknown [58.206.232.49])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 70b04b95a;
+	Sat, 12 Dec 2026 22:45:57 +0800 (GMT+08:00)
+From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+To: Vinod Koul <vkoul@kernel.org>,
+	dmaengine@vger.kernel.org
+Cc: Frank Li <Frank.Li@kernel.org>,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] dmaengine: mv_xor: initialize locks and lists before request_irq()
+Date: Sat, 12 Dec 2026 22:45:54 +0800
+Message-ID: <20261212144555.3793122-1-yuanfuxie@stu.pku.edu.cn>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: dmaengine@vger.kernel.org
 List-Id: <dmaengine.vger.kernel.org>
 List-Post: <mailto:dmaengine@vger.kernel.org>
@@ -61,89 +55,91 @@ List-Unsubscribe: <mailto:dmaengine+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:dmaengine+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 12 Dec 2026 14:09:52 +0000
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa26ab7c05503a1kunm1a3092801203b7
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCH0gYVktJTR5NTUxOTxlDTVYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
+	NMVUpLS1VLWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=RUu7qcEqX2Ei1hjaEf/r3URitPR3sGyQRRTvCUwAVuPcTdOXz6452Hggo/xlyii6M4sLKc3jSomc1DxKUokvE0GMu2B5mO3zbyvounXx7wtmVqEBJiiz/+ljYiqoOvCVporhKkvIFi2APMP1GjqTTygDOBJmy/+ULNlnNLAsWyU=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=zkdWbqSmpr7J8kyqUMBQG2gT+XXLkvMnaL33Lk1VWKE=;
+	h=date:mime-version:subject:message-id:from;
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] dmaengine: mv_xor_v2_probe() enables engine before MSI target
-  is programmed
-- [Low] dmaengine: mv_xor_v2: commit message cites nonexistent
-  devm_kzalloc_obj()
---
+mv_xor_channel_add() requests the channel IRQ and unmasks the XOR engine
+interrupt before it initializes the spinlock and the descriptor lists
+that the interrupt path uses.  mv_xor_interrupt_handler() schedules
+irq_tasklet unconditionally, and mv_xor_tasklet() takes chan->lock and
+walks completed_slots.  If an interrupt is delivered in that window,
+lockdep reports the zeroed spinlock and the list walk dereferences the
+zeroed completed_slots head:
 
-commit ada7c7ac8d6f95821b9b61a57094a705e1b0a8cd
-Author: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+ BUG: KASAN: null-ptr-deref in mv_chan_slot_cleanup+0xff
+ Read of size 8 at addr 0000000000000000 by task sh/81
+ Call Trace:
+  <IRQ>
+  mv_chan_slot_cleanup
+  mv_xor_tasklet
+  tasklet_action_common
+  handle_softirqs
+  </IRQ>
 
-dmaengine: mv_xor_v2: fix NULL tasklet on early interrupt
+Initialize the lock, the list heads, the channel device pointer and the
+dma cookie before the IRQ is requested and the hardware interrupt is
+unmasked.
 
-This commit stops the XOR engine early in mv_xor_v2_probe(), drains any
-pending completions from DESQ_DONE, initializes the tasklet and descriptor
-queue, and moves devm_request_irq() after mv_xor_v2_descq_init().
+Fixes: ff7b04796d98 ("dmaengine: DMA engine driver for Marvell XOR engine")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+---
+ drivers/dma/mv_xor.c | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
 
-> devm_request_irq() activates and starts the MSI line, so the handler can
-> run on another CPU as soon as the call returns, while irq_tasklet is
-> still all zeroes from the devm_kzalloc_obj() at :724.  Nothing in the
-> driver quiesces the engine before that point.
+Tested on a v7.3 KASAN+LOCKDEP x86_64 kernel with the driver built as a
+module.  A virtual platform device and an IRQ injected right after
+request_irq() returns reproduce the window: the unpatched driver reports
+"INFO: trying to register non-static key." and a KASAN null-ptr-deref in
+mv_chan_slot_cleanup() from mv_xor_tasklet() 3/3 times; with this patch
+applied the same injection produces no warning and probe completes 1/1.
+drivers/dma/mv_xor.o builds with W=1 without new warnings and
+checkpatch --strict is clean.  Applies to b3b75d4f18c4; not tested on
+hardware, where the interrupt must come from the XOR engine.
 
-[Severity: Low]
-This is a minor commit message inaccuracy: mv_xor_v2_probe() allocates
-xor_dev with devm_kzalloc(), not devm_kzalloc_obj().
+diff --git a/drivers/dma/mv_xor.c b/drivers/dma/mv_xor.c
+index 92fb996f5b3f..e9bca5c038d9 100644
+--- a/drivers/dma/mv_xor.c
++++ b/drivers/dma/mv_xor.c
+@@ -1114,6 +1114,14 @@ mv_xor_channel_add(struct mv_xor_device *xordev,
+ 	mv_chan->mmr_high_base = xordev->xor_high_base;
+ 	tasklet_setup(&mv_chan->irq_tasklet, mv_xor_tasklet);
+ 
++	spin_lock_init(&mv_chan->lock);
++	INIT_LIST_HEAD(&mv_chan->chain);
++	INIT_LIST_HEAD(&mv_chan->completed_slots);
++	INIT_LIST_HEAD(&mv_chan->free_slots);
++	INIT_LIST_HEAD(&mv_chan->allocated_slots);
++	mv_chan->dmachan.device = dma_dev;
++	dma_cookie_init(&mv_chan->dmachan);
++
+ 	/* clear errors before enabling interrupts */
+ 	mv_chan_clear_err_status(mv_chan);
+ 
+@@ -1129,14 +1137,6 @@ mv_xor_channel_add(struct mv_xor_device *xordev,
+ 	else
+ 		mv_chan_set_mode(mv_chan, XOR_OPERATION_MODE_XOR);
+ 
+-	spin_lock_init(&mv_chan->lock);
+-	INIT_LIST_HEAD(&mv_chan->chain);
+-	INIT_LIST_HEAD(&mv_chan->completed_slots);
+-	INIT_LIST_HEAD(&mv_chan->free_slots);
+-	INIT_LIST_HEAD(&mv_chan->allocated_slots);
+-	mv_chan->dmachan.device = dma_dev;
+-	dma_cookie_init(&mv_chan->dmachan);
+-
+ 	list_add_tail(&mv_chan->dmachan.device_node, &dma_dev->channels);
+ 
+ 	if (dma_has_cap(DMA_MEMCPY, dma_dev->cap_mask)) {
+-- 
+2.43.0
 
-> diff --git a/drivers/dma/mv_xor_v2.c b/drivers/dma/mv_xor_v2.c
-> index cad4d4fb51ac3..f65a7acff8f8b 100644
-> --- a/drivers/dma/mv_xor_v2.c
-> +++ b/drivers/dma/mv_xor_v2.c
-
-[ ... ]
-
-> @@ -834,10 +832,24 @@ static int mv_xor_v2_probe(struct platform_device *=
-pdev)
->  	list_add_tail(&xor_dev->dmachan.device_node,
->  		      &dma_dev->channels);
-> =20
-> +	reg =3D readl(xor_dev->dma_base + MV_XOR_V2_DMA_DESQ_DONE_OFF);
-> +	ndescs =3D (reg >> MV_XOR_V2_DMA_DESQ_DONE_PENDING_SHIFT) &
-> +		 MV_XOR_V2_DMA_DESQ_DONE_PENDING_MASK;
-> +	if (ndescs)
-> +		mv_xor_v2_free_desc_from_desq(xor_dev, ndescs);
-> +
->  	mv_xor_v2_enable_imsg_thrd(xor_dev);
-> =20
->  	mv_xor_v2_descq_init(xor_dev);
-> =20
-> +	ret =3D devm_request_irq(&pdev->dev, xor_dev->irq,
-> +			       mv_xor_v2_interrupt_handler, 0,
-> +			       dev_name(&pdev->dev), xor_dev);
-> +	if (ret) {
-> +		writel(0x1, xor_dev->dma_base + MV_XOR_V2_DMA_DESQ_STOP_OFF);
-> +		goto free_hw_desq;
-> +	}
-
-[Severity: Medium]
-Does calling mv_xor_v2_enable_imsg_thrd() and mv_xor_v2_descq_init() before
-devm_request_irq() enable the DMA engine before its MSI target registers are
-programmed?
-
-Platform MSI domains do not set MSI_FLAG_ACTIVATE_EARLY, so
-platform_device_msi_init_and_alloc_irqs() does not program the hardware MSI
-registers.  mv_xor_v2_set_msi_msg() only runs later inside devm_request_irq=
-()
-via __setup_irq() -> irq_activate() -> msi_domain_activate().
-
-mv_xor_v2_descq_init() clears MV_XOR_V2_DMA_DESQ_STOP_OFF while IMSG_BALR,
-IMSG_BAHR, and IMSG_CDAT still hold reset zeroes (physical address 0x0 is
-RAM on Armada 7040/8040) or stale bootloader/kexec values.
-
-Any uncompleted descriptor left over before probe can then resume against
-the zeroed ring and issue a stray MSI write before devm_request_irq() runs.
-This also breaks the configuration order from ab2c5f0a77fe ("dmaengine:
-mv_xor_v2: enable XOR engine after its configuration").
-
-Requesting the IRQ right after draining DESQ_DONE and before
-mv_xor_v2_enable_imsg_thrd() and mv_xor_v2_descq_init() would program the
-MSI registers while the engine is still stopped and remove the need to stop
-it again on devm_request_irq() failure.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261212-b180-v2-v2=
--1-fa6b6770d473@stu.pku.edu.cn?part=3D1
