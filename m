@@ -1,68 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.15
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797033217;
-	b=n3NG/KgeAu0HVPr4eQ6XvHZmwiVMNLaPJ6n7paVWjnFZoqMw1H7JlXD1mbHMGkavY8oh
-	 JLN4iAVlL7OuNlZlYbv4xKRub/sPRmn1/B52KuXfCXVSwkpIVIntQYViPMWq67+GfQVdC
-	 ZAHHgUXGXvA9GDsvQj+0MmB0s2/H47UyQxhSbmoATex9/hm4zZ2srm+fUMg8Q740XhUB/
-	 R37DQ+3mwLMn3e9ILvPDL+s+tfvbIvuf0fksfnCBHvy8IJNvIHptAiYO/yxwHaiyaJghV
-	 ikbxM7HhqU/bzrGl0yYJfYfbwztLnoQ1jZNw6SYW6uArxVtS525rB3q0VD/6STRMf/g==
+	t=1797047000;
+	b=uTpHvMr+czPMM5e+NVt+Ea0JEZOKiEn4pVSm00mIugc0r6rHHgJf+FfTGQiZrMgOSoj4
+	 vorbETCRwYieXy5iNYU92X/ZuSLIx89MBk0GQaI64PxjCr84H/jcd+ap/BePUbc594rTn
+	 L2vFgKQnp8VQ9dTmZhS5WGDE2a4X5KzONBXFC5tE8qVEnqEnzGCC/MW3uOtUfAUqBcfnr
+	 oJ/uiXx9kmk90Q4Cvs9L4Eh+NSEVx0YzEMXZYkg8DMwbJ6a0oqtTWTw4Co7FiSTJ7WycL
+	 GJQx4BQbEt4xHjZGBLLojwvkpBSd+SwbCLjwUpWsqBqvLfqRL+Ma4HYucXhVAqc6hig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797033217;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=Rd5eqUf2tY/c9q6plJWnuQtE2IKvDSnrLOCh7tDp9yM=;
-	b=UTeTmb1lzBGARYQFz+DaOMfovtplVoQ/dnI+ho+BpojJLG540vu/3CIyuLYyGKKm6AFH
-	 WqLDd173+JNnt3H98RALC/zcp5n0nsSnPaPCygwKwlVxSmgVDakZ5vIWuETOJxZrrI1Tf
-	 uKb48LYmZuGpyR+2PDBA7GyMeQ7jsrMHJadPTtUaIx7DLwYs73Z0QgEhfgUsuuMpI1QxZ
-	 uE4pd4kCZoUrLwBX/LcQbJkYEk4VVpzYXI6mEC+Y7aS6um3nflRTn1OOtaALh1lYLMUOp
-	 6O5g7UGCVsu96R2sKoqBzM4AyrQvNri5m3p1LLqWuKmlSnvkK7zQNQ+n9NFb5Losv4Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797047000;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=Sv3aBj9QDmXEg3mTo21WZOL+ohJglJ147f5XQVjkDHg=;
+	b=p72/WAQsCWMYckZfDglIeRa3XtKYOJlkkdcW1YgPMZ/5D7vDCJXetYQvt0VgrT10LXCS
+	 PjRVOwUcELSp0JG9brNXjN62uJKlEoBTY5LNuuaL9SQmVry3FKQvyCJgBYZymJeT5x732
+	 5SriplLmLpDTEpWHXndFVRvUfODZvRExkRKXYcq7LdhtcqlFEaPB1vzqvwbf/M/gIqn6S
+	 gZKcjbsP2sbkaIjEIRnxAnuEAMAg8i5cPe8SaHYyRmzpzE45842VwrhoUG29TAm4eAOZf
+	 k3FOC5OLoWOcJTR4GdTqZOPzdOZCsT8mTHnUUzynxY4n1/9TV4LeV9lM3g2fLR59fMg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=biDNVKl+;
-	arc=none smtp.remote-ip=198.175.65.15
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=stu.pku.edu.cn;
+	spf=pass smtp.mailfrom=stu.pku.edu.cn;
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=ScEG506K;
+	arc=none smtp.remote-ip=45.254.49.197
+Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A579C606A31D;
-	Fri, 11 Dec 2026 23:53:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A579C606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60466606A31A;
+	Sat, 12 Dec 2026 03:43:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 60466606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=biDNVKl+
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797033217; x=1828569217;
-  h=message-id:date:mime-version:subject:to:cc:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=Rd5eqUf2tY/c9q6plJWnuQtE2IKvDSnrLOCh7tDp9yM=;
-  b=biDNVKl+jjYzTTrzQWWiWNtu8D8a93/pzl8n0cH/nN91p7WaENfPSEUM
-   ch7vrkNd03pXUl/EtjDKobCFug92k8fkL7brfBwijl1KDa1dGbj0u+gAp
-   Ra++wPHGRYREhd4YlRakE19rroF3Z4YP3h0c0vNDs1k0+/iqqtBGO9czd
-   TaAOWtZNI6+pfDpPUxihUQaVkOiecO7G3egwZpEHB6f5sgJn8pPpDi17F
-   bpB8YEAzKCrtDv5FrQfiexyKSY3A+9Vytvi3SlMiMb8Pdfw1cF+llgmcA
-   abkFrz9XRDdmHHMOj770YouD1CIz7nIxc/TkqBkjIYpDKXEKfQ4jeNP4k
-   Q==;
-X-CSE-ConnectionGUID: G3g6p0wfT42BdHzY037yxQ==
-X-CSE-MsgGUID: Vb40nnxEREm5g63h67JEWQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11993"; a="6081482"
-X-IronPort-AV: E=Sophos;i="6.29,94,1794902400"; 
-   d="scan'208";a="6081482"
-Received: from orviesa001.jf.intel.com ([10.64.159.141])
-  by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 15:53:36 -0800
-X-CSE-ConnectionGUID: fuakSjr4TSS3qPG9cK/8kQ==
-X-CSE-MsgGUID: N+zOKp2qSP6b3atMqSs00g==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,94,1794902400"; 
-   d="scan'208";a="16196422"
-Received: from sghuge-mobl2.amr.corp.intel.com (HELO [10.125.109.121]) ([10.125.109.121])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 11 Dec 2026 15:53:35 -0800
-Message-ID: <95d66ffc-6502-46c8-8dfe-73bae3d1d06f@intel.com>
-Date: Fri, 11 Dec 2026 16:53:34 -0700
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=ScEG506K
+Received: from AAStation.lan (unknown [58.206.232.49])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 70a964f1c;
+	Sat, 12 Dec 2026 11:43:15 +0800 (GMT+08:00)
+From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+To: Vinod Koul <vkoul@kernel.org>,
+	Frank Li <Frank.Li@kernel.org>,
+	dmaengine@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] dmaengine: pl08x: allocate phy_chans before request_irq
+Date: Sat, 12 Dec 2026 11:43:12 +0800
+Message-ID: <20261212034313.2877586-1-yuanfuxie@stu.pku.edu.cn>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: dmaengine@vger.kernel.org
 List-Id: <dmaengine.vger.kernel.org>
 List-Post: <mailto:dmaengine@vger.kernel.org>
@@ -72,160 +55,137 @@ List-Unsubscribe: <mailto:dmaengine+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:dmaengine+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 10/10] dmaengine: idxd: test a queue under its lock
- before quiescing it
-To: Daniel Byrne <daniel1.byrne@intel.com>, Vinod Koul <vkoul@kernel.org>,
- dmaengine@vger.kernel.org
-Cc: Vinicius Costa Gomes <vinicius.gomes@intel.com>,
- Frank Li <Frank.Li@kernel.org>, Fenghua Yu <fenghuay@nvidia.com>,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-References: <20261211152113.597556-1-daniel1.byrne@intel.com>
- <20261211152113.597556-11-daniel1.byrne@intel.com>
-From: Dave Jiang <dave.jiang@intel.com>
-Content-Language: en-US
-In-Reply-To: <20261211152113.597556-11-daniel1.byrne@intel.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa26859084003a1kunmeb0230341004ee
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCHRlPVkgfQkgfTkwaTx5LQ1YeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
+	NMVUpLS1VLWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=ScEG506KMDNocGUI/AqpfJkiwZUv3EQBbYyPkvpzogRaYt9fKoGj8LzL0OAUMc6cFV7OL8J/NWBntdnpqkhkxTo+sQYBAwgRJLDc8acAfb2UE9PvvVd/hNhzVZfRG5EnKFendNznztlLQy70imyQtGqvvuU7j2kHlbydgZN1ibk=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=Sv3aBj9QDmXEg3mTo21WZOL+ohJglJ147f5XQVjkDHg=;
+	h=date:mime-version:subject:message-id:from;
 
+pl08x_probe() requests the interrupt before it allocates the array the
+handler dereferences.  It calls request_irq() at :2848:
 
+  ret = request_irq(adev->irq[0], pl08x_irq, 0, DRIVER_NAME, pl08x);
 
-On 12/11/26 8:21 AM, Daniel Byrne wrote:
-> idxd_wqs_quiesce() tests a queue's state and type without wq_lock and
-> takes the lock only for the quiesce itself. The enable and the disable
-> of a queue run under that lock from end to end, so the test can pass
-> while one of them is under way, and the quiesce then runs once it is
-> through. An enable that failed after it had stored the queue enabled
-> never initialized wq_active, and a disable has released it by then.
-> Either way percpu_ref_kill() works on a reference that has no data and
-> dereferences NULL.
-> 
-> The halt handler calls this for a halt that a system reset recovers
-> from, and the interrupt thread calls it when it cannot allocate the
-> work item for a revoked interrupt handle.
-> 
-> Test the queue again once the lock is held. A queue that reads enabled
-> there has its reference. The test without the lock stays, as a filter.
-> It keeps the thread off the lock of a queue that it would not quiesce
-> anyway. Both callers run in the interrupt thread that also completes
-> the device commands, and a queue's lock is held across such commands.
-> The enable command of a kernel queue and the commands of a cdev open
-> are issued under the lock of a queue that does not read as an enabled
-> kernel queue, so the filter skips that queue and the thread does not
-> wait for its lock. Taking every queue's lock here would let the thread
-> and such a waiter wait for each other.
-> 
-> The filter does not help against a command that is issued under the
-> lock of a queue which does read as an enabled kernel queue. Among those
-> are the commands of an unbind, the ones that the enable of a kernel
-> queue issues after its enable command, for the interrupt handle and on
-> its error path, and the interrupt handle release of a terminate_all.
-> The thread waits behind them, as it did before. This change does not
-> alter the set of queues whose lock the thread takes.
-> 
+and allocates the array eight lines later, at :2856:
 
-please consider:
+  pl08x->phy_chans = kzalloc_objs(*pl08x->phy_chans, vd->channels);
 
-    dmaengine: idxd: recheck queue state under wq_lock before quiesce
+pl08x comes from kzalloc_obj() (:2710), so phy_chans is NULL when
+request_irq() returns.  The controller is already enabled by
+pl08x_ensure_on() (:2837) and probe only clears the global status
+registers (:2842-2845); it does not stop the channels.  A channel still
+running at this point, for instance one left active by firmware, raises
+TC or ERR, and the handler runs with the array unset.
 
-    idxd_wqs_quiesce() checks for an enabled kernel queue without wq_lock,
-    then takes the lock to quiesce it. The queue can be torn down in
-    between:
+With a non-zero status pl08x_irq() does not return early (:2300-2301):
+it loops over the channels (:2303), forms &pl08x->phy_chans[i] (:2306)
+and reads phychan->serving (:2307) through the NULL pointer.  The fault
+happens in interrupt context, so the kernel panics with "Fatal exception
+in interrupt".  From a KASAN v7.3 kernel with an unmodified driver:
 
-      idxd_misc_thread()                 queue enable or disable
-                                         mutex_lock(&wq->wq_lock)
-      sees IDXD_WQ_ENABLED
-      mutex_lock(&wq->wq_lock) blocks
-                                         enable fails after setting
-                                         the state, or disable calls
-                                         percpu_ref_exit()
-                                         mutex_unlock(&wq->wq_lock)
-      __idxd_wq_quiesce()
-        percpu_ref_kill(&wq->wq_active)  NULL ref->data deref
+  BUG: KASAN: null-ptr-deref in pl08x_irq+0x2e2/0x4a0 [pl08x_mod]
+  Read of size 8 at addr 0000000000000080 by task insmod/78
+  Call Trace:
+    <IRQ>
+    pl08x_irq+0x2e2/0x4a0 [pl08x_mod]
+    __handle_irq_event_percpu+0x115/0x430
+    handle_irq_event+0x59/0xc0
+    handle_simple_irq+0xdf/0x100
+    irq_work_single+0x94/0x110
+    irq_work_run_list+0x46/0x60
+    irq_work_run+0x18/0x30
+    __sysvec_irq_work+0x51/0x210
+    </IRQ>
+  BUG: kernel NULL pointer dereference, address: 0000000000000080
+  Oops: Oops: 0000 [#1] SMP KASAN NOPTI
+  Kernel panic - not syncing: Fatal exception in interrupt
 
-    idxd_halt() reaches this on a halt that needs a system reset.
-    idxd_misc_thread() reaches it when it cannot allocate the work for a
-    revoked interrupt handle.
+0x80 is the offset of serving in struct pl08x_phy_chan.
 
-    Recheck the state after taking the lock. Enable and disable hold
-    wq_lock throughout, so a queue that reads enabled there has a live
-    wq_active.
+Allocate phy_chans and initialise the per-channel fields before
+request_irq(), so the handler always finds them.  Reorder the failure
+exits to match: a failed request_irq() now reaches out_no_irq, which
+frees phy_chans, and a failed phy_chans allocation reaches
+out_no_phychans, which no longer calls free_irq() for an IRQ that was
+never requested.
 
-    Keep the unlocked check as a filter. idxd_misc_thread() also completes
-    device commands. Kernel queue enable and cdev open issue commands under
-    wq_lock while the queue does not read as an enabled kernel queue.
-    Taking that lock here would deadlock, since the holder waits for a
-    completion only this thread delivers.
+Fixes: e8689e63d4d2 ("dmaengine: driver for the ARM PL080/PL081 PrimeCells v5")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+---
+ drivers/dma/amba-pl08x.c | 20 ++++++++++----------
+ 1 file changed, 10 insertions(+), 10 deletions(-)
 
-    Commands issued under the lock of an enabled kernel queue, such as
-    unbind, already made the thread wait. This change locks the same queues
-    as before.
+Tested in a QEMU guest on v7.3 (c03c1a14507d) with KASAN and lockdep.
+CONFIG_AMBA_PL08X is a bool and that kernel has no CONFIG_ARM_AMBA, so
+drivers/dma/amba-pl08x.c and drivers/amba/bus.c were built unchanged out
+of tree as modules (only module metadata and initcall wrappers were added
+around them), and a stub module registered an AMBA device with periphid
+0x00041080 plus a synthetic IRQ.  A timer's irq_work raised TC status
+while a kretprobe held pl08x_probe() for 3 s after request_irq() had
+returned, as a channel still running from firmware would.  The report
+above appeared in 4/4 runs.  With this patch applied the same test ran
+1/1 without a report: the probe completed and the handler logged
+"TC interrupt on unused channel" instead of dereferencing the array.
+checkpatch --strict is clean, and the patch applies to master
+b3b75d4f18c4, where the order is unchanged (request_irq() at :2848,
+phy_chans at :2856).
 
+A reproducer is available privately on request.
 
-> Fixes: 5b0c68c473a1 ("dmaengine: idxd: support reporting of halt interrupt")
-> Cc: stable@vger.kernel.org # 5.13+
-> Signed-off-by: Daniel Byrne <daniel1.byrne@intel.com>
-> ---
-> v3: the comment in idxd_wqs_quiesce() and the changelog are corrected
-> after the sashiko.dev review of v2. They said that the enable of a
-> kernel queue stays off the queue's lock. That holds for its enable
-> command only. The code is unchanged.
-> 
-> New in v2.
-> 
->  drivers/dma/idxd/init.c | 23 ++++++++++++++++++++++-
->  1 file changed, 22 insertions(+), 1 deletion(-)
-> 
-> diff --git a/drivers/dma/idxd/init.c b/drivers/dma/idxd/init.c
-> index 592651a96515..844a8d401894 100644
-> --- a/drivers/dma/idxd/init.c
-> +++ b/drivers/dma/idxd/init.c
-> @@ -1251,8 +1251,29 @@ void idxd_wqs_quiesce(struct idxd_device *idxd)
->  
->  	for (i = 0; i < idxd->max_wqs; i++) {
->  		wq = idxd->wqs[i];
-> +		/*
-> +		 * Skip a queue that does not read as an enabled kernel
-> +		 * queue without taking its lock. This runs in the thread
-> +		 * that completes the device commands. The enable command
-> +		 * of a kernel queue and the commands of a cdev open are
-> +		 * issued under the lock of such a queue, and this stays
-> +		 * off it. A command issued under the lock of a queue that
-> +		 * does read as one still makes this wait behind it. Among
-> +		 * those are the commands of an unbind and the ones that
-> +		 * the enable of a kernel queue issues after its enable
-> +		 * command, for the interrupt handle and on its error path.
-
-That is a huge comment. A general comment on comments and also commit logs for this series. I'm guessing their are AI generated as they are excessively wordy and typical of an agent. Can we simplify and condense them?
-
-                /*
-                 * This runs in the thread that completes device commands.
-                 * Kernel queue enable and cdev open issue commands under
-                 * wq_lock before the queue reads as an enabled kernel
-                 * queue. Skip such queues without the lock to avoid a
-                 * deadlock.
-                 */
-
-> +		 */
-> +		if (wq->state != IDXD_WQ_ENABLED || wq->type != IDXD_WQT_KERNEL)
-> +			continue;
-> +		/*
-> +		 * Test again under the lock. The enable and the disable of
-> +		 * a queue hold it from end to end, so a queue that reads
-> +		 * enabled here has its reference.
-> +		 */
-
-		/* Enable and disable hold wq_lock throughout, so recheck. */
-
-> +		mutex_lock(&wq->wq_lock);
-
-scoped_guard()?
-
->  		if (wq->state == IDXD_WQ_ENABLED && wq->type == IDXD_WQT_KERNEL)
-> -			idxd_wq_quiesce(wq);
-> +			__idxd_wq_quiesce(wq);
-> +		mutex_unlock(&wq->wq_lock);
->  	}
->  }
->  
+diff --git a/drivers/dma/amba-pl08x.c b/drivers/dma/amba-pl08x.c
+index e2bc7d5b2f31..f17477223f25 100644
+--- a/drivers/dma/amba-pl08x.c
++++ b/drivers/dma/amba-pl08x.c
+@@ -2844,14 +2844,6 @@ static int pl08x_probe(struct amba_device *adev, const struct amba_id *id)
+ 		writel(0x000000FF, pl08x->base + PL080_ERR_CLEAR);
+ 	writel(0x000000FF, pl08x->base + PL080_TC_CLEAR);
+ 
+-	/* Attach the interrupt handler */
+-	ret = request_irq(adev->irq[0], pl08x_irq, 0, DRIVER_NAME, pl08x);
+-	if (ret) {
+-		dev_err(&adev->dev, "%s failed to request interrupt %d\n",
+-			__func__, adev->irq[0]);
+-		goto out_no_irq;
+-	}
+-
+ 	/* Initialize physical channels */
+ 	pl08x->phy_chans = kzalloc_objs(*pl08x->phy_chans, vd->channels);
+ 	if (!pl08x->phy_chans) {
+@@ -2904,6 +2896,14 @@ static int pl08x_probe(struct amba_device *adev, const struct amba_id *id)
+ 			i, pl08x_phy_channel_busy(ch) ? "BUSY" : "FREE");
+ 	}
+ 
++	/* Attach the interrupt handler */
++	ret = request_irq(adev->irq[0], pl08x_irq, 0, DRIVER_NAME, pl08x);
++	if (ret) {
++		dev_err(&adev->dev, "%s failed to request interrupt %d\n",
++			__func__, adev->irq[0]);
++		goto out_no_irq;
++	}
++
+ 	/* Register as many memcpy channels as there are physical channels */
+ 	ret = pl08x_dma_init_virtual_channels(pl08x, &pl08x->memcpy,
+ 					      pl08x->vd->channels, false);
+@@ -2960,10 +2960,10 @@ out_no_memcpy_reg:
+ out_no_slave:
+ 	pl08x_free_virtual_channels(&pl08x->memcpy);
+ out_no_memcpy:
+-	kfree(pl08x->phy_chans);
+-out_no_phychans:
+ 	free_irq(adev->irq[0], pl08x);
+ out_no_irq:
++	kfree(pl08x->phy_chans);
++out_no_phychans:
+ 	dma_pool_destroy(pl08x->pool);
+ out_no_lli_pool:
+ out_no_platdata:
+-- 
+2.43.0
 
