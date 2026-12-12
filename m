@@ -1,50 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797047000;
-	b=uTpHvMr+czPMM5e+NVt+Ea0JEZOKiEn4pVSm00mIugc0r6rHHgJf+FfTGQiZrMgOSoj4
-	 vorbETCRwYieXy5iNYU92X/ZuSLIx89MBk0GQaI64PxjCr84H/jcd+ap/BePUbc594rTn
-	 L2vFgKQnp8VQ9dTmZhS5WGDE2a4X5KzONBXFC5tE8qVEnqEnzGCC/MW3uOtUfAUqBcfnr
-	 oJ/uiXx9kmk90Q4Cvs9L4Eh+NSEVx0YzEMXZYkg8DMwbJ6a0oqtTWTw4Co7FiSTJ7WycL
-	 GJQx4BQbEt4xHjZGBLLojwvkpBSd+SwbCLjwUpWsqBqvLfqRL+Ma4HYucXhVAqc6hig==
+	t=1797047224;
+	b=R6So3wj5RG7Nlb7gelPlAkavoON1Tpl5WfuzAO1OH/wAYIWtZsDtqI2x9/S8wiI8L5Hz
+	 dHoRAE/By1zfhwvJpe9YteUzCPFZxFfJZLi1X+mBarEtGIj25BoVGHTJvf86yzsYJXMEl
+	 XjwUHWdzYU5aegFB7HNOtclfwldtZvz0wiN6YooQQOeQ0JHPcrYNXpl/MR8gXVRYd8/OL
+	 ZklXx5956PdibhCSu1i+NfjGASiWxsiukeltdnlJ9R/bEpuhhiq3cCmoCqDbcj+HCWAFm
+	 Zb4QiS65VeysZQ59sdej7LOfP26m0aRYNPx7q8gXP8YfgfyuYnwF4G88aRktY+idp3g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797047000;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797047224;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
 	 X-HM-Spam-Status:DKIM-Signature;
-	bh=Sv3aBj9QDmXEg3mTo21WZOL+ohJglJ147f5XQVjkDHg=;
-	b=p72/WAQsCWMYckZfDglIeRa3XtKYOJlkkdcW1YgPMZ/5D7vDCJXetYQvt0VgrT10LXCS
-	 PjRVOwUcELSp0JG9brNXjN62uJKlEoBTY5LNuuaL9SQmVry3FKQvyCJgBYZymJeT5x732
-	 5SriplLmLpDTEpWHXndFVRvUfODZvRExkRKXYcq7LdhtcqlFEaPB1vzqvwbf/M/gIqn6S
-	 gZKcjbsP2sbkaIjEIRnxAnuEAMAg8i5cPe8SaHYyRmzpzE45842VwrhoUG29TAm4eAOZf
-	 k3FOC5OLoWOcJTR4GdTqZOPzdOZCsT8mTHnUUzynxY4n1/9TV4LeV9lM3g2fLR59fMg==
+	bh=oHWgK/vGTZU1vN74jTJJyF1HHAJLcVrFFMJ1Y2EJ49M=;
+	b=QlvS5UFhf8L0O7QiGz2bVLnT+3+psNpANkZF0l/u9nNGv39c0KmL06OGS6clfV8E4mA1
+	 1Q+2ISnI6HPFyrPZVAuPVV8oqIr7S4m9yU9RFWeckv9iRRpDMI2uL2uT1Jxpz3OHKA1zy
+	 mGTngP4juYiAEJGqUElAGCFrYgEp9vkxMQU0GaCD1fF6BVylGwNo54ofLWieJc7E60hfp
+	 VYVv5OZsvxvIvXmxUzya6rOm/3vSYC/g3jTzI8y/E9vYDsUy3/r8ndE/GG7t9kcDjekCg
+	 XITBN6jenYwg9c60dmCTttcCTmTgb5v/NZEfAMlEC4C2WJrjVx3YlrekSiZ6Gf/KDtA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=stu.pku.edu.cn;
 	spf=pass smtp.mailfrom=stu.pku.edu.cn;
-	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=ScEG506K;
-	arc=none smtp.remote-ip=45.254.49.197
-Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=eCjU7xMO;
+	arc=none smtp.remote-ip=45.254.49.198
+Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60466606A31A;
-	Sat, 12 Dec 2026 03:43:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 60466606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93F9E606A31A;
+	Sat, 12 Dec 2026 03:47:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 93F9E606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=ScEG506K
+	dkim=pass (1024-bit key, unprotected) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=eCjU7xMO
 Received: from AAStation.lan (unknown [58.206.232.49])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 70a964f1c;
-	Sat, 12 Dec 2026 11:43:15 +0800 (GMT+08:00)
+	by smtp.qiye.163.com (Hmail) with ESMTP id 70a9726aa;
+	Sat, 12 Dec 2026 11:46:57 +0800 (GMT+08:00)
 From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-To: Vinod Koul <vkoul@kernel.org>,
-	Frank Li <Frank.Li@kernel.org>,
+To: Patrice Chotard <patrice.chotard@foss.st.com>,
+	Vinod Koul <vkoul@kernel.org>,
+	linux-arm-kernel@lists.infradead.org,
 	dmaengine@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org,
+Cc: Frank Li <Frank.Li@kernel.org>,
+	linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org
-Subject: [PATCH] dmaengine: pl08x: allocate phy_chans before request_irq
-Date: Sat, 12 Dec 2026 11:43:12 +0800
-Message-ID: <20261212034313.2877586-1-yuanfuxie@stu.pku.edu.cn>
+Subject: [PATCH] dmaengine: st_fdma: request the IRQ after slim_rproc init
+Date: Sat, 12 Dec 2026 11:46:55 +0800
+Message-ID: <20261212034656.2882414-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailer: git-send-email 2.43.0
 X-Mailing-List: dmaengine@vger.kernel.org
 List-Id: <dmaengine.vger.kernel.org>
@@ -56,136 +58,124 @@ List-Owner: <mailto:dmaengine+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa26859084003a1kunmeb0230341004ee
+X-HM-Tid: 0aa2685c6cc203a1kunmbb3ca0e21007e8
 X-HM-MType: 10
 X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCHRlPVkgfQkgfTkwaTx5LQ1YeHw
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZSExJVhofQx8dTB0aSU0ZTlYeHw
 	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
 	NMVUpLS1VLWQY+
 DKIM-Signature: a=rsa-sha256;
-	b=ScEG506KMDNocGUI/AqpfJkiwZUv3EQBbYyPkvpzogRaYt9fKoGj8LzL0OAUMc6cFV7OL8J/NWBntdnpqkhkxTo+sQYBAwgRJLDc8acAfb2UE9PvvVd/hNhzVZfRG5EnKFendNznztlLQy70imyQtGqvvuU7j2kHlbydgZN1ibk=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=Sv3aBj9QDmXEg3mTo21WZOL+ohJglJ147f5XQVjkDHg=;
+	b=eCjU7xMO2/JlSmXaIDflsfXi/vAV35ZDuDCCf/f4xqHXy576GuZz3yiLRfN1SmdOyo+wkMpI3HXietLz+8TRtww/rIBSX8dM7IYHFS2o3a4Gu+cJbc5buI2Ro5dMJpgE0vi0V2ksQfxeG46TB4O+NAYiM81OFbizbdBvnGIUYps=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=oHWgK/vGTZU1vN74jTJJyF1HHAJLcVrFFMJ1Y2EJ49M=;
 	h=date:mime-version:subject:message-id:from;
 
-pl08x_probe() requests the interrupt before it allocates the array the
-handler dereferences.  It calls request_irq() at :2848:
+st_fdma_probe() publishes the interrupt handler before the state that the
+handler reads exists.  devm_request_irq() is called at
+drivers/dma/st_fdma.c:772, while fdev->slim_rproc is assigned at :779 and
+each fchan->fdev in the loop starting at :791.  fdev comes from
+devm_kzalloc_obj() (:749) and stays zeroed until then.
 
-  ret = request_irq(adev->irq[0], pl08x_irq, 0, DRIVER_NAME, pl08x);
+No IRQF_NO_AUTOEN is passed, so __setup_irq() starts the interrupt line
+and installs the action before request_threaded_irq() returns
+(kernel/irq/manage.c:1773 irq_startup(), :1796 *old_ptr = new).  An
+interrupt that arrives in that window runs st_fdma_irq_handler() against
+the zeroed device.  Its first access is
+fdma_read(fdev, FDMA_INT_STA_OFST), which drivers/dma/st_fdma.h:166
+expands to readl((fdev)->slim_rproc->peri + 0xFD0), so the handler
+dereferences slim_rproc before looking at anything else.  An interrupt
+that arrives after :779 but before :791 reaches the same kind of
+dereference through fchan->fdev in fchan_read().  Either way the fault is
+in interrupt context and panics the machine.
 
-and allocates the array eight lines later, at :2856:
+Trace from the unmodified driver on a v7.3 KASAN test kernel:
 
-  pl08x->phy_chans = kzalloc_objs(*pl08x->phy_chans, vd->channels);
+ BUG: KASAN: null-ptr-deref in st_fdma_irq_handler+0x56/0x4e0 [st_fdma]
+ Read of size 8 at addr 0000000000000040 by task repro/80
+ Call Trace:
+  <IRQ>
+  st_fdma_irq_handler+0x56/0x4e0 [st_fdma]
+  __handle_irq_event_percpu+0x115/0x430
+  handle_irq_event+0x59/0xc0
+  handle_simple_irq+0xdf/0x100
+  irq_sim_handle_irq+0x165/0x170
+  </IRQ>
+ BUG: kernel NULL pointer dereference, address: 0000000000000040
+ RIP: 0010:st_fdma_irq_handler+0x56/0x4e0 [st_fdma]
+ Kernel panic - not syncing: Fatal exception in interrupt
 
-pl08x comes from kzalloc_obj() (:2710), so phy_chans is NULL when
-request_irq() returns.  The controller is already enabled by
-pl08x_ensure_on() (:2837) and probe only clears the global status
-registers (:2842-2845); it does not stop the channels.  A channel still
-running at this point, for instance one left active by firmware, raises
-TC or ERR, and the handler runs with the array unset.
+0x40 is the offset of peri in struct st_slim_rproc, and the faulting
+instruction reads that field first (mov 0x40(%rbx),%rax with rbx zero)
+before it loads FDMA_INT_STA_OFST from the result.
 
-With a non-zero status pl08x_irq() does not return early (:2300-2301):
-it loops over the channels (:2303), forms &pl08x->phy_chans[i] (:2306)
-and reads phychan->serving (:2307) through the NULL pointer.  The fault
-happens in interrupt context, so the kernel panics with "Fatal exception
-in interrupt".  From a KASAN v7.3 kernel with an unmodified driver:
-
-  BUG: KASAN: null-ptr-deref in pl08x_irq+0x2e2/0x4a0 [pl08x_mod]
-  Read of size 8 at addr 0000000000000080 by task insmod/78
-  Call Trace:
-    <IRQ>
-    pl08x_irq+0x2e2/0x4a0 [pl08x_mod]
-    __handle_irq_event_percpu+0x115/0x430
-    handle_irq_event+0x59/0xc0
-    handle_simple_irq+0xdf/0x100
-    irq_work_single+0x94/0x110
-    irq_work_run_list+0x46/0x60
-    irq_work_run+0x18/0x30
-    __sysvec_irq_work+0x51/0x210
-    </IRQ>
-  BUG: kernel NULL pointer dereference, address: 0000000000000080
-  Oops: Oops: 0000 [#1] SMP KASAN NOPTI
-  Kernel panic - not syncing: Fatal exception in interrupt
-
-0x80 is the offset of serving in struct pl08x_phy_chan.
-
-Allocate phy_chans and initialise the per-channel fields before
-request_irq(), so the handler always finds them.  Reorder the failure
-exits to match: a failed request_irq() now reaches out_no_irq, which
-frees phy_chans, and a failed phy_chans allocation reaches
-out_no_phychans, which no longer calls free_irq() for an IRQ that was
-never requested.
-
-Fixes: e8689e63d4d2 ("dmaengine: driver for the ARM PL080/PL081 PrimeCells v5")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
----
- drivers/dma/amba-pl08x.c | 20 ++++++++++----------
- 1 file changed, 10 insertions(+), 10 deletions(-)
-
-Tested in a QEMU guest on v7.3 (c03c1a14507d) with KASAN and lockdep.
-CONFIG_AMBA_PL08X is a bool and that kernel has no CONFIG_ARM_AMBA, so
-drivers/dma/amba-pl08x.c and drivers/amba/bus.c were built unchanged out
-of tree as modules (only module metadata and initcall wrappers were added
-around them), and a stub module registered an AMBA device with periphid
-0x00041080 plus a synthetic IRQ.  A timer's irq_work raised TC status
-while a kretprobe held pl08x_probe() for 3 s after request_irq() had
-returned, as a channel still running from firmware would.  The report
-above appeared in 4/4 runs.  With this patch applied the same test ran
-1/1 without a report: the probe completed and the handler logged
-"TC interrupt on unused channel" instead of dereferencing the array.
-checkpatch --strict is clean, and the patch applies to master
-b3b75d4f18c4, where the order is unchanged (request_irq() at :2848,
-phy_chans at :2856).
+Move platform_get_irq() and devm_request_irq() after the slim rproc
+allocation and the channel loop, so the handler is only published once
+everything it dereferences is set up.  Both new failure paths jump to
+err_rproc, which releases the slim rproc and the channels; the channel
+list and the vchan state have been initialised by then, so st_fdma_free()
+only acts on set-up objects.
 
 A reproducer is available privately on request.
 
-diff --git a/drivers/dma/amba-pl08x.c b/drivers/dma/amba-pl08x.c
-index e2bc7d5b2f31..f17477223f25 100644
---- a/drivers/dma/amba-pl08x.c
-+++ b/drivers/dma/amba-pl08x.c
-@@ -2844,14 +2844,6 @@ static int pl08x_probe(struct amba_device *adev, const struct amba_id *id)
- 		writel(0x000000FF, pl08x->base + PL080_ERR_CLEAR);
- 	writel(0x000000FF, pl08x->base + PL080_TC_CLEAR);
+Fixes: 6b4cd727eaf1 ("dmaengine: st_fdma: Add STMicroelectronics FDMA engine driver support")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+---
+ drivers/dma/st_fdma.c | 24 +++++++++++++-----------
+ 1 file changed, 13 insertions(+), 11 deletions(-)
+
+Tested in a QEMU guest on a v7.3 kernel with KASAN and lockdep, with
+st_fdma built as a module from the unmodified v7.3 source.  A kprobe held
+the probe thread for 3 s right after request_threaded_irq() and an
+interrupt was injected into that window: the handler dereferenced the
+zeroed fdev->slim_rproc in 3/3 runs, RIP st_fdma_irq_handler+0x56, CR2
+0x40, ending in "Fatal exception in interrupt".  With this patch applied
+the same injection ran 28 times inside the window and the driver probed to
+completion in 1/1 run, with no warning and no panic.  The test kernel has
+CONFIG_REMOTEPROC unset, so the module was linked against a small stub
+providing st_slim_rproc_alloc(), st_slim_rproc_put(), rproc_boot() and
+rproc_shutdown(), and the device was provided by a test module; the driver
+source itself was not modified.  On master only git am and checkpatch
+--strict were run.
+
+diff --git a/drivers/dma/st_fdma.c b/drivers/dma/st_fdma.c
+index a82058e27aa4..6400a492a489 100644
+--- a/drivers/dma/st_fdma.c
++++ b/drivers/dma/st_fdma.c
+@@ -765,17 +765,6 @@ static int st_fdma_probe(struct platform_device *pdev)
+ 	fdev->drvdata = drvdata;
+ 	platform_set_drvdata(pdev, fdev);
  
--	/* Attach the interrupt handler */
--	ret = request_irq(adev->irq[0], pl08x_irq, 0, DRIVER_NAME, pl08x);
+-	fdev->irq = platform_get_irq(pdev, 0);
+-	if (fdev->irq < 0)
+-		return -EINVAL;
+-
+-	ret = devm_request_irq(&pdev->dev, fdev->irq, st_fdma_irq_handler, 0,
+-			       dev_name(&pdev->dev), fdev);
 -	if (ret) {
--		dev_err(&adev->dev, "%s failed to request interrupt %d\n",
--			__func__, adev->irq[0]);
--		goto out_no_irq;
+-		dev_err(&pdev->dev, "Failed to request irq (%d)\n", ret);
+-		goto err;
 -	}
 -
- 	/* Initialize physical channels */
- 	pl08x->phy_chans = kzalloc_objs(*pl08x->phy_chans, vd->channels);
- 	if (!pl08x->phy_chans) {
-@@ -2904,6 +2896,14 @@ static int pl08x_probe(struct amba_device *adev, const struct amba_id *id)
- 			i, pl08x_phy_channel_busy(ch) ? "BUSY" : "FREE");
+ 	fdev->slim_rproc = st_slim_rproc_alloc(pdev, fdev->fw_name);
+ 	if (IS_ERR(fdev->slim_rproc)) {
+ 		ret = PTR_ERR(fdev->slim_rproc);
+@@ -793,6 +782,19 @@ static int st_fdma_probe(struct platform_device *pdev)
+ 		vchan_init(&fchan->vchan, &fdev->dma_device);
  	}
  
-+	/* Attach the interrupt handler */
-+	ret = request_irq(adev->irq[0], pl08x_irq, 0, DRIVER_NAME, pl08x);
-+	if (ret) {
-+		dev_err(&adev->dev, "%s failed to request interrupt %d\n",
-+			__func__, adev->irq[0]);
-+		goto out_no_irq;
++	fdev->irq = platform_get_irq(pdev, 0);
++	if (fdev->irq < 0) {
++		ret = -EINVAL;
++		goto err_rproc;
 +	}
 +
- 	/* Register as many memcpy channels as there are physical channels */
- 	ret = pl08x_dma_init_virtual_channels(pl08x, &pl08x->memcpy,
- 					      pl08x->vd->channels, false);
-@@ -2960,10 +2960,10 @@ out_no_memcpy_reg:
- out_no_slave:
- 	pl08x_free_virtual_channels(&pl08x->memcpy);
- out_no_memcpy:
--	kfree(pl08x->phy_chans);
--out_no_phychans:
- 	free_irq(adev->irq[0], pl08x);
- out_no_irq:
-+	kfree(pl08x->phy_chans);
-+out_no_phychans:
- 	dma_pool_destroy(pl08x->pool);
- out_no_lli_pool:
- out_no_platdata:
--- 
-2.43.0
-
++	ret = devm_request_irq(&pdev->dev, fdev->irq, st_fdma_irq_handler, 0,
++			       dev_name(&pdev->dev), fdev);
++	if (ret) {
++		dev_err(&pdev->dev, "Failed to request irq (%d)\n", ret);
++		goto err_rproc;
++	}
++
+ 	/* Initialise the FDMA dreq (reserve 0 & 31 for FDMA use) */
+ 	fdev->dreq_mask = BIT(0) | BIT(31);
+ 
