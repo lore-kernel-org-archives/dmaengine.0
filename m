@@ -1,56 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797049655;
-	b=f/mb1LfTECsvIIyAiVZptVSCjDV8iZHeUKxilsnICKObWQ5HQEg7MFL0oWbm7oELhgoC
-	 DVqTxyB3gGVSy0oGjYWRIvLuWZWiGKFiLQbksB+TwtihGd84m5vJ/NvGrupsuR8GcpdRi
-	 xQW7PFX028wbadbzbaqU3TtTbtHA5KbTfxv7bY8GfLjbxEldJOk1vAT1x/ED/iDCMnGxe
-	 NUZHXR/3GXlmE4rTxBSFf4AssGKJKg3NVFmv7QIXs4WD9vxD6VvMJ6ffc7RrYqn/5X9E3
-	 MhefXLagjDR8SnjfNZv2LA4/gyu3dUY+1PWZgFcTOLH3LCv7uBvfogTumzkXzXf825Q==
+	t=1797050566;
+	b=3he5fgO3njJOnkv0E5uT2WkS8znJs2p9qTw4eLNyMZfXBVW+oz1309/uaQ57cyv3XtfX
+	 GMt82Is3Q3XXTNvb8/DEzZqitNM75AX+Qo8zSJ4hRJgV9s83I0Uy1PgpRiNgp6ZvLNaGX
+	 tYc08aOTGciyP1Uj28Px8/bspmnKkBC9FGuIdFZkPY++NT6uYwYMExDpy2nifvTEZpYF2
+	 UiQ2eG5V8a45c+Q0e+pAorLcmuXrp6sMRC84X8vOpDpZN1RNCRj510Qnaod9Sz+O4urDJ
+	 GcJ3OWg9svNZy4tT0kGOvkL+lLjJzNMLF0OikvAtfXTImNhZOm3xZFS7fWplqLCWp4Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797049655;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=qWA8VROovQNufs9ZSkDzwuC5N3BlN7KxSA39aQRrrmM=;
-	b=x0C3H41D/dggBg+F3kCymEQyTEBTC3BuSUFk7U0G8pxeE/lyENCBIwICpSopBzEQYc2h
-	 qxcG3I0julGpwKZChMEgMXek0ETKIM5vOnARKpTZFNcJOCGVVIlBykoetL3vxmJlme1b0
-	 DJyiHcV/tm5fr1CVdcgXM/DR1epmGf+UJfTT4fMEvJuQqTZR4iQ6DGFfHpaKcevGyvg5U
-	 aauZ0eex0mC9M4JyRVrtse3oAxUS7FgJk/tdDi+Qn3qHPZ3hYtXplBtCM9yrmjlUQ8s0i
-	 WrdLNS1TgBd2VZ1uBO0mT51vK2Fh/BCVKQcyTW3jvYTFVDbR9QXUT8KX6LMQCHB0XIg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797050566;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=lPyofjfBx11GovwteTVlhIycPvv+bz9qmytVZCN84nA=;
+	b=jdqSq6q497uf1x59t2irAb5wrVzVnGQVHMK6zb0dvhwR2MBVLDI2F0wo05yogyP9fEcV
+	 EKRTqyWssQ0gVOghJy/e25ZBHJk7YweUEakROWYFWtUiIT7G5OZ0NTJ9z6DUczCUJ5zqf
+	 czPn088kiS/xx3qdEo5hRRlJvVE/CVtTM3hyc2V4XN6eBSCZ8tu+/rpkRaU4pUrXYbMMv
+	 0h7yLw2/ErmJRhvC55E4r8bxsSQunWo3n81gUoHqK+r1q/9+0PO4sZ9fK/T4p6/VeBeat
+	 DArHyVSNO3vSeZ7fTAVp6ieSAU5P95UfbbwrQGJ7NxrZ6XvhQ+3qo77A/1XdEqxYz+w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jxVeJT2s;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=stu.pku.edu.cn;
+	spf=pass smtp.mailfrom=stu.pku.edu.cn;
+	dkim=pass header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=D7ODpF2m;
+	arc=none smtp.remote-ip=45.254.49.197
+Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1406606A335
-	for <dmaengine@vger.kernel.org>; Sat, 12 Dec 2026 04:27:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3039606A31A;
+	Sat, 12 Dec 2026 04:42:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E3039606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.pku.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.pku.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jxVeJT2s
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 423451F01567;
-	Sat, 12 Dec 2026 04:27:34 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797049654;
-	bh=qWA8VROovQNufs9ZSkDzwuC5N3BlN7KxSA39aQRrrmM=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=jxVeJT2sT5cysL+F2MOj+HPWcYbrB5qxOTfcLd2SBQCQpp8lnrwacX5PCi9B1g5mC
-	 Lpgj0owzgvKzh111Ev62iF0/4Ais4VqaGbmF+3/H7j71Tb4ahhBiujQD4csH9kRNEj
-	 8Zi34SVvWIu8VxOrZIlLwmYRZcbiKRo9HkuBMFwCCemlmbFogeq4cPyjr4SewHOdg9
-	 8em/2/7eYD2Ep9UGx8JRONPh9PHuB3IoTlYxdVVZh3mj7ZhtKdbIuymQQOHFZslE11
-	 nySIYCfeEa73eOcwS6hC/rMQPc7+Un/5XBBjSArzaMLB4crmRj26Gg0e7B6AhkPegk
-	 mYgHzyd88mYDA==
-Message-ID: <sashiko-outbox-265009@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] dmaengine: k3dma: set up the tasklet before requesting
- the IRQ
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Yuanfu Xie" <yuanfuxie@stu.pku.edu.cn>, dmaengine@vger.kernel.org
-Cc: vkoul@kernel.org, Frank.Li@kernel.org
-In-Reply-To: <20261212041621.2911625-1-yuanfuxie@stu.pku.edu.cn>
-References: <20261212041621.2911625-1-yuanfuxie@stu.pku.edu.cn>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=D7ODpF2m
+Received: from AAStation.lan (unknown [58.206.232.49])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 70aa23e8d;
+	Sat, 12 Dec 2026 12:42:41 +0800 (GMT+08:00)
+From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+To: Vinod Koul <vkoul@kernel.org>,
+	dmaengine@vger.kernel.org
+Cc: Frank Li <Frank.Li@kernel.org>,
+	Kunihiko Hayashi <hayashi.kunihiko@socionext.com>,
+	Masami Hiramatsu <mhiramat@kernel.org>,
+	Masahiro Yamada <yamada.masahiro@socionext.com>,
+	linux-arm-kernel@lists.infradead.org,
+	stable@vger.kernel.org
+Subject: [PATCH] dmaengine: uniphier-mdmac: init channel before requesting IRQ
+Date: Sat, 12 Dec 2026 12:42:38 +0800
+Message-ID: <20261212044239.2937843-1-yuanfuxie@stu.pku.edu.cn>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: dmaengine@vger.kernel.org
 List-Id: <dmaengine.vger.kernel.org>
 List-Post: <mailto:dmaengine@vger.kernel.org>
@@ -60,90 +58,113 @@ List-Unsubscribe: <mailto:dmaengine+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:dmaengine+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 12 Dec 2026 04:27:33 +0000
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa2688f74b003a1kunm0064476710358f
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDSh0aVk5CH0keHklDHRpLS1YeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
+	NMVUpLS1VLWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=D7ODpF2my7w4y+BppafoI+vLKhSrsiHoFeIC25qJetYXpg+uOmA1Q8labx1Kp+6FbMZEK1gZm10S1wFmmmTx95FWgR10YsAwiQwQb/X2aGTApQlt0S3qnl2ctMWfPJ0ZGv9FVLga0A8N3k7N9ga7YZUVqEa5v8sbSs6p7Uji4uw=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=lPyofjfBx11GovwteTVlhIycPvv+bz9qmytVZCN84nA=;
+	h=date:mime-version:subject:message-id:from;
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] dmaengine: k3dma: tasklet UAF on k3_dma_probe() error paths
---
+uniphier_mdmac_chan_init() calls devm_request_irq() for the channel
+interrupt (drivers/dma/uniphier-mdmac.c:365, master 07aa4b02beee)
+before mc->reg_ch_base is assigned (:371) and before vchan_init()
+initializes mc->vc.lock (:375).  __setup_irq() puts the new action on
+the shared action chain and enables the interrupt line before it
+returns (kernel/irq/manage.c irq_startup() and *old_ptr = new), so an
+interrupt asserted on the line while devm_request_irq() is still in
+progress runs uniphier_mdmac_interrupt() with mc->vc.lock all zeros
+and mc->reg_ch_base == NULL.  The handler takes spin_lock(&mc->vc.lock)
+unconditionally (:182) and then reads mc->reg_ch_base +
+UNIPHIER_MDMAC_CH_IRQ_DET (:184), which dereferences address 0x1c.
 
-commit 4853382332b5e1df887a873166512830ed0e2f82
-Author: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+ BUG: kernel NULL pointer dereference, address: 000000000000001c
+ Oops: Oops: 0000 [#1] SMP KASAN NOPTI
+ CPU: 1 UID: 0 PID: 83 Comm: sh Tainted: G           O        7.3.0
+ RIP: 0010:uniphier_mdmac_interrupt+0x3f/0x250 [uniphier_mdmac]
+ CR2: 000000000000001c
+ Call Trace:
+  <TASK>
+  __handle_irq_event_percpu+0x115/0x430
+  handle_irq_event+0x59/0xc0
+  handle_simple_irq+0xdf/0x100
+  ...
+  </TASK>
 
-dmaengine: k3dma: set up the tasklet before requesting the IRQ
+mc is one of the channels of mdev, which comes from
+devm_kzalloc_flex() and is zeroed, so both fields are zero during the
+window.  Some channels share a single interrupt line and every channel
+line is requested with IRQF_SHARED, so an interrupt asserted on such a
+line during probe hits the window.
 
-This commit moves spinlock, pending list, and tasklet initialization
-ahead of devm_request_irq() in k3_dma_probe(), and moves the IRQ request
-and LLI pool creation below physical and virtual channel setup.
+uniphier_mdmac_chan_init() only depends on mdev, mdev->reg_base and
+mdev->ddev, all of which are ready before it is called, so initialize
+mc->mdev, mc->reg_ch_base, mc->chan_id, mc->vc.desc_free and call
+vchan_init() first, and request the IRQ last.  If devm_request_irq()
+fails after vchan_init(), the channel has not been registered with
+dma_async_device_register() yet, so no additional rollback is needed;
+irq and memory are released by devres as before.
 
-Link: https://lore.kernel.org/all/20260610104713.591381-1-jjy600901@snu.ac.=
-kr/
+Fixes: 32e74aabebc8 ("dmaengine: uniphier-mdmac: add UniPhier MIO DMAC driver")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+---
 
-> diff --git a/drivers/dma/k3dma.c b/drivers/dma/k3dma.c
-> index 079dda13cf0c8..1e07756e666f2 100644
-> --- a/drivers/dma/k3dma.c
-> +++ b/drivers/dma/k3dma.c
+Tested in a QEMU guest on a v7.3 kernel with KASAN and lockdep,
+CONFIG_UNIPHIER_MDMAC=m, with the driver module built from unmodified
+sources.  The natural window is only the few microseconds between
+__setup_irq() and the assignments above, so the test widens it: a test
+module arms a kretprobe that busy-waits 3 s in register_irq_proc (the
+tail of devm_request_irq()), a stub module registers a platform device
+named "uniphier-mio-dmac" backed by a reserved RAM page so the driver
+probes, and another stub raises a private virtual IRQ from process
+context on a second CPU while the probe thread is held, as an asserted
+interrupt on the shared line would.  With the unmodified driver the
+handler crashed as shown above in 6/6 runs.  With this patch applied,
+the handler ran through the same window without an oops in 1/1 run;
+the injection stub itself produces two unrelated warnings in this
+setup (kernel/irq/handle.c:214 "handler enabled interrupts" and
+entry-common.h:292 "syscall left IRQs disabled"), which are absent
+without the stub.  The order is unchanged on master
+07aa4b02beee, where the patch applies; checkpatch --strict is clean.
 
-[ ... ]
+A reproducer is available privately on request.
 
-> @@ -930,6 +916,24 @@ static int k3_dma_probe(struct platform_device *op)
->  		vchan_init(&c->vc, &d->slave);
->  	}
-> =20
-> +	spin_lock_init(&d->lock);
-> +	INIT_LIST_HEAD(&d->chan_pending);
-> +	tasklet_setup(&d->task, k3_dma_tasklet);
-> +
-> +	irq =3D platform_get_irq(op, 0);
-> +	ret =3D devm_request_irq(&op->dev, irq,
-> +			k3_dma_int_handler, 0, DRIVER_NAME, d);
-> +	if (ret)
-> +		return ret;
-> +
-> +	d->irq =3D irq;
-> +
-> +	/* A DMA memory pool for LLIs, align on 32-byte boundary */
-> +	d->pool =3D dmam_pool_create(DRIVER_NAME, &op->dev,
-> +					LLI_BLOCK_SIZE, 32, 0);
-> +	if (!d->pool)
-> +		return -ENOMEM;
-> +
->  	/* Enable clock before accessing registers */
->  	ret =3D clk_prepare_enable(d->clk);
->  	if (ret < 0) {
+ drivers/dma/uniphier-mdmac.c | 10 ++++------
+ 1 file changed, 4 insertions(+), 6 deletions(-)
 
-[Severity: Medium]
-Can d->task outlive k3_dma_probe() and cause a use-after-free if a later
-probe step fails?
+diff --git a/drivers/dma/uniphier-mdmac.c b/drivers/dma/uniphier-mdmac.c
+index a5e38879dd54..4074a3cc77a5 100644
+--- a/drivers/dma/uniphier-mdmac.c
++++ b/drivers/dma/uniphier-mdmac.c
+@@ -362,11 +362,6 @@ static int uniphier_mdmac_chan_init(struct platform_device *pdev,
+ 	if (!irq_name)
+ 		return -ENOMEM;
+ 
+-	ret = devm_request_irq(dev, irq, uniphier_mdmac_interrupt,
+-			       IRQF_SHARED, irq_name, mc);
+-	if (ret)
+-		return ret;
+-
+ 	mc->mdev = mdev;
+ 	mc->reg_ch_base = mdev->reg_base + UNIPHIER_MDMAC_CH_OFFSET +
+ 					UNIPHIER_MDMAC_CH_STRIDE * chan_id;
+@@ -374,7 +369,10 @@ static int uniphier_mdmac_chan_init(struct platform_device *pdev,
+ 	mc->vc.desc_free = uniphier_mdmac_desc_free;
+ 	vchan_init(&mc->vc, &mdev->ddev);
+ 
+-	return 0;
++	ret = devm_request_irq(dev, irq, uniphier_mdmac_interrupt,
++			       IRQF_SHARED, irq_name, mc);
++
++	return ret;
+ }
+ 
+ static int uniphier_mdmac_probe(struct platform_device *pdev)
+-- 
+2.43.0
 
-Once devm_request_irq() unmasks the line, a completion interrupt in
-k3_dma_int_handler() schedules d->task even when p->vchan is NULL.  If a
-later step such as clk_prepare_enable() fails, devres_release_all() only
-calls free_irq() before freeing d, without killing the tasklet:
-
-CPU0                              CPU1
-k3_dma_probe()
-  devm_request_irq(...)
-                                  <hardirq> k3_dma_int_handler()
-                                    tasklet_schedule(&d->task)
-  clk_prepare_enable() fails
-  return ret
-  devres_release_all()
-    free_irq(...)
-    kfree(d)
-                                  <softirq> tasklet_action_common()
-                                    k3_dma_tasklet(&d->task)
-                                      <-- use-after-free
-
-On of_dma_register_fail, dma_async_device_unregister() also leaves any
-per-channel c->vc.task tasklets unkilled.  Keeping dmam_pool_create()
-after devm_request_irq() also destroys d->pool before free_irq() runs
-in LIFO devres order.
-
-Creating d->pool and enabling d->clk before devm_request_irq(), and
-freeing the IRQ and calling tasklet_kill() on probe failure as
-k3_dma_remove() does, would avoid this.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261212041621.2911=
-625-1-yuanfuxie@stu.pku.edu.cn?part=3D1
