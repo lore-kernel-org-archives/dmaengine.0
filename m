@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797181627;
-	b=VG9f7HO+Q6D5c0AGgoiaNvdfhHKX6TlOhQhQEZYj/wYkOQlQP2Pm3lWcJlrKnk+FvPr8
-	 RkGctTNo18vwHAgHniL9NopM2xQ4hk2citLxXSD1/+68E1/0vivMc4KP0wb0RGzSCHvRW
-	 SEOhH0MgcT43d794hza3VwNf7FZEtEC7ROZkMzlbCEFkFZh+Ay/vfdzrc2wNa2MPymBHz
-	 FUEdBoWFoln1qFuBpHgXXo31ExdhMBtJQ8CyqkCtV1mC5okoF03fXDW1t8sdChdUEC4F4
-	 suUuQY8OEQwMGRp/RMhwz40WmjcW1osQ910t4vYMPCmZ981pHFZFFfq9T4YIJQuTi0g==
+	t=1797181652;
+	b=VV/aSkQdmdCRcA/S29Olw33Qbr1hKf/1t+LnYOgUmQla4sGuMzJ4IhVIJLpvUEdJIAfH
+	 NzLvq/l5jhgxY13bYp6TagQqrmkrx4Z3viVO1EGc4LpCgpe6yV3e7Zl0fMTMSohnJMjjB
+	 MBbqNmLBy1DgvuCEK+N9dSjsA6Q1x7+DXQ1kJz/Tr+PkFUMkDXDVRsSjDxqf/y9KRJkv8
+	 +Gel7D6I8UjSXE/TEcVqcCJzH09r2BU5GZCSnN1+ihNJHrOUrdEfMJ/DeCkZcIBCAKXmE
+	 acfupjW/fz7FIl6SF8RrlPndJJn1EwdV00Iu3T/SwvcXLYsiTgDPN2h4myKduqgxDow==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797181627;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797181652;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=Wxhk/KcbnE373mfXPFntm9b1kk4BQw4efuSwHfbZY4Q=;
-	b=lQpoUf5IjkZAoFh/7gWuTzsqj1FWlzeQsKSiCbislSqRWDFUsGBvne0szdBOS+GiLRWw
-	 i5WNlrUKFtGS4GEg5N7CZUeRFFmN8vrsv+t8kvkeA8wzhd04Kt9MmCVBUjh3qPF3LGMRn
-	 y45qEb4W9nfv2nvN3GGwsnHSy1Dteb5RJ2K03v2mU/Klm95rc49RnA2km87mQkLFtMO3Z
-	 /5r6hZVY2/j+EnNYtFcK0+f1Ga1v6opk/kxS7gX7ssi6JIjNB6r4pK8nmTLxMCBcQPnVb
-	 ssJQX6C7+j6B8K1e20jt981Juna3GMDWKQGU+5s+e9qqND1OtMJawg/bwYsRQjavsHQ==
+	bh=SycTYEBMddONa7tA77eFwdboN1pItTbmEBy/VQ5QPpo=;
+	b=En+o/WS49wp5VcKpO1tIAb4orWDbNHC+p6dbX68LilFfec0ik+HJy84Ei3GhvGF7xcOO
+	 ketQqESX/9BqVLrvt2RNRaQXwI4VJlhfwKMfuMk3G/IePVaPkl5nQcJZPfmZzb8BEhe0Q
+	 kWHoxXU72J/WOgsXu3pYiH8a6/ajCpGGqJ2DcP2c/2WPgHqx9cOOiA4b/MEYwVojZUPqP
+	 /0ZkdMJRq5zNHyvK9gUFIcEhVP5OHbLimcTPm2h7cFU7WEw9PlA7CV7Vd+DVHwFOEx8fl
+	 3XSN2DSkh9AVMYZL8i9yIoSIgGv3z3OUAmoI1GkuZiCP9g599nXXINBjiRvZ2hGqYLA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XHyYti2Z;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m4vxDjMS;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A669606A329
-	for <dmaengine@vger.kernel.org>; Sun, 13 Dec 2026 17:07:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72C3E606A31D
+	for <dmaengine@vger.kernel.org>; Sun, 13 Dec 2026 17:07:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XHyYti2Z
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 68C9F1F00936;
-	Sun, 13 Dec 2026 17:07:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m4vxDjMS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 235821F00936;
+	Sun, 13 Dec 2026 17:07:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797181626;
-	bh=Wxhk/KcbnE373mfXPFntm9b1kk4BQw4efuSwHfbZY4Q=;
+	s=k20260515; t=1797181652;
+	bh=SycTYEBMddONa7tA77eFwdboN1pItTbmEBy/VQ5QPpo=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=XHyYti2ZmtIgO6XnTnKHKFISU83aRWIrxS7XQToo5mVT5VTPcmwbNxgWv9d5W6O4t
-	 ZeIWEtOT8E2xbbdq4/XWSUpIueDr9SuAsQPZyodl7hrWqx+XYUBLD6ILN++ailR7GO
-	 gqs01UgmNZbHHsO27TfuNkjXBIBe3Kxe3271bPngkyIfzi3L8dMXJ0vBM3zmeajmzI
-	 WIxCa+/DbI4jbea3jBKoJjNe63JZL4Nb4IdwjvftLDyfHZEJrjDX3D6Lp9Qx3D6VsW
-	 pO8Ubf3jRP1kPxRtt4WvN2zHAAQq6O4fsdGVqqAXfDzXRcazS9VNTt/kczddBydfNM
-	 34ks9KgpidzQg==
-Message-ID: <sashiko-outbox-267036@kernel.org>
+	b=m4vxDjMSuwfMY7JvX3iN4EYmLE0Y1uqXacnNss2jMF2yBZh5NJ9eIv65NnSCnEiSi
+	 qtUpBf1U8ANrZfwO6cZyLB5F+1AjKcUitTLaN+7gnJmIwhamj9S84rG6pt1qm6V2eW
+	 OgpeY34gLPo52X6Fon+ae7D0LnMqwRlwQ92XiDTgj0x6UEDN5629X7hH+gLgRS9BYi
+	 CZO3+ZE1P0G5+/OQ3oGHguyQ4WdorOoV1DYQ+71uPZIbPkzzvLPoRdJUQmb7QqQfJ2
+	 Ih3lDm7zbiF0i0hU1M6b9iDViTwztRsixXCFKxuqljOsco78Ask9uutj9Du6313Zfi
+	 D2gJ3yC4LPx7w==
+Message-ID: <sashiko-outbox-267037@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 6/9] dmaengine: bestcomm: Defer publishing bcom_eng
- until initialisation completes
+Subject: Re: [PATCH v3 1/9] dmaengine: pl08x: Defer OF DMA controller
+ registration until slave setup
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Lee Jones" <lee@kernel.org>, dmaengine@vger.kernel.org
 Cc: vkoul@kernel.org, Frank.Li@kernel.org
-In-Reply-To: <20261213165545.3432049-7-lee@kernel.org>
+In-Reply-To: <20261213165545.3432049-2-lee@kernel.org>
 References: <20261213165545.3432049-1-lee@kernel.org>
- <20261213165545.3432049-7-lee@kernel.org>
+ <20261213165545.3432049-2-lee@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: dmaengine@vger.kernel.org
@@ -61,79 +61,77 @@ List-Unsubscribe: <mailto:dmaengine+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:dmaengine+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 13 Dec 2026 17:07:06 +0000
+Date: Sun, 13 Dec 2026 17:07:31 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [High] dmaengine: bestcomm: bcom_ata_init() dereferences bcom_eng
-  before alloc
+- [Medium] dmaengine: pl08x: UAF and list corruption on out_no_of_dma
+  error unwind
 --
 
-commit 8356010e6af91a80ac608644061b5ffb87271621
+commit 3f77975edf430953b53d6b85f2cde25885bf319b
 Author: Lee Jones <lee@kernel.org>
 
-dmaengine: bestcomm: Defer publishing bcom_eng until initialisation complet=
-es
+dmaengine: pl08x: Defer OF DMA controller registration until slave setup
 
-This commit initialises the BestComm engine through a local pointer and
-publishes bcom_eng with smp_store_release() at the end of
-bcom_engine_init(), pairing it with smp_load_acquire() in bcom_task_alloc().
+This commit moves of_dma_controller_register() out of pl08x_of_probe() into=
+ a
+new pl08x_of_register() helper called after dma_async_device_register() for
+the slave device, and adds an out_no_of_dma unwind path to unregister the
+slave device if OF registration fails.
 
-> diff --git a/drivers/dma/bestcomm/bestcomm.c b/drivers/dma/bestcomm/bestc=
-omm.c
-> index 310792ccd748e..1573679e75df3 100644
-> --- a/drivers/dma/bestcomm/bestcomm.c
-> +++ b/drivers/dma/bestcomm/bestcomm.c
-
-[ ... ]
-
-> @@ -280,55 +287,59 @@ static int bcom_engine_init(void)
+> diff --git a/drivers/dma/amba-pl08x.c b/drivers/dma/amba-pl08x.c
+> index e2bc7d5b2f314..3ba5ec5dada3a 100644
+> --- a/drivers/dma/amba-pl08x.c
+> +++ b/drivers/dma/amba-pl08x.c
 
 [ ... ]
 
->  	/* Disable COMM Bus Prefetch on the original 5200; it's broken */
->  	if ((mfspr(SPRN_SVR) & MPC5200_SVR_MASK) =3D=3D MPC5200_SVR)
-> -		bcom_disable_prefetch();
-> +		out_be16(&eng->regs->PtdCntrl,
-> +			 in_be16(&eng->regs->PtdCntrl) | 1);
+> @@ -2942,6 +2954,15 @@ static int pl08x_probe(struct amba_device *adev, c=
+onst struct amba_id *id)
+>  			__func__, ret);
+>  			goto out_no_slave_reg;
+>  		}
+> +		if (!dev_get_platdata(&adev->dev) && np) {
+> +			ret =3D pl08x_of_register(adev, pl08x);
+> +			if (ret) {
+> +				dev_warn(&pl08x->adev->dev,
+> +					 "%s failed to register OF DMA controller - %d\n",
+> +					 __func__, ret);
+> +				goto out_no_of_dma;
+> +			}
+> +		}
+>  	}
 > =20
->  	/* Init lock */
-> -	spin_lock_init(&bcom_eng->lock);
-> +	spin_lock_init(&eng->lock);
-> +
-> +	/* Ensure all engine fields are visible before publishing bcom_eng */
-> +	smp_store_release(&bcom_eng, eng);
+>  	amba_set_drvdata(adev, pl08x);
+> @@ -2952,6 +2973,8 @@ static int pl08x_probe(struct amba_device *adev, co=
+nst struct amba_id *id)
 > =20
 >  	return 0;
->  }
+> =20
+> +out_no_of_dma:
+> +	dma_async_device_unregister(&pl08x->slave);
+>  out_no_slave_reg:
+>  	dma_async_device_unregister(&pl08x->memcpy);
+>  out_no_memcpy_reg:
 
-[Severity: High]
-Can bcom_ata_init() dereference a NULL bcom_eng while bcom_engine_init() is
-running?
+[Severity: Medium]
+Can the out_no_of_dma unwind path free pl08x and its virtual channels while
+pl08x->slave is still linked on dma_device_list?
 
-bcom_ata_init() calls bcom_disable_prefetch() before bcom_task_alloc():
+Neither pl08x->slave nor pl08x->memcpy sets DMA_PRIVATE or a device_release
+callback.  If dmaengine_ref_count is non-zero (e.g. after async_tx_init()
+runs before a deferred probe), dma_async_device_register() calls
+dma_chan_get() on each channel, taking extra references on device->ref.
 
-drivers/dma/bestcomm/ata.c:bcom_ata_init() {
-	...
-	/* Prefetch breaks ATA DMA.  Turn it off for ATA DMA */
-	bcom_disable_prefetch();
+When pl08x_of_register() fails, dma_async_device_unregister() drops only the
+registration reference, so dma_device_release() never runs to unlink
+global_node from dma_device_list.  pl08x_probe() then frees the virtual
+channels and pl08x, causing use-after-free and dma_device_list corruption.
 
-	tsk =3D bcom_task_alloc(queue_len, sizeof(struct bcom_ata_bd), 0);
-	if (!tsk)
-		return NULL;
-	...
-}
-
-bcom_disable_prefetch() accesses bcom_eng->regs->PtdCntrl without a NULL
-check or smp_load_acquire(&bcom_eng).  Because bcom_eng now stays NULL until
-the end of bcom_engine_init(), a concurrent mpc52xx_ata_probe() hits a NULL
-pointer dereference, and calls right after publication lack acquire orderin=
-g.
-
-Moving bcom_disable_prefetch() after bcom_task_alloc() succeeds in
-bcom_ata_init() ensures bcom_eng is acquire-loaded and non-NULL before
-touching PtdCntrl.
+Deferring the teardown of pl08x and its virtual channels to a device_release
+callback would avoid freeing them while references remain active.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213165545.3432=
-049-1-lee@kernel.org?part=3D6
+049-1-lee@kernel.org?part=3D1
