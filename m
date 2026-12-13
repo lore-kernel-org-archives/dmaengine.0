@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797181652;
-	b=VV/aSkQdmdCRcA/S29Olw33Qbr1hKf/1t+LnYOgUmQla4sGuMzJ4IhVIJLpvUEdJIAfH
-	 NzLvq/l5jhgxY13bYp6TagQqrmkrx4Z3viVO1EGc4LpCgpe6yV3e7Zl0fMTMSohnJMjjB
-	 MBbqNmLBy1DgvuCEK+N9dSjsA6Q1x7+DXQ1kJz/Tr+PkFUMkDXDVRsSjDxqf/y9KRJkv8
-	 +Gel7D6I8UjSXE/TEcVqcCJzH09r2BU5GZCSnN1+ihNJHrOUrdEfMJ/DeCkZcIBCAKXmE
-	 acfupjW/fz7FIl6SF8RrlPndJJn1EwdV00Iu3T/SwvcXLYsiTgDPN2h4myKduqgxDow==
+	t=1797181693;
+	b=5k2x88zKuVz0Dw+FNKQvz8DFAlyBr4cpkcnjVRaZ+e8++bK4ZXvKOIl9pBlzFOD3hjiS
+	 PEomoy2l357UCjVD2AeS8srXMeYPsBihIiYd6HU7ialYtQ+5p9x49tSwROtvW5HFjb5y8
+	 SJ96n2tV7mv/KIzRZ2S7/n9+FzB1hCErRwcr7PR/guzdV4qbRPa7y+l4a9dZ91pqVnS9u
+	 Qcsc/tD7CyU3fg4iPqPpjIFwdzJzZb6JGIMr0Zq3oKzA/FA8htHhaA7Dcg/JSKhumv48+
+	 5+yYR0e0WGONigjFFGdtreYPNnDjHhV9wng07UbQ/x26XSnSGXa9uuCdV9AbAnx0ZAA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797181652;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797181693;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=SycTYEBMddONa7tA77eFwdboN1pItTbmEBy/VQ5QPpo=;
-	b=En+o/WS49wp5VcKpO1tIAb4orWDbNHC+p6dbX68LilFfec0ik+HJy84Ei3GhvGF7xcOO
-	 ketQqESX/9BqVLrvt2RNRaQXwI4VJlhfwKMfuMk3G/IePVaPkl5nQcJZPfmZzb8BEhe0Q
-	 kWHoxXU72J/WOgsXu3pYiH8a6/ajCpGGqJ2DcP2c/2WPgHqx9cOOiA4b/MEYwVojZUPqP
-	 /0ZkdMJRq5zNHyvK9gUFIcEhVP5OHbLimcTPm2h7cFU7WEw9PlA7CV7Vd+DVHwFOEx8fl
-	 3XSN2DSkh9AVMYZL8i9yIoSIgGv3z3OUAmoI1GkuZiCP9g599nXXINBjiRvZ2hGqYLA==
+	bh=9cUHcJPHKa2ZGVz87+ZJiiTpRTIw7z8REo6xUi+96D0=;
+	b=aBnHwoAub42560td66MbpaxWhq3DALqNhBotdNb5viB5P/z6idwMi88l3ckwWLDcQJSc
+	 ifgD4AL+gMr4sV5tguCNCJIPghuaJn0QFRIDVeqKFB0agf7oS5j6QJJnRv+ub95dNnk/3
+	 J0d4BRZiRev7tuHKhpUUoTts22VBo+gRYJd5+zB5Q+Q/sgc2WoPpYeCUgMgm6bMsBjUgb
+	 u/kjh1ctsc1ppVvdFuAwVdxqEJ2TD6nX/MXKoBMYzR7o5mgySzP32bt53B/pv+H7sIAWf
+	 SZWSZfYkZ03rEbPQ/qRo5SCTAiWVhqzJkZ/3R2hav2coZzI6p6VRXkwPQZOS1yfjjjA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m4vxDjMS;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WXHQgXpa;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72C3E606A31D
-	for <dmaengine@vger.kernel.org>; Sun, 13 Dec 2026 17:07:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FDDE606A31D
+	for <dmaengine@vger.kernel.org>; Sun, 13 Dec 2026 17:08:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=m4vxDjMS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 235821F00936;
-	Sun, 13 Dec 2026 17:07:32 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WXHQgXpa
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 20AA11F00936;
+	Sun, 13 Dec 2026 17:08:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797181652;
-	bh=SycTYEBMddONa7tA77eFwdboN1pItTbmEBy/VQ5QPpo=;
+	s=k20260515; t=1797181693;
+	bh=9cUHcJPHKa2ZGVz87+ZJiiTpRTIw7z8REo6xUi+96D0=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=m4vxDjMSuwfMY7JvX3iN4EYmLE0Y1uqXacnNss2jMF2yBZh5NJ9eIv65NnSCnEiSi
-	 qtUpBf1U8ANrZfwO6cZyLB5F+1AjKcUitTLaN+7gnJmIwhamj9S84rG6pt1qm6V2eW
-	 OgpeY34gLPo52X6Fon+ae7D0LnMqwRlwQ92XiDTgj0x6UEDN5629X7hH+gLgRS9BYi
-	 CZO3+ZE1P0G5+/OQ3oGHguyQ4WdorOoV1DYQ+71uPZIbPkzzvLPoRdJUQmb7QqQfJ2
-	 Ih3lDm7zbiF0i0hU1M6b9iDViTwztRsixXCFKxuqljOsco78Ask9uutj9Du6313Zfi
-	 D2gJ3yC4LPx7w==
-Message-ID: <sashiko-outbox-267037@kernel.org>
+	b=WXHQgXpaptqoRApfyfFQCaMdkdRLW2gwqk1CASeLzPBnettB8fqAulJFrkG3i9ofR
+	 3JgMNnlfZ9BB6Ax3kSRlcnaIFuVMintnEbVOkn8k+3+xSgWOqX3lvsU4uEbetjJ+XI
+	 tK4z0zRadESiOjZ/bY2pfu1eNIiab/jyRkYeYULDpme/dym8faWcsznO1ckqoPuypS
+	 Cly2FBGEtLlmbgSK3Nvg3PVk+OOJRzRlHBFQKgjgcqJ11Rno7c0FDnCPJKe20VDdWA
+	 aezjjdCVxU/nbCDg02wxasPyIEmtngp/wFQGHZdxG3TxhktIsNBIzwNJWPgSfsVLIL
+	 RgYRuwzsIvk0g==
+Message-ID: <sashiko-outbox-267038@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 1/9] dmaengine: pl08x: Defer OF DMA controller
- registration until slave setup
+Subject: Re: [PATCH v3 2/9] dmaengine: ae4dma: Let the pending work exit
+ before cancelling it
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Lee Jones" <lee@kernel.org>, dmaengine@vger.kernel.org
 Cc: vkoul@kernel.org, Frank.Li@kernel.org
-In-Reply-To: <20261213165545.3432049-2-lee@kernel.org>
+In-Reply-To: <20261213165545.3432049-3-lee@kernel.org>
 References: <20261213165545.3432049-1-lee@kernel.org>
- <20261213165545.3432049-2-lee@kernel.org>
+ <20261213165545.3432049-3-lee@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: dmaengine@vger.kernel.org
@@ -61,77 +61,72 @@ List-Unsubscribe: <mailto:dmaengine+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:dmaengine+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 13 Dec 2026 17:07:31 +0000
+Date: Sun, 13 Dec 2026 17:08:12 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] dmaengine: pl08x: UAF and list corruption on out_no_of_dma
-  error unwind
+- [Medium] dmaengine: ae4dma: ae4_pending_work() exits without draining
+  cmds/waiters
 --
 
-commit 3f77975edf430953b53d6b85f2cde25885bf319b
+commit 8d0f023d67538362705cfd2c175bdaea657572a3
 Author: Lee Jones <lee@kernel.org>
 
-dmaengine: pl08x: Defer OF DMA controller registration until slave setup
+dmaengine: ae4dma: Let the pending work exit before cancelling it
 
-This commit moves of_dma_controller_register() out of pl08x_of_probe() into=
- a
-new pl08x_of_register() helper called after dma_async_device_register() for
-the slave device, and adds an out_no_of_dma unwind path to unregister the
-slave device if OF registration fails.
+This commit adds a per-queue stop flag to struct ae4_cmd_queue so
+ae4_destroy_work() can wake ae4_pending_work() and have it break out of
+its infinite loop before cancel_delayed_work_sync() and
+destroy_workqueue() run.
 
-> diff --git a/drivers/dma/amba-pl08x.c b/drivers/dma/amba-pl08x.c
-> index e2bc7d5b2f314..3ba5ec5dada3a 100644
-> --- a/drivers/dma/amba-pl08x.c
-> +++ b/drivers/dma/amba-pl08x.c
-
-[ ... ]
-
-> @@ -2942,6 +2954,15 @@ static int pl08x_probe(struct amba_device *adev, c=
-onst struct amba_id *id)
->  			__func__, ret);
->  			goto out_no_slave_reg;
->  		}
-> +		if (!dev_get_platdata(&adev->dev) && np) {
-> +			ret =3D pl08x_of_register(adev, pl08x);
-> +			if (ret) {
-> +				dev_warn(&pl08x->adev->dev,
-> +					 "%s failed to register OF DMA controller - %d\n",
-> +					 __func__, ret);
-> +				goto out_no_of_dma;
-> +			}
-> +		}
->  	}
+> diff --git a/drivers/dma/amd/ae4dma/ae4dma-dev.c b/drivers/dma/amd/ae4dma=
+/ae4dma-dev.c
+> index 8de3bef41b581..be86188da16c5 100644
+> --- a/drivers/dma/amd/ae4dma/ae4dma-dev.c
+> +++ b/drivers/dma/amd/ae4dma/ae4dma-dev.c
+> @@ -23,9 +23,13 @@ static void ae4_pending_work(struct work_struct *work)
 > =20
->  	amba_set_drvdata(adev, pl08x);
-> @@ -2952,6 +2973,8 @@ static int pl08x_probe(struct amba_device *adev, co=
-nst struct amba_id *id)
+>  	for (;;) {
+>  		wait_event_interruptible(ae4cmd_q->q_w,
+> +					 READ_ONCE(ae4cmd_q->stop) ||
+>  					 ((atomic64_read(&ae4cmd_q->done_cnt)) <
+>  					   atomic64_read(&ae4cmd_q->intr_cnt)));
 > =20
->  	return 0;
+> +		if (READ_ONCE(ae4cmd_q->stop))
+> +			break;
+> +
+>  		atomic64_inc(&ae4cmd_q->done_cnt);
 > =20
-> +out_no_of_dma:
-> +	dma_async_device_unregister(&pl08x->slave);
->  out_no_slave_reg:
->  	dma_async_device_unregister(&pl08x->memcpy);
->  out_no_memcpy_reg:
+>  		mutex_lock(&ae4cmd_q->cmd_lock);
 
 [Severity: Medium]
-Can the out_no_of_dma unwind path free pl08x and its virtual channels while
-pl08x->slave is still linked on dma_device_list?
+Can breaking out of ae4_pending_work() here strand queued commands on
+ae4cmd_q->cmd and leave pt_cmd_callback() sleeping on a freed
+ae4cmd_q->cmp?
 
-Neither pl08x->slave nor pl08x->memcpy sets DMA_PRIVATE or a device_release
-callback.  If dmaengine_ref_count is non-zero (e.g. after async_tx_init()
-runs before a deferred probe), dma_async_device_register() calls
-dma_chan_get() on each channel, taking extra references on device->ref.
+ae4_pending_work() is the sole consumer of ae4cmd_q->cmd and the only
+caller of complete_all(&ae4cmd_q->cmp).  When a queue is full during
+device removal, pt_cmd_callback() can be blocked in
+wait_for_completion_timeout(&ae4cmd_q->cmp, ...) for up to 5 seconds:
 
-When pl08x_of_register() fails, dma_async_device_unregister() drops only the
-registration reference, so dma_device_release() never runs to unlink
-global_node from dma_device_list.  pl08x_probe() then frees the virtual
-channels and pl08x, causing use-after-free and dma_device_list corruption.
+CPU0                              CPU1
+pt_cmd_callback()
+  wait_for_completion_timeout(
+    &ae4cmd_q->cmp, ...)
+                                  ae4_pci_remove()
+                                    ae4_destroy_work()
+                                      ae4cmd_q->stop =3D true
+                                      wake_up(&ae4cmd_q->q_w)
+                                      cancel_delayed_work_sync(...)
+                                    devres frees ae4
+  [timeout expires]
+  dev_err(pt->dev, ..., ae4cmd_q->id)  <-- use-after-free
 
-Deferring the teardown of pl08x and its virtual channels to a device_release
-callback would avoid freeing them while references remain active.
+Any remaining descriptors on ae4cmd_q->cmd are also leaked and their
+DMA clients never receive completion callbacks.  Draining ae4cmd_q->cmd
+with -ENODEV callbacks (as pt_core_destroy() does) and calling
+complete_all(&ae4cmd_q->cmp) during teardown would avoid both issues.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261213165545.3432=
-049-1-lee@kernel.org?part=3D1
+049-1-lee@kernel.org?part=3D2
