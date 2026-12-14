@@ -1,52 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797239280;
-	b=hVd8C997s2Cw6sxiAXQL3QuM8fC/espJyvpG/Uv3ZASElG5rn/Lh1RuSsT0VBJNz9RN/
-	 SZvcV7dUoBUEYsXcR8WxYetpf+D1MFebOaWC43vfhFaGJfoGDecxPdhnGDyl4gyD5aWR+
-	 ooh8D07hm7CN6G7kvtwC51NO2CFYS4Eq5cLATrAvWOKcc9ZE0W5/Z0MFY6BwQxxaMNoiE
-	 4o/MJCKJd3e9IxO/HYwvT77uZGKklI8x8H7GNitwVSy3b0ynQHvZ9IxWbgcuqaAoP/1Vh
-	 z7p2Z3yZI1krmw0FTJvfOVIss990Q7le33987yqie7BFkPklBBtqbFAF/RHzF4IZr8g==
+	t=1797239283;
+	b=3a0Zd5TJlxi2HkW7Obv9RJ5KbHxg7t5yF2gpS4jcdg6lwLDPtkb9cdURVp4U1qvJtb68
+	 tIzX2HOhhkVDXsicHLECJhHSkYHv8/Ej1GCyXFGGru6LzC4r3xpTxzkoqA0QmKv7N/oXu
+	 /liE0iAfPzQTQCq0EXWfdEIDXf1iYrzawMHP4/ELUvzCshLHXEncod1ILNCfZKEaGwQNf
+	 Ulhwxjb2uZW8KmTgI5IMTaUKn4VtSt6X0+UtFdRKDuqAc5inuoi6631ZxFwKIqWEwvvBd
+	 yROhgHA3Yl2BdUL2IL+VO3Yn3kuWzx+XU7UY6WsxrkrxB77+o+slBKJjOFSdjNbXAfw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797239280;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797239283;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=KVWFHdlPFGMTnTXBqNNN3SAaZzO0+b3dnW9GZXz/DJE=;
-	b=YCDf305sx+1wGJC70GVLhLeU0sCByscwE1PeJj8vcv3dKL/pNN6a49+ybNAUF5lFEEhR
-	 bn8wBhzVmP/mpLsS0LIP8ZkB+vl2JEu0IAcwGJW66eHUKJRMZvgLs57ezrE4mu9pJIPdo
-	 OuQaumReg5zDsl87QW3nSWllt7VQ6YC99poTPVw22YS0QmitcinWoJOZ5DxNuQQu9dUe8
-	 h95CbsbAegwsCZr7gB0XMhMnOdnHi4rQ0u1bBpAkT1AQI4rBAUgPPbTMRcF3YkhH5BKqa
-	 EAwM+Qi5lc4QSI7dCRkWjYiv91Ic+XJgs1Uoc+3+BRfAuEKdn5VVQSAmglxmMVoDaSw==
+	bh=/WuW+JJMidF3LXzXBZPwiPfVUteg1WjD8akjySmnu0k=;
+	b=0sY8LJafzsSExRjamXDj7MyjVBBrQz7yaNeiaKadANpj5/k1ubPXLza841sULOMT5mTs
+	 4lKp44EiVwx7iwBjFttxK9ACCbTuH+GGHaFhSNCc0PcC+VxOmxGxY9rGboe77pUNQT/uA
+	 QYJCtg/iOsewI788+apfP+Hi2M89zUyNcd/PqnU/huQYanuf4y40wUGcEDD34orfknpVJ
+	 veCm63eV2tisZCHlKuuFbLoYGHSwavItU1djQKkIy2I5RO5p576Cw/N029f88YYAqQvoK
+	 PK3pCyf6RWJOHxSBjKDTJmO0RTvE+qneAYE9TJMx1nr+AfByA4U+Dk2I9EW0kUULrEQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nbLjTdBU;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YSE5itpw;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE829606F0E7;
-	Mon, 14 Dec 2026 09:07:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D5C76072C98;
+	Mon, 14 Dec 2026 09:08:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nbLjTdBU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DCF551F01808;
-	Mon, 14 Dec 2026 09:07:58 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YSE5itpw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 88CD31F01D63;
+	Mon, 14 Dec 2026 09:08:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797239279;
-	bh=KVWFHdlPFGMTnTXBqNNN3SAaZzO0+b3dnW9GZXz/DJE=;
+	s=k20260515; t=1797239283;
+	bh=/WuW+JJMidF3LXzXBZPwiPfVUteg1WjD8akjySmnu0k=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=nbLjTdBUDUhnKrkx7cT1YwCXgotcjgKUG+F8spRtrdh9O74B94Ux0CV5wnLcW3PCT
-	 siaycAHvgEfZE1M70u7q8N4J1okSd2O/64kaWv3GZtxp8kUEcIZhLA9dBRCOA/n0cr
-	 brRdENYZHWMzEt/rR43ySI/GEIZohJWEuxABht/0or/ojGH7VX11nfQ0oqjwxWYsAB
-	 w16jJl4Ka5Q7fN2fDEaYMDlKoILi2yUXLCw9VSUdu3EQBsRWpR+tAQPeYOMw128KiJ
-	 R/5EQ1JILBmyXBGo3XEUWGml0kH0RmPnDgTfhw2LBnvKzUTOXb4TPtNK2gtXFutYej
-	 NktzwsUhw50zA==
-Date: Mon, 14 Dec 2026 10:07:56 +0100
+	b=YSE5itpwngA+EurEZ0yuQuMVsb5kunFYXtTXpVAa+Zn7k4plztuDPTpd79QECmJT9
+	 a2x0E0Z0ZLEppkaeqxnUvaapILM2bT9WVE1KrACasHTSfzcGpbR0GOey9p0TaQ7ckm
+	 3qpPwDNO+TCLZJ3VU98YAoJXeU8EcUF2c0VKBve2G8aMOtRwHxDEimhbkoVWuKPeD6
+	 okPARDX+u0XO5cGiDjnAOuzEmIBh4b0kShUaIgClN5A56i3DZtntlN6zP6HNfi9Ifw
+	 y8BYL5zTxaeQskxt7HZQf+gCbj9GgMz8vThQVcIPAGaz02A56eRVpHdl3qWce7tHOl
+	 MLsWKpzRzRhWQ==
+Date: Mon, 14 Dec 2026 10:08:00 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: Frank Li <Frank.Li@kernel.org>, dmaengine@vger.kernel.org, 
-	Vinod Koul <vkoul@kernel.org>, stable@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] dmaengine: mv_xor_v2: fix NULL tasklet on early interrupt
-Message-ID: <20261214-striped-paper-lemming-2c8de6@quoll>
-References: <20261211192248.2240908-1-yuanfuxie@stu.pku.edu.cn>
+Cc: stable@vger.kernel.org, Vinod Koul <vkoul@kernel.org>, 
+	Frank Li <Frank.Li@kernel.org>, linux-kernel@vger.kernel.org, dmaengine@vger.kernel.org
+Subject: Re: [PATCH] dmaengine: pl330: initialize the DMAC before the IRQ
+ request
+Message-ID: <20261214-influential-honorable-dolphin-434aff@quoll>
+References: <20261212073342.3130174-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailing-List: dmaengine@vger.kernel.org
 List-Id: <dmaengine.vger.kernel.org>
 List-Post: <mailto:dmaengine@vger.kernel.org>
@@ -58,49 +59,38 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261211192248.2240908-1-yuanfuxie@stu.pku.edu.cn>
+In-Reply-To: <20261212073342.3130174-1-yuanfuxie@stu.pku.edu.cn>
 
 
-On Sat, 12 Dec 2026 03:22:47 +0800, Yuanfu Xie wrote:
-> mv_xor_v2_probe() requests the interrupt at drivers/dma/mv_xor_v2.c:757
-> and only then sets up the tasklet the handler schedules at :763.
-> devm_request_irq() activates and starts the MSI line, so the handler can
-> run on another CPU as soon as the call returns, while irq_tasklet is
-> still all zeroes from the devm_kzalloc_obj() at :724.  Nothing in the
-> driver quiesces the engine before that point.
+On Sat, 12 Dec 2026 15:33:41 +0800, Yuanfu Xie wrote:
+> pl330_probe() requests the interrupt before it initializes the parts of
+> the DMAC that the handler uses.  The IRQs are requested at
+> drivers/dma/pl330.c:3074 and pl330_add() is only called at :3087; it is
+> the function that does spin_lock_init(&pl330->lock) (:1967) and
+> tasklet_setup(&pl330->tasks, pl330_dotask) (:1986).  pl330 itself comes
+> from devm_kzalloc_obj() at :3027, so until pl330_add() runs the lock is a
+> zeroed spinlock_t and the tasklet has func == NULL.
 > 
-> mv_xor_v2_interrupt_handler() reads DESQ_DONE and calls
-> tasklet_schedule() at :294 when the engine reports pending descriptors;
-> it consults no software state.  A zeroed tasklet passes both the
-> TASKLET_STATE_SCHED test in tasklet_schedule() and the count test in
-> tasklet_action_common(), whose use_callback is also false, so the
-> softirq calls the NULL func pointer and faults on instruction fetch.
-> The fault happens in interrupt context, so the kernel panics with
-> "Fatal exception in interrupt".
+> The IRQs are enabled as soon as devm_request_irq() returns (flags 0, no
+> IRQF_NO_AUTOEN), so an interrupt delivered in that window reaches
+> pl330_irq_handler().  pl330_update() takes pl330->lock before it looks
+> at anything (:1650).  With pl330->pcfg.num_events still 0, the check at
+> :1676 reduces to "any set ES bit", so a set event bit sets
+> dmac_tbd.reset_dmac and jumps to updt_exit; :1736 then calls
+> tasklet_schedule(&pl330->tasks) on a tasklet that was never set up.
+> When the softirq runs, tasklet_action_common() takes the !use_callback
+> path and calls t->func(t->data), which is NULL (kernel/softirq.c:999).
 > 
-> Request the IRQ after the tasklet, the descriptor rings, the lock, the
-> free list and the channel have been set up, right before the engine's
-> interrupt messaging and descriptor queue are enabled.  A failed
-> devm_request_irq() now takes the free_hw_desq path, which frees the
-> coherent descriptor ring and then falls through to free the MSI
-> interrupts; the tasklet has not been scheduled at that point.
+> On a v7.3 test kernel a DMAC that still reports an event bit at probe
+> time gives:
 > 
-> Fixes: 19a340b1a820 ("dmaengine: mv_xor_v2: new driver")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-> ---
->  drivers/dma/mv_xor_v2.c | 12 ++++++------
->  1 file changed, 6 insertions(+), 6 deletions(-)
-> 
-> Tested on a v7.3 kernel with KASAN and lockdep, using the driver built
-> from an unmodified v7.3 source as an out-of-tree module (CONFIG_MV_XOR_V2
-> is bool and depends on ARM64) on an x86_64 QEMU guest.  A fake MSI parent
-> domain and a platform device named mv_xor_v2 were used to reach probe();
-> its two register windows are pages of reserved RAM, and the test module
-> preset DESQ_DONE to pending = 1 before probe() ran.  A kretprobe held
-> the probe thread for 3 s right after devm_request_threaded_irq()
-> returned and an irq_work injected the interrupt in that window:
-> 
+>  INFO: trying to register non-static key.
+>  ...
+>   register_lock_class+0x6ae/0x7a0
+>   lock_acquire+0x187/0x2f0
+>   _raw_spin_lock_irqsave+0x40/0x60
+>   pl330_irq_handler+0x41/0x510 [pl330]
+>  ...
 >  BUG: kernel NULL pointer dereference, address: 0000000000000000
 >  #PF: supervisor instruction fetch in kernel mode
 >  Oops: Oops: 0010 [#1] SMP KASAN NOPTI
@@ -110,19 +100,44 @@ On Sat, 12 Dec 2026 03:22:47 +0800, Yuanfu Xie wrote:
 >   tasklet_action_common+0x187/0x200
 >   handle_softirqs+0xf8/0x570
 >   __irq_exit_rcu+0xf3/0x150
->   irq_exit_rcu+0xe/0x20
->   sysvec_irq_work+0x70/0x80
+>   sysvec_apic_timer_interrupt+0x70/0x80
 >   </IRQ>
->  Kernel panic - not syncing: Fatal exception in interrupt
 > 
-> This reproduced in 3/3 runs on the unmodified driver.  With this patch
-> applied the same test completed all 60 injections in 1/1 run, the driver
-> bound and probe finished, and the guest shut down cleanly.  The patched
-> driver builds with no new warnings with W=1 and with the default options.
-> The patch applies to master b3b75d4f18c4 and checkpatch --strict is
-> clean; it was not booted on that tree.
+> Before f6f2421c0a1c, pl330_update() returned early while pi->pl330_data
+> was NULL (it is assigned in pl330_add()); that commit removed the early
+> return together with the struct merge and left the handler running
+> against a half-initialized DMAC.
+> 
+> Move the pcfg->periph_id assignment and pl330_add() ahead of the IRQ
+> loop so the handler always finds the lock and the tasklet set up.
+> pl330_add() only needs pl330->base and pl330->ddma.dev, both set before
+> this point.  On a failed request, free the IRQs already requested and
+> then call pl330_del() to undo pl330_add().
+> 
+> Fixes: f6f2421c0a1c ("dmaengine: pl330: Merge dma_pl330_dmac and pl330_dmac structs")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+> ---
+> 
+> Tested on a v7.3 x86_64 QEMU guest with KASAN, lockdep and CONFIG_DEBUG_LIST.
+> The test kernel has no CONFIG_ARM_AMBA, so drivers/amba/bus.c was built as a
+> module (its two initcalls folded into one, three symbols stubbed) and a test
+> module registered an amba_device for periphid 0x00041330 backed by a reserved
+> 4 KiB page and a fake IRQ line.  drivers/dma/pl330.c was built from the
+> unmodified tree source (sha256 7241bf8e4258), with -DCONFIG_ARM_AMBA only to
+> work around the #ifdef in include/linux/amba/bus.h on x86_64.  A kretprobe on
+> devm_request_threaded_irq held probe for 1500 ms after the handler was
+> published, and the fake IRQ was raised from a timer/irq_work in hardirq
+> context throughout: 3/3 runs gave the two reports above, and with this patch
+> the same setup completed probe ("Loaded driver for PL330 DMAC-41330 ...
+> Num_Events-1") and powered down in 1/1 run.  Build with W=1 on the same
+> kernel: no new warnings before or after.  checkpatch --strict is clean.  The
+> order in pl330_probe() is unchanged on master, where the patch applies.
 > 
 > A reproducer is available privately on request.
+> 
+>  drivers/dma/pl330.c | 23 +++++++++++++++--------
+>  1 file changed, 15 insertions(+), 8 deletions(-)
 > 
 
 You sent multiple independent patches, to multiple independent
