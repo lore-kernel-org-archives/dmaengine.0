@@ -1,75 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.15.14
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797239168;
-	b=4qhjZF0SSDHcNSujuw9A4ZS4qcnvn806LURIQ2HA2oosDXOHa5KOBWES5lH22/eJAQHv
-	 SKs6akI+3/mmRGft+RXDu+r/zlxsNIs1fmTGkRDB+oN/QGSm95btS36Tu+do0SJE5oRhf
-	 q8rv5fN9rTpSOl48AiaV+aXgL2ZY0j96G6H+r/yNgeIc2Wce0SmfmVAo2c0abWf6LaCwf
-	 Yz1BT7RsIGxhmV+h1GGKRROTv7GO6vVk3XnpYIiZmhrly5qUpHpYP1vop0FwOD6jHCqiP
-	 80ZUQuvqIsMJIUbbSaIr05LXAw3Lchd5LVVf1bi7qAPgjA3vPp6qNVn7BlaZcXcv1MQ==
+	t=1797239279;
+	b=D5By3Yax8ANhs7UOXH/E+DY/zmydJkDCMadRbTTIc+bZAFQ18+St2Br/FYu6xS8u1y6k
+	 d9JH9xEuPc/HtkUtS5rjK/pFj0tHa1BYLYvgUEEoGgA12AH2InFzmh0DT+o7Ae0b0IENj
+	 O9Ov693RQbXyYfyxSvuqbLXoqbzVRCcGRHeE4F5/xe70/Vx/uj8e8RMag50KTzB4sCmcD
+	 8RyQYGpo6LACFTAIIC+of7l6eBH+xvhtgMaN1iAix+2rsrDN4ZIqdOX0/tnKLtgQ0MUt5
+	 iectWY0hBdeVpZIS/u7xKqM3fh4duZJQntcB66/IRiVlwFJhd/9+ZMvvnmT+GAsO/ew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797239168;
-	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
-	 X-UI-Sender-Class:Received:Message-ID:Date:MIME-Version:User-Agent:To:
-	 Cc:References:Subject:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:UI-OutboundReport;
-	bh=AVAIYyWiMppE/XLJMVhkYK4yUan3FsskEafQ+0lsg5E=;
-	b=LEebzW9324y5hlToJweQ0t+I+oHbFO8pqELDjyGY/TF60cjupIWRvVxaeWuQl2y9F7JE
-	 dzWBkrU8x5/jfBUBFZg8idPTYsXBCG3+bKSIy9Co5hT56VPnyY/dk33hxqkYpnd84Uqgi
-	 5YCEf89SAdEeLb1twsMM337cvxGBtcq+sDG0CP4cY/GD8d3KR8q7L5kNBxVrh8depZpvO
-	 bTu+sT0RiZJ/XjBbijNpFF7FP1aNNQSuqBYppmsCdwvBeWZiKdKK064Lgt4ZQeeWZvHgs
-	 0+u+7YQ/APDacEwTHWeGFMD8qVarEhdJGmo06fcw3ZLiJzV/qAnSJ49VsPLmjLDFmAQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797239279;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=ZeQqajB8gRj6X+YV+AgfEpQTCyJNp9cO+aaDt+eegeU=;
+	b=E16GgwneVZXEIWDZc0d/0+dhOqhx4lwAYSUIriZ8yVg4NMK0aiWYGr6xGPgTcgPG8Cae
+	 q/Z8XbDUWZq2rCm/PMlNYYevpgss/2soAxhs+1/Hm2ixrHWpaPqDuAH8Azlgmtn8/VPGM
+	 /0vyOkUzaU2CVwayGyHwB4JxsFABUBRq9C8JZKoVWch4vfAJpBmg9Gi6oK6sB5eyzecDj
+	 aS187Twwa6Q1dE7Bvseqbw350DzCNDuJs2DfZvIwW9tQl6Wdigzum3WrKWepOOW5i2TXZ
+	 +jMIyId8Nd2hTGbn6PSa01nACWW38DOER7J8m6faa7Q+r8Q8GCMDi1Yj8dZXxrnZUVg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=web.de;
-	spf=pass smtp.mailfrom=web.de;
-	dkim=pass header.d=web.de header.i=markus.elfring@web.de header.a=rsa-sha256 header.s=s29768273 header.b=klfaovH5;
-	arc=none smtp.remote-ip=212.227.15.14
-Received: from mout.web.de (mout.web.de [212.227.15.14])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=margVekt;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CED12606A329
-	for <dmaengine@vger.kernel.org>; Mon, 14 Dec 2026 09:06:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CED12606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=web.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=web.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A25A606DDB0;
+	Mon, 14 Dec 2026 09:07:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=web.de header.i=markus.elfring@web.de header.a=rsa-sha256 header.s=s29768273 header.b=klfaovH5
-DKIM2-Signature:  i=1; m=1; t=1797239165;
- mf=PE1hcmt1cy5FbGZyaW5nQHdlYi5kZT4=;
- rt=PGRtYWVuZ2luZUB2Z2VyLmtlcm5lbC5vcmc+;
- d=web.de;
- s=s29768273:rsa-sha256:wskrT2gB08aKiCdXN2WjjexKfkkM
-   VayQRzZAwU3Vt5asiv2P8bMAChsGj7zO3y0hkcrHvkG686Jqz2ctqtWMYrg1ugFQ8C5eUK3+c0O
-   CE/q8U8hhaIdVUxGcHyLTf+lew9Fy10EfPWXdCWSPDB9NzIFHT5F+bb4ZmSoSYgo/Ig+6qOFaDr
-   X5tffOKKfGfhomiQUCKlup+2yA5zWBbAHOP8Fs/bx+Om23s0Whk4VgOkw+98RHZ1NAmVJTkFtag
-   Lt9JwIb0v2HW++fvF2J6B0OMFlbfW2xUFqk1sbv0Y51mmzLX8IRl+s+vBVzev9QvsrPMXVdE75L
-   QRNBiHO91UuCxw==;
-Message-Instance:  m=1;
- h=sha256:
-   xpuSzMOjRl2nE5pmWPw0R36/QE2Xjt49FLeo36Z2KpM=:
-   F+BSO2MGJ/DQZ2er7wJiciAKc/c/mcNTVsJkBGo8o4A=,
-  sha512:
-   eOmj7DUT54lzpHlX2w743AplqqOIOqiuYjH2RDvCZ04LRWvi72S7X+p1YjHqH7mdLFZIWSjnmrN2X1s/YxZQ3w==:
-   2jwYsAbbrAhYjk0hAJCkB0+8HiXtUI6fmrjr5uONnlxJhMKdXk5Gch24IqGX7ZQVSIr4vScYaMyRgICLJ0bpiQ==;
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=web.de;
-	s=s29768273; t=1797239155; x=1797843955; i=markus.elfring@web.de;
-	bh=AVAIYyWiMppE/XLJMVhkYK4yUan3FsskEafQ+0lsg5E=;
-	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:To:Cc:References:
-	 Subject:From:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 cc:content-transfer-encoding:content-type:date:from:message-id:
-	 mime-version:reply-to:subject:to;
-	b=klfaovH5Da+vv/FsZMJpuho8jw/mOci15UWyYQbwvb0iAcY/gMj3QymD6ioDY/qg
-	 apnysmZ7O+umwdHnP73FuprzY1QUxXTaTZ3MRB0yPFKnIb9ASJyjBp6H3WSDLMQrV
-	 lX3nVsmJVIF1tX4XU/mlieKsrDqfQh3eQLzH/i6C8cL0QwL3t3fmx41b1PeTg8F7K
-	 ssdZUmcXoS/uVIckjP/Xcc0t3ZyLQavMfwpiFNwfuY6ZNX0GG2R1MxwA0huywaDGd
-	 3XNSOjqdv+UMjiyAP7oifoVoxN90a1hUS/bnQHYT6ycE23cBtF3qykRVMJpQiKVAn
-	 RTnd7splMyjKPvHe0g==
-X-UI-Sender-Class: 814a7b36-bfc1-4dae-8640-3722d8ec6cd6
-Received: from client.hidden.invalid by smtp.web.de (mrweb005
- [213.165.67.108]) with ESMTPSA (Nemesis) id 1M1rPI-1xaq9D0btY-002Cnp; Mon, 14
- Dec 2026 10:05:55 +0100
-Message-ID: <6bef917c-d30d-4708-8f78-87c222528660@web.de>
-Date: Mon, 14 Dec 2026 10:05:46 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=margVekt
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 49CF61F0156D;
+	Mon, 14 Dec 2026 09:07:58 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797239279;
+	bh=ZeQqajB8gRj6X+YV+AgfEpQTCyJNp9cO+aaDt+eegeU=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=margVekt9hsSRwPqSEWI1TeHnaNYnwjjrtyb/1M/EHqNEVgqD99KZ+bdhFv7ghMul
+	 vSPECvTSlxkIPwE40Ugm10pY9Et+F9SSAJKAnEkOQgrS4DjSP28aKMLWYSCK64ICeh
+	 k8z9agbTYCiX9JbfV6RqCa3VdZXTrv0LKXaV0Zw+t+TorzIXYb2FGAKQlS7HfvsQUH
+	 4LKG1A9z9hM07++MrdiUh+T3ycNtkOcFAQOYkFI/pvuBunYVOdl74M7192w/uomCln
+	 kbZY3Vyg50BSYpHlJPdTk2xEt60jsWobDh6wc/B1riUcLznzXdiX47lq+xaXIWspyi
+	 1CbrVk4SG8d5Q==
+Date: Mon, 14 Dec 2026 10:07:56 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Cc: Vinod Koul <vkoul@kernel.org>, stable@vger.kernel.org, 
+	Frank Li <Frank.Li@kernel.org>, dmaengine@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] dmaengine: mv_xor: initialize locks and lists before
+ request_irq()
+Message-ID: <20261214-loose-wisteria-boar-1baabb@quoll>
+References: <20261212144555.3793122-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailing-List: dmaengine@vger.kernel.org
 List-Id: <dmaengine.vger.kernel.org>
 List-Post: <mailto:dmaengine@vger.kernel.org>
@@ -79,158 +57,79 @@ List-Unsubscribe: <mailto:dmaengine+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:dmaengine+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-To: Shan-Chun Hung <shanchun1218@gmail.com>, dmaengine@vger.kernel.org,
- devicetree@vger.kernel.org, linux-hardening@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, Conor Dooley <conor+dt@kernel.org>,
- Frank Li <Frank.Li@kernel.org>, "Gustavo A. R. Silva"
- <gustavoars@kernel.org>, Jacky Huang <ychuang3@nuvoton.com>,
- Kees Cook <kees@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Rob Herring <robh@kernel.org>, Vinod Koul <vkoul@kernel.org>
-Cc: Shan-Chun Hung <schung@nuvoton.com>, LKML <linux-kernel@vger.kernel.org>
-References: <20261214062306.1936887-3-shanchun1218@gmail.com>
-Subject: Re: [PATCH v5 2/2] dmaengine: ma35d1-pdma: Add MA35D1 PDMA driver
-Content-Language: en-GB, de-DE
-From: Markus Elfring <Markus.Elfring@web.de>
-In-Reply-To: <20261214062306.1936887-3-shanchun1218@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-X-Provags-ID: V03:K1:3n00hYHWpuVsN/w+elyx4RLUV5IAXHEiXPWY96DN7znvx/Rplbu
- qOcB+VhONbTtjvcK4EyNW6E0Tg02++NBirO8YaAMkpnGj1Z4QRB9bm6M5S0SMfMtdGAoq18
- 6AOOpV3caHJXpvqqz/O8dZsvEGRQCfjUij/JLamjfH5NrgoH1GBhAjcruyq6Cvriur1lyFb
- Y/EjmBGGwyVcbkp2LHu5Q==
-X-Spam-Flag: NO
-UI-OutboundReport: notjunk:1;M01:P0:JvyaGTo+xbc=;Xb0UMYnLsGTegkbcVnMgoVqJuCr
- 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
- hdsAWSO2m4Zq/pgPeenypKsiTXQBwo=
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261212144555.3793122-1-yuanfuxie@stu.pku.edu.cn>
 
-=E2=80=A6
-> +++ b/drivers/dma/ma35d1-pdma.c
-> @@ -0,0 +1,663 @@
-=E2=80=A6
-> +static irqreturn_t ma35d1_pdma_interrupt(int irq, void *devid)
-> +{
-=E2=80=A6
-> +	spin_lock_irqsave(&pdmadev->irq_lock, irq_flags);
-> +
-> +	done =3D readl(pdmadev->channels[0].base + PDMA_TDSTS);
-=E2=80=A6
-> +		spin_lock_irqsave(&ch->vc.lock, flags);
-> +
-> +		if (ch->desc) {
-=E2=80=A6
-> +		}
-> +
-> +		spin_unlock_irqrestore(&ch->vc.lock, flags);
-> +	}
-> +
-> +	spin_unlock_irqrestore(&pdmadev->irq_lock, irq_flags);
-> +
-> +	return IRQ_HANDLED;
-> +}
-=E2=80=A6
 
-Will further lock guards become helpful also for such a function implement=
-ation?
-https://elixir.bootlin.com/linux/v7.4-rc4/source/include/linux/spinlock.h#=
-L642-L645
+On Sat, 12 Dec 2026 22:45:54 +0800, Yuanfu Xie wrote:
+> mv_xor_channel_add() requests the channel IRQ and unmasks the XOR engine
+> interrupt before it initializes the spinlock and the descriptor lists
+> that the interrupt path uses.  mv_xor_interrupt_handler() schedules
+> irq_tasklet unconditionally, and mv_xor_tasklet() takes chan->lock and
+> walks completed_slots.  If an interrupt is delivered in that window,
+> lockdep reports the zeroed spinlock and the list walk dereferences the
+> zeroed completed_slots head:
+> 
+>  BUG: KASAN: null-ptr-deref in mv_chan_slot_cleanup+0xff
+>  Read of size 8 at addr 0000000000000000 by task sh/81
+>  Call Trace:
+>   <IRQ>
+>   mv_chan_slot_cleanup
+>   mv_xor_tasklet
+>   tasklet_action_common
+>   handle_softirqs
+>   </IRQ>
+> 
+> Initialize the lock, the list heads, the channel device pointer and the
+> dma cookie before the IRQ is requested and the hardware interrupt is
+> unmasked.
+> 
+> Fixes: ff7b04796d98 ("dmaengine: DMA engine driver for Marvell XOR engine")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+> ---
+>  drivers/dma/mv_xor.c | 16 ++++++++--------
+>  1 file changed, 8 insertions(+), 8 deletions(-)
+> 
+> Tested on a v7.3 KASAN+LOCKDEP x86_64 kernel with the driver built as a
+> module.  A virtual platform device and an IRQ injected right after
+> request_irq() returns reproduce the window: the unpatched driver reports
+> "INFO: trying to register non-static key." and a KASAN null-ptr-deref in
+> mv_chan_slot_cleanup() from mv_xor_tasklet() 3/3 times; with this patch
+> applied the same injection produces no warning and probe completes 1/1.
+> drivers/dma/mv_xor.o builds with W=1 without new warnings and
+> checkpatch --strict is clean.  Applies to b3b75d4f18c4; not tested on
+> hardware, where the interrupt must come from the XOR engine.
+> 
 
-Regards,
-Markus
+You sent multiple independent patches, to multiple independent
+subsystems. The amount of these patches clearly suggest this was
+AI generated and most likely not tested.
+
+More importantly, you sent all this work without properly organizing
+relevant patches into patchsets. This makes reviewing difficult
+and might cause multiple reviewers to address the same issue.
+Replying to the entire set is impossible and requires handling each
+patch independently, instead of applying or discarding the set.
+Maintainers also won't see the bigger picture of your work. Quite
+worrying.
+
+Please read kernel documentation BEFORE posting more work. It will
+explain you how to identify subsystems, how to organize your work per
+subsystem (so a patchset grouping multiple patches with a short cover
+letter), how to document the issue discovery method and what was
+or was not tested.
+
+It looks like you are doing the same approach as infamous last try from vulab.
+To remind: some maintainers marked everything from vulab as spam. Lesson to
+learn for you (my expectation was that you should NOT repeat known and obvious
+mistakes, but clearly doing any homework before posting thousands of emails is
+too much to ask).
+
+Best regards,
+Krzysztof
+
+
+
+
