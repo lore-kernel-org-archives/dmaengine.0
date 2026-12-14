@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797247022;
-	b=VAtSNgBMMMR4E+2n+h6VoEtlobeC98aQXapwNEjTK9+AmSxCV6TTiCks38fEkWAmh+m+
-	 awBWvUYYQfHterCssK6vAtyBGw3MfTaF/CiR5PMlLbzRXuOdEnRZg6Eil0FoqWaBn7FBJ
-	 9LdmXKlgeck42mcrcHUElXyQ4LmEnkULV7/Gi+jFWVetrPRcOLNjvSFkiZnW+mkKLx3yC
-	 tlEHqsaATCoK76AY3a2aH4Y5zEGzKxjmzk57UxHVtn/9Tg444i5L4s7b/9coBhxrqC686
-	 OWvbfp00F7Q6z6OAdwJe4vbbLLFDabqb00pc4If8tffTLu2coDS3g0rauzyulpe9AnA==
+	t=1797247188;
+	b=hZV2bI5IA6DQRE769iT7eQvVN8BCQRcMXu0dy7PT378zRHxh+6vxQu8CoHRHPzW9ui9g
+	 NQ04sodemcEnt+nViQwFgGbmGX6W0TGIxiKr++XKDa9WFiWJlB/8OrGgU6apMjRHRxgOI
+	 rOcqmSAf94fWP+zVsQOIXc5XJ+R0B68Y7CIlS+Ypnyd89/aI9NzVi3VJBWiaKD4oqL96R
+	 MVRk8hte4YqsvVtpXpdHLg3TwUzedJxbnywesEB5kuZWONP9xWR0VEwHBDQYtKHvKxwim
+	 cvGLsLJW5aqHIUYxA5GAWVONfJEeLTGT8IhYorsqBTDaLZ2NGXy6mKT9ULtpB9Bf/+w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797247022;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797247188;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=HvHoXz6+Smafz2mSC6U2d0GbcLp+ZS1TSWzPUakJBZA=;
-	b=jQWe4hh22wb74/4R6UzVYDyzHHBIn2zKD8jSY17at7214f5n1vqK0lqi2fXoyUJSXTfJ
-	 TcOjk7P7yRaTHJZhrVGIFVYGp42B/NM587ZKYGkdqaJPxzLJenDA+bBZnPVOLt7rvbmH0
-	 QL+xToXFoMvE6E2VcRBrII7VYUpSMCVDCAL84k08QJKIVQ8MvNM22+jzn/66oxR3IHs4W
-	 0VZgOMcNfvPAuOfEoRNBJ5eGO+uS3fwKUw41qMtLyYGHvxu/mSaxf8icPJyZQ80ncRqll
-	 6/0QvH1b1GOarzpcljYBDtAVql8pgzTqlSEmbl/EYTAKZTrX5J+eWh55EJ2XkGVFhNg==
+	bh=sriuNvNA92wF7JnRaOs1J/PgMRMilIdXnLvJ7Bi/2F0=;
+	b=nWbzj+DP4/ajPHappCkKMWQe3plFHbNkNiCoJliv+61OMqIHoqcMh86i/fHjfPXby7aK
+	 yjftWT/715NxOkaxDhU+y1xb8tU9BZlzla21CvxjF0fU0xwnVdl0pPXNp8WHfI0A3ubkL
+	 eoC2x1c6y3bWrHtvxKST5dSYRj4HRE9dbinNopLrOqYHQ6uStRDFFJeQjX+JZKydkRqnv
+	 VzIf2QE5viVTMuzgXgr6aZLIhhbGdjf7d1jA/fr58JcULrlbxEVZ3doU2TBJndZ9h3Hie
+	 m4OM0C3HElN1UCkpHqWAx5Z/MC/EZ7XJnyib+taALvcXkDmCM+4wLpLL5l/jIxKaOOw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Ur13/lcz";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XBSAbA5B;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BC0A606A6B3;
-	Mon, 14 Dec 2026 11:17:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E8B1606A33B;
+	Mon, 14 Dec 2026 11:19:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ur13/lcz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 92C0D1F00936;
-	Mon, 14 Dec 2026 11:17:00 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XBSAbA5B
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 47DEC1F01564;
+	Mon, 14 Dec 2026 11:19:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797247022;
-	bh=HvHoXz6+Smafz2mSC6U2d0GbcLp+ZS1TSWzPUakJBZA=;
+	s=k20260515; t=1797247188;
+	bh=sriuNvNA92wF7JnRaOs1J/PgMRMilIdXnLvJ7Bi/2F0=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Ur13/lczbJeSsAJxEIdWWn+xrsKeyv0leDDRuFch2B0RVR+BVV/VJvVRYzRyKqhph
-	 NA/6pftLMC5+M34kdatG4zw5+dZT7kWFCPNOPtiku1UzY/FN3WbjnJpBwszRxu94MZ
-	 UdWRdKJ2SZP8aE8+ReAVjE9ZGIQh5kTRmDa6eRzdPpCsKA3PI2CA86oQUOeJucJla3
-	 17Hr8AV8kei8+ofExLJ5H/j9aXPw9vugJMb1sIsHHZ6pTzTurNio63Pcq+UJhntAjr
-	 id5cYwsw1lDbBC+7y+BQ/ziFNCKB7L1Lgb+44WYiF8ZKTe/SwMFZc/rqxv+eLKFQ2I
-	 8A3U5NoD+jvYg==
-Message-ID: <sashiko-outbox-268420@kernel.org>
+	b=XBSAbA5BZBnXgc/vR7sul2/dlg807YgVkUfqPILlu9VAv9sQX67YABYOwCyRfV8Fj
+	 ffTqIkm+XLrtuCZCNZIgGLne0jKUws+UTVisAliQVr4HWevqKCtFYi9v5SPcUbqwkk
+	 LgirPJHnoNiN3p6LLo9ydTS4uT6mqCsNKOBjJKYlKqlD3qs+8Ji6qdEDqJN/JJt6GY
+	 K2VHpm7WyS/n0cthIXAhfKTaclKqXTmHTjVxYdE05F7oSXZvHsXRkkfkjQYeUxQH9O
+	 lfTGYhG1ZVtXWgRtcG1ZqHSsgIm8GkLmcQxnmqeS3Rn6eN/ptow9y31nHDZ5RspqtU
+	 31Fing34ZcRHg==
+Message-ID: <sashiko-outbox-268424@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 03/22] dt-bindings: phy: qcom,sc8280xp-qmp-ufs-phy:
- document the Camano QMP UFS PHY
+Subject: Re: [PATCH v2 10/22] dt-bindings: firmware: qcom,scm: document
+ Camano SCM Firmware Interface
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Aditya Choudhury" <mail@inferno0230.in>, "Bjorn Andersson" <andersson@kernel.org>, "Konrad
  Dybcio" <konradybcio@kernel.org>, "Abel Vesa" <abelvesa@kernel.org>, "Vinod
@@ -63,9 +63,9 @@ To: "Aditya Choudhury" <mail@inferno0230.in>, "Bjorn Andersson" <andersson@kerne
  Golaszewski" <brgl@kernel.org>, "Krzysztof Kozlowski" <krzk@kernel.org>, "Georgi
  Djakov" <djakov@kernel.org>, "Ulf Hansson" <ulfh@kernel.org>
 Cc: linux-phy@lists.infradead.org, devicetree@vger.kernel.org, linux-crypto@vger.kernel.org, linux-usb@vger.kernel.org, dmaengine@vger.kernel.org, olteanv@gmail.com
-In-Reply-To: <20261214-sm7550-soc-id-v1-v2-3-05cf157bf454@inferno0230.in>
+In-Reply-To: <20261214-sm7550-soc-id-v1-v2-10-05cf157bf454@inferno0230.in>
 References: <20261214-sm7550-soc-id-v1-v2-0-05cf157bf454@inferno0230.in>
- <20261214-sm7550-soc-id-v1-v2-3-05cf157bf454@inferno0230.in>
+ <20261214-sm7550-soc-id-v1-v2-10-05cf157bf454@inferno0230.in>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: dmaengine@vger.kernel.org
@@ -77,45 +77,48 @@ List-Unsubscribe: <mailto:dmaengine+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:dmaengine+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 11:17:00 +0000
+Date: Mon, 14 Dec 2026 11:19:45 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] dt-bindings: phy: qcom,sc8280xp-qmp-ufs-phy: unsorted Camano
-  fallback entry
+- [Low] dt-bindings: qcom,scm: qcom,scm-camano omitted from interrupts
+  allowlist
 --
 
-commit a00ee5f2fd7c160adf66e8f505d9cab608845742
+commit 16b14170de6e14fb9cf812aa7909421b3ff13679
 Author: Aditya Choudhury <mail@inferno0230.in>
 
-dt-bindings: phy: qcom,sc8280xp-qmp-ufs-phy: document the Camano QMP UFS PHY
+dt-bindings: firmware: qcom,scm: document Camano SCM Firmware Interface
 
-This commit adds the qcom,camano-qmp-ufs-phy compatible string to the
-qcom,sc8280xp-qmp-ufs-phy binding with qcom,milos-qmp-ufs-phy as its
-fallback.
+This commit adds the qcom,scm-camano compatible string to the Qualcomm SCM
+firmware binding schema.
 
-> diff --git a/Documentation/devicetree/bindings/phy/qcom,sc8280xp-qmp-ufs-=
-phy.yaml b/Documentation/devicetree/bindings/phy/qcom,sc8280xp-qmp-ufs-phy.=
-yaml
-> index 10435a0b52308..25071bf84786e 100644
-> --- a/Documentation/devicetree/bindings/phy/qcom,sc8280xp-qmp-ufs-phy.yaml
-> +++ b/Documentation/devicetree/bindings/phy/qcom,sc8280xp-qmp-ufs-phy.yaml
-> @@ -41,6 +41,10 @@ properties:
->            - enum:
->                - qcom,kaanapali-qmp-ufs-phy
->            - const: qcom,sm8750-qmp-ufs-phy
-> +      - items:
-> +          - enum:
-> +              - qcom,camano-qmp-ufs-phy
-> +          - const: qcom,milos-qmp-ufs-phy
+> diff --git a/Documentation/devicetree/bindings/firmware/qcom,scm.yaml b/D=
+ocumentation/devicetree/bindings/firmware/qcom,scm.yaml
+> index fb3da66443ed7..7bd1dc1b11a1f 100644
+> --- a/Documentation/devicetree/bindings/firmware/qcom,scm.yaml
+> +++ b/Documentation/devicetree/bindings/firmware/qcom,scm.yaml
+> @@ -23,6 +23,7 @@ properties:
+>        - enum:
+>            - qcom,scm-apq8064
+>            - qcom,scm-apq8084
+> +          - qcom,scm-camano
+>            - qcom,scm-eliza
+>            - qcom,scm-glymur
+>            - qcom,scm-halliday
 
 [Severity: Low]
-Should this entry be placed between the qcom,hawi-qmp-ufs-phy and
-qcom,sa8775p-qmp-ufs-phy fallback blocks?  The existing fallback items
-under compatible are sorted alphabetically by their const fallback
-compatible, and keeping them sorted avoids unnecessary merge conflicts
-across concurrent SoC patches.
+Should qcom,scm-camano also be added to the interrupts allowlist in allOf?
+
+The inverted allOf rule sets interrupts: false for every compatible omitted
+from that enum, so dtbs_check will reject a Camano SCM node that specifies
+the optional wait-queue interrupt.
+
+Every other SM8450+ mobile SoC in this schema (such as qcom,scm-sm8550 and
+qcom,scm-milos) is in the allowlist, and qcom_scm_probe() falls back to
+platform_get_irq_optional() when wait-queue IRQ discovery fails.  Because
+Camano is SM7550, omitting it leaves the schema inconsistent with siblings.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214-sm7550-soc=
--id-v1-v2-0-05cf157bf454@inferno0230.in?part=3D3
+-id-v1-v2-0-05cf157bf454@inferno0230.in?part=3D10
