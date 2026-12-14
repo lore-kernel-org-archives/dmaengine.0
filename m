@@ -1,112 +1,123 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797260985;
-	b=N5cmyjjgR/qLhztAXT7OcWQp6daqBjVnrZZ80H3HQy53mkagZtweVlnLnYAULns4OJk8
-	 FtYJApkPs+zlp5+BtSpfgEaLLstPl83VjEpk9PtpOQ+msBKZKPojR/9RWuoh8sgOnAwh8
-	 RPc3ektVqGR7TMH1BnqD4vREgCjEO3fDhvOIHI/OretyRsXa7f770KxdtpO5Ewa+Qhh5Y
-	 vouRJ9Gj4Dw8lwV0X5oeUVrvKe/ry5TJWf1raqgLqjnkPRyNmRUM1zJyoDRFrzpwZUNP4
-	 sqv52bxO6CSaP5ofNZAfMEz5wwb4z500mT9AJa/IIFA3bncTSQpRe6bOx7oTyihZ6kA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797260985;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.180.131
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797261004;
+	b=AFEctT4Mq9/Twv3HsYtsznW/mBYf4G4K+AZyNsx8A6yB7bmD1ns0rVQ71y7jLeNB6XVy
+	 s3L2VhO8H0TIS9tVuZHuBAPFtNA8SjfjZnVp4o5KgacyuoNcW5HkJoZj+ZaIRc2jhSQ58
+	 OvOYvR2jo/82atEnI61GrRp5BVL91PR/g+NId0gdVH0NJnnv6bv/2kjUpuYTKzMDCay6I
+	 MaMu8DGsgoiMb8wlmer8ZT98zPx0oh8sHgS2klBf56CaoGM/B6p2NjpuQNswowKOC245+
+	 siNEBRM04K3eNPaehlT5hJneCswH6tQlg2FucP+m0rPuLhTuNgOtybKeWFygktnZZcA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797261004;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
-	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=x9A5kWNV2fWT/hiiMLkF3kMdB4pi51QxONQr9ztRfls=;
-	b=EYVZ8GUxDhkfazj4r1ESlQSCsAl4ZRgVGT+vHJ+sX18Du5FIsG367+BJatXbPg9uMhXf
-	 sR8W8cZJTpw191uX13p3g2vb2Z6WEv3UHqq/+OykjMFqHIH4Qkn7W13JL+DKygInTkiBx
-	 zKMClJxD1IBYS+QWteJ/6LZp4ibLN/qaduWhfW7q681kE+c21DtNwDnV7FJlVkJ+d31bE
-	 aXSDLKlK/LUO3oOplr8x0X2uhX3b24FuGxCQX1jYKiDvlVMPjdnWRwSLMxUCAAiyyuYO0
-	 9d+If1rdHfhUbPSLaA3D+iJO4nQyCrJ5dmWOwkb5HjboGXdosX0cTOecOh9rLMhs53w==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:MIME-Version:
+	 References:In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:
+	 Cc:Content-Type:Content-Transfer-Encoding:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
+	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=L9XZp6giUkgdiYOf8W1Wu3rIQl6BBTeZR3FxV0ujw0Y=;
+	b=wMDdeS/XGU4knrGJLOZyWUupqWr4iy7FNbOGWvNbvuOkEN35e239orO3YR54iO2oX1+Y
+	 RkJzNLS3J3QE32tpRkZ2fR9wX+QSMzgvMnP7/YTLYoBLL74A9oZXRrMfy6Su2HPjjqDMd
+	 54KOrTRfTCZaevPWKk/dLf+p4jsF9veBazWdsZAymnN+5SzJkIywprmSwpsDENaDhvibm
+	 QMytD05zdhgrJ9O/XY3xMJWfztOlSNCkYlrv6aOBnpexYm2IxF6zCAjAdBYCjqaWdIYrK
+	 oLHTJSxWP/+XVRoEOzMzrTkJUFLibCblXhlbpTVBilNU55n4j0422FVKhDzvK0sKQ9g==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=dwUTg3NN;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Q4oC1HZR;
-	arc=none smtp.remote-ip=205.220.180.131
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b="EGALJn/R";
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=dvffTsEN;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.180.131
 Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 474C4606A338
-	for <dmaengine@vger.kernel.org>; Mon, 14 Dec 2026 15:09:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 474C4606A338
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8FF4606A331
+	for <dmaengine@vger.kernel.org>; Mon, 14 Dec 2026 15:10:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B8FF4606A331
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=dwUTg3NN;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Q4oC1HZR
-Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BEDjwwC1132246
-	for <dmaengine@vger.kernel.org>; Mon, 14 Dec 2026 15:09:44 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=EGALJn/R;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=dvffTsEN
+Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BEDkBeB3114190
+	for <dmaengine@vger.kernel.org>; Mon, 14 Dec 2026 15:10:02 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	x9A5kWNV2fWT/hiiMLkF3kMdB4pi51QxONQr9ztRfls=; b=dwUTg3NNpPm+E6NE
-	QbNNeWq9/UjcyKEv9sV5CzVla/YlYWwUd/OFE7itTB1A4ahYdm6lISNDR/daB65X
-	Gdi+ty3WgmACS7S6nSf4Syl7+4TbvIJVYYGXsFd6TAFWcfp70nunUHGAAuduyCJU
-	C+2/tEXXkNEFq9Vnn7gtfmhDr+8JaY6GGBngIwxcEup55rkyvMs7N8SBiLAMrb8U
-	YF2ffbi0u6FPYJel+cFxvpIzGsIllfbWf8qsXhhEEktMqLOqZQZrIvJ5L0o94j2F
-	lgnDjdqOeGPZvCTeB0JImVvsqR+jyIbdCsxZR6tWMes1D5DjMFcy4rC9ZsZ92tKV
-	jtP5kw==
-Received: from mail-pl1-f198.google.com (mail-pl1-f198.google.com [209.85.214.198])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jjcxphetm-1
+	L9XZp6giUkgdiYOf8W1Wu3rIQl6BBTeZR3FxV0ujw0Y=; b=EGALJn/RxC2cT+hA
+	K3Twd22NYdYGvI5nBexkC+k9ZHQJpVXybscm2h8kE+TlqytD34jD2jh+p5nw5+sz
+	rGSmaYvdxFaadd1/YXGxDSBY3HcpCExGCaXFCYb0PEW4dTOCOlXwAcutx5Z5Vl1+
+	OJNv2mdCCVbv4IWRxwpKmfgP9DfYsBNNACnaaV2V330uEbU4XGjTkNnqs2FPJvT0
+	xoYkk3x7AhXZt8lsEmzeD8gXq2YS9xJl2tH+iJjLf0+eYm/ngbLxC56V3/NL6NED
+	SjoBl8+HAt3C9CPrjRQcyq+tOBLQtiT5S9L95Ymyk8MZN4VNl+yGvSMuoDLuc1ma
+	SvEwrw==
+Received: from mail-pf1-f199.google.com (mail-pf1-f199.google.com [209.85.210.199])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jjgtfgh3s-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <dmaengine@vger.kernel.org>; Mon, 14 Dec 2026 15:09:43 +0000 (GMT)
-Received: by mail-pl1-f198.google.com with SMTP id d9443c01a7336-2f03a137f6aso36167025ad.3
-        for <dmaengine@vger.kernel.org>; Mon, 14 Dec 2026 07:09:43 -0800 (PST)
+	for <dmaengine@vger.kernel.org>; Mon, 14 Dec 2026 15:10:02 +0000 (GMT)
+Received: by mail-pf1-f199.google.com with SMTP id d2e1a72fcca58-8e052d513b9so2352886b3a.2
+        for <dmaengine@vger.kernel.org>; Mon, 14 Dec 2026 07:10:01 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797261000; cv=none;
+        d=google.com; s=arc-20260327;
+        b=nzEx1BH0rhMSKJCFwt54piM3LivxrWAdfGlqCyyIPEoH32EHlj/9nCzXiNMZZul32R
+         u3ND0Bx+4DXN5iPM99bFAy7pILEZjqq27F/NnD+HqmOGNLYxpfrOfPQTp3Pr12O8VcBE
+         5Xq/iNSvYV7aSC7/8xFZnvkt84EMPOP1vJYD7Fv2gsmr/QeOlu4YBXUmDmbWwjMShwJS
+         c37qedqM8VxJ43iyL7+H/+qSWQx0n8bcQMSk0hHK+LDZ6fCoCyCNmcRf82Ijs5luM1WJ
+         vDvH5fSmfATeflKbuPm48c/f1VUg/4B4W0r39em2zANuE/tAy/sturEvRo16z7TmumAD
+         rLfg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=L9XZp6giUkgdiYOf8W1Wu3rIQl6BBTeZR3FxV0ujw0Y=;
+        fh=fhbiNYiBivPUDyhFjIhzmaMLHtX+8ejw4CPA3H164cQ=;
+        b=Li4XqjG/I5IwRVUQV/PI0LvxLGnwXglKM7cw1oL21BF9NQZrfzDr4FVJicahKwtZI0
+         laX3Ri3vEdfJu0JjVEbyfvXz44BhK27etTM/UvYsqueOQJpfYac0OX9lKqyMF+AUpbVC
+         3NQE6SHrOZhP3W3VwtTb9L6Rgcq3nExj0mPzqT6DtcZyWrDEIMYe8ZEPFhnZ8BqgHfem
+         NavkEtRjx1VVKAf0pl6NRDqa1GKppLI2YJtTxKwI+2C3YTc9/FFZnZK24zJ5RmhKWUC8
+         wax2aXQmPp3tyjwyzv8XmP5dczuUkih88ohDoIw4+aC0vcH8WjCDyw8U/tRM5r8NUdVg
+         KCIQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797260983; x=1797865783; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=x9A5kWNV2fWT/hiiMLkF3kMdB4pi51QxONQr9ztRfls=;
-        b=Q4oC1HZRWkMd2JY4C+z2N12Fd/fLwTOa1S8oHDAnZUpLU6YypFYmUHMh1FCmmE8qk8
-         ey+XWKH70b5YwCBbdaWspBztBK8QwDhfoxkGGcSSxBu7c11Feu2JxLlNTrPEKAzVYxtp
-         Bu4I6zCVJRYNgIkhlxYUYER8xKFro4nZdXRElGWawyM5Pc4CElr2rNcE0MP6xlO73p/C
-         1zlGqkluOzKvjqEUaIynN8EBTNGMmbNW3Go1sTPqMxGmn/3vwesaTffTMNnmB04eDZpz
-         wVxeQBe8XJuzEQNCgU8tZIgPlyQBhEGpmPiOxHTWHkYJWT5Ds0Tc7Yp+tkk92DkbubhW
-         jCkg==
+        d=oss.qualcomm.com; s=google; t=1797261000; x=1797865800; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=L9XZp6giUkgdiYOf8W1Wu3rIQl6BBTeZR3FxV0ujw0Y=;
+        b=dvffTsENvWbvu2/ii/G+CXnZdsTqUXoWZvFnF09bAJyUny/AHYQe2OfR3K3BWHtCij
+         oUXfIZXXOWIgo1Bya4BRMhwEe0nv6okrJbmEruzZUe+piKxQgDZrP7szZpI+O1d6AU8f
+         Ovpw4gUqu67Gmk7PzCos+J3fqtJU1TVbBZrjmrLZ77DhAuFtgv9Rh+7vjB/Ntlp96HL4
+         syJZB5VpGNENpEc/ht1ptLDsRmmfWj4wDPRv1mSk0sy0LeVSYQfZVd5Nb7tnT6rTSOjM
+         nr6QuJBB/qUEdIeGKwEXDoNfKdy8buV967QKK8SSQt7zvNP6/4lt17q4/FQI8gff6vSG
+         kE8Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797260983; x=1797865783;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=x9A5kWNV2fWT/hiiMLkF3kMdB4pi51QxONQr9ztRfls=;
-        b=jgF6n+IPYmXnspok6IxyhQA9JeSCWKGyp8v2ZqKlHFTSANszIayFIjtD37pc6y513W
-         0KLojCt3ouyygPdzmukt2dPLDcsIZy0p82wQG0KAy/dGm8w65QQRpDFL05Coo1XsfHHv
-         tr5u0uORPoU2BBVsnX/shdomL2KhIXir3rc6cORbTwalos5RRFf03IaVdvYi7KemPd64
-         EIF08SsGigvuMKQMk4pdISCAeGwmK22hgcfAZlZ+OCsCJyp+xYx90OZyrfNwbmMNg82x
-         ncA83975v5n8GD/9kvIUyUyfsip5rAYGEUmeQJ6EY9RiJ+EqNKtjamv9ekg5iliO3di/
-         8dcw==
-X-Forwarded-Encrypted: i=1; AL+hErFGYJBRko0Q1QwOy4ogZkFd+CVVHRO26thI3bpq0iv7jii/3jpzrxUSLmnoxcDlDsxtt6/cVZQFzzw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGQNbGvTWgtrvhdnWentFSX6/oWa68MH1KZAc5uS55n36yhTn7D
-	tPQ1oFVVvR5dd64OWA9hg3MJquMKm5FTI4SYApekDwXGYuR0gl55VmxVinBn3k+0iaDJyMFQiY6
-	T1lvTh302EBXSFDtru6beyVBxqeXvxk/mwlEo/2sBtcO0UGPGDTFrkVL2ZAYcR6M=
-X-Gm-Gg: AZFdTZeIUczHeP6m/f2FtQbXATolA960EtB7v8hPa0SbjZSJ+JwfX18+1BFofcw9sQ/
-	USTuCRfT0JPG1qLpusLoXqB8tl37ZGSZvlyMOu6Y1fxXOkLYHtgNdxt9+H7Zf/6w9SMXQYYkg4Q
-	YOl79paWu2iFKxuK1yIf2t2GOSvQyP7zqA4tPr5WYbsbaVBoM5fkoFpUc9JXv4JL3W4a58LMZ6s
-	P53VeNBpbvxAwYSQHlopQNhe3SUBAhgsk8YOvVmSEI0NcURz50x4OmiDOIzYhrmT/F7WDoWeOCY
-	3PiKPFKH3rh3/tUZ90gkSSZAtq08ZFl5vKk5JhT352ovEA40uiuvoS+0HUf9/IKg0d/61LM8qkY
-	lPFCe7csGxAtjn1iqQyg9LjPHekXxhvauCBfWd8VI/ZmVKOTPJ6bZfjWrEucS5Wru2boETB654p
-	5CXvPiRksqxMJg+b09ZK8tPn5chClG4CHuDCz8mkjMy2MQv7lveI8RQ61SGaL+
-X-Received: by 2002:a17:903:196d:b0:2e9:3ec9:5ad7 with SMTP id d9443c01a7336-2f4a92d6975mr56650745ad.39.1797260982770;
-        Mon, 14 Dec 2026 07:09:42 -0800 (PST)
-X-Received: by 2002:a17:903:196d:b0:2e9:3ec9:5ad7 with SMTP id d9443c01a7336-2f4a92d6975mr56650185ad.39.1797260982121;
-        Mon, 14 Dec 2026 07:09:42 -0800 (PST)
-Received: from [192.168.1.66] (10-35-238-49.southernonline.net. [49.238.35.10])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce1bbb6e1fesm4455449a12.2.2026.12.14.07.09.36
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 14 Dec 2026 07:09:41 -0800 (PST)
-Message-ID: <b67314c8-42f0-42d2-94e3-980149d82dbb@oss.qualcomm.com>
-Date: Mon, 14 Dec 2026 20:39:34 +0530
+        d=1e100.net; s=20260707; t=1797261000; x=1797865800;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=L9XZp6giUkgdiYOf8W1Wu3rIQl6BBTeZR3FxV0ujw0Y=;
+        b=rBrMT+UkZ/5SilaUAJSycXtI+ft+FwckPt1RNHny7HQFaDmS6PryPK4MIZGNmYi24E
+         YKS5Hb2PMlLSA4qsyxZ2yKVP0oAoHBVa+AOrmktk1X6Z2mbaDrYBRPjLwoFhyejwebxZ
+         d3bLHoDRHGV5nhRQjP4UNibbxp6SssGdAEUjIXk+9Zav65+jsu+PVDJdA8KmPX9cU0bH
+         9hkkRB2+NbpXIwhdHvocQgmWDFHcUhd8xTlpf1omWPV/UU+317z/9PoPjqFKH13KuIL6
+         aQ7YfCY74RfchbMnB03EuLuMnb19AdqJsJxcHVF64eW9anLCwwEUdRyu9qPyVPWAfShi
+         Q7UQ==
+X-Forwarded-Encrypted: i=1; AL+hErFX9cK3edN2vWHiiCWQvMk1EH49I3TcV6QT7yREMAuG92KMtP38UB+MAJKmW1kRcgE4WUQgWxAQKfw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHxm2n2q9oLL5Wzor60XogXvguJDMDMksSSA3eak1tqTTAQs/Hz
+	JW4fKf/2dk+mz5O6D6xKK3jVm5mv5g6mgXl81a3pSbCqBeawlxHQ8jIjClIrviotGOuNalIlet9
+	yoPK5p+DmFOPq+Y7rB1iYIey469V6nwZoflx39qrjo2HnJ3l6VwYyVC96i+ccA3RSN6ZLbui/Lm
+	0a4EgqmazPLBRH6UHUL1DkAj/ZQF9aaLhX5PhOqA==
+X-Gm-Gg: AZFdTZfy7ST6DAxk9hDVXF6YY0CCs7gpOalplLaAwJQLLNCY5UPjBgmZSHe9vME7+Nx
+	ZR//0gysKrbJK+Oqe0A8FxnAjfNr4QIkbw1cOhopl3TjIIiBec9yNKihOMte6QyRsXTYf6W26TQ
+	8LDR+pUU30WfCVSSr7hs6F8+RcPSLZzA72GrK0fbt6iP1ZHBDz4mDhupQrwCCxPehfVGfp
+X-Received: by 2002:a05:6a00:909e:b0:8e4:bdfa:20ef with SMTP id d2e1a72fcca58-8e9ea8c54a8mr4548023b3a.38.1797261000198;
+        Mon, 14 Dec 2026 07:10:00 -0800 (PST)
+X-Received: by 2002:a05:6a00:909e:b0:8e4:bdfa:20ef with SMTP id
+ d2e1a72fcca58-8e9ea8c54a8mr4547976b3a.38.1797260999688; Mon, 14 Dec 2026
+ 07:09:59 -0800 (PST)
 X-Mailing-List: dmaengine@vger.kernel.org
 List-Id: <dmaengine.vger.kernel.org>
 List-Post: <mailto:dmaengine@vger.kernel.org>
@@ -116,286 +127,146 @@ List-Unsubscribe: <mailto:dmaengine+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:dmaengine+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 5/6] dmaengine: qcom: gpi: Add QSPI protocol support
-To: Frank Li <Frank.li@oss.nxp.com>
-Cc: Mark Brown <broonie@kernel.org>, Vinod Koul <vkoul@kernel.org>,
-        Frank Li <Frank.Li@kernel.org>, Rob Herring <robh@kernel.org>,
+References: <20261127122236.4976-1-andrea.porta@suse.com> <20261127122236.4976-17-andrea.porta@suse.com>
+In-Reply-To: <20261127122236.4976-17-andrea.porta@suse.com>
+From: Ulf Hansson <ulf.hansson@oss.qualcomm.com>
+Date: Mon, 14 Dec 2026 16:09:48 +0100
+X-Gm-Features: Aa3M54ppNqfii3BqY7tflIh9YkUkYPtV62Ys2TpTSQ9zJ8EOFb95XSqhn2FK1hY
+Message-ID: <CAPx+jO-DTB3bjdwOHx2VcmhcS_2TP_EDhqsm9ojAiYoH-zgnDA@mail.gmail.com>
+Subject: Re: [PATCH v4 16/28] mmc: bcm2835: Pass the CPU physical address of
+ SDDATA to the DMA engine
+To: Andrea della Porta <andrea.porta@suse.com>
+Cc: Vinod Koul <vkoul@kernel.org>, Frank Li <Frank.Li@kernel.org>,
+        dmaengine@vger.kernel.org, Rob Herring <robh@kernel.org>,
         Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley
- <conor+dt@kernel.org>, Andy Gross <agross@kernel.org>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Abel Vesa <abelvesa@kernel.org>, linux-arm-msm@vger.kernel.org,
-        linux-spi@vger.kernel.org, dmaengine@vger.kernel.org,
-        devicetree@vger.kernel.org
-References: <20261124-qspi_qup_upstream-v2-0-cd69894107c8@oss.qualcomm.com>
- <20261124-qspi_qup_upstream-v2-5-cd69894107c8@oss.qualcomm.com>
- <axHjkp-QKQvKCfX8@SMW015318>
-Content-Language: en-US
-From: Jyothi Kumar Seerapu <jyothi.seerapu@oss.qualcomm.com>
-In-Reply-To: <axHjkp-QKQvKCfX8@SMW015318>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE0MDA2MCBTYWx0ZWRfX6mpcHoiDyE2i
- ONfSbq83wfL8zCXBfCnkExvrTbKm6QdMMrJJQA6Go6hsxd7bularms4d/cRq9DKbSbKnhOg/zth
- E9qHKwUNqoa7i0S/khCZHVnY+bfxrY6F60G5EdgUureWlCZdIsxgK0H/jpsUL539W7zpEATAa7T
- 8K0TFW+fHGB3DiiaYgCoeSKSPF/gWY79+0SZVVRae6LIsZr3AReStbGCEFqU1PKNAkL3FsV2wpv
- uOP7vINf6EeGZAv75ZJHnkB6Yup5C7RGAjSAIoF1XIYs/SKEWzkvEtNSsp8dcDnWt2OvI4gtMcw
- IRIUSBppntOg96X3ecu7inAD4ut4Tfv1SLbFumiBQfiIdSOl8VlGbbe0xTCcIJKzimfMufjKNjp
- 22yusPF8Rd90QDzvN7s4q5Y7iB0fdMwSOsWlV1pEio84WPaEH5kWi89d1BauM9ZlH7JrOhOUrEM
- naIn8zpYVzXxRQkGRDQ==
-X-Authority-Analysis: v=2.4 cv=Iv2L47/g c=1 sm=1 tr=0 ts=6b2006b8 cx=c_pps
- a=MTSHoo12Qbhz2p7MsH1ifg==:117 a=7VhZEwCptKl/ZUI7E4EItQ==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=ZpdpYltYx_vBUK5n70dp:22
- a=EUspDBNiAAAA:8 a=oIOO3S7wfnKdXIEL7ekA:9 a=QEXdDO2ut3YA:10
- a=GvdueXVYPmCkWapjIL-Q:22
-X-Proofpoint-ORIG-GUID: PVj4QjiHE0SA0bUg2Bo4VMqgmFSHOxsC
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE0MDA2MCBTYWx0ZWRfX6F6IXijQamz+
- UNNkQUNycrAtM+y75QAN+kR2OKXBm+N0q5m8x0BYzo5G/SNe/B8hHO7wrCckGSbXdAJHkNiExYN
- 9p/8oPrcqUpd41ztH/IWW+oe+pEzlLY=
-X-Proofpoint-GUID: PVj4QjiHE0SA0bUg2Bo4VMqgmFSHOxsC
+        Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org,
+        Florian Fainelli <florian.fainelli@broadcom.com>,
+        Ray Jui <rjui@broadcom.com>, Scott Branden <sbranden@broadcom.com>,
+        Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>,
+        Saenz Julienne <nsaenz@kernel.org>, Stefan Wahren <wahrenst@gmx.net>,
+        Dave Stevenson <dave.stevenson@raspberrypi.com>,
+        Phil Elwell <phil@raspberrypi.com>, Dom Cobley <popcornmix@gmail.com>,
+        Maxime Ripard <mripard@kernel.org>,
+        Robin Murphy <robin.murphy@arm.com>,
+        linux-rpi-kernel@lists.infradead.org,
+        linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+        Ulf Hansson <ulfh@kernel.org>, linux-mmc@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+X-Proofpoint-GUID: QZ2Odndv_0bRwu-kgZnPaAZzrQYuhjzM
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE0MDA2MCBTYWx0ZWRfX2HMCEMxGzA5F
+ eQkMmVxGrXG+w7OFZyBKjPsNabQW6PMnk2PZgGEaJW6aycQySR9gATI4aFwWCCBlvo/3+YL+/wV
+ PjOb7ER6y+oPMrRWGmx/e/8MUIcp840e+ll358PmXsAgq6dx1tf2JnC4hPwjO3IW+71mOwLswlW
+ VEpYmVC62UURNzMCspXtXQd6FVG2QBv5LgdjrvgNQFyAvy7fCR19IACD4KZ3lfr5NtdZZCRi/xL
+ m8NTet44Zl0s67ygNXrTmiLoFyql9SXgZUSAIABDlDZBFbhog4c7C9rhmJUkEoryWJS+/USQ4Ez
+ L26c58W4xqmJlOMUI6VF5CJgrUGUOjOI6JmK9xApR8SNsAP4iknuWYpWRb2mwh+sOXW5hBePOXP
+ 8M6CGDrUyAy0kU/zVwuYVBqWLT9GqOg2cRv6AlTEcNn6UxZnPlsweySY0WTCG+FcOfIImwNeYEs
+ s7nA1qsyBb40x5Sv7Qg==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE0MDA2MCBTYWx0ZWRfX0e7gL1c9AATd
+ 2fCbQBVZIkhAJKKh/yYnYiCM+pe/tL5fyxYJAHxAN6Nv4E/6H8otil5bqUXtN0w9I0TUpv8u6CS
+ JaEICmsiGg5jCLVIjj/tAgn+OPAX3N8=
+X-Authority-Analysis: v=2.4 cv=e+GT2qp/ c=1 sm=1 tr=0 ts=6b2006ca cx=c_pps
+ a=WW5sKcV1LcKqjgzy2JUPuA==:117 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
+ a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
+ a=3WHJM1ZQz_JShphwDgj5:22 a=iox4zFpeAAAA:8 a=VwQbUJbxAAAA:8
+ a=ZXzQLZOou8d7StLpO7QA:9 a=QEXdDO2ut3YA:10 a=OpyuDcXvxspvyRM73sMx:22
+ a=WzC6qhA0u3u7Ye7llzcV:22
+X-Proofpoint-ORIG-GUID: QZ2Odndv_0bRwu-kgZnPaAZzrQYuhjzM
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-14_03,2026-12-14_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1015 lowpriorityscore=0 priorityscore=1501 bulkscore=0 phishscore=0
- suspectscore=0 impostorscore=0 adultscore=0 spamscore=0 malwarescore=0
+ impostorscore=0 suspectscore=0 priorityscore=1501 phishscore=0 malwarescore=0
+ bulkscore=0 adultscore=0 lowpriorityscore=0 clxscore=1015 spamscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612140060
 
+On Fri, Nov 27, 2026 at 1:20=E2=80=AFPM Andrea della Porta
+<andrea.porta@suse.com> wrote:
+>
+> The addresses in struct dma_slave_config are CPU physical addresses, and
+> the DMA controller driver is responsible for translating them into its
+> own view of the bus. The driver instead reads the untranslated address
+> out of its reg property, which only happens to be what the BCM2835 DMA
+> controller expects because the DMA engine driver used the address
+> verbatim.
+>
+> Now that the DMA engine driver translates slave addresses itself, use the
+> CPU physical address of the register resource, which also gets rid of
+> the open coded parsing of the DT node.
+>
+> Signed-off-by: Andrea della Porta <andrea.porta@suse.com>
 
+Assuming this needs to go along with the other patches in the series,
+then please add:
 
-On 12/4/2026 3:18 AM, Frank Li wrote:
-> On Tue, Nov 24, 2026 at 05:45:26PM +0530, Jyothi Kumar Seerapu wrote:
->> QSPI reuses the SPI TRE format but requires protocol-specific handling
->> for GO TRE fragmentation, transfer mode selection and dummy cycles.
->>
->> Translate the QCOM_GPI_QSPI DT client identifier to hardware protocol
->> encoding 9 when programming the channel's SCRATCH_0 register. Retain
->> the DT identifier for protocol-specific driver operations and leave
->> the existing SPI, UART and I2C hardware mappings unchanged.
->>
->> Add QSPI support to the SPI TRE generation path and extend
->> gpi_spi_config with transfer mode and dummy-cycle parameters. Encode
->> dummy cycles in CONFIG0 and select the QSPI GO format for single,
->> dual and quad SDR transfers, preserving the existing SPI encoding.
->>
->> Add SPI_TX_RX to the shared DMA interface for sequential TX-then-RX
->> transactions. Enable RX end-of-transfer events for QSPI TX-then-RX
->> commands so clients can wait for both DMA completions.
->>
->> Signed-off-by: Jyothi Kumar Seerapu <jyothi.seerapu@oss.qualcomm.com>
->> ---
->>   drivers/dma/qcom/gpi.c           | 32 ++++++++++++++++++++++++++------
->>   drivers/spi/spi-geni-qcom.c      |  1 -
->>   include/linux/dma/qcom-gpi-dma.h |  6 ++++++
->>   3 files changed, 32 insertions(+), 7 deletions(-)
->>
->> diff --git a/drivers/dma/qcom/gpi.c b/drivers/dma/qcom/gpi.c
->> index f2a2f653cc0b..59d9a393120e 100644
->> --- a/drivers/dma/qcom/gpi.c
->> +++ b/drivers/dma/qcom/gpi.c
->> @@ -36,6 +36,7 @@
->>   #define TRE_SPI_C0_CS		BIT(11)
->>   #define TRE_SPI_C0_CPHA		BIT(12)
->>   #define TRE_SPI_C0_CPOL		BIT(13)
->> +#define TRE_SPI_C0_DUMMY_CYCLES	GENMASK(21, 14)
->>   #define TRE_SPI_C0_TX_PACK	BIT(24)
->>   #define TRE_SPI_C0_RX_PACK	BIT(25)
->>
->> @@ -48,6 +49,10 @@
->>   #define TRE_SPI_GO_CS		GENMASK(10, 8)
->>   #define TRE_SPI_GO_FRAG		BIT(26)
->>
->> +/* QSPI GO WD0 */
->> +#define TRE_QSPI_GO_FRAG	BIT(22)
->> +#define TRE_QSPI_GO_MODE	GENMASK(31, 28)
->> +
->>   /* GO WD2 */
->>   #define TRE_RX_LEN		GENMASK(23, 0)
->>
->> @@ -206,6 +211,7 @@ enum CNTXT_OFFS {
->>   #define GPII_n_CH_k_QOS_OFFS(n, k)		(0x2005C + (0x4000 * (n)) + (0x80 * (k)))
->>
->>   /* Scratch registers */
->> +#define GPI_QSPI_PROTOCOL_ID		9
->>   #define GPII_n_CH_k_SCRATCH_0_OFFS(n, k)	(0x20060 + (0x4000 * (n)) + (0x80 * (k)))
->>   #define GPII_n_CH_k_SCRATCH_0_SEID		GENMASK(2, 0)
->>   #define GPII_n_CH_k_SCRATCH_0_PROTO		GENMASK(7, 4)
->> @@ -482,7 +488,7 @@ struct gchan {
->>   	struct virt_dma_chan vc;
->>   	u32 chid;
->>   	u32 seid;
->> -	u32 protocol;
->> +	u32 protocol; /* DT client protocol identifier */
->>   	struct gpii *gpii;
->>   	enum gpi_ch_state ch_state;
->>   	enum gpi_pm_state pm_state;
->> @@ -1264,6 +1270,7 @@ static int gpi_alloc_chan(struct gchan *chan, bool send_alloc_cmd)
->>   	u32 id = gpii->gpii_id;
->>   	u32 chid = chan->chid;
->>   	u32 pair_chid = !chid;
->> +	u32 protocol = chan->protocol;
->>
->>   	if (send_alloc_cmd) {
->>   		ret = gpi_send_cmd(gpii, chan, GPI_CH_CMD_ALLOCATE);
->> @@ -1274,6 +1281,10 @@ static int gpi_alloc_chan(struct gchan *chan, bool send_alloc_cmd)
->>   		}
->>   	}
->>
->> +	/* Translate the DT client identifier to the hardware protocol encoding. */
->> +	if (protocol == QCOM_GPI_QSPI)
->> +		protocol = GPI_QSPI_PROTOCOL_ID;
->> +
->>   	gpi_write_reg(gpii, chan->ch_cntxt_base_reg + CNTXT_0_CONFIG,
->>   		      GPII_n_CH_k_CNTXT_0(ring->el_size, 0, chan->dir, GPI_CHTYPE_PROTO_GPI));
->>   	gpi_write_reg(gpii, chan->ch_cntxt_base_reg + CNTXT_1_R_LENGTH, ring->len);
->> @@ -1283,7 +1294,7 @@ static int gpi_alloc_chan(struct gchan *chan, bool send_alloc_cmd)
->>   	gpi_write_reg(gpii, chan->ch_cntxt_db_reg + CNTXT_5_RING_RP_MSB - CNTXT_4_RING_RP_LSB,
->>   		      upper_32_bits(ring->phys_addr));
->>   	gpi_write_reg(gpii, gpii->regs + GPII_n_CH_k_SCRATCH_0_OFFS(id, chid),
->> -		      GPII_n_CH_k_SCRATCH_0(pair_chid, chan->protocol, chan->seid));
->> +		      GPII_n_CH_k_SCRATCH_0(pair_chid, protocol, chan->seid));
->>   	gpi_write_reg(gpii, gpii->regs + GPII_n_CH_k_SCRATCH_1_OFFS(id, chid), 0);
->>   	gpi_write_reg(gpii, gpii->regs + GPII_n_CH_k_SCRATCH_2_OFFS(id, chid), 0);
->>   	gpi_write_reg(gpii, gpii->regs + GPII_n_CH_k_SCRATCH_3_OFFS(id, chid), 0);
->> @@ -1728,6 +1739,7 @@ static int gpi_create_spi_tre(struct gchan *chan, struct gpi_desc *desc,
->>   		tre->dword[0] |= u32_encode_bits(spi->loopback_en, TRE_SPI_C0_LOOPBACK);
->>   		tre->dword[0] |= u32_encode_bits(spi->clock_pol_high, TRE_SPI_C0_CPOL);
->>   		tre->dword[0] |= u32_encode_bits(spi->data_pol_high, TRE_SPI_C0_CPHA);
->> +		tre->dword[0] |= u32_encode_bits(spi->dummy_cycles, TRE_SPI_C0_DUMMY_CYCLES);
->>   		tre->dword[0] |= u32_encode_bits(spi->pack_en, TRE_SPI_C0_TX_PACK);
->>   		tre->dword[0] |= u32_encode_bits(spi->pack_en, TRE_SPI_C0_RX_PACK);
-> 
-> I can't understand why need put these control dwords in dma engine drivers.
-> Suppose it should be prepare at slave side, then pass these information
-> at prep_sg or other dma APIs.
-> 
-> A similar case at drivers/mtd/nand/raw/gpmi-nand/gpmi-nand.c
-> 
-> These implement is also many years ago.
-> 
-> May use struct dma_slave_config's void *peripheral_config;
-> 
-> Then use new API dmaengine_prep_config_sg(), which combine config and prep.
-> 
-> Frank
-Hi Frank,
+Acked-by: Ulf Hansson <ulfh@kernel.org>
 
-The GENI SPI driver already supplies the peripheral settings through 
-dma_slave_config.peripheral_config. This patch adds the QSPI dummy-cycle 
-setting to that existing interface.
-GPI hardware consumes these settings through CONFIG0 TREs, so their 
-hardware-specific encoding remains in the GPI driver.
-Converting to dmaengine_prep_config_sg() would also affect the existing 
-SPI path, rather than only QSPI. It may be better to handle that 
-conversion as a separate patch. Would extending the existing interface 
-be acceptable for this series?
-
-Regards,
-JyothiKumar
-> 
->>
->> @@ -1745,7 +1757,12 @@ static int gpi_create_spi_tre(struct gchan *chan, struct gpi_desc *desc,
->>   		tre = &desc->tre[tre_idx];
->>   		tre_idx++;
->>
->> -		tre->dword[0] = u32_encode_bits(spi->fragmentation, TRE_SPI_GO_FRAG);
->> +		if (chan->protocol == QCOM_GPI_QSPI) {
->> +			tre->dword[0] = u32_encode_bits(spi->fragmentation, TRE_QSPI_GO_FRAG);
->> +			tre->dword[0] |= u32_encode_bits(spi->qspi_mode, TRE_QSPI_GO_MODE);
->> +		} else {
->> +			tre->dword[0] = u32_encode_bits(spi->fragmentation, TRE_SPI_GO_FRAG);
->> +		}
->>   		tre->dword[0] |= u32_encode_bits(spi->cs, TRE_SPI_GO_CS);
->>   		tre->dword[0] |= u32_encode_bits(spi->cmd, TRE_SPI_GO_CMD);
->>
->> @@ -1759,7 +1776,7 @@ static int gpi_create_spi_tre(struct gchan *chan, struct gpi_desc *desc,
->>   			tre->dword[3] |= u32_encode_bits(1, TRE_FLAGS_LINK);
->>   		} else if (spi->cmd == SPI_TX) {
->>   			tre->dword[3] |= u32_encode_bits(1, TRE_FLAGS_CHAIN);
->> -		} else { /* SPI_DUPLEX */
->> +		} else { /* SPI_DUPLEX or SPI_TX_RX */
->>   			tre->dword[3] |= u32_encode_bits(1, TRE_FLAGS_CHAIN);
->>   			tre->dword[3] |= u32_encode_bits(1, TRE_FLAGS_LINK);
->>   		}
->> @@ -1792,7 +1809,10 @@ static int gpi_create_spi_tre(struct gchan *chan, struct gpi_desc *desc,
->>   		tre->dword[3] = u32_encode_bits(TRE_TYPE_DMA, TRE_FLAGS_TYPE);
->>   	}
->>
->> -	tre->dword[3] |= u32_encode_bits(direction == DMA_MEM_TO_DEV,
->> +	/* QSPI TX-then-RX commands need a separate RX completion event. */
->> +	tre->dword[3] |= u32_encode_bits(direction == DMA_MEM_TO_DEV ||
->> +					 (chan->protocol == QCOM_GPI_QSPI &&
->> +					  spi->cmd == SPI_TX_RX),
->>   					 TRE_FLAGS_IEOT);
->>
->>   	for (i = 0; i < tre_idx; i++)
->> @@ -1850,7 +1870,7 @@ gpi_prep_slave_sg(struct dma_chan *chan, struct scatterlist *sgl,
->>   		return NULL;
->>
->>   	/* create TREs for xfer */
->> -	if (gchan->protocol == QCOM_GPI_SPI) {
->> +	if (gchan->protocol == QCOM_GPI_SPI || gchan->protocol == QCOM_GPI_QSPI) {
->>   		i = gpi_create_spi_tre(gchan, gpi_desc, sgl, direction);
->>   	} else if (gchan->protocol == QCOM_GPI_I2C) {
->>   		i = gpi_create_i2c_tre(gchan, gpi_desc, sgl, direction, flags);
->> diff --git a/drivers/spi/spi-geni-qcom.c b/drivers/spi/spi-geni-qcom.c
->> index 0a15e75051d8..631908522957 100644
->> --- a/drivers/spi/spi-geni-qcom.c
->> +++ b/drivers/spi/spi-geni-qcom.c
->> @@ -69,7 +69,6 @@
->>   /* M_CMD OP codes for SPI */
->>   #define SPI_TX_ONLY		1
->>   #define SPI_RX_ONLY		2
->> -#define SPI_TX_RX		7
->>   #define SPI_CS_ASSERT		8
->>   #define SPI_CS_DEASSERT		9
->>   #define SPI_SCK_ONLY		10
->> diff --git a/include/linux/dma/qcom-gpi-dma.h b/include/linux/dma/qcom-gpi-dma.h
->> index 332be28427e4..d2d659a075f9 100644
->> --- a/include/linux/dma/qcom-gpi-dma.h
->> +++ b/include/linux/dma/qcom-gpi-dma.h
->> @@ -11,11 +11,13 @@
->>    * @SPI_TX: SPI peripheral TX command
->>    * @SPI_RX: SPI peripheral RX command
->>    * @SPI_DUPLEX: SPI peripheral Duplex command
->> + * @SPI_TX_RX: SPI peripheral Tx-then-Rx command (QSPI read transactions)
->>    */
->>   enum spi_transfer_cmd {
->>   	SPI_TX = 1,
->>   	SPI_RX,
->>   	SPI_DUPLEX,
->> +	SPI_TX_RX = 7,
->>   };
->>
->>   /**
->> @@ -33,6 +35,8 @@ enum spi_transfer_cmd {
->>    * @cs: chip select toggle
->>    * @set_config: set peripheral config
->>    * @rx_len: receive length for buffer
->> + * @dummy_cycles: number of dummy clock cycles for a QSPI transfer
->> + * @qspi_mode: QSPI bus-width/SDR-DDR mode for the GO TRE
->>    */
->>   struct gpi_spi_config {
->>   	u8 set_config;
->> @@ -43,10 +47,12 @@ struct gpi_spi_config {
->>   	u8 word_len;
->>   	u8 fragmentation;
->>   	u8 cs;
->> +	u8 dummy_cycles;
->>   	u32 clk_div;
->>   	u32 clk_src;
->>   	enum spi_transfer_cmd cmd;
->>   	u32 rx_len;
->> +	u16 qspi_mode;
->>   };
->>
->>   enum i2c_op {
->>
->> --
->> 2.34.1
->>
-
+> ---
+>  drivers/mmc/host/bcm2835.c | 20 +++++---------------
+>  1 file changed, 5 insertions(+), 15 deletions(-)
+>
+> diff --git a/drivers/mmc/host/bcm2835.c b/drivers/mmc/host/bcm2835.c
+> index efd1903c3ccd..cea7b2b6d2f0 100644
+> --- a/drivers/mmc/host/bcm2835.c
+> +++ b/drivers/mmc/host/bcm2835.c
+> @@ -38,7 +38,6 @@
+>  #include <linux/io.h>
+>  #include <linux/iopoll.h>
+>  #include <linux/module.h>
+> -#include <linux/of_address.h>
+>  #include <linux/of_irq.h>
+>  #include <linux/platform_device.h>
+>  #include <linux/scatterlist.h>
+> @@ -147,7 +146,7 @@ struct bcm2835_host {
+>         struct mutex            mutex;
+>
+>         void __iomem            *ioaddr;
+> -       u32                     phys_addr;
+> +       phys_addr_t             phys_addr;
+>
+>         struct clk              *clk;
+>         struct platform_device  *pdev;
+> @@ -1369,7 +1368,7 @@ static int bcm2835_probe(struct platform_device *pd=
+ev)
+>         struct device *dev =3D &pdev->dev;
+>         struct bcm2835_host *host;
+>         struct mmc_host *mmc;
+> -       const __be32 *regaddr_p;
+> +       struct resource *res;
+>         int ret;
+>
+>         dev_dbg(dev, "%s\n", __func__);
+> @@ -1382,23 +1381,14 @@ static int bcm2835_probe(struct platform_device *=
+pdev)
+>         host->pdev =3D pdev;
+>         spin_lock_init(&host->lock);
+>
+> -       host->ioaddr =3D devm_platform_ioremap_resource(pdev, 0);
+> +       host->ioaddr =3D devm_platform_get_and_ioremap_resource(pdev, 0, =
+&res);
+>         if (IS_ERR(host->ioaddr)) {
+>                 ret =3D PTR_ERR(host->ioaddr);
+>                 goto err;
+>         }
+>
+> -       /* Parse OF address directly to get the physical address for
+> -        * DMA to our registers.
+> -        */
+> -       regaddr_p =3D of_get_address(pdev->dev.of_node, 0, NULL, NULL);
+> -       if (!regaddr_p) {
+> -               dev_err(dev, "Can't get phys address\n");
+> -               ret =3D -EINVAL;
+> -               goto err;
+> -       }
+> -
+> -       host->phys_addr =3D be32_to_cpup(regaddr_p);
+> +       /* the DMA engine translates the address into its own view of the=
+ bus */
+> +       host->phys_addr =3D res->start;
+>
+>         host->dma_chan =3D NULL;
+>         host->dma_desc =3D NULL;
+> --
+> 2.51.0
+>
