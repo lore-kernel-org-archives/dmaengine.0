@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=140.207.15.114
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797245815;
-	b=JeBJV91Jtu219JgAXXLNMCAY2p3uUAlsXEBCWW25uFDAAfH2mbRgQl85dD5EjW3YytVd
-	 dHau2l3iADw8HiDK0kRMHQKFpb023/N2cv9Cd7aqE2Ygq5HSLhV89rv1G1jx2wejn+ZEE
-	 Jtt1x/VOHA9VLAiXJnVZTRkGnGwSAwWOgalDh4zVxC3WmNU5flz+LhQPti11RHAWZ0I5N
-	 TxoBnGK5qMOnfPGWqrYdMoj2yfvr3grFy8RyPsvfKHoCJ3KInI69EoOKWPOZ4ZJdhHwfa
-	 +4vhv3TBC8Wls8SYRYAKHAc0JhdBmxqqkU7vhl+77Zuj742haZtYrYgfBRhcYHQ82DA==
+	t=1797245816;
+	b=AIWwuPiH/fZb5BEkVimwJ0X2PG15FueY/v3V3D2j0ZwRm6eVmF/m3EwOe3OBDKI9Bbes
+	 1uZvz7yJFuflgYGnUfyRAZFRK1bGrj5w/kO3nfhUqM2VonGBbie4CBv7HgIoFP6/NMXih
+	 5OzJNJfHLMD0m1jYEHKpf/Yf8EoZ6OS9InOzhKKUqlSavbIA7GgDEWiGuP/zTt3SNLD1Q
+	 Kd8rQJhP+5jb0pSv3Fi/isNHMKf/0zjUldkXQjwX0ok6jI2NNjuZicX8lzhTi0bl/UYCk
+	 +mdHbnGBri4NAFxsQAAMa8mLVA9F4UYbBmrnbUb980OpEogf6/56tqpyKoI35XSO5Fg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797245815;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797245816;
 	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=UdxsPQPH0+AACvaXsxEhVLtARYihk2E/iDgixZgrNBU=;
-	b=N5cChQjgxFQT49P1j1ZOsY4TIzeT9QEwaHTKylK7gJC9xRn7rFwe6iyU/ZrEdSEOAtWz
-	 soaKAuPT7AYCrJagBcRg8wot4HUH2am/BfiLf5Uu9HFXdKAH9efCd0P6mQRpFjqI3LN4W
-	 +qFCXIJNmXb+IrPzvKqRO7qbhcA64OXPCIAYuydeTQm3qCC/Yxfdu0zB1/4iVLB5Yi0GO
-	 4PTqI+CZQqzI8eCm9IG52v99fYKY6EO9ntey0NyBCm6NH39Uge6UUzVllJJnA+b/4Tyhd
-	 ogh3ZWq5owVBHliXLdKVFEBXzZZOiZpF7Lep1jFsucp3uraicS30FVYPi02qjk9klew==
+	bh=QO6U7o6WvYxCKerht0G/0C417A2L28cBspjtf1dQQG4=;
+	b=rB2QozwGQC2X5xOi5kTeQgN+Pk7fWJHJWXpEGbMXPW2C0OMY8E7y1jcy08O6x3uWE2bG
+	 orD/a4Mn+lJ7u/U7dl92XSpexmjKPCoSJSTdw2KNL3Pj6/ihE+o8ZUpV+dJ/0S//YqtJX
+	 yQUZ0oo1IkwDSfXO4vevXIEEdW0fxoXWLxRhrbQmca5ERSthuvdXD6wUgRdhwZv4HfIxr
+	 Xazy/q3WKJAZ4XqpMqbkqLO7er4jB8ZgWR6u0hLzrxzAndjRddsl97IIcfshzVusfgxn1
+	 TERSBRBreCpJBWWPpANfQcHEnBZqTt5zP26NVA8mcRWpAbMdZhJbPkimCpXsXf2c23g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=cixtech.com;
 	spf=pass smtp.mailfrom=cixtech.com;
-	dkim=pass header.d=cixtech.com header.i=@cixtech.com header.a=rsa-sha256 header.s=smtp-int header.b=YBSPJDEY;
+	dkim=pass header.d=cixtech.com header.i=@cixtech.com header.a=rsa-sha256 header.s=smtp-int header.b=b6EpRWRA;
 	arc=none smtp.remote-ip=140.207.15.114
 Received: from smtp.cixtech.com (smtp.cixtech.com [140.207.15.114])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BDB2C606A6B8;
-	Mon, 14 Dec 2026 10:56:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BDB2C606A6B8
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DFA3606A6AE;
+	Mon, 14 Dec 2026 10:56:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4DFA3606A6AE
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cixtech.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cixtech.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=cixtech.com header.i=@cixtech.com header.a=rsa-sha256 header.s=smtp-int header.b=YBSPJDEY
+	dkim=pass (2048-bit key) header.d=cixtech.com header.i=@cixtech.com header.a=rsa-sha256 header.s=smtp-int header.b=b6EpRWRA
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=cixtech.com;
-	s=smtp-int; t=1797245923;
-	bh=UdxsPQPH0+AACvaXsxEhVLtARYihk2E/iDgixZgrNBU=;
+	s=smtp-int; t=1797245927;
+	bh=QO6U7o6WvYxCKerht0G/0C417A2L28cBspjtf1dQQG4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=YBSPJDEYtx1O80wZBqhAJmP7x7RgCfaSf74FpI4H8SrAMZtjDfVP/w6B9lFJ27JQM
-	 ZaaPznLOto9pkzbvrlFMs+V6FkxnVhU4XMSTF1uuOn3YXtkJKLGyK75w535Vr4Wf1K
-	 ww8MOpXR0UMJu6tOP1mbNexz4j0E80yt1Kd9ghfcptXaCEAkCTmcf5tJlDBmmM0STj
-	 I6UU39h2Xo8qrVPIab5r3W9vPiDPD+E/a5GIxRiPUeg35g8NWDVq3tBlPpaL0969Qp
-	 PPcxhKI23r42M1dO/3k+dHXI7S07uQ70d7KYphWrpur+um8/uyMC22yGlN1xlA3x+m
-	 G6/E/Z5sDskOA==
+	b=b6EpRWRAH6YGferHeO/kvVb75SpS0k1L9WFqTzlGvf7qZW6phvBEdbdxPbV5W8Dx7
+	 4BlfS42bKR30fH6tbAB2CePtRbrNa/q3ty+mY9kHNjC84TSSjOfZdtmkYbNtETiSrI
+	 2gyBSm5rGH0z02TvQ53Ph96MQgBt++9JQ6CpOiLt5QzqLjBCMQuF1KtavTj4B9LM01
+	 FN4ODgM4FtfDfz4T7wef+If3ISjYzoxt4NmxFYVE9hq0unhuvC5zv8IEtJilFaU6nN
+	 k5w5IxQofgsU963b3flDmjM7zxuC3iMyFBHtl2MJ9d5HDh29RGK3a5/Z0j69WeQmus
+	 MOtAoS+h1+T7g==
 From: Jelly Jia <jelly.jia@cixtech.com>
 To: vkoul@kernel.org,
 	Frank.Li@kernel.org,
@@ -56,9 +56,9 @@ Cc: devicetree@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
 	jelly.jia@cixtech.com
-Subject: [PATCH v8 07/15] dmaengine: arm-dma350: Track descriptor byte lengths explicitly
-Date: Mon, 14 Dec 2026 18:56:24 +0800
-Message-ID: <20261214105632.1938335-8-jelly.jia@cixtech.com>
+Subject: [PATCH v8 09/15] dmaengine: arm-dma350: Use scoped channel locking
+Date: Mon, 14 Dec 2026 18:56:26 +0800
+Message-ID: <20261214105632.1938335-10-jelly.jia@cixtech.com>
 X-Mailer: git-send-email 2.54.0
 In-Reply-To: <20261214105632.1938335-1-jelly.jia@cixtech.com>
 References: <20261214105632.1938335-1-jelly.jia@cixtech.com>
@@ -75,107 +75,187 @@ Content-Transfer-Encoding: 8bit
 
 From: Jelly Jia <Jelly.Jia@cixtech.com>
 
-Keep the total transfer length in the descriptor instead of deriving it
-from memcpy/memset-specific size fields. This allows the queued-status and
-start paths to report the total length for linked peripheral work.
+Use scoped guards for the existing channel critical sections. Retain
+their original boundaries and keep stop waits, IRQ synchronization and
+descriptor cleanup outside the channel lock.
 
-Use local size fields when constructing existing memcpy/memset commands.
-Keep these CPU-consumed command words and their MMIO loader in CPU byte
-order; little-endian pool storage is introduced with peripheral support.
+Separate this mechanical conversion from the IRQ serialization fix.
 
-Reviewed-by: Frank Li <Frank.Li@nxp.com>
+Link: https://lore.kernel.org/axMRXozTQlWY0Jbb@SMW015318/
 Signed-off-by: Jelly Jia <Jelly.Jia@cixtech.com>
 ---
- drivers/dma/arm-dma350.c | 27 ++++++++++++++++-----------
- 1 file changed, 16 insertions(+), 11 deletions(-)
+ drivers/dma/arm-dma350.c | 63 ++++++++++++++++++----------------------
+ 1 file changed, 28 insertions(+), 35 deletions(-)
 
 diff --git a/drivers/dma/arm-dma350.c b/drivers/dma/arm-dma350.c
-index cf3fa821b770..1dae0f104a76 100644
+index a273c41053ff..271e014d0a19 100644
 --- a/drivers/dma/arm-dma350.c
 +++ b/drivers/dma/arm-dma350.c
-@@ -179,8 +179,7 @@ enum ch_cfg_memattr {
- struct d350_desc {
- 	struct virt_dma_desc vd;
- 	u32 command[16];
--	u16 xsize;
--	u16 xsizehi;
-+	size_t bytes;
- 	u8 tsz;
- };
+@@ -3,6 +3,7 @@
+ // Arm DMA-350 driver
  
-@@ -225,15 +224,18 @@ static struct dma_async_tx_descriptor *d350_prep_memcpy(struct dma_chan *chan,
+ #include <linux/bitfield.h>
++#include <linux/cleanup.h>
+ #include <linux/dma-mapping.h>
+ #include <linux/dmaengine.h>
+ #include <linux/io.h>
+@@ -302,14 +303,13 @@ static struct dma_async_tx_descriptor *d350_prep_memset(struct dma_chan *chan,
+ static int d350_pause(struct dma_chan *chan)
  {
  	struct d350_chan *dch = to_d350_chan(chan);
- 	struct d350_desc *desc;
-+	u16 xsize;
-+	u16 xsizehi;
- 	u32 *cmd;
+-	unsigned long flags;
  
- 	desc = kzalloc_obj(*desc, GFP_NOWAIT);
- 	if (!desc)
- 		return NULL;
+-	spin_lock_irqsave(&dch->vc.lock, flags);
++	guard(spinlock_irqsave)(&dch->vc.lock);
++
+ 	if (dch->status == DMA_IN_PROGRESS) {
+ 		writel_relaxed(CH_CMD_PAUSE, dch->base + CH_CMD);
+ 		dch->status = DMA_PAUSED;
+ 	}
+-	spin_unlock_irqrestore(&dch->vc.lock, flags);
  
-+	desc->bytes = len;
- 	desc->tsz = __ffs(len | dest | src | (1 << dch->tsz));
--	desc->xsize = lower_16_bits(len >> desc->tsz);
--	desc->xsizehi = upper_16_bits(len >> desc->tsz);
-+	xsize = lower_16_bits(len >> desc->tsz);
-+	xsizehi = upper_16_bits(len >> desc->tsz);
- 
- 	cmd = desc->command;
- 	cmd[0] = LINK_CTRL | LINK_SRCADDR | LINK_SRCADDRHI | LINK_DESADDR |
-@@ -248,8 +250,8 @@ static struct dma_async_tx_descriptor *d350_prep_memcpy(struct dma_chan *chan,
- 	cmd[3] = upper_32_bits(src);
- 	cmd[4] = lower_32_bits(dest);
- 	cmd[5] = upper_32_bits(dest);
--	cmd[6] = FIELD_PREP(CH_XY_SRC, desc->xsize) | FIELD_PREP(CH_XY_DES, desc->xsize);
--	cmd[7] = FIELD_PREP(CH_XY_SRC, desc->xsizehi) | FIELD_PREP(CH_XY_DES, desc->xsizehi);
-+	cmd[6] = FIELD_PREP(CH_XY_SRC, xsize) | FIELD_PREP(CH_XY_DES, xsize);
-+	cmd[7] = FIELD_PREP(CH_XY_SRC, xsizehi) | FIELD_PREP(CH_XY_DES, xsizehi);
- 	cmd[8] = dch->coherent ? TRANSCFG_WB : TRANSCFG_NC;
- 	cmd[9] = dch->coherent ? TRANSCFG_WB : TRANSCFG_NC;
- 	cmd[10] = FIELD_PREP(CH_XY_SRC, 1) | FIELD_PREP(CH_XY_DES, 1);
-@@ -263,15 +265,18 @@ static struct dma_async_tx_descriptor *d350_prep_memset(struct dma_chan *chan,
+ 	return 0;
+ }
+@@ -317,14 +317,13 @@ static int d350_pause(struct dma_chan *chan)
+ static int d350_resume(struct dma_chan *chan)
  {
  	struct d350_chan *dch = to_d350_chan(chan);
- 	struct d350_desc *desc;
-+	u16 xsize;
-+	u16 xsizehi;
- 	u32 *cmd;
+-	unsigned long flags;
  
- 	desc = kzalloc_obj(*desc, GFP_NOWAIT);
- 	if (!desc)
- 		return NULL;
+-	spin_lock_irqsave(&dch->vc.lock, flags);
++	guard(spinlock_irqsave)(&dch->vc.lock);
++
+ 	if (dch->status == DMA_PAUSED) {
+ 		writel_relaxed(CH_CMD_RESUME, dch->base + CH_CMD);
+ 		dch->status = DMA_IN_PROGRESS;
+ 	}
+-	spin_unlock_irqrestore(&dch->vc.lock, flags);
  
-+	desc->bytes = len;
- 	desc->tsz = __ffs(len | dest | (1 << dch->tsz));
--	desc->xsize = lower_16_bits(len >> desc->tsz);
--	desc->xsizehi = upper_16_bits(len >> desc->tsz);
-+	xsize = lower_16_bits(len >> desc->tsz);
-+	xsizehi = upper_16_bits(len >> desc->tsz);
- 
- 	cmd = desc->command;
- 	cmd[0] = LINK_CTRL | LINK_DESADDR | LINK_DESADDRHI |
-@@ -284,8 +289,8 @@ static struct dma_async_tx_descriptor *d350_prep_memset(struct dma_chan *chan,
- 
- 	cmd[2] = lower_32_bits(dest);
- 	cmd[3] = upper_32_bits(dest);
--	cmd[4] = FIELD_PREP(CH_XY_DES, desc->xsize);
--	cmd[5] = FIELD_PREP(CH_XY_DES, desc->xsizehi);
-+	cmd[4] = FIELD_PREP(CH_XY_DES, xsize);
-+	cmd[5] = FIELD_PREP(CH_XY_DES, xsizehi);
- 	cmd[6] = dch->coherent ? TRANSCFG_WB : TRANSCFG_NC;
- 	cmd[7] = FIELD_PREP(CH_XY_DES, 1);
- 	cmd[8] = (u8)value * 0x01010101;
-@@ -392,7 +397,7 @@ static void d350_synchronize(struct dma_chan *chan)
- 
- static u32 d350_desc_bytes(struct d350_desc *desc)
+ 	return 0;
+ }
+@@ -350,10 +349,10 @@ static u32 d350_get_residue(struct d350_chan *dch)
+ static int d350_terminate_all(struct dma_chan *chan)
  {
--	return ((u32)desc->xsizehi << 16 | desc->xsize) << desc->tsz;
-+	return desc->bytes;
+ 	struct d350_chan *dch = to_d350_chan(chan);
+-	unsigned long flags;
+ 	LIST_HEAD(list);
+ 
+-	spin_lock_irqsave(&dch->vc.lock, flags);
++	guard(spinlock_irqsave)(&dch->vc.lock);
++
+ 	writel_relaxed(CH_CMD_STOP, dch->base + CH_CMD);
+ 	if (dch->desc) {
+ 		if (dch->status != DMA_ERROR)
+@@ -364,8 +363,6 @@ static int d350_terminate_all(struct dma_chan *chan)
+ 	vchan_get_all_descriptors(&dch->vc, &list);
+ 	list_splice_tail(&list, &dch->vc.desc_terminated);
+ 
+-	spin_unlock_irqrestore(&dch->vc.lock, flags);
+-
+ 	return 0;
  }
  
- static enum dma_status d350_tx_status(struct dma_chan *chan, dma_cookie_t cookie,
+@@ -406,24 +403,26 @@ static enum dma_status d350_tx_status(struct dma_chan *chan, dma_cookie_t cookie
+ 	struct d350_chan *dch = to_d350_chan(chan);
+ 	struct virt_dma_desc *vd;
+ 	enum dma_status status;
+-	unsigned long flags;
+ 	u32 residue = 0;
+ 
+ 	status = dma_cookie_status(chan, cookie, state);
+ 
+-	spin_lock_irqsave(&dch->vc.lock, flags);
+-	if (cookie == dch->cookie) {
+-		status = dch->status;
+-		if (status == DMA_IN_PROGRESS || status == DMA_PAUSED)
+-			dch->residue = d350_get_residue(dch);
+-		residue = dch->residue;
+-	} else if ((vd = vchan_find_desc(&dch->vc, cookie))) {
+-		residue = d350_desc_bytes(to_d350_desc(vd));
+-	} else if (status == DMA_IN_PROGRESS) {
+-		/* Somebody else terminated it? */
+-		status = DMA_ERROR;
++	scoped_guard(spinlock_irqsave, &dch->vc.lock) {
++		if (cookie == dch->cookie) {
++			status = dch->status;
++			if (status == DMA_IN_PROGRESS || status == DMA_PAUSED)
++				dch->residue = d350_get_residue(dch);
++			residue = dch->residue;
++		} else {
++			vd = vchan_find_desc(&dch->vc, cookie);
++			if (vd) {
++				residue = d350_desc_bytes(to_d350_desc(vd));
++			} else if (status == DMA_IN_PROGRESS) {
++				/* Somebody else terminated it? */
++				status = DMA_ERROR;
++			}
++		}
+ 	}
+-	spin_unlock_irqrestore(&dch->vc.lock, flags);
+ 
+ 	dma_set_residue(state, residue);
+ 	return status;
+@@ -490,12 +489,11 @@ static void d350_start_next(struct d350_chan *dch)
+ static void d350_issue_pending(struct dma_chan *chan)
+ {
+ 	struct d350_chan *dch = to_d350_chan(chan);
+-	unsigned long flags;
+ 
+-	spin_lock_irqsave(&dch->vc.lock, flags);
++	guard(spinlock_irqsave)(&dch->vc.lock);
++
+ 	if (vchan_issue_pending(&dch->vc) && !dch->desc)
+ 		d350_start_next(dch);
+-	spin_unlock_irqrestore(&dch->vc.lock, flags);
+ }
+ 
+ static irqreturn_t d350_irq(int irq, void *data)
+@@ -509,14 +507,12 @@ static irqreturn_t d350_irq(int irq, void *data)
+ 	u32 errinfo = 0;
+ 
+ 	/* Keep the sampled status paired with the active descriptor. */
+-	spin_lock(&dch->vc.lock);
++	guard(spinlock)(&dch->vc.lock);
+ 
+ 	ch_status = readl(dch->base + CH_STATUS);
+ 	irq_status = ch_status & (CH_STAT_INTR_DONE | CH_STAT_INTR_ERR);
+-	if (!irq_status) {
+-		spin_unlock(&dch->vc.lock);
++	if (!irq_status)
+ 		return IRQ_NONE;
+-	}
+ 
+ 	/* INTR bits are read-only; clearing W1C STAT_ERR also clears ERRINFO. */
+ 	if (irq_status & CH_STAT_INTR_ERR)
+@@ -526,10 +522,8 @@ static irqreturn_t d350_irq(int irq, void *data)
+ 		       dch->base + CH_STATUS);
+ 
+ 	desc = dch->desc;
+-	if (!desc) {
+-		spin_unlock(&dch->vc.lock);
++	if (!desc)
+ 		return IRQ_HANDLED;
+-	}
+ 
+ 	vd = &desc->vd;
+ 	if (irq_status & CH_STAT_INTR_ERR) {
+@@ -554,8 +548,6 @@ static irqreturn_t d350_irq(int irq, void *data)
+ 		d350_start_next(dch);
+ 	}
+ 
+-	spin_unlock(&dch->vc.lock);
+-
+ 	return IRQ_HANDLED;
+ }
+ 
+@@ -564,6 +556,7 @@ static int d350_alloc_chan_resources(struct dma_chan *chan)
+ 	struct d350_chan *dch = to_d350_chan(chan);
+ 	int ret = request_irq(dch->irq, d350_irq, IRQF_SHARED,
+ 			      vchan_chan_name(&dch->vc), dch);
++
+ 	if (!ret)
+ 		writel_relaxed(CH_INTREN_DONE | CH_INTREN_ERR, dch->base + CH_INTREN);
+ 
 -- 
 2.54.0
 
