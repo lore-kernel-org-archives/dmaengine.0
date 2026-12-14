@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797246639;
-	b=xNblf7o+6lY9AERn9Sgbouei45V4sb4HIRqqNVjSTcnrItOBG2HYfIG4wll78WCmEO0c
-	 iBY7HsPJpuDDxcSuuLiRMoDoVbacarhVJXpsQNrre36pRwOnxhPnc/WqdEnK/GgOFaBiM
-	 6Tne2wo+drayV3AskYlWmItfpf16ZPaMqTcCkJ+4Nw3y2PA//VvLDeiZ6xDTGXcB9/tu+
-	 PQXUqw10Ni5xZxYJu82dhcwmuPs4bEvhFpHgGJa5aI/Luy5tuvjuZSV54gHXEDZQytXnC
-	 cDdLVZRJxSGqFSMKZb/1bXTUVpHe7HFnfDcUyPSxaXYuw0NDbnuqvLyNIk6VtA4ULfw==
+	t=1797246680;
+	b=saL0S0rAjn38oE8jH+X4oduoCeTFv5Pg5kXl9Fe4Q8mMp3dQZhsNhxnvlbjG8FwICzO6
+	 WtbM5lRXYRXYudhJeYxkdHPyBR8dt899fjhwoEvX42JrtAWSI9uqmsfrUEe4z1PDx1Wwu
+	 Ng1zc+sm7T2EMLRTNHrlw9sPTq5wnq7QGCYNjjfzepWHikYqw6LurIF/oA8gY6AFwcCPy
+	 cPU6yX0hO9j2V27LXjYY5TfGiyjOQbnR1thz1WUEfYmvj8PmeT+7rIcRkjn8/w5sUXKeC
+	 S5xMu4RwfVApW9tNH17Z3ZpIHugqByQAOWoG4slhi3TFQneXERiOqVLIsnKKBoqsWnQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797246639;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797246680;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=/dSOHgcxU8bAzM0d9mX+37Ew3Pq4Wj/6Q6B7TUXIa8M=;
-	b=IALTFnlFERJKYuzsWKRjxtGXFzeK+wYGhWE5mBy9d1giuq61bdqdRcqp2cC3gApoDXar
-	 acYciQUUeHiYgZGjvcmkXig+7wB2Iq9d6fAh7IB8B0GnwuR2DUSa8uW83dEMfj++p8XTH
-	 dXI+BeaVJbfMy2kMbHofEWYwLfR8d17BmVR7a9V8EZ0KioY5VsU4lHuoV2j13CQCy9P2G
-	 vfTjiRFVVi4tZUp9Y8dpeo47abQl7CgYYrPcgmfM7BhAIznVyKo2bt9pKv5vjej6ED5vn
-	 TRM3LyViXPOdZeRKcsZcgkoucQS7jKnXpycgZdk+ix/PFWXyJG64Pf48vf1yiMeNhEQ==
+	bh=9C2M8Zr0XSViFQy6bJwMAOxDGooJIEfihNMN0o7qmfw=;
+	b=krLkog4ZyQmhPSJxfEmtl5GS0ogqL5oQgpPHvBGUh5LW9vWD6PTfVtstAEwoyQEdtLL9
+	 d83xmAIcISw/DkzLHyraQyNrXPqKdvHkI/g33Zfhf6mj8a2NTvoQm55UpYBPDwtYlIVhy
+	 uR6pJDfzOV5V9UTsEEfJEBcpiwn6ORY0tdev2u7QQiGFHfKB7WrHQhp3I9Wd/K0VnA84V
+	 OVfpWR7wDk0mnB7J2Z2Lf0sCfHAbh+L+XIoHRDanNWxjFp0OfuAIXkdhCNajU1VSTjoFh
+	 gMAv8Ac2nsGECTKYcWbkqsPNdb4mJ2MvAMN0ma9EJnbY2LBPz2nvEOOKZzzEPHQ1Y7Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WEEO0Wq0;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="fu/PqCS5";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7AC7606A6A1;
-	Mon, 14 Dec 2026 11:10:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC1BE606A6AE;
+	Mon, 14 Dec 2026 11:11:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WEEO0Wq0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 63AD31F01563;
-	Mon, 14 Dec 2026 11:10:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fu/PqCS5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 408D21F01564;
+	Mon, 14 Dec 2026 11:11:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797246639;
-	bh=/dSOHgcxU8bAzM0d9mX+37Ew3Pq4Wj/6Q6B7TUXIa8M=;
+	s=k20260515; t=1797246680;
+	bh=9C2M8Zr0XSViFQy6bJwMAOxDGooJIEfihNMN0o7qmfw=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=WEEO0Wq0GKXdTiakLAfjl1j6hK3bDCfCpUGrq5MMbQlCsvcvdP5+FFhxsW1vfHqPF
-	 Fru5qQ2FLcOIEQfKv4J+GYurK9lsepP9eZ6xTpdqB3bl5ZHlUAQSvlbf2/+j7u/Mwi
-	 xMk/s9m8OnLwNvvwW7MdnMjBe+wmUtGPgQXuriL6fuLs0+kZXvKlj5cBLdwZgtILms
-	 VVYbT3sQep5nm7NSA7x3+WWVjX6WeUhHyw8f5zKamWzHYmpEWxoS92ZA9BqccIBn3/
-	 EvuOhA/n4qML4kiCoaylBKsY7wLExnPxidYk7Gg0sKuD0HLNw2S53hEfDA6nblJq9c
-	 DQnuihlX2L+yA==
-Message-ID: <sashiko-outbox-268389@kernel.org>
+	b=fu/PqCS5uomaj0s+xRr5G5mBthvpjsL886839v5R+7KkULSKbVsivew5yaEQDOgQ7
+	 eYPDOb5KMZl0gpdUREsZ3L12TYuktNVB59UgyAxiFlglxl/fT3X5jmH0PbtD22XnVj
+	 S/9W9rfEEYB3+GeurURcI+4P7vdmRReIiBSFQ1uxWOa1uLgldlgop4JiXqhT5nk5MU
+	 lmzAcuVJrXdVTmodwIWAJQ1o7RLsORpSfxxGq9tGz+HUuILwVN230tkCUq/CAicm3n
+	 L1l30W81XRexKT6lPJx4ZYIjtzh/wfPc2nFwL69OyIX3hYiYbRD3YNPlGJH23yulb4
+	 J3eUCeK4rBFSQ==
+Message-ID: <sashiko-outbox-268391@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v8 11/15] dmaengine: arm-dma350: Configure peripheral
- transfers
+Subject: Re: [PATCH v8 06/15] dmaengine: virt-dma: Find submitted
+ descriptors by cookie
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Jelly Jia" <jelly.jia@cixtech.com>
 Cc: devicetree@vger.kernel.org, dmaengine@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, vkoul@kernel.org, Frank.Li@kernel.org
-In-Reply-To: <20261214105632.1938335-12-jelly.jia@cixtech.com>
+In-Reply-To: <20261214105632.1938335-7-jelly.jia@cixtech.com>
 References: <20261214105632.1938335-1-jelly.jia@cixtech.com>
- <20261214105632.1938335-12-jelly.jia@cixtech.com>
+ <20261214105632.1938335-7-jelly.jia@cixtech.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: dmaengine@vger.kernel.org
@@ -61,142 +61,190 @@ List-Unsubscribe: <mailto:dmaengine+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:dmaengine+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 11:10:39 +0000
+Date: Mon, 14 Dec 2026 11:11:19 +0000
 
-Thank you for your contribution! Sashiko AI review found 3 potential
+Thank you for your contribution! Sashiko AI review found 10 potential
 issues to consider:
-- [High] dmaengine: arm-dma350: device_config() misinterprets non-zero
-  addr_width
-- [Medium] dmaengine: arm-dma350: missing min_burst and max_burst
-  capability reporting
-- [Low] dmaengine: arm-dma350: d350_device_config() mixes goto and
-  scoped_guard()
+- [High] dmaengine: fsl-edma: NULL deref in fsl_edma_desc_residue() on
+  submitted desc
+- [High] dmaengine: virt-dma: vchan_find_desc() breaks issued-only
+  caller contract
+- [High] dmaengine: st_fdma: NULL deref in st_fdma_desc_residue() for
+  submitted desc
+- [High] dmaengine: stm32-dma3: CCR corruption and bad residue on
+  submitted desc
+- [High] dmaengine: NULL deref of chan->desc in stm32_dma_desc_residue()
+- [High] dmaengine: NULL deref of lchan->desc in
+  loongson2_cmc_dma_desc_residue()
+- [High] dmaengine: slab OOB read and stale MMIO in
+  usb_dmac_get_current_residue()
+- [Medium] dmaengine: ls1x-dma: invalid query and iterator deref in
+  ls1x_dma_tx_status()
+- [Medium] dmaengine: at_hdmac: hw reg read and u32 underflow in
+  atc_get_residue()
+- [Medium] dmaengine: stm32-mdma: wrong residue and in_flight_bytes for
+  submitted desc
 --
 
-commit 75cb4ead635002455a6dc5b3ea9e63a49036cf8c
+commit c592102ded17acc9ce55aa718bb43a0805e88460
 Author: Jelly Jia <Jelly.Jia@cixtech.com>
 
-dmaengine: arm-dma350: Configure peripheral transfers
+dmaengine: virt-dma: Find submitted descriptors by cookie
 
-This commit adds peripheral slave configuration, per-channel capability
-reporting, reference-counted resource address mapping, and OF request-line
-translation for Arm DMA-350.
+This commit extends vchan_find_desc() to also search vc->desc_submitted
+in addition to vc->desc_issued when looking up a descriptor by cookie.
 
-Link: https://lore.kernel.org/axMZG43wX_tu2Qu7@SMW015318/
+Link: https://lore.kernel.org/axMSOE878y14TYUM@SMW015318/
 
-> diff --git a/drivers/dma/arm-dma350.c b/drivers/dma/arm-dma350.c
-> index 0144b6ed8f8d2..67a101bed2362 100644
-> --- a/drivers/dma/arm-dma350.c
-> +++ b/drivers/dma/arm-dma350.c
-
-[ ... ]
-
-> @@ -267,10 +305,160 @@ static void d350_desc_free(struct virt_dma_desc *v=
-d)
-
-[ ... ]
-
-> +static void d350_device_caps(struct dma_chan *chan, struct dma_slave_cap=
-s *caps)
-> +{
-> +	struct d350_chan *dch =3D to_d350_chan(chan);
-> +	u32 widths =3D d350_chan_widths(dch);
-> +
-> +	caps->src_addr_widths &=3D widths;
-> +	caps->dst_addr_widths &=3D widths;
-> +	if (!d350_slave_supported(dch))
-> +		caps->directions &=3D ~(BIT(DMA_MEM_TO_DEV) | BIT(DMA_DEV_TO_MEM));
-> +}
-
-[Severity: Medium]
-Should min_burst and max_burst be reported in dma_slave_caps (or on
-dmac->dma in d350_probe())?
-
-d350_check_slave_config() enforces a 1..16 burst limit, while min_burst
-and max_burst remain 0 in dma_get_slave_caps().  Clients that derive
-burst lengths from caps.max_burst, such as drivers/spi/spi-stm32-ospi.c,
-end up passing 0 or a value above 16 and fail with -EINVAL.
-
-> +static int d350_check_slave_config(struct d350_chan *dch,
-> +				   struct dma_slave_config *config)
-> +{
-
-[ ... ]
-
-> +	if ((config->src_addr_width && !config->src_maxburst) ||
-> +	    (config->dst_addr_width && !config->dst_maxburst))
-> +		return -EINVAL;
-> +
-> +	return 0;
-> +}
-> +
-> +static int d350_device_config(struct dma_chan *chan,
-> +			      struct dma_slave_config *config)
-> +{
-
-[ ... ]
-
-> +	if (config->src_addr_width) {
-> +		new->src_dma =3D dma_map_resource(dma->dev, config->src_addr,
-> +						config->src_addr_width,
-> +						DMA_TO_DEVICE, 0);
-> +		if (dma_mapping_error(dma->dev, new->src_dma))
-> +			goto err_free_config;
-> +	}
-> +	if (config->dst_addr_width) {
-> +		new->dst_dma =3D dma_map_resource(dma->dev, config->dst_addr,
-> +						config->dst_addr_width,
-> +						DMA_FROM_DEVICE, 0);
-> +		if (dma_mapping_error(dma->dev, new->dst_dma))
-> +			goto err_unmap_src;
-> +	}
+> diff --git a/drivers/dma/virt-dma.c b/drivers/dma/virt-dma.c
+> index 7961172a780dd..05a32a9079587 100644
+> --- a/drivers/dma/virt-dma.c
+> +++ b/drivers/dma/virt-dma.c
+> @@ -72,6 +72,10 @@ struct virt_dma_desc *vchan_find_desc(struct virt_dma_=
+chan *vc,
+>  		if (vd->tx.cookie =3D=3D cookie)
+>  			return vd;
+> =20
+> +	list_for_each_entry(vd, &vc->desc_submitted, node)
+> +		if (vd->tx.cookie =3D=3D cookie)
+> +			return vd;
 
 [Severity: High]
-Does treating any non-zero src_addr_width or dst_addr_width as a
-peripheral endpoint reject valid slave configurations and map physical
-address 0?
+Does broadening vchan_find_desc() to search vc->desc_submitted break the
+issued-only contract that existing dmaengine callers rely on?
 
-In struct dma_slave_config, src_addr is unused for DMA_MEM_TO_DEV and
-dst_addr is unused for DMA_DEV_TO_MEM, while clients may still populate
-the memory-side width with maxburst =3D=3D 0 (as in dw_spi_dma_config_tx()
-in drivers/spi/spi-dw-dma.c), causing -EINVAL here.
+Since fe045874aaf4 ("dmaengine: virt-dma: vchan_find_desc()"), drivers
+have assumed desc_issued is empty whenever no transfer is active, or that
+any descriptor returned by vchan_find_desc() has already been issued.
+Returning unissued descriptors triggers NULL pointer dereferences,
+hardware register corruption, and wrong residue reports in several
+drivers (detailed below), and the Fixes: tag would carry those
+regressions into stable trees.
 
-Clients that set both widths and maxbursts while leaving the memory-side
-address at 0 (such as starfive_aes_dma_init() in
-drivers/crypto/starfive/jh7110-aes.c) pass validation and call
-dma_map_resource() on physical address 0.
+Should the affected drivers be updated first, or should this be a
+separate opt-in helper for drivers that can query desc_submitted?
 
-That installs an IOMMU mapping for physical page 0 in the DMA-350 domain
-(and trips CONFIG_DMA_API_DEBUG if PFN 0 is RAM, or fails with -ENOMEM
-when dma-ranges excludes address 0).
+[Severity: High]
+Can this trigger a NULL pointer dereference in fsl_edma_desc_residue()?
 
-> +	new->slave =3D *config;
-> +	kref_init(&new->ref);
-> +
-> +	/* Prepared descriptors retain the mappings of their configuration. */
-> +	scoped_guard(spinlock_irqsave, &dch->vc.lock) {
-> +		old =3D dch->config;
-> +		dch->config =3D new;
-> +	}
-> +	d350_config_put(old);
-> +
-> +	return 0;
-> +
-> +err_unmap_src:
-> +	if (config->src_addr_width)
-> +		dma_unmap_resource(dma->dev, new->src_dma,
-> +				   config->src_addr_width, DMA_TO_DEVICE, 0);
-> +err_free_config:
-> +	kfree(new);
-> +	return -ENOMEM;
-> +}
+When dmaengine_tx_status() queries a submitted descriptor on an idle
+channel (fsl_chan->edesc =3D=3D NULL), fsl_edma_tx_status() now gets a
+non-NULL vdesc and calls fsl_edma_desc_residue(fsl_chan, vdesc, false).
+That function ignores vdesc and dereferences fsl_chan->edesc->dirn and
+fsl_chan->edesc->n_tcds directly, crashing the kernel.
 
-[Severity: Low]
-This isn't a bug, but d350_device_config() mixes goto-based error
-unwinding with scoped_guard() in a new function.  Cleanup API
-conventions prefer either spin_lock_irqsave() / spin_unlock_irqrestore()
-with the goto labels, or converting the function to scope-based cleanup.
+If another transfer is active, fsl_edma_desc_residue() also computes the
+length of fsl_chan->edesc instead of the queried submitted descriptor.
+
+[Severity: High]
+Will st_fdma_desc_residue() dereference a NULL fchan->fdesc for a
+submitted descriptor?
+
+Before this change, desc_issued was always empty when fchan->fdesc was
+NULL.  Now st_fdma_tx_status() receives a non-NULL vd on an idle channel
+and calls st_fdma_desc_residue(fchan, vd, false), which ignores vd and
+dereferences fchan->fdesc->n_nodes, causing a NULL pointer dereference.
+
+[Severity: High]
+Can stm32_dma_desc_residue() dereference a NULL chan->desc here?
+
+When dmaengine_tx_status() queries a submitted descriptor before
+stm32_dma_issue_pending() while chan->desc is NULL, stm32_dma_tx_status()
+enters else if (vdesc) and calls stm32_dma_desc_residue().  That function
+unconditionally dereferences chan->desc->cyclic, causing a NULL pointer
+dereference.
+
+If another transfer is active, it also reads the active channel's
+hardware remaining bytes and checks chan->desc->cyclic, corrupting the
+reported residue for the queued descriptor.
+
+[Severity: High]
+Does loongson2_cmc_dma_desc_residue() hit a NULL pointer dereference on
+lchan->desc for an unissued descriptor?
+
+On an idle channel (lchan->desc =3D=3D NULL), loongson2_cmc_dma_tx_status()
+now gets a non-NULL vdesc from desc_submitted and calls
+loongson2_cmc_dma_desc_residue(), which unconditionally dereferences
+lchan->desc->cyclic.
+
+When another transfer is active, it reads the active channel's CCR and
+CNDTR registers and folds that hardware state into the queued
+descriptor's residue.
+
+[Severity: High]
+Can usb_dmac_get_current_residue() read out of bounds past desc->sg[] on
+a recycled submitted descriptor?
+
+When a transfer finishes in usb_dmac_isr_transfer_end(), desc->sg_index
+is left at desc->sg_len (up to desc->sg_allocated_len).  Pooled
+descriptors reused by usb_dmac_prep_slave_sg() keep that stale sg_index
+until usb_dmac_chan_start_desc() zeroes it.  Because
+usb_dmac_chan_get_residue() now matches desc_submitted while chan->desc
+is NULL, it passes that stale sg_index to usb_dmac_get_current_residue(),
+reading past the end of the flexible desc->sg[] array.
+
+Even for a fresh descriptor with sg_index =3D=3D 0,
+usb_dmac_get_current_residue() subtracts stale idle-channel USB_DMADAR
+or USB_DMASAR register values from sg->size, corrupting the residue.
+
+[Severity: High]
+Can stm32_dma3_chan_set_residue() corrupt the active transfer's
+STM32_DMA3_CCR register when querying a submitted descriptor?
+
+stm32_dma3_tx_status() passes any descriptor returned by
+vchan_find_desc() directly to stm32_dma3_chan_set_residue().  When
+another transfer is running on the channel, that function suspends the
+channel and writes the unissued descriptor's swdesc->ccr into
+STM32_DMA3_CCR(chan->id) on both suspend and resume, overwriting the
+active transfer's hardware configuration.
+
+It also reads the active or idle channel's CLLR, CBR1, and CDAR
+registers, producing a bogus or zero residue (or a dev_err() failure).
+
+[Severity: Medium]
+Does ls1x_dma_tx_status() issue an invalid hardware query and dereference
+a list-head sentinel for a submitted descriptor?
+
+When vchan_find_desc() matches an unissued descriptor,
+ls1x_dma_tx_status() calls ls1x_dma_query() under chan->vc.lock with
+interrupts disabled, writing LS1X_DMA_ASK_VALID and busy-polling up to
+3 ms on an unstarted or unrelated channel.
+
+Because hardware next_phys does not match any LLI in the unissued
+descriptor, list_for_each_entry() exits on the list-head sentinel:
+dev_dbg() then dereferences a bogus &lli->phys inside desc->vd when
+enabled, and list_for_each_entry_from() runs zero iterations, returning
+a residue of 0 instead of the descriptor's length.
+
+[Severity: Medium]
+Will atc_get_residue() read unrelated hardware registers and underflow
+the residue for a submitted descriptor?
+
+atc_get_residue() treats any descriptor returned by vchan_find_desc() as
+actively running on hardware and reads DSCR and CTRLA.  For linked-list
+transfers, hardware DSCR matches none of the unissued descriptor's LLIs,
+so atc_get_llis_residue() subtracts len down to 0 and
+atc_calc_bytes_left(0, ctrla) returns 0 or underflows u32 when CTRLA is
+non-zero.
+
+Single transfers similarly subtract an idle or unrelated active transfer's
+CTRLA count from desc->total_len, yielding a corrupted or underflowed
+residue.
+
+[Severity: Medium]
+Does stm32_mdma_desc_residue() report wrong residue and in_flight_bytes
+for an unissued descriptor?
+
+stm32_mdma_tx_status() passes any vchan_find_desc() match to
+stm32_mdma_desc_residue(), which ignores its curr_hwdesc argument and
+reads hardware CISR, CLAR, and CBNDTR.  On an idle channel where CLAR is
+0, the final node's hwdesc->clar =3D=3D 0 matches immediately and returns a
+residue of 0 instead of the descriptor's length.
+
+When another transfer is active, the loop sums the full descriptor and
+adds the active transfer's CBNDTR on top, while also populating
+state->in_flight_bytes from that unrelated transfer.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214105632.1938=
-335-1-jelly.jia@cixtech.com?part=3D11
+335-1-jelly.jia@cixtech.com?part=3D6
