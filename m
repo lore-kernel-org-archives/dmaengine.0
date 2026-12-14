@@ -1,56 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797227442;
-	b=MHNJtjsmIfiksgNNBoBIl40SStaiCoXQE40WAUlG7vY8NRB05SwbH1K5+r7LBKZDxJXI
-	 KNW3d76WOggXcnaA97sFye03GczubLJfi34iEOOYkl69gYP2NZLYV/adqX8+7sMtlPYaP
-	 J1hUnP7rItPqDDo7PPExCoTW+sM0TPIuCYQOEatEovY8jDkzl/wl3rhkdX0MJ0LuUFU7O
-	 jSne6afSXfktvnNnGJ9s4QGKrNLAmrPBiRVlXHkimhlLHAvPVHYPR8RYnyGie2DMEIsiS
-	 /j9T0AAzV0YEnTozMPQV6RrK10Lnb50qH2RZzYxXYzqY3dpJf3I7o4+A4Ow8U/XuikA==
+	t=1797229397;
+	b=XKpQHzAUhDzbVdPPWwKpnXQUAgkgphfUfMxrsu/EoC2chrMjImdGJWQe6ncbnwHmvPVO
+	 cc8JjfGWz8kev55Gf+Zj4mEscVOwsH7j0gFOb7qVcpG3Fpkehuxe4z4DI5d8zO7khqwYq
+	 AKXzbNqbOaOQstqNr3gyojACFZzhpRXpFzEqIF/GIZbQCkFGQ/SpUSNqkK50kv2Wq3UqF
+	 n4rbM+NgZpuTyvyquQik7WCEnF51w1sHDRp1FAEgJM9jMmqCq7H3kLKYpAcobUyxZG3ip
+	 SmAbQgsx0/EzmiEWwrP+6AjdqHx937xShFtqX7HRycJd2kJqe85qRBB8pi6T6MWPeBg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797227442;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=7WNOBDmYJ9ghuhRFLBnOp50U3S2OvxmcxcBxTmggpSw=;
-	b=bjOnbYxaKLFaycW+lj4I424QyivHzlMV5qOO4BLkqEukBBcuvmwjBvmi6d4TLLOztSdU
-	 oyzDWC4hzHrngfbdHXkg2BH/TlJJDxZlo6iqshX+M1kNQm4VUFKVwM/5E/jz901Z5k4ag
-	 CAtkC0F9G7rsAXnpQ9y18Eu+tQiYp6MVRboxfGIWiznL76aftcxhseCFy5y6RaMfVjYb6
-	 txaTd5XCIsjNTawHmD+vU7qNl1kPtTwkdileanIxEPOjeN2+kaShs0jbWdBrBVRF8IhbG
-	 r20KgNJ1MHRHXUC+TvSIf0m/k5/Cq//AvESh7MnJoWl3OsAMT3ateVTiyh5sn71HgvA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797229397;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=tjBxBXExyy9WLefYOQ4nHcOgOQ5o+ZNc0xlxhA3bZ8E=;
+	b=CnucMfcmwCuvmkIcQTPlf6DVB3o2qCAS4EBvxBUT8kt46s+OQmgp3ci1qf6T8gGl7yNm
+	 06qJy8UTA0udLgXAQQ+Sv6LWplF5fOuwEU7I0wOSDWRYqlgWK+hjuX2BCyY/ezv6zI4JK
+	 lsKZk28t7n9p7Yn+GeYx2cCA+/MQzwGgR8z4K07YTOo9DXq8mZNGh2VqZqGl+9I6QBoTT
+	 AuremhLuHdL1Pa9iVn82ha6M1Ai98k89A2+fQQYWw4JWMCW+ki9+2wU8y46k5f2XPt63H
+	 nJiE5DDlDMZ3IbenwUtNdF/hLxoDBGh+DQMXgvo+lFGm8Ug7RalCKa5z69BHsrNt+kQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FR+caBoh;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qfdF4b9k;
+	arc=none smtp.remote-ip=209.85.214.179
+Received: from mail-pl1-f179.google.com (mail-pl1-f179.google.com [209.85.214.179])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4AD77606A31D
-	for <dmaengine@vger.kernel.org>; Mon, 14 Dec 2026 05:50:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65491606A329
+	for <dmaengine@vger.kernel.org>; Mon, 14 Dec 2026 06:23:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 65491606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FR+caBoh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A6BD91F00936;
-	Mon, 14 Dec 2026 05:50:41 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797227441;
-	bh=7WNOBDmYJ9ghuhRFLBnOp50U3S2OvxmcxcBxTmggpSw=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=FR+caBohduwl1DOse1d75dJ3swJp4qwgb8yRx6/12J3RhAw7YJCwh+U6k8HAB17Io
-	 uCqPhl8jJ4P+r+EYCsJ9E9H/21MYdnqJTfi3W2XINM4eAnuxIZTNeaU/IGW6zU6n9a
-	 1aMmfEO4aFx/6nIkEDwucH4FpeuvAwzv7y7HAUSf9Kz4i88iGsRk7AhBRfQi0GmV3u
-	 3+sPE798sR8TbezvSHhyl0hK1kRwx0Aag7OBn2vgz4fB/VGVlicOhqEmD8CgKC6tup
-	 7/DtJESlk2Su2tBBGb2hcDavaKrzZeUGPgfTbyAslkx8W+5dadikFf+IL9KW8NAu9f
-	 Vm+eXDCMAUp4g==
-Message-ID: <sashiko-outbox-267858@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] dmaengine: ti: omap-dma: Bring back errata i378
- workaround
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Thomas Zhang" <zht_304@163.com>
-Cc: dmaengine@vger.kernel.org, vkoul@kernel.org, Frank.Li@kernel.org
-In-Reply-To: <20261214053147.372439-1-zht_304@163.com>
-References: <20261214053147.372439-1-zht_304@163.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qfdF4b9k
+Received: by mail-pl1-f179.google.com with SMTP id d9443c01a7336-2f020d0169eso14598705ad.0
+        for <dmaengine@vger.kernel.org>; Sun, 13 Dec 2026 22:23:17 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797229397; x=1797834197; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=tjBxBXExyy9WLefYOQ4nHcOgOQ5o+ZNc0xlxhA3bZ8E=;
+        b=qfdF4b9kfMNfcB1CdC3THUJW0xUd93IjQ86ZAmy/HXh2ynC43RNKb+bq6ikOFuIj3g
+         iUdBhYrO8qlJbLXwJzqIB5OkWJnH/eblqDMpS1ZC02SO9jYBWLyTofa5CtiNhHKF/IIs
+         NoIeqzwZv+zh/i/dgxuVlgPLx3tqfV4i3jQkvKO3vROykS0mH4nco6KeA9WauxfX0ao+
+         a+ds9vU+eLPDG4cmR8SjA2T+CruL3dJyBd5IV2ZTvIX/5AO22BElPTKWI6GtyqqNNon7
+         aCY1/o4RJ3tJ3BfkUJj8bk9GCwvKLMrGzhW1WbSQVXdehuWbIDWSbj9HtYGQMxlmjHCh
+         Ch9A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797229397; x=1797834197;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=tjBxBXExyy9WLefYOQ4nHcOgOQ5o+ZNc0xlxhA3bZ8E=;
+        b=pYmS5wqpIuY0rssRdjaFPftD2WrYvkUfce5FmVxQqJZEy3ATJq6nncaGajfvd0QTSG
+         wOQAR7dE4YwWMkSIW8uA/Cu48450Ab8LfA1e96sNcYBPhgAT/W5artd6A7mnL+2Y369n
+         nQVQgDJXv5Ox9UC+9SKhSLOfpGd+4TgNRyJU7cTFa7EDxcAWxUkR5nDYf0b3LC4msJV7
+         Q9Jr70m5MwNP2gu0Cj8mBSK13QTDPSmmNs32X43PVxmYZVwcVgHDmCEOSvGTWYPNXQ+6
+         tltxa7nTWLqqr2tcVRg8NJL3hRrkjhODC6HE7Bglad+m1Z1PnZ6Xxlx0HL1ZJY/UjwQp
+         3BYQ==
+X-Forwarded-Encrypted: i=1; AL+hErGnX3uOGJrzPdRdLNPBYS5Z0zAvluBhKbJ7X/A4rHypjqqQVqV6rzlU8KwCV1ISt0a5fBxKoCrNzg4=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8jF0NQd3Gzad2vh3uJNdy9uINuCjzlepDOFme80FSxOILux/b6
+	F8VsDbRE3yQVsPeaFEl6vW08Y7ob8SHApORNUlPMUSNmsgfYPaMxO/z1
+X-Gm-Gg: AZFdTZf5ZIXz2SO8i40R9IsYKD0Fd0NS4eq91uJf0alK+cmpeLStoQRVo3vape6D/Ex
+	2a+EAFhudjy1xXaMd6SmxEdJZ+BMoVdhf48oPk4WBTSUrmMkj4lGH1Y2Q5fcTIKYweqYlPeIfKI
+	XyP1Cn7p84sgCdfBw5nVRVeAb/tHZh5ppNyVrQhWm2ik1khOA6eaF9zuG72aBJEXG2Ro5HS4oX8
+	Xz79bQKY7FJuZ6re/TUoeOtjz31iQQfyMoFPGKwf2YbnlK9Rv/x91oUpOfWWuNgKWPzyrW1FAS1
+	ryvgE3/mabjQ4mpH0Ze2aWZHQ8NSdGyVdynwjtym6ghk8Ix72rJZ1dj/rQJqXz3cv01Z3JWKBZS
+	h9ga05snkDyL6vXZ/fDtBBwvc3NURoq62bhj4+E+1HOEsY5/XYbmHIx4xkuhmu/m1Ep5qcIiVBL
+	VJSAbZRUcAmUNotfmr1OS03+Om2Y6ng8OVaXNG0ZD4pvVaRKKztbXMR/mT1gi8RxRICvmT6UgWx
+	4Cai9cTKD5V0ZmdULxjSIAULqByPPyZzY/2UH35Q230LfOgjQ4yCWJYSv9FdneONI2FkMFjU/G/
+	dLPepBrgrCPW7O77enFhIsG3g0kDapR3g6494znvYq9+EZUXhFZ+BgeU3jSZ9UlJTAlGAIRAvtC
+	ZI+4pLAh8mePW/NU=
+X-Received: by 2002:a17:902:ccc8:b0:2e9:5c55:c46a with SMTP id d9443c01a7336-2f4a91f3325mr39065315ad.7.1797229396655;
+        Sun, 13 Dec 2026 22:23:16 -0800 (PST)
+Received: from localhost.localdomain (60-250-196-139.hinet-ip.hinet.net. [60.250.196.139])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f4b3b9586bsm32261725ad.56.2026.12.13.22.23.13
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 13 Dec 2026 22:23:16 -0800 (PST)
+From: Shan-Chun Hung <shanchun1218@gmail.com>
+To: ychuang3@nuvoton.com,
+	schung@nuvoton.com,
+	vkoul@kernel.org,
+	Frank.Li@kernel.org,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	kees@kernel.org,
+	gustavoars@kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	dmaengine@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-hardening@vger.kernel.org
+Cc: Shan-Chun Hung <shanchun1218@gmail.com>,
+	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
+	Frank Li <Frank.Li@nxp.com>
+Subject: [PATCH v5 1/2] dt-bindings: dma: nuvoton,ma35d1-pdma: Document MA35D1 PDMA controller
+Date: Mon, 14 Dec 2026 14:23:05 +0800
+Message-Id: <20261214062306.1936887-2-shanchun1218@gmail.com>
+X-Mailer: git-send-email 2.25.1
+In-Reply-To: <20261214062306.1936887-1-shanchun1218@gmail.com>
+References: <20261214062306.1936887-1-shanchun1218@gmail.com>
 X-Mailing-List: dmaengine@vger.kernel.org
 List-Id: <dmaengine.vger.kernel.org>
 List-Post: <mailto:dmaengine@vger.kernel.org>
@@ -60,156 +112,95 @@ List-Unsubscribe: <mailto:dmaengine+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:dmaengine+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 05:50:41 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [Medium] dmaengine: ti: omap_dma_callback() skips errata i378 abort on
-  cyclic transfers
-- [Medium] dmaengine: ti: omap_dma_abort() omits FIFO drain, i541
-  handling, and mb()
-- [Medium] dmaengine: ti: IRQSTATUS_L1 cleared before omap_dma_abort()
-  causes spurious IRQ
-- [Low] dmaengine: ti: omap_dma_callback() leaves tx_result.residue zero
-  on abort
---
+Add binding for Nuvoton MA35D1 PDMA controller.
 
-commit b2fb5e4464d2268915da57b5738db0a57970a219
-Author: Thomas Zhang <zht_304@163.com>
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Reviewed-by: Frank Li <Frank.Li@nxp.com>
+Signed-off-by: Shan-Chun Hung <shanchun1218@gmail.com>
+---
+ .../bindings/dma/nuvoton,ma35d1-pdma.yaml     | 71 +++++++++++++++++++
+ 1 file changed, 71 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/dma/nuvoton,ma35d1-pdma.yaml
 
-dmaengine: ti: omap-dma: Bring back errata i378 workaround
+diff --git a/Documentation/devicetree/bindings/dma/nuvoton,ma35d1-pdma.yaml b/Documentation/devicetree/bindings/dma/nuvoton,ma35d1-pdma.yaml
+new file mode 100644
+index 000000000000..d05971662a5d
+--- /dev/null
++++ b/Documentation/devicetree/bindings/dma/nuvoton,ma35d1-pdma.yaml
+@@ -0,0 +1,71 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/dma/nuvoton,ma35d1-pdma.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: Nuvoton MA35D1 PDMA controller
++
++description:
++  The MA35D1 SoC has four Peripheral DMA (PDMA) controllers. Each controller
++  has 10 channels and performs memory-to-memory, memory-to-peripheral and
++  peripheral-to-memory transfers.
++
++maintainers:
++  - Shan-Chun Hung <shanchun1218@gmail.com>
++
++allOf:
++  - $ref: dma-controller.yaml#
++
++properties:
++  compatible:
++    const: nuvoton,ma35d1-pdma
++
++  reg:
++    maxItems: 1
++
++  clocks:
++    maxItems: 1
++
++  interrupts:
++    maxItems: 1
++
++  resets:
++    maxItems: 1
++
++  "#dma-cells":
++    const: 2
++    description:
++      The first cell is the PDMA channel number. The second cell is the
++      peripheral request source number, as listed in the reference manual.
++
++required:
++  - compatible
++  - reg
++  - clocks
++  - interrupts
++  - "#dma-cells"
++
++unevaluatedProperties: false
++
++examples:
++  - |
++    #include <dt-bindings/interrupt-controller/arm-gic.h>
++    #include <dt-bindings/clock/nuvoton,ma35d1-clk.h>
++    #include <dt-bindings/reset/nuvoton,ma35d1-reset.h>
++
++    soc {
++        #address-cells = <2>;
++        #size-cells = <2>;
++
++        dma-controller@40080000 {
++            compatible = "nuvoton,ma35d1-pdma";
++            reg = <0x0 0x40080000 0x0 0x2000>;
++            interrupts = <GIC_SPI 18 IRQ_TYPE_LEVEL_HIGH>;
++            clocks = <&clk PDMA0_GATE>;
++            resets = <&sys MA35D1_RESET_PDMA0>;
++            #dma-cells = <2>;
++        };
++    };
++
++...
+-- 
+2.25.1
 
-This commit adds omap_dma_abort() and calls it from omap_dma_callback()
-on OMAP2_DMA_TRANS_ERR_IRQ when DMA_ERRATA_i378 is set, disabling the
-channel and aborting the current descriptor before starting the next one.
-
-> diff --git a/drivers/dma/ti/omap-dma.c b/drivers/dma/ti/omap-dma.c
-> index 93b6a46820854..bfec6997d811d 100644
-> --- a/drivers/dma/ti/omap-dma.c
-> +++ b/drivers/dma/ti/omap-dma.c
-> @@ -536,6 +536,18 @@ static int omap_dma_stop(struct omap_chan *c)
->  	return 0;
->  }
-> =20
-> +static void omap_dma_abort(struct omap_chan *c)
-> +{
-> +	uint32_t val;
-> +
-> +	val =3D omap_dma_chan_read(c, CCR);
-> +	val &=3D ~CCR_ENABLE;
-> +	omap_dma_chan_write(c, CCR, val);
-> +
-> +	omap_dma_chan_write(c, CICR, 0);
-> +	c->running =3D false;
-> +}
-
-[Severity: Medium]
-Can omap_dma_abort() return while the channel still has active bursts or
-FIFO data draining?
-
-Unlike omap_dma_stop() right above it, omap_dma_abort() does not call
-omap_dma_drain_chan(), omits the DMA_ERRATA_i541 NO_IDLE handling needed
-on OMAP34xx source-triggered channels, clears CICR after CCR_ENABLE, and
-skips mb() and CSR/CLNK_CTRL cleanup.
-
-Because omap_dma_callback() immediately calls omap_dma_start_desc() and
-vchan_cookie_complete(), the hardware can still access freed client DMA
-buffers or linked-list t2_desc descriptors (DMA use-after-free) and
-corrupt the newly programmed transfer.
-
-Can this reuse omap_dma_stop() or share its drain and i541 handling?
-
-[ ... ]
-
-> @@ -612,19 +624,42 @@ static void omap_dma_callback(int ch, u16 status, v=
-oid *data)
->  	struct omap_chan *c =3D data;
->  	struct omap_desc *d;
->  	unsigned long flags;
-> +	struct omap_dmadev *od =3D to_omap_dma_dev(c->vc.chan.device);
-> =20
->  	spin_lock_irqsave(&c->vc.lock, flags);
->  	d =3D c->desc;
-> -	if (d) {
-> -		if (c->cyclic) {
-> -			vchan_cyclic_callback(&d->vd);
-> -		} else if (d->using_ll || c->sgidx =3D=3D d->sglen) {
-> +
-> +	if (!d)
-> +		goto out;
-> +
-> +	if (c->cyclic) {
-> +		vchan_cyclic_callback(&d->vd);
-> +	} else {
-> +		if (unlikely(status & OMAP2_DMA_TRANS_ERR_IRQ)) {
-
-[Severity: Medium]
-Should the OMAP2_DMA_TRANS_ERR_IRQ check and errata i378 abort also run
-for cyclic transfers?
-
-omap_dma_prep_dma_cyclic() enables CICR_TRANS_ERR_IE and self-linking via
-CLNK_CTRL_ENABLE_LNK on OMAP2+, where DMA_ERRATA_i378 applies to all
-channels.  Because the error check is in the else branch, a transaction
-error leaves the channel enabled and self-linked in hardware.
-
-The client is then notified via vchan_cyclic_callback() with
-DMA_TRANS_NOERROR as if a period completed normally.  Aborting a cyclic
-channel will also need to clear CLNK_CTRL_ENABLE_LNK (as omap_dma_stop()
-does) without freeing the descriptor via vchan_cookie_complete().
-
-> +			dev_warn_ratelimited(c->vc.chan.device->dev,
-> +				     "DMA error (csr 0x%04x) on channel %d\n",
-> +				     status, ch);
-> +			/*
-> +			 * Errata i378: the channel is not disabled by the hardware after a
-> +			 * transaction error, so make sure it is stopped before a new transfer
-> +			 * gets programmed.
-> +			 */
-> +			if (od->plat->errata & DMA_ERRATA_i378) {
-> +				omap_dma_abort(c);
-
-[Severity: Medium]
-Will clearing IRQSTATUS_L1 before omap_dma_abort() allow a spurious
-interrupt to prematurely complete the next descriptor?
-
-omap_dma_irq() clears CSR and IRQSTATUS_L1 before calling
-omap_dma_callback(), while CCR_ENABLE and CICR are still set on an
-errata-i378 channel, and dev_warn_ratelimited() runs before
-omap_dma_abort():
-
-<hardirq>                             sDMA
-omap_dma_irq()
-  omap_dma_get_csr(c)
-  omap_dma_glbl_write(IRQSTATUS_L1)
-  omap_dma_callback()
-    dev_warn_ratelimited(...)
-                                      raises another event on channel
-                                      re-latches BIT(ch) in IRQSTATUS_L1
-    omap_dma_abort(c)
-    omap_dma_start_desc(c)            /* starts next descriptor d2 */
-      omap_dma_clear_csr(c)           /* CSR cleared; IRQSTATUS_L1 stays */
-omap_dma_irq() re-enters
-  csr =3D omap_dma_get_csr(c)           /* reads 0 */
-  omap_dma_callback(ch, 0, c)
-    vchan_cookie_complete(&d2->vd)    <-- DMA use-after-free of d2
-
-Because omap_dma_callback() does not check that a completion bit is set
-in status, the csr =3D=3D 0 callback completes d2 while it is still running.
-Clearing CSR and IRQSTATUS_L1 after stopping the channel (and before
-omap_dma_start_desc()) avoids this.
-
-> +				d->vd.tx_result.result =3D DMA_TRANS_ABORTED;
-> +				omap_dma_start_desc(c);
-> +				vchan_cookie_complete(&d->vd);
-
-[Severity: Low]
-Does this leave d->vd.tx_result.residue at 0 on an aborted transfer?
-
-omap_dma_probe() advertises DMA_RESIDUE_GRANULARITY_BURST on OMAP2+, so
-callback_result clients expect tx_result.residue to report untransferred
-bytes.  Here it stays 0, and omap_dma_start_desc() overwrites the channel
-position registers before vchan_cookie_complete() runs.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214053147.3724=
-39-1-zht_304@163.com?part=3D1
