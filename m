@@ -1,57 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797239286;
-	b=pNnXs/CnRtdI7gzR497ngW7aN4GklHOmMrdvvPFhGv6zPUyVwB1MuOaKwQCE61xWx0IT
-	 hndFIr1HWAvJ/8Ms4QSoIpyblxrj8tEU7rNXtRe6jrBjHplWjY8MPqt+iACLmRgzPjHu/
-	 bn2FKAv+KkpQVkk8fZ9wLuLJI2WSqiY3XG+vJDPxJmlBzC7Dzm8acbdWIEzTZZhQzE5Ou
-	 JmJBsNKeEQ7yUIY5VErL5BOzQ4RgxyQPbhNDVvGKk0vH4/mFgYOEd71MiGvXYBViZAZp3
-	 04yZoMf1rwL+j8KD0Jnhkl4S8mo2CvvhWwtx96nrXbnwW5wVpnIxpjQ7lnIXSpbtwlg==
+	t=1797239287;
+	b=rsyLYXCJr6ufHiCvrPrA07A2nrbScQWPtXJfQC9FS2/FMn/dOCfTiPArJ7h3mNvA/Nex
+	 e5HUtXLHke8eew69rZorBSir1hhdCnekRs0C2lgHxyzfafaIA+UA1B7n685wfDI4rOjfY
+	 +pnx0qUVWiAj3iiGkBfd5fOw9jEtoDM3sUk8ToUOrHdtHDoNj62+xRpIXmjtQjf8vqhmC
+	 6kaGdeANgD14lhBAEnyFLtg2HKA9XEltyCORnc9md1ySF7PPdbgEqf6s/jRu9cVyN8Pn7
+	 MJVGyu4nolt3ZQ9x+bZfW1On+vl1SD1/J0t36tlHCFawn8AYd63AJnkV/FIlC6AIrCA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797239286;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797239287;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=4asDsSNHTf6N736m4fREK09UJESSB05RNUOZCZmgUQc=;
-	b=jXwxJzlh9t39P9EyiU01D8bI0WznYYuBgz6GAOyojpr9+8McwI4i+E0kgO+3hv/jNR/O
-	 IDcnX/E52jgHl4FaU8SsbHBDVROKR0OpI5RQyNGz2ABcg0cH7tBzul4cJE20ePwCy3cGx
-	 lucv8eqm/MWP4CjUqGfZig5Etx0jarN8JdurtdE9DD36n68CZoSX1lfDUOYkKdf1bvo9q
-	 DX5dIgGoKJd1Agd6kUW9P3oh/FqOGA2YkWIRYrakx44VNFGDejD0pU7eA9+OIk16WIz/1
-	 fc8QG2uwKVBy36iVqvPj9zoICrVho7qViNzDxupgy+Mg8efYVHzfFEo16d6yeiFI8/w==
+	bh=fUlI7iNjvCISKLTzqjbgrlzR9jj3wMWik/OBCz/Acg0=;
+	b=hurrbRqUxuSE0IsFIfB+2mIW/7sDoIaRPvOFCFPGtO5hm0+2/V9LO0a4fTlMBz9HIy5N
+	 3X8wC+nPMmRfMCYy/TJhVWCRTycULWaT/y1oK3BAL3HTp+WfmLwvzDxLj41mmw+BIcjx2
+	 JnzGzm08TkCQtMSJplxRhKHWWxiSUZ44fBKgfFWYyeQSpjz48qSLniK+0k4nPNkr76pZS
+	 KVaP0J2c543/nrVSFnXuCbd0CyEc8NuUXoVBOPusREdemRiILuhaWNuUFwjh5taT/MvaZ
+	 c+WobIjOUrRTREEkPj0N2W+0jPCybkrqvT/iDUrI8dXycpdD4k4wA3iBDs+Xqk+U4UQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lOSQxSr2;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NJ0ACT6O;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4681A6074A9C;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A20260753E3;
 	Mon, 14 Dec 2026 09:08:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lOSQxSr2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7BCEE1F02803;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NJ0ACT6O
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1A4471F01811;
 	Mon, 14 Dec 2026 09:08:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797239286;
-	bh=4asDsSNHTf6N736m4fREK09UJESSB05RNUOZCZmgUQc=;
+	bh=fUlI7iNjvCISKLTzqjbgrlzR9jj3wMWik/OBCz/Acg0=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=lOSQxSr2izTA62USA3iqUBSrunx57nch9BpxsXSA3RhmNQ/BTWC8qw+Wb3U19bt+j
-	 kK/Go7D9T1plRosMnUtj+TpQBgtB2KOOFVXyxo0T80wI8IYjYauLLRzac22S5Cd4OJ
-	 IB1vCPpeNsolmwBxAmbTaI8h9+2V2Ol2bsP5oHf9RtUNwepWHgArYQMYeT+AWQ0H12
-	 kCiLIlo9PySwwLN8X/S0UnnZT0K+saymhXbgUv3D9+ebV7QytgaoG1vDyuURRttIku
-	 bxNVKFj7OwZmTltZLpfvtPERtJTGiBxDJH2e4UwJhe0y0hQs1MWReQSY4lNcdVOflZ
-	 KP6/AMiZb8BiQ==
-Date: Mon, 14 Dec 2026 10:08:03 +0100
+	b=NJ0ACT6OTNLVo5Q87TXQjX+jQdomq/v9fElsNa517DbnXcDHz7JD0djNeFjVrjDDn
+	 Favo4yNR9yw77vDzd5Yhp7NgPJXfLDKTWBXqDZzmuxwVtNMhX7OUHVYm4tniH+tXIX
+	 K6zC1P2X36yKbO9g08KW9xYmAlf9JRG2xTzPgw/96Yko+aBvlOPVk9zHEU3yMwONkO
+	 6hx+DGJ+5PfIie3I1N3l7f5BgLjPaT0pIvx3KNXHSwsMOsXN2neClS7L+2ibDKdYyT
+	 aR8bveG8kr+CG9LyKNeGt41WuSrD3qC9k9HZQdTxv7q/dn5Tj2O43BcriVfQVtudyf
+	 hp1ZkAS28y5sg==
+Date: Mon, 14 Dec 2026 10:08:04 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
-	Srinivas Neeli <srinivas.neeli@amd.com>, Marek Vasut <marex@nabladev.com>, 
-	Michal Simek <michal.simek@amd.com>, Vinod Koul <vkoul@kernel.org>, 
-	Suraj Gupta <suraj.gupta2@amd.com>, dmaengine@vger.kernel.org, Alex Bereza <alex@bereza.email>, 
-	Frank Li <Frank.Li@kernel.org>, Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>, 
-	linux-arm-kernel@lists.infradead.org, Radhey Shyam Pandey <radhey.shyam.pandey@amd.com>
-Subject: Re: [PATCH] dmaengine: xilinx_dma: request channel IRQ after channel
- setup
-Message-ID: <20261214-nippy-aggressive-porcupine-07d6d3@quoll>
-References: <20261211150211.1670341-1-yuanfuxie@stu.pku.edu.cn>
+Cc: linux-kernel@vger.kernel.org, Dave Jiang <dave.jiang@intel.com>, 
+	stable@vger.kernel.org, Vinod Koul <vkoul@kernel.org>, Frank Li <Frank.Li@kernel.org>, 
+	Vinicius Costa Gomes <vinicius.gomes@intel.com>, dmaengine@vger.kernel.org
+Subject: Re: [PATCH] dmaengine: idxd: initialize perfmon before setting up
+ interrupts
+Message-ID: <20261214-dynamic-agile-raccoon-67f3dc@quoll>
+References: <20261211132534.1369608-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailing-List: dmaengine@vger.kernel.org
 List-Id: <dmaengine.vger.kernel.org>
 List-Post: <mailto:dmaengine@vger.kernel.org>
@@ -63,68 +60,52 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261211150211.1670341-1-yuanfuxie@stu.pku.edu.cn>
+In-Reply-To: <20261211132534.1369608-1-yuanfuxie@stu.pku.edu.cn>
 
 
-On Fri, 11 Dec 2026 23:02:07 +0800, Yuanfu Xie wrote:
-> xilinx_dma_chan_probe() registers the channel interrupt handler with
-> request_irq() before chan->start_transfer is assigned and before the
-> channel tasklet is set up: request_irq() is at
-> drivers/dma/xilinx/xilinx_dma.c:3133, the start_transfer assignments
-> at :3141-3150 and tasklet_setup() at :3165 (master b83b037f934e).
-> From the moment request_irq() returns, xilinx_dma_irq_handler() can
-> run concurrently with the rest of the probe. If the DMA status
-> register reports a pending interrupt, for example leftover status
-> bits on a device after reset, the handler takes the FRM_CNT/DLY_CNT
-> branch and calls chan->start_transfer(chan) (:2036). That pointer is
-> still NULL at this point, because the channel is allocated with
-> devm_kzalloc(), so this is a NULL function pointer call in hard
-> interrupt context and it crashes the kernel.
+On Fri, 11 Dec 2026 21:25:33 +0800, Yuanfu Xie wrote:
+> idxd_probe() calls idxd_setup_interrupts() before perfmon_pmu_init().
+> The former registers the MSI-X handler with request_threaded_irq(),
+> which enables the interrupt immediately. idxd_misc_thread() calls
+> perfmon_counter_overflow() when a performance-monitor overflow
+> interrupt is reported, and that function dereferences idxd->idxd_pmu,
+> which is only assigned by perfmon_pmu_init(). A pending perfmon
+> overflow that survives a device reset, or any overflow reported
+> during probe, crashes the kernel with a NULL pointer dereference in
+> perfmon_counter_overflow().
 > 
-> Trace from a v7.3 KASAN test kernel with an unmodified xilinx_dma
-> module, on a synthesized platform device; the test environment
-> preloaded the channel status register with a pending IRQ bit, held
-> the probe thread for 3 s right after request_irq() with a kretprobe
-> and raised the interrupt in that window, as a device with leftover
-> status bits would:
+> Initialize the perfmon PMU before the interrupts are set up, and tear
+> it down on the error path after that point.
 > 
->  BUG: kernel NULL pointer dereference, address: 0000000000000000
->  #PF: supervisor instruction fetch in kernel mode
->  Oops: Oops: 0010 [#1] SMP KASAN NOPTI
->  CPU: 1 UID: 0 PID: 87 Comm: repro Tainted: G           O        7.3.0 #1 PREEMPT(lazy)
->  RIP: 0010:0x0
+> The crash seen when the interrupt arrives during the window:
+> 
+>  BUG: KASAN: null-ptr-deref in perfmon_counter_overflow+0xb1/0x240 [idxd]
+>  Read of size 4 at addr 0000000000000410 by task irq/24-idxd-mis/329
 >  Call Trace:
->   <IRQ>
->   xilinx_dma_irq_handler+0x25c/0x270 [xilinx_dma]
->   __handle_irq_event_percpu+0x115/0x430
->   handle_irq_event+0x59/0xc0
->   handle_level_irq+0x120/0x250
->   </IRQ>
+>   <TASK>
+>   perfmon_counter_overflow+0xb1/0x240 [idxd]
+>   idxd_misc_thread+0x525/0xac0 [idxd]
+>   irq_thread_fn+0x45/0xb0
+>   irq_thread+0x275/0x470
+>   kthread+0x1dc/0x220
+>   ret_from_fork+0x3ca/0x530
+>   </TASK>
 > 
-> On a real device the same crash happens whenever the interrupt fires
-> in this window while the status register carries an IRQ bit.
-> 
-> Move the request_irq() block after the start_transfer assignments and
-> tasklet_setup(), so the handler is registered only once the state it
-> uses is ready. The code between the old and the new position has no
-> failure exits, so the resource state at every existing failure path
-> is unchanged.
-> 
-> Fixes: c0bba3a99f07 ("dmaengine: vdma: Add Support for Xilinx AXI Direct Memory Access Engine")
+> Fixes: 0bde4444ec44 ("dmaengine: idxd: Enable IDXD performance monitor support")
 > Cc: stable@vger.kernel.org
 > Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 > ---
->  drivers/dma/xilinx/xilinx_dma.c | 22 +++++++++++-----------
->  1 file changed, 11 insertions(+), 11 deletions(-)
+>  drivers/dma/idxd/init.c | 9 +++++----
+>  1 file changed, 5 insertions(+), 4 deletions(-)
 > 
-> Tested in a QEMU guest on a v7.3 kernel with KASAN and lockdep, with the
-> xilinx_dma module built from an unmodified v7.3 source: a test environment
-> synthesized the platform device, preloaded the channel status register with
-> a pending IRQ bit, held the probe thread for 3 s right after request_irq()
-> with a kretprobe and raised the interrupt in that window, producing the
-> crash above in 3/3 runs.  With this patch applied the same test gave no
-> oops in 1/1 run and the probe ran to completion; there are no new compiler
-> warnings with W=1, and checkpatch --strict is clean on master b83b037f934e.
+> Tested on a v7.3 kernel (x86_64, KASAN + LOCKDEP) with the unmodified
+> driver bound to a QEMU virtio-serial-pci device through a dynamically
+> added PCI ID and a stubbed register BAR. Injecting a perfmon overflow
+> interrupt right after request_threaded_irq() dereferences the NULL
+> idxd->idxd_pmu in perfmon_counter_overflow() (3/3 runs); with this
+> change applied the same injection produces no warning. Both the
+> unmodified and the patched module build with W=1 without new warnings;
+> checkpatch --strict is clean.
 > 
 
 You sent multiple independent patches, to multiple independent
