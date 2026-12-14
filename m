@@ -1,55 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797244185;
-	b=hqSgkKsztPfF5IP/KQJ4yA596TMO0WQrgUfhPkZOFJZOM7oRrpkAAUStAmL51j740I+c
-	 SRf+lfDE20uhELoGFGmmoGyXa3GSGIQtvolqxuUStAarV+jd/XjbmgaXXuOELoq5UJguU
-	 q99oT/ZsWVeEoUQ3dNGnKmZ231C3lh4x07LJiCYCcVJSJdGyh7yjaBW9uqWEbXGYZsoEb
-	 4YOOkt1Ql0OUwGfkXdSMURiFpSeDIwHNdaFuH0nLld9YY+3ZXwk40MCCA8Qn+Mur0BpjR
-	 Za4ooEKb/TB6kONS2F78WsaZVgtEaJgNPHCyMqT9EjwCPhQzzNOQ61Y0T+4ILm2k6Kw==
+	t=1797244320;
+	b=2eH9CkncIkIc1Qg59Ywx7Iee29xSQ+Gi/YS4VpGEz11xsk+6uKAHSb39JvfOwGqseX4a
+	 IAwWMphMzF3sf0Oi/7EzNvpSZDeQ7nanv+v2RImQxB8aVin97XCvBzHOxM59xT6vi99Cm
+	 fNUEO4cm3JiF/3xWgR6ZxWUjfmuHQ6Gs+kWup8NPNnXAwY6LfKt8eyoTExaxDI8HXAc5Y
+	 vxZdADQEs9N8ncjkBqehXJE8q7ZBIzIZ2wY6YlgFW3cYuD7z89ZZxNsIqUS5+w5Q6DfKe
+	 pYIQhPysKJft56K9Qnx6fOU4P/lsAIZF8WvIwCBvG0RP72UjhhjXgQr6iaY40yzEI1A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797244185;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=9OIJ4dGf2t7hTLjOaL2Phyk05k9HTInayn+Z0fNas4E=;
-	b=J4fT08E+mvodkOPPmaAa0gbD7wP83SU5ogWfTpxJOrEsXqMa6Da5kJZLdaG0OOXoQMoM
-	 D/rSKLHSAmHHOiYZ52eJkRk6ka4v4exkcn5aijHm+/oBSFRm3Vg/8qr+cQj+duStZFOfg
-	 nwFk8iymRErQ4f2MR9vshwcIwWAN0TV7aGR+jvN9qlc5jJ9nmW2ebo+mvrgLC0znSb2F4
-	 eJn1njBa6oNjjAXr0BFbLJ4Z2L2ERndM4+1IcSF2oY05JvGtOmhqThnk7LAq9OibY7B+G
-	 B4v3kEJrJZgC2L2w6AQYkU0otR4zXM8nhIOVmHlBCC78EbXLL3KAe7tIgPtbJmZaKGA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797244320;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=uaQpmQN5Cyhelk3v1hR8X1SSjOujQMbQoT+xXl4TOpw=;
+	b=FpxtJW1aUpE6l1HTJ/xr4xvrD7BlTC4uILnqYnOKj9K3Njq6VDXtWJnGPS+Xsx94gCbE
+	 X4XcTPKV2EZw5ADR1t2caagoN3eGysXKl4Bzh3J4zu963k6SWH6zNsdLgsjAKCRD2K9F0
+	 8LoAutUmDHMnGafHufBinkpafjgUl1e6SnNfFrEQa/K8UG2tf4zGXdzQm5ikJ2hqgC5t6
+	 E5Os78hHwwem6W1DZZeAHWWIR9931c/dhrLumIkm2haOTOl/j2L0L2ADI4UzrHutYa/mP
+	 6+nBR47+/sEIgaHz/kNq9YA/tgUY+8E4FnzN6VGg1ZsAbaKgK7mlXOhOFlMnzmRFIYA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=okRYrsJB;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jkhCiKZB;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1821606A31D;
-	Mon, 14 Dec 2026 10:29:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FC14606A31D;
+	Mon, 14 Dec 2026 10:32:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=okRYrsJB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8427F1F00936;
-	Mon, 14 Dec 2026 10:29:44 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jkhCiKZB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A454A1F00936;
+	Mon, 14 Dec 2026 10:31:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797244185;
-	bh=9OIJ4dGf2t7hTLjOaL2Phyk05k9HTInayn+Z0fNas4E=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=okRYrsJBzZCgWK6vIu05ABHVAzeNZlhC79wVuqjPPgIyj9PlAtZkccucKCdJoJGzR
-	 cnd+/3/XkeF6DXj8RwcOu58ofS2L3biFye0l4sd2DyjG1vTtNXrcbmL+GB8x8xqYIZ
-	 6bc7hj04e+153nq4q3qZB+UPR5yu44HDRG6fR3VKHJx078w2xS3HioHsUu3gc+QSy5
-	 uwmq/4fCgQ1AkyxMY1bvstL5JrWvVOtMq+3tJNjfhnASxzcG4XWf6/qx5xJiuVc0Ej
-	 chapWtGwMIDm8lz84ukEMBzXSnSwbNJ0cyzpImqnht0xijGL/k4NskKD1cDW9rQwDp
-	 Z22OgeFINQCig==
-Date: Mon, 14 Dec 2026 11:29:42 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Baineng Shou <shoubaineng@gmail.com>
-Cc: vkoul@kernel.org, robh@kernel.org, krzk+dt@kernel.org, 
-	conor+dt@kernel.org, Eugeniy.Paltsev@synopsys.com, Frank.Li@kernel.org, 
-	dmaengine@vger.kernel.org, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v4 1/2] dt-bindings: dma: snps,dw-axi-dmac: add
- snps,axi-dma-2.03a
-Message-ID: <20261214-durable-toucanet-of-masquerade-4fc345@quoll>
-References: <20261210065513.429109-1-shoubaineng@gmail.com>
- <20261210065513.429109-2-shoubaineng@gmail.com>
+	s=k20260515; t=1797244319;
+	bh=uaQpmQN5Cyhelk3v1hR8X1SSjOujQMbQoT+xXl4TOpw=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=jkhCiKZB5c1JpdiqTDK8sEqZlHUOf7b1E7CelmcSfDfSyedqQtmQFPj1qVg0hlnyY
+	 ocntRkc7dsjyyFtxafsVQOXhHIOc/PvDSoRzQWxfNO7x91nt1OqieKJWUH8ggsunbT
+	 IJurPXP8Cj3ceNplfwkPbps+qMrsqb9HdTVIWA03o9W5Gzuojtkcn/0oKd8hyBCqUk
+	 bKaB02HjI27f693gNx8C+CePbv3JEqJ1FNnZv4nFjqoQxqX64rqgTT6zFbBhRJU5dU
+	 7Pk0GO2GmXXl6AaI2KhAMJu71lZoXqbZCJV61b8dnoODQqh3e33IX0WoN+nGHQj/Vt
+	 /Zc6KhgX7isSA==
+Message-ID: <sashiko-outbox-268307@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2] dmaengine: imx-sdma: Reclaim descriptors on idle
+ channel termination
+Reply-To: sashiko-reviews@lists.linux.dev
+To: shengjiu.wang@oss.nxp.com, dmaengine@vger.kernel.org, imx@lists.linux.dev
+Cc: vkoul@kernel.org, Frank.Li@kernel.org
+In-Reply-To: <20261214101810.2913059-1-shengjiu.wang@oss.nxp.com>
+References: <20261214101810.2913059-1-shengjiu.wang@oss.nxp.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: dmaengine@vger.kernel.org
 List-Id: <dmaengine.vger.kernel.org>
 List-Post: <mailto:dmaengine@vger.kernel.org>
@@ -59,17 +60,82 @@ List-Unsubscribe: <mailto:dmaengine+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:dmaengine+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261210065513.429109-2-shoubaineng@gmail.com>
+Date: Mon, 14 Dec 2026 10:31:58 +0000
 
-On Thu, Dec 10, 2026 at 02:55:12PM +0800, Baineng Shou wrote:
-> Add the snps,axi-dma-2.03a compatible for the 2.03a IP, which carries
-> the CHx_CFG SRC/DST_OSR_LMT fields absent from the 1.01a register map.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] dmaengine: imx-sdma: sdma_start_desc() leaves channel status
+  at DMA_ERROR
+--
 
-I think more of non-soc implementations are discouraged. You kind of
-received already feedback that a specific compatible is expected.
+commit 25c04c7bfd150058b16ac4aac193854bbf6a0998
+Author: Shengjiu Wang <shengjiu.wang@nxp.com>
 
-Best regards,
-Krzysztof
+dmaengine: imx-sdma: Reclaim descriptors on idle channel termination
 
+This patch changes sdma_terminate_all() to reclaim submitted descriptors ev=
+en
+when no transfer is active, while leaving prepared descriptors on
+desc_allocated until submission or channel release.  It also detaches each
+worker batch under vc.lock and only waits for hardware when an active trans=
+fer
+was stopped.
+
+> diff --git a/drivers/dma/imx-sdma.c b/drivers/dma/imx-sdma.c
+> index 049d08ee9dcef..c785e5b7af0ce 100644
+> --- a/drivers/dma/imx-sdma.c
+> +++ b/drivers/dma/imx-sdma.c
+
+[ ... ]
+
+> @@ -1200,15 +1214,24 @@ static int sdma_terminate_all(struct dma_chan *ch=
+an)
+> =20
+>  	if (sdmac->desc) {
+>  		vchan_terminate_vdesc(&sdmac->desc->vd);
+> -		/*
+> -		 * move out current descriptor into terminated list so that
+> -		 * it could be free in sdma_channel_terminate_work alone
+> -		 * later without potential involving next descriptor raised
+> -		 * up before the last descriptor terminated.
+> -		 */
+> -		vchan_get_all_descriptors(&sdmac->vc, &sdmac->terminated);
+>  		sdmac->desc =3D NULL;
+> -		schedule_work(&sdmac->terminate_worker);
+> +		sdmac->terminate_wait =3D true;
+> +	}
+> +
+> +	/*
+> +	 * Collect submitted work even if none is active. Leave prepared
+> +	 * descriptors on desc_allocated until submission or channel release.
+> +	 */
+> +	list_splice_tail_init(&sdmac->vc.desc_submitted, &head);
+> +	list_splice_tail_init(&sdmac->vc.desc_issued, &head);
+> +	list_splice_tail_init(&sdmac->vc.desc_completed, &head);
+> +	list_splice_tail_init(&sdmac->vc.desc_terminated, &head);
+
+[Severity: Medium]
+Can a preserved prepared descriptor run with sdmac->status stuck at
+DMA_ERROR?
+
+sdma_terminate_all() unconditionally calls sdma_disable_channel(), which se=
+ts
+sdmac->status =3D DMA_ERROR.  sdmac->status is only set to DMA_IN_PROGRESS
+during descriptor preparation in sdma_transfer_init(), not when
+sdma_start_desc() starts a transfer.
+
+If a client prepares a descriptor, calls dmaengine_terminate_async() or
+dmaengine_terminate_sync(), and then submits and issues that descriptor,
+sdma_tx_status() returns DMA_ERROR while the transfer is running.  For cycl=
+ic
+transfers, DMA_ERROR persists for the entire transfer and breaks clients su=
+ch
+as snd_dmaengine_pcm_pointer().
+
+Setting sdmac->status =3D DMA_IN_PROGRESS in sdma_start_desc() when startin=
+g a
+descriptor would avoid this.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261214101810.2913=
+059-1-shengjiu.wang@oss.nxp.com?part=3D1
