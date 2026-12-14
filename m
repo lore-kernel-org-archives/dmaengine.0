@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.65.8
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.66.17
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797265762;
-	b=IEnNRpHmoe7+l0JXbmfZfKWNhtzKdN6HdOZuwAp1DmlTSTs6iX0ThsNmjInAutgz2sJP
-	 LMmYptL3I8eWiPrUC4WwxO7J3c9VAuATUX/MBgj73AfjZr+zGB0Nnqvd8NIXnGj9ZjaZz
-	 HiWVtwHlYcC5X2QBBwGodrE4z66kWKTHTEwaWfjGOPze6M5qzg9k85VUIkTFsdhz7qaZk
-	 y1640k1CrdBofUmY74H5eMMlbhTSuvqMW+Sib5rtQHJh9zOeXmXxtBoPxphs6Eq3kRwrm
-	 BA9RZpVhE5iGkAkFY/DiwwX6Ciba4H+QHpfVPicc5/XIcbE4/7hYx9YCSO/degs2Tww==
+	t=1797266565;
+	b=hWcwkKMW8sGRXt8fv8QvHt5y2Elz78QKm+AiSb5103tjKkd28ehlrNy43TcP+VxP9r1E
+	 byJP0wFFqPqc+nCc2Mu7wGS3F9OUjb7jbIz4jKBZlaN4k4ev/LdooKt6n9fjgxmIOrHOE
+	 3D5mSLlH5BP294QaIXIbirYatwRlMCoM93jyVOeDiO+B5izuhOTf6r/mhC8TTbd7YY6Rm
+	 oC/h5obf+kEcJ9SH/lxvLxejkmB9chxAmQc1pLZHbBxr2uSV74OIQDb1bJPKyONTh6lhI
+	 Rkshki147BjIy3mhxAU3ttUiKIT03VDHQj7mqo3goBUFqkfZm9BOs+2GLfIli7zUqGA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797265762;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797266565;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
 	 Subject:Message-ID:References:Content-Type:Content-Disposition:
 	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
@@ -24,53 +24,53 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
 	 X-MS-Exchange-CrossTenant-UserPrincipalName:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=znS+XcZALKgqlfdreirVhiZu8XZY7XjDM4P1wju/PPA=;
-	b=FuOYCus1uRpCRBWBXgjzKMBHbKI00TVNL258pqpjqOhc3EhEoiS8nIuzprfGFD7XCQaJ
-	 bF/j7cb9LWjV0hq6nbsMSfa8CGmAN8CCEXxMy8l+QRC56SFvRomccGuu296C2Fyurnn7D
-	 JDtmAcPoG+rWmBA8Ib44NGoZFpB0W5MosMZUbkMLR8x8hikgdDJuFOvRr061IbZQEb+j2
-	 4HjO6nwys7yTcKbliUTmV/A5JXfYLQ7XLf76SD2h15hjnXq8cSRKqHWSUhJgYWJ7Q1eHF
-	 JopyHk+6SFPH57ZRPi1IC0mJ1KBnun/8hzX66B430aE4jog8G/V45vDOz2Hm+18JTng==
+	bh=Z+sEp4WXNKWsH5gpmvVv9i0990kCE1HCjzoizUx4ZP0=;
+	b=PQO+40nFfB8JvNfzukXY/yBgocLrC8xnBebxdgdD/hKwnySZbcSeYMpIPr/Qm04nDxY0
+	 2+cuZqzn2YFhwqy40MgyuNfhXqcJU2u765CSlAVz1T2/7NusD0xnT76p/mtgnkGSHNsn+
+	 Jr/t4St/Yn68wHM0ORFeBWOytOD7pHApcfH6EdslUn+IdLHZOKSoA8CC2opGUBbuLSSzF
+	 IROHmOfO5ez77o1rk8DD6ehGkfEET6UXYFFZd4o3SkL/m3Zxe9pOizRcXD+D4SF5Pl6mB
+	 wFK+kbH2V0TdmFn6Se3PAexWL138okc8yBzC+nAyU+0cRnxYiyA1nsDuTUMub4maKBg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.nxp.com;
 	spf=pass smtp.mailfrom=oss.nxp.com;
-	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=r3b2Szm8;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.65.8
-Received: from DU2PR03CU002.outbound.protection.outlook.com (mail-northeuropeazon11011008.outbound.protection.outlook.com [52.101.65.8])
+	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=xI7NyH4q;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.66.17
+Received: from DUZPR83CU001.outbound.protection.outlook.com (mail-northeuropeazon11012017.outbound.protection.outlook.com [52.101.66.17])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22AE2606A327;
-	Mon, 14 Dec 2026 16:29:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 22AE2606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 070EC606A699;
+	Mon, 14 Dec 2026 16:42:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 070EC606A699
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=r3b2Szm8
+	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=xI7NyH4q
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=FGXDJ1JcjV60w5sxY1NwLHBlFhjUX74WFeUuAN7pqnMXSvUSEqEb87AJuD5yW0ynQ55bNX/bi7ROiUo1phW/oHQHz+7MvhU9PN0nGjgs2E/RCg0swvpIfICbQmFhVmLYqe7tjMlU/LV5NrJ6pjAqLt/Jj3pZ3PHK532Kd070a6H+ox9dKoJ3BL/95szf6u+uxfIFzQMSWqmdstSGYKp55Qkhk3znbgJZCNKyP2I4uyxn+ZgBXXdibEJq32+nOUWQje1CQaLPvR5/MlyaJc8QqHb4rJ6yM/l2STAKTLdyHCMipC+irBDQmOIfoj0k1rGt4NtymK16DMIXgoAgH1z77Q==
+ b=HRYIsJdQzAoW38jDBzkBMUafx3Ix7c5ouW2nFQyyE38ZIbsoMSV68j3HE2jroBJsQFMdzv/Z9HxwrKgNDlvtz5agXFgpJN3lALoQ0btjLxMmVVHiLPvfWybeicoNKO6FiaHOIH3Npg9hvecBt2B1JadpvG52k8i5RA3lyEX0TJaRbN0rDKD/lmRoxIUlmLGONMipEKS14s0ZRSAzejBm4mFzW07cWqaMTC/3VLdmtFp1wHNEqQU64I+JNh1lwnx11K/kNdxaevQG+NpPki9WBiqNKUOKUyvuMKGDoAw9iOh4/gtu3SzVpu2BG2rAqWg4f+00Xkmtzt7ei1g6QaEtWQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=znS+XcZALKgqlfdreirVhiZu8XZY7XjDM4P1wju/PPA=;
- b=Gsg77nrrLhQEC8Yt9LTWOCDOKkA/3Ox+BCNmgFinbERavqy9JA1hFuuCJCjSmaUTbOtRfWD7bT808v+nyB+L+waeRcH5jB22n4qSGm1WqWuOmPIz+lWZBIunmGiExvQrZIkFQCbV+6W1clCvtKoozMS6Br+PoH+Q7zYeNSlzWJPtat3Ub6vBy2q+SWIH/aa5+TTrNYFmzDSSuXWaHBtfikviaxsAVei4VxnYQmyfb7anCbPFz2CI/NR2rSCCxLQMXsedWTMgs/gDvabDBkYyvzQM8BFHq9/BJxwAdU0RuHmLG9j0TLMvJYx0NARTY7YXzd74a3yWoqVHQPysh9bMaQ==
+ bh=Z+sEp4WXNKWsH5gpmvVv9i0990kCE1HCjzoizUx4ZP0=;
+ b=Ht2nSXMW+MbKECGjq/C1Z3r36Cr35ivTtQDcUnYIKlAcKXdBHNS8kfGSv+oGfTJE4WwZlUhQCD5IjJqITlx6bfIE1+Du/9menxm6AZVOEkvGavGleq0IA4roatKRVN6v5G8G2we3bYDDDXoHdsJOY/Utc6BBDts3pfv+Uiw9swBxAYGOmozBuShutQLOxvHYjJWiNZKAx40EvToaBdcSjN0tJgh+UXrv9BnfNclKXw1zka/yWbHN0zYOzMU8Ftr6rRM5htSCPjNRAA/vwuhakGDw7zFuoI2GT9eTqpR3Rmy+OKbkkFbvfV9mqEfj0czxQx4BFIfgEctyKxR4x6OEHA==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
  dkim=pass header.d=oss.nxp.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
  s=selector1-NXP1-onmicrosoft-com;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=znS+XcZALKgqlfdreirVhiZu8XZY7XjDM4P1wju/PPA=;
- b=r3b2Szm8CEqLDNJz6xsljtY3axfL7g9DwazOTszhF2UN1AI/HVqMwPrp1xjXRt69f5GUR0FuNU99iW0R6TOM5EoITLMm0NbZvCKrgcGx8Uh/zxJt6W003RHkWTM9hWpbwrGBBpf3xk9DBRbbwUHAhUzgQ+ARWyxE2eBTT27V7uoicsay1dKoQmOqVQV9gY7WMelA5xEHjw3pI/jsdf/V6TZw21cUqyquPHCe8N68AE6an4gC5oCPw8ims9tAf/xQwfbaa7xVJR89z6r3pjOqOnXVT2o3Na3IB1Ow+PpoI7kxDqdchuFkqVMO1xatzaF6hA5xrdALADvXbXI5qF6puA==
+ bh=Z+sEp4WXNKWsH5gpmvVv9i0990kCE1HCjzoizUx4ZP0=;
+ b=xI7NyH4qZD4nvkpgl5wAq5N429zUXsq/v8Bbp+EsqqI+Qbt9kB2A49ay+pJRRl8siy6pvQH7vZGwcfnT/lPlBkDAI8r+pcyjAbj6svWlkyY+b0Bji+B6xvq1ejrVH8STJUyEk0ATMqXkiK9QBeQ5TbyJf3w+70m+5+L43To2MDEi6sHLYwk0jnqRpWBduNhw6CKzltkv00kDZPyy46LVWC1UAgJr3U3fd3nD3fM31jOxKYaGnY7pUqtajw1occCje8v4nP4YZK608Z8Fa/ADojSfq9uPpZk3eMMEQ5VSsGLNkXpeFKB+1okWbvRjk7bZy1VIZhh3tAMULobjYK1dQg==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=oss.nxp.com;
 Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
- by GV1PR04MB517044.eurprd04.prod.outlook.com with HTTP via P2P; Mon, 14 Dec
- 2026 16:29:19 +0000
+ by AM9PR04MB7506.eurprd04.prod.outlook.com with HTTP via P2P; Mon, 14 Dec
+ 2026 16:42:38 +0000
 Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
  ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
  ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0709.014; Mon, 14 Dec 2026
- 16:29:19 +0000
-Date: Mon, 14 Dec 2026 10:29:10 -0600
+ 16:42:38 +0000
+Date: Mon, 14 Dec 2026 10:42:28 -0600
 From: Frank Li <Frank.li@oss.nxp.com>
 To: Jelly Jia <jelly.jia@cixtech.com>
 Cc: vkoul@kernel.org, Frank.Li@kernel.org, robh@kernel.org,
@@ -78,16 +78,16 @@ Cc: vkoul@kernel.org, Frank.Li@kernel.org, robh@kernel.org,
 	devicetree@vger.kernel.org, cix-kernel-upstream@cixtech.com,
 	dmaengine@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v8 11/15] dmaengine: arm-dma350: Configure peripheral
+Subject: Re: [PATCH v8 12/15] dmaengine: arm-dma350: Add slave scatter-gather
  transfers
-Message-ID: <ayAZVtU-oNzAv6k3@SMW015318>
+Message-ID: <ayAcdP_i_ti9_6cn@SMW015318>
 References: <20261214105632.1938335-1-jelly.jia@cixtech.com>
- <20261214105632.1938335-12-jelly.jia@cixtech.com>
+ <20261214105632.1938335-13-jelly.jia@cixtech.com>
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261214105632.1938335-12-jelly.jia@cixtech.com>
-X-ClientProxiedBy: PH7P220CA0036.NAMP220.PROD.OUTLOOK.COM
- (2603:10b6:510:32b::35) To MI3PR04MB12438.eurprd04.prod.outlook.com
+In-Reply-To: <20261214105632.1938335-13-jelly.jia@cixtech.com>
+X-ClientProxiedBy: SJ0PR03CA0196.namprd03.prod.outlook.com
+ (2603:10b6:a03:2ef::21) To MI3PR04MB12438.eurprd04.prod.outlook.com
  (2603:10a6:290:76::14)
 X-Mailing-List: dmaengine@vger.kernel.org
 List-Id: <dmaengine.vger.kernel.org>
@@ -98,125 +98,536 @@ List-Unsubscribe: <mailto:dmaengine+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:dmaengine+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|GV1PR04MB517044:EE_
+X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|AM9PR04MB7506:EE_
 X-MS-PublicTrafficType: Email
-client-request-id: 43f489bd-3257-4150-bda5-6214ff24532e
-request-id: 10e72f85-20ec-421a-7cf6-08df59ff66de
-X-MS-Office365-Filtering-Correlation-Id: 10e72f85-20ec-421a-7cf6-08df59ff66de
+client-request-id: 11847a2b-ad47-4f56-9765-88e7967a7c16
+request-id: 7c161817-38d3-4509-b48b-08df5a014398
+X-MS-Office365-Filtering-Correlation-Id: 7c161817-38d3-4509-b48b-08df5a014398
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|1800799024|7416014|19092799006|23010399003|366016|11063799006|5023799004|4143699003|56012099006|261009223027099003|6133799003|22082099003|18002099003|261022105027099003|261102123227099003|261026140227099003|261021121427099003|261022075727099003|261028144727099003|10067099003;
+	BCL:0;ARA:13230040|23010399003|19092799006|366016|376014|7416014|1800799024|56012099006|11063799006|4143699003|261009223027099003|6133799003|3023799007|18002099003|22082099003|261022075727099003|261028144727099003|261022115727099003|261102123227099003|261021133027099003|261021130227099003|261026135527099003|261026121527099003|261022113327099003|261021135927099003|261021123027099003|261022105027099003|261026140227099003|261026130827099003|261021121427099003|10067099003;
 X-Microsoft-Antispam-Message-Info:
-	X5uL+LcdezvZjz/cmRle3T1/jPpcjo7hVJMs1+GjvOp9YaHr7kWsg86c99XA9PNWZ1OmlBspUvTMgkXQVe+Q1fvbBxp+f7qBU/fMThtKOKpXqDJmcy4yYqKbHOKiMDV9pCw0q3xgPun0gUG31enJcElSkmbGEVTs+7xfK6OasVp9qY++eaMyrr9SZGkYyOFmA2HUcRUdAP3RQSvPi3Hwu/XW+/51bc0aF9QYYruZDOsUzqi8O0fiibxDKaRtXwvbTtZS0SsVKASBy8+DxqnBcdT3tDdac2T99YXE1mkR3hHVOXrKFATV3paokZVvKvrizLeVQk151uXOFSKetexTe8HJlA/9INa5PXTcbcHdafxdlD0cbyoYaJNMXN25sjo3mmm3OoUMp1J3QTltei496CeXZgkZ8jIfivT+zkYXqAu9/jz9iEqojXppEFQZXQoCS9x+IQMbvVLloGEAbMaSqncp9is3spuw2V9dM/KLFiXS6UnmO5KXaqvIbH9a4/WJCJ3Wy6oHw7BZ245TkhkLbUHTTUkO8pg+UQyBVBRyH/3gK/7zEtbPrdVtzKZzLwKHCqopwj+882gegXCfMf+KO/A5bi3r/j4QJZKJD2D7fSiwaljD7E7dlnkzaXVO9VWA
+	pBoAT/DAME0A04iWPK0zLXEopraUGrIFYk4YK6lM6W+cd+pynSWOOI6t3tLs4b/g5V7hF+yxJAPpT5zSxT0ijvsr54ULulO/omHT2NSg7y2MvuF3DXd5gk+DMrlQfIjUGK71QXmWrzszQ9+xpiykgoVbcCRZcX72uBiwPVJBnuEAp6vlJ9CV1oA28oky/oihpQjzBKLaF5Uc94MJvYnKUSEcEonrVdu33H73osgjwg83Gn1thc4EwnMlAyw32NL6W5ciJNV9CFIzReJCIih2wjvpaAJbOpppuBVlKbejWJCJ/B95Sllf3DSA5GzerBP0xHJ30VpuNVsFqfG4HJeYv3Zkc9c9yFZn6myM4tCuKXwujS2+qWQ3bZLMCKztGxyOycT7K8xX1qZ9aVKveDecqXtMH/ct9MR/y9wPbqbHVVmuDeF8W3KJmEXVE6ljiDQQVsd9s43DyjOYCBDXC998Gi4z6fFCFjSC1G79lEIUe72X/ygxCmKK61pPZBWIAwvHXBgcPZNjQdUKIiSaExDydfg9VCWyPiviAzGHtlJVLU2vUl98GkdKhGfafRGWjlkMmNWP1wZan/W9QNA40cr+6ff0caBBaNHtlSizsCs49RC8fEUaUYjRY65EWZ4eH2Na
 X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(376014)(1800799024)(7416014)(19092799006)(23010399003)(366016)(11063799006)(5023799004)(4143699003)(56012099006)(261009223027099003)(6133799003)(22082099003)(18002099003)(261022105027099003)(261102123227099003)(261026140227099003)(261021121427099003)(261022075727099003)(261028144727099003)(10067099003);DIR:OUT;SFP:1101;
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(19092799006)(366016)(376014)(7416014)(1800799024)(56012099006)(11063799006)(4143699003)(261009223027099003)(6133799003)(3023799007)(18002099003)(22082099003)(261022075727099003)(261028144727099003)(261022115727099003)(261102123227099003)(261021133027099003)(261021130227099003)(261026135527099003)(261026121527099003)(261022113327099003)(261021135927099003)(261021123027099003)(261022105027099003)(261026140227099003)(261026130827099003)(261021121427099003)(10067099003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?FJB30m08a1xuygPkH7ZG1nwSSPffv9klaeUZ8eR3bVRF6QqpN65DqC7sy6oY?=
- =?us-ascii?Q?ZEDkb/Mwpvha1EnqhEWiC77bAEk+qY3S8Rw8n3IT3pMo1UIPEMT897cz5qWm?=
- =?us-ascii?Q?QVl7aTyRife5bELeKK2EbsGLNenRqkOtbh6m9mz8+qhuZ3EnC05x1jEqfM49?=
- =?us-ascii?Q?uacu/nc/4c8mp3EWKqO601xwD4/5BU8GPOLJIpTKrL9LkE3KX1VTbOBzljpz?=
- =?us-ascii?Q?csM2ylLoMAzAaXOj6bRzQ5twssJ3DnhBZ49rrbUiAhbkC8naDGnwVaYhcfDr?=
- =?us-ascii?Q?1xm74qyEVVkOK4aWuMCxGHqZYb3haBB582bcKPVnqX0xgE+vVdjv0wFVO3V2?=
- =?us-ascii?Q?63KZ6vOMnYZk5km72YSafdwTcXOOIGQqIfsu4WayqjZM7GCcrmn9kND7cDwb?=
- =?us-ascii?Q?xMR0aRfDkg5kCYjNtv3oKPchiRuq5+z4y1U307zYYmZtlBwGV4/7HfAax2JL?=
- =?us-ascii?Q?AqPJwa3uBh3ahQedqT2TSY17V6jZ47Pvjp3Ccqgg1/REOEgAetZJYU7k9mV+?=
- =?us-ascii?Q?MnULY8Zd6bO8jQkhTsdNMpFZv+WOD9LnihGVHr8XmLIUddFavTgmlE0yvD3j?=
- =?us-ascii?Q?0Fq5Uex5oIa98+e9ktDGuceTQczcxPiU8YaSsiHO2F/5bFVcPepyotgLaODs?=
- =?us-ascii?Q?P/UVTrY/HN8z0wkTlpEQm4DNzwbgk6v+RGLR8RsNVA412pyRKJZjnmfcmxkQ?=
- =?us-ascii?Q?kl0sKBl/yt0LoJCYfUXMm6Zr4a/fkI0nfMx5wwX8HJ82nIHnctfHvNi8BBp+?=
- =?us-ascii?Q?7wLQAm26uw77ZA5YEDs0frMQ/UaYEHfXl8r0+OxJh3F716jXj23bWmw6B9kZ?=
- =?us-ascii?Q?ch8vBOdKiHaYs4Qg32E/eazD6D4YL99MDmEJyDsiyLSIuU1C5RWLvlA2n77Z?=
- =?us-ascii?Q?z1GGFvcxFnArpjt6F+EsvgkXIXTtCEU6mfsdNz6CaHVWOEJGbTeKnhfPaFSx?=
- =?us-ascii?Q?p3Dx9XE4uycXfSBw1BBqprVVJss98x4DpdsWqcCX9GO3E8jtV5OO/A6xyCeA?=
- =?us-ascii?Q?8uh1KZeBohD0Fdyu2PC/cNDcVSa/FBJ9Y/VdXPud8VQcEQbYkN6FSd2h8uaM?=
- =?us-ascii?Q?hdQRien75snhn2oJXiv8V85OYCj74JlHUI8mwS8cGUTqICXCgy0Aal/4gwHA?=
- =?us-ascii?Q?6C7eejdb1t5pDJNexZCW3QQlHxuotqh1tbzAo3uN3FxPzww7lboDb0zt0SzV?=
- =?us-ascii?Q?zjnM3CNWIK2XGbriQVZ13KLCZTGwdB05htaMdbBztJtSSR3LTdptLcWFWe7H?=
- =?us-ascii?Q?wdhO8dNhrZd3fHyNPgPxL+xC8VxqcnUKRjBwr4nTjU+6xKN4AnesTNr2E5xk?=
- =?us-ascii?Q?W5/+Mfoz6id0bDhDGuKq9watvBPW5aI9xNBDHs+Ip65O6xvrz/+8wGDXfOGz?=
- =?us-ascii?Q?6X90Dwwb9E+cnlwEt9ReCuC5IcELREv4WP8blVv6habwL39gVvNgAGUMZEXZ?=
- =?us-ascii?Q?w4kdJ5BIoQJGlG8ad3qUBR7NinFovVABxM6UXLSP5ImXKtZCJf5DflErr+DQ?=
- =?us-ascii?Q?eHHvXQHmMpv2IolYMhwji8CGtOw5LO3s8ID6fbmPutv8LUfdhYG5PXqK8EGZ?=
- =?us-ascii?Q?a/SCQyXMAXjL+0XNmCp/6py8To4MFcZeejRLB6scHjcqDt6vAFK5SWubI3LB?=
- =?us-ascii?Q?5/4PkQ177VDMfkN3L5ksya7MjP3Y99hwjwwIQHc1EzDnSG9JwRXkJ1oL3PKW?=
- =?us-ascii?Q?H9rtQjrthp5IRYoMoVJpLpW1/Glem+r83CgpdCp+S/KYf+bYM+m5zwuyyqAt?=
- =?us-ascii?Q?J4ZP2mgSjiHt3uZ1JEwEcf31tXIc+LuGFCWhUr8olyLoYsu5taFE?=
+	=?us-ascii?Q?GWTlvtrzDmpRU83E6etG3g3dIUEgIGxYKxoVf2fNnROlH8XN40VuR/azHSKn?=
+ =?us-ascii?Q?vNXxVK262FefBB86HXcTKxrbpYDdRvmDnG/IFytPMB6qj/HM4WyaNPEYMxgd?=
+ =?us-ascii?Q?9HBmSH8GkJOUDlkIZOCrigrl92mfvrI99w2NH3IMXRbAPcKnM0XHgclAAUGO?=
+ =?us-ascii?Q?BhSnU1TnC6Abyxs9xn5SLHfusQWxUqgqRQxvZUWh1y8PUGkTc1ubTSABJbBJ?=
+ =?us-ascii?Q?ncNx8Y0DzDed/FYpcBzqgvap80YON5u9xzVspmKjqkQCuUGlQw25ElumZWxy?=
+ =?us-ascii?Q?vxQwa/82RX1jTl3sOshcz226wIQ1k5VXL19hqPNV5zmJFVYuU7nE+eOVpTur?=
+ =?us-ascii?Q?FKZqvgTznD9Ztha/Tn+BYufZu4SH+fKQybQobF5gCM0GsXvSSOnyNk4hwb02?=
+ =?us-ascii?Q?B9g9p4JZknI98tNrTJA1BJTl6XS9aD9WIsQuY1Ut6cPjnOrk+eT4m0YqI5WD?=
+ =?us-ascii?Q?yG1/x7qv/D+YKVvEgY/r+f29eqI3Vp7ZczdxC25D6qyYlQ60kgfD0/wVarzP?=
+ =?us-ascii?Q?j9G6PT5ewrml2StQ0BIdyQS2Uei5sKTYZrpzk18cglFUXz6+u5NI+PkbYEgJ?=
+ =?us-ascii?Q?NBkoA+AwYSK+WyTi81Qwv1kNiIZzC2aOdry+ugspLHwaFgF6xf2ZTzEFBskv?=
+ =?us-ascii?Q?VbrGgNjpyRB00ghhmY/kWfIpG7AFjKU9ZYGIazJHS5p/KgXZz776iHomqdJz?=
+ =?us-ascii?Q?QplGkqn8GZxzLuLf0HyxE81T4q2+35YDxwC3J4Ggnu/RQpkZ663UZHxy1khM?=
+ =?us-ascii?Q?HDh6QAmSW8mGiYNd0tWK4xpAj6p5Qk5joHq0Xc0JLVWQt6OuKdEG7RH1esKI?=
+ =?us-ascii?Q?OixkCXzssfRnlhSCNpa4Siyh/pAHhF51nB3W7YbLyt0mX/1VvA/uphnYRXxQ?=
+ =?us-ascii?Q?5+Oy41gs/Fg3Uw8fKrRiPTynljUh/EdWILgmuv42oj8pu7EVBKSep3Tl8Ts3?=
+ =?us-ascii?Q?CRR9S1pdoMJEyP2iM3Ra3dxgGtiU62UWAINHxquExflsKloaqenK5UzDGAL4?=
+ =?us-ascii?Q?PILiKeDbWKKw8sIFu2zH04WaRDUbEBYn5U9vS5hknXGjVFZYwJp1b5S7vFWQ?=
+ =?us-ascii?Q?VsVwvkap6Hwrzkw7FM9c7kami9bwvYaP74SlV2IhVnqeRzTuu1v9VAqBUWsU?=
+ =?us-ascii?Q?IyUZgmU4DIPwcgJkCqmsyOrl+zsHpZBssoHFP7D3cgWV+RTmzEOkrqesX/D3?=
+ =?us-ascii?Q?eVQkDBKpQlJwVc6s08n1Lm557g2xKIYT1XYmxSwH9Ch6uXiPfXYXQ5ydcAyS?=
+ =?us-ascii?Q?+pUunrRX4y219WIw4PJczdx5u9U2hdzJMMrgXggAmSKMZCTzId3wiUCaXE0D?=
+ =?us-ascii?Q?r65Q3sCOFQMCvKwzOVVu8jIRRTCtTongGSdtAcddKdBTglLZK9g3zJluGxQv?=
+ =?us-ascii?Q?2+7I9PygB1kNdIUXoYwAhRIsc1m24iQpRLK86IM8/PA+9aRAEd4WRKRys6Yd?=
+ =?us-ascii?Q?7Im4Fm0P0yxe+a4J0TfsgPIp9qe6vpcJRa/sB4RdWc+bYUVZ35mQxhycXINu?=
+ =?us-ascii?Q?wYvtA2L8PsUaq+1BJgcLiq3FAUjEYintZUnMmoKtrmEkOlzGD8KqYNFFkxrB?=
+ =?us-ascii?Q?prC/8GStMv67tV1be2eXSNp+e7hpxpyE2HCwW/zomlKE10QxgweplqZfONtf?=
+ =?us-ascii?Q?gHkOO3887ZCD5H7f2efmg2hrRe7orTZsh9rJIO2uvuVw5eV0F9NBjoasYjp8?=
+ =?us-ascii?Q?FOs2CynQody8i+xzBQDde5+YAUZyX2B4mFN7/cq3z+v3KnoOVbvktgpmmCbw?=
+ =?us-ascii?Q?yKeHR4a89ZlD/X5eJsomGhC+kBLL+O/1CgI1znJUhb0Z3JNZbxAB?=
 X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 10e72f85-20ec-421a-7cf6-08df59ff66de
+X-MS-Exchange-CrossTenant-Network-Message-Id: 7c161817-38d3-4509-b48b-08df5a014398
 X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 16:29:18.9446
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 16:42:38.6911
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: brKyKhb/MxThkTv/3weZqYiGYw//3eNi4thRcKqO1cEfkoc7PEhK6um7Cgd7aJU5Fk+Hhnaz3CVcwSTWWrbjky71Gz2hjptffpER5yEvsIHSyO2l3gBp2Auv8idLTAvg
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: GV1PR04MB517044
+X-MS-Exchange-CrossTenant-UserPrincipalName: R9vthmE4XdtCVubYFR4ussvarwtttUBI7RVcHE1fEfWBbJOJFqGoHzJk/GIHyCoD0ijjazzjCvfhmYYMSJ7XNkdHPMmhryc4O/XAm1afzcVRG24dS4vIZdLLvyK8PmW3
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: AM9PR04MB7506
 
-On Mon, Dec 14, 2026 at 06:56:28PM +0800, Jelly Jia wrote:
+On Mon, Dec 14, 2026 at 06:56:29PM +0800, Jelly Jia wrote:
 > From: Jelly Jia <Jelly.Jia@cixtech.com>
 >
-> DMA-350 channels differ in trigger and bus-width support. Validate slave
-> configuration against each channel and register an OF request-line
-> translator which considers only registered, trigger-capable channels.
+> Add peripheral scatter-gather commands using the configured request,
+> bus width and burst length. Keep the first single-entry command embedded
+> in the descriptor and allocate linked commands from the coherent pool
+> for multi-entry transfers.
 >
-> Map peripheral resource addresses during device_config(), not on each
-> preparation. Retain the physical-to-DMA resource translation and keep a
-> reference to each mapped configuration while prepared descriptors use
-> it, so reconfiguration cannot invalidate their addresses.
->
-> Reject zero burst lengths for configured directions. Release mappings
-> on the last configuration reference, including failed setup and channel
-> release. Slave transfer callbacks are added in the following changes.
+> Retain the mapped configuration for each descriptor, validate alignment
+> and representable command lengths, and calculate residue from the
+> hardware link pointer and remaining transfer size. Load the initial
+> command through MMIO and publish links with the channel-enable writel.
 >
 > Link: https://lore.kernel.org/axMZG43wX_tu2Qu7@SMW015318/
 > Signed-off-by: Jelly Jia <Jelly.Jia@cixtech.com>
 > ---
->  drivers/dma/arm-dma350.c | 208 +++++++++++++++++++++++++++++++++++++++
->  1 file changed, 208 insertions(+)
+>  drivers/dma/arm-dma350.c | 349 +++++++++++++++++++++++++++++++++++++--
+>  1 file changed, 332 insertions(+), 17 deletions(-)
 >
 > diff --git a/drivers/dma/arm-dma350.c b/drivers/dma/arm-dma350.c
-> index 0144b6ed8f8d..67a101bed236 100644
+> index 67a101bed236..dea89099aa3f 100644
 > --- a/drivers/dma/arm-dma350.c
 > +++ b/drivers/dma/arm-dma350.c
-> @@ -12,9 +12,14 @@
->  #include <linux/dmapool.h>
->  #include <linux/io.h>
->  #include <linux/iopoll.h>
-> +#include <linux/kref.h>
-> +#include <linux/limits.h>
->  #include <linux/module.h>
->  #include <linux/of.h>
-> +#include <linux/of_dma.h>
-> +#include <linux/overflow.h>
->  #include <linux/platform_device.h>
-> +#include <linux/scatterlist.h>
->  #include <linux/slab.h>
->
->  #include "dmaengine.h"
-> @@ -202,12 +207,21 @@ struct d350_hw_cmd {
->  	dma_addr_t dma;
+> @@ -116,6 +116,10 @@
+>  #define CH_FILLVAL		0x38
+>  #define CH_SRCTRIGINCFG		0x4c
+>  #define CH_DESTRIGINCFG		0x50
+> +#define CH_TRIGINCFG_BLKSIZE	GENMASK(23, 16)
+> +#define CH_TRIGINCFG_MODE	GENMASK(11, 10)
+> +#define CH_TRIGINCFG_TYPE	GENMASK(9, 8)
+> +#define CH_TRIGINCFG_SEL	GENMASK(7, 0)
+>  #define CH_LINKATTR		0x70
+>  #define CH_LINK_SHAREATTR	GENMASK(9, 8)
+>  #define CH_LINK_MEMATTR		GENMASK(7, 0)
+> @@ -175,6 +179,18 @@ enum ch_ctrl_xtype {
+>  	CH_CTRL_XTYPE_FILL = 3
 >  };
 >
-> +struct d350_peripheral_config {
-> +	struct kref ref;
-> +	struct device *dev;
-> +	struct dma_slave_config slave;
-> +	dma_addr_t src_dma;
-> +	dma_addr_t dst_dma;
+> +enum ch_trigincfg_mode {
+> +	CH_TRIGINCFG_MODE_COMMAND = 0,
+> +	CH_TRIGINCFG_MODE_DMA_FC = 2,
+> +	CH_TRIGINCFG_MODE_PERIPH_FC = 3
 > +};
 > +
->  struct d350_desc {
->  	struct virt_dma_desc vd;
->  	union {
+> +enum ch_trigincfg_type {
+> +	CH_TRIGINCFG_TYPE_SW = 0,
+> +	CH_TRIGINCFG_TYPE_HW = 2,
+> +	CH_TRIGINCFG_TYPE_INTERNAL = 3
+> +};
+> +
+>  enum ch_cfg_shareattr {
+>  	SHAREATTR_NSH = 0,
+>  	SHAREATTR_OSH = 2,
+> @@ -221,6 +237,7 @@ struct d350_desc {
 >  		u32 command[16];
 >  		struct d350_slave_cmd slave;
 >  	};
-> +	struct d350_peripheral_config *config;
+> +	enum dma_transfer_direction direction;
+>  	struct d350_peripheral_config *config;
+>  	size_t ncmds;
+>  	size_t bytes;
+> @@ -310,6 +327,26 @@ static void d350_desc_free(struct virt_dma_desc *vd)
+>  	kfree(desc);
+>  }
+>
+> +static int d350_alloc_cmds(struct dma_chan *dchan, struct d350_desc *desc,
+> +			   size_t ncmds)
+> +{
+> +	struct d350 *dmac = d350_chan_to_dmac(to_d350_chan(dchan));
+> +	size_t i;
+> +
+> +	desc->ncmds = ncmds;
+> +	for (i = 0; i < ncmds; i++) {
+> +		desc->cmds[i].cmd = dma_pool_alloc(dmac->cmd_pool, GFP_NOWAIT,
+> +						   &desc->cmds[i].dma);
+> +		if (!desc->cmds[i].cmd) {
+> +			d350_free_cmds(dmac, desc);
+> +			desc->ncmds = 0;
+> +			return -ENOMEM;
+> +		}
+> +	}
+> +
+> +	return 0;
+> +}
+> +
+>  static bool d350_buswidth_supported(u32 widths, enum dma_slave_buswidth width)
+>  {
+>  	return width < BITS_PER_TYPE(widths) && (widths & BIT(width));
+> @@ -459,6 +496,172 @@ static struct dma_chan *d350_of_xlate(struct of_phandle_args *dma_spec,
+>  	return NULL;
+>  }
+>
+> +static u32 d350_device_transcfg(u32 maxburst)
+> +{
+> +	return FIELD_PREP(CH_CFG_MAXBURSTLEN, maxburst - 1) |
+> +	       FIELD_PREP(CH_CFG_SHAREATTR, SHAREATTR_OSH) |
+> +	       FIELD_PREP(CH_CFG_MEMATTR, MEMATTR_DEVICE);
+> +}
+> +
+> +static int d350_slave_params(struct d350_chan *dch,
+> +			     struct d350_desc *desc, dma_addr_t *dev_dma_addr,
+> +			     enum dma_slave_buswidth *width, u32 *maxburst)
+> +{
+> +	struct dma_slave_config *config;
+> +
+> +	scoped_guard(spinlock_irqsave, &dch->vc.lock) {
+> +		desc->config = dch->config;
+> +		if (desc->config)
+> +			kref_get(&desc->config->ref);
+> +	}
+> +
+> +	if (!desc->config || dch->req >= d350_chan_to_dmac(dch)->nreq)
+> +		return -EINVAL;
+> +	config = &desc->config->slave;
+> +
+> +	if (desc->direction == DMA_MEM_TO_DEV) {
+> +		*dev_dma_addr = desc->config->dst_dma;
+> +		*width = config->dst_addr_width;
+> +		*maxburst = config->dst_maxburst;
+> +	} else if (desc->direction == DMA_DEV_TO_MEM) {
+> +		*dev_dma_addr = desc->config->src_dma;
+> +		*width = config->src_addr_width;
+> +		*maxburst = config->src_maxburst;
+> +	} else {
+> +		return -EINVAL;
+> +	}
+> +
+> +	return *width && *maxburst ? 0 : -EINVAL;
+> +}
+> +
+> +static void d350_fill_slave_cmd(struct d350_chan *dch, struct d350_desc *desc,
+> +				struct d350_slave_cmd *cmd,
+> +				dma_addr_t mem, dma_addr_t dev_dma_addr,
+> +				size_t len, bool link, dma_addr_t link_addr,
+> +				enum dma_transfer_direction direction,
+> +				enum dma_slave_buswidth width, u32 maxburst,
+> +				enum ch_ctrl_donetype donetype)
+> +{
+> +	bool mem_to_dev = direction == DMA_MEM_TO_DEV;
+> +	dma_addr_t src_addr = mem_to_dev ? mem : dev_dma_addr;
+> +	dma_addr_t dst_addr = mem_to_dev ? dev_dma_addr : mem;
+> +	u16 xsize;
+> +	u16 xsizehi;
+> +	u32 devcfg;
+> +	u32 memcfg;
+> +	u32 trigcfg;
+> +	u32 header;
+> +	u32 ctrl;
+> +
+> +	desc->tsz = __ffs(width);
+> +	xsize = lower_16_bits(len >> desc->tsz);
+> +	xsizehi = upper_16_bits(len >> desc->tsz);
+> +	devcfg = d350_device_transcfg(maxburst);
+> +	memcfg = dch->coherent ? TRANSCFG_WB : TRANSCFG_NC;
+> +
+> +	trigcfg = FIELD_PREP(CH_TRIGINCFG_BLKSIZE, maxburst - 1) |
+> +		  FIELD_PREP(CH_TRIGINCFG_MODE, CH_TRIGINCFG_MODE_PERIPH_FC) |
+> +		  FIELD_PREP(CH_TRIGINCFG_TYPE, CH_TRIGINCFG_TYPE_HW) |
+> +		  FIELD_PREP(CH_TRIGINCFG_SEL, dch->req);
+> +
+> +	header = LINK_CTRL | LINK_SRCADDR | LINK_SRCADDRHI | LINK_DESADDR |
+> +		 LINK_DESADDRHI | LINK_XSIZE | LINK_XSIZEHI | LINK_SRCTRANSCFG |
+> +		 LINK_DESTRANSCFG | LINK_XADDRINC | LINK_LINKADDR |
+> +		 LINK_LINKADDRHI |
+> +		 (mem_to_dev ? LINK_DESTRIGINCFG : LINK_SRCTRIGINCFG);
+> +	ctrl = (mem_to_dev ? CH_CTRL_USEDESTRIGIN : CH_CTRL_USESRCTRIGIN) |
+> +	       FIELD_PREP(CH_CTRL_TRANSIZE, desc->tsz) |
+> +	       FIELD_PREP(CH_CTRL_XTYPE, CH_CTRL_XTYPE_CONTINUE) |
+> +	       FIELD_PREP(CH_CTRL_DONETYPE, donetype);
+> +
+> +	cmd->header = cpu_to_le32(header);
+> +	cmd->ctrl = cpu_to_le32(ctrl);
+> +	cmd->src_addr = cpu_to_le64(src_addr);
+> +	cmd->dst_addr = cpu_to_le64(dst_addr);
+> +	cmd->xsize = cpu_to_le32(FIELD_PREP(CH_XY_SRC, xsize) |
+> +			       FIELD_PREP(CH_XY_DES, xsize));
+> +	cmd->xsizehi = cpu_to_le32(FIELD_PREP(CH_XY_SRC, xsizehi) |
+> +				 FIELD_PREP(CH_XY_DES, xsizehi));
+> +	cmd->src_transcfg = cpu_to_le32(mem_to_dev ? memcfg : devcfg);
+> +	cmd->dst_transcfg = cpu_to_le32(mem_to_dev ? devcfg : memcfg);
+> +	cmd->xaddrinc = cpu_to_le32(mem_to_dev ?
+> +		FIELD_PREP(CH_XY_SRC, 1) : FIELD_PREP(CH_XY_DES, 1));
+> +	cmd->trigincfg = cpu_to_le32(trigcfg);
+> +	cmd->link_addr = cpu_to_le64(link_addr | (link ? CH_LINKADDR_EN : 0));
+> +}
+> +
+> +static struct dma_async_tx_descriptor *
+> +d350_prep_slave_sg(struct dma_chan *dchan, struct scatterlist *sgl,
+> +		   unsigned int sg_len,
+> +		   enum dma_transfer_direction direction,
+> +		   unsigned long flags, void *context)
+> +{
+> +	struct d350_chan *dch = to_d350_chan(dchan);
+> +	enum dma_slave_buswidth width;
+> +	struct d350_desc *desc;
+> +	dma_addr_t dev_dma_addr;
+> +	dma_addr_t mem;
+> +	struct scatterlist *sg;
+> +	u32 maxburst;
+> +	size_t len;
+> +	int i;
+> +
+> +	if (unlikely(!is_slave_direction(direction) || !sg_len))
+> +		return NULL;
+> +
+> +	desc = kzalloc(struct_size(desc, cmds, sg_len > 1 ? sg_len : 0),
+> +		       GFP_NOWAIT);
 
-why not direct embedded config here or d350_chan (if config is the same
-as for all desc)
+kzalloc_flex()
+
+> +	if (!desc)
+> +		return NULL;
+> +
+> +	desc->direction = direction;
+> +	if (d350_slave_params(dch, desc, &dev_dma_addr, &width, &maxburst))
+> +		goto err_free_desc;
+> +
+> +	if (sg_len > 1 && d350_alloc_cmds(dchan, desc, sg_len))
+> +		goto err_free_desc;
+> +
+> +	for_each_sg(sgl, sg, sg_len, i) {
+> +		enum ch_ctrl_donetype donetype = CH_CTRL_DONETYPE_CMD;
+> +		dma_addr_t link_addr = 0;
+> +		bool link = false;
+> +		struct d350_slave_cmd *cmd = &desc->slave;
+> +
+> +		mem = sg_dma_address(sg);
+> +		len = sg_dma_len(sg);
+> +		if (!len || (len >> __ffs(width)) > U32_MAX ||
+> +		    !IS_ALIGNED(len | mem | dev_dma_addr, width))
+> +			goto err_free_cmds;
+> +
+> +		if (sg_len > 1) {
+> +			cmd = desc->cmds[i].cmd;
+> +			if (i < sg_len - 1) {
+> +				link = true;
+> +				link_addr = desc->cmds[i + 1].dma;
+> +				donetype = CH_CTRL_DONETYPE_NONE;
+> +			}
+> +		}
+> +
+> +		if (check_add_overflow(desc->bytes, len, &desc->bytes) ||
+> +		    desc->bytes > U32_MAX)
+> +			goto err_free_cmds;
+> +
+> +		d350_fill_slave_cmd(dch, desc, cmd, mem, dev_dma_addr, len,
+> +				    link, link_addr, direction, width, maxburst,
+> +				    donetype);
+> +	}
+> +
+> +	return vchan_tx_prep(&dch->vc, &desc->vd, flags);
+> +
+> +err_free_cmds:
+> +	d350_free_cmds(d350_chan_to_dmac(dch), desc);
+> +err_free_desc:
+> +	d350_config_put(desc->config);
+> +	kfree(desc);
+> +
+> +	return NULL;
+> +}
+> +
+>  static struct dma_async_tx_descriptor *d350_prep_memcpy(struct dma_chan *chan,
+>  		dma_addr_t dest, dma_addr_t src, size_t len, unsigned long flags)
+>  {
+> @@ -585,6 +788,75 @@ static u32 d350_get_residue(struct d350_chan *dch)
+>  	return res << dch->desc->tsz;
+>  }
+>
+> +static u32 d350_get_sg_residue(struct d350_chan *dch)
+> +{
+> +	struct d350_desc *desc = dch->desc;
+> +	size_t cmd = 0;
+> +	size_t i;
+> +	u32 linkaddr;
+> +	u32 linkaddrhi;
+> +	u32 hi_new;
+> +	u32 lo_new;
+> +	u32 residue;
+> +	u64 next_cmd;
+> +	int retries = 3;
+> +
+> +	if (!desc->ncmds)
+> +		return d350_get_residue(dch);
+> +
+> +	/*
+> +	 * CH_LINKADDR points at the next command. Match it against the command
+> +	 * array to find the command currently executing, then add every later
+> +	 * command which has not started yet.
+> +	 */
+> +	/* The channel may step the link pointer between the two reads */
+> +	hi_new = readl_relaxed(dch->base + CH_LINKADDRHI);
+> +	do {
+> +		linkaddrhi = hi_new;
+> +		linkaddr = readl_relaxed(dch->base + CH_LINKADDR);
+> +		hi_new = readl_relaxed(dch->base + CH_LINKADDRHI);
+> +	} while (linkaddrhi != hi_new && --retries);
+> +
+> +	next_cmd = (linkaddr & ~CH_LINKADDR_EN) | ((u64)linkaddrhi << 32);
+> +
+> +	if (!next_cmd) {
+> +		cmd = desc->ncmds - 1;
+> +	} else {
+> +		for (i = 1; i < desc->ncmds; i++) {
+> +			if (next_cmd == desc->cmds[i].dma) {
+> +				cmd = i - 1;
+> +				break;
+> +			}
+> +		}
+> +		if (i == desc->ncmds)
+> +			return dch->residue;
+> +	}
+> +
+> +	residue = d350_get_residue(dch);
+> +
+> +	/*
+> +	 * If the channel stepped to the next command while CH_XSIZE was read,
+> +	 * the size belongs to the command which just finished and the sum below
+> +	 * would count the bytes left in it twice. Keep the residue from the last
+> +	 * completion in that case.
+> +	 */
+> +	hi_new = readl_relaxed(dch->base + CH_LINKADDRHI);
+> +	lo_new = readl_relaxed(dch->base + CH_LINKADDR);
+> +	if (hi_new != linkaddrhi || lo_new != linkaddr)
+> +		return dch->residue;
+> +
+> +	for (i = cmd + 1; i < desc->ncmds; i++) {
+> +		const struct d350_slave_cmd *cmd = desc->cmds[i].cmd;
+> +		u32 count;
+> +
+> +		count = FIELD_GET(CH_XY_DES, le32_to_cpu(cmd->xsize));
+> +		count |= FIELD_GET(CH_XY_DES, le32_to_cpu(cmd->xsizehi)) << 16;
+> +		residue += (u64)count << desc->tsz;
+> +	}
+> +
+> +	return residue;
+> +}
+> +
+>  static int d350_terminate_all(struct dma_chan *chan)
+>  {
+>  	struct d350_chan *dch = to_d350_chan(chan);
+> @@ -650,7 +922,7 @@ static enum dma_status d350_tx_status(struct dma_chan *chan, dma_cookie_t cookie
+>  		if (cookie == dch->cookie) {
+>  			status = dch->status;
+>  			if (status == DMA_IN_PROGRESS || status == DMA_PAUSED)
+> -				dch->residue = d350_get_residue(dch);
+> +				dch->residue = d350_get_sg_residue(dch);
+>  			residue = dch->residue;
+>  		} else {
+>  			vd = vchan_find_desc(&dch->vc, cookie);
+> @@ -667,22 +939,10 @@ static enum dma_status d350_tx_status(struct dma_chan *chan, dma_cookie_t cookie
+>  	return status;
+>  }
+>
+> -static void d350_start_next(struct d350_chan *dch)
+> +static void d350_load_mem_cmd(struct d350_chan *dch)
+>  {
+> -	u32 hdr, *reg;
+> -
+> -	/* Preserve the failed cookie's status until the channel is terminated. */
+> -	if (dch->status == DMA_ERROR)
+> -		return;
+> -
+> -	dch->desc = to_d350_desc(vchan_next_desc(&dch->vc));
+> -	if (!dch->desc)
+> -		return;
+> -
+> -	list_del(&dch->desc->vd.node);
+> -	dch->status = DMA_IN_PROGRESS;
+> -	dch->cookie = dch->desc->vd.tx.cookie;
+> -	dch->residue = d350_desc_bytes(dch->desc);
+> +	u32 *reg;
+> +	u32 hdr;
+>
+>  	hdr = dch->desc->command[0];
+>  	reg = &dch->desc->command[1];
+> @@ -721,6 +981,55 @@ static void d350_start_next(struct d350_chan *dch)
+>  		writel_relaxed(*reg++, dch->base + CH_LINKADDR);
+>  	if (hdr & LINK_LINKADDRHI)
+>  		writel_relaxed(*reg++, dch->base + CH_LINKADDRHI);
+> +}
+> +
+> +static void d350_write_addr(struct d350_chan *dch, u32 reg, u64 addr)
+> +{
+> +	writel_relaxed(lower_32_bits(addr), dch->base + reg);
+> +	writel_relaxed(upper_32_bits(addr), dch->base + reg + sizeof(u32));
+> +}
+> +
+> +static void d350_load_slave_cmd(struct d350_chan *dch)
+> +{
+> +	struct d350_desc *desc = dch->desc;
+> +	const struct d350_slave_cmd *cmd;
+> +	u32 trig_reg;
+> +
+> +	cmd = desc->ncmds ? desc->cmds[0].cmd : &desc->slave;
+> +	trig_reg = desc->direction == DMA_MEM_TO_DEV ?
+> +		   CH_DESTRIGINCFG : CH_SRCTRIGINCFG;
+> +
+> +	writel_relaxed(le32_to_cpu(cmd->ctrl), dch->base + CH_CTRL);
+> +	d350_write_addr(dch, CH_SRCADDR, le64_to_cpu(cmd->src_addr));
+> +	d350_write_addr(dch, CH_DESADDR, le64_to_cpu(cmd->dst_addr));
+> +	writel_relaxed(le32_to_cpu(cmd->xsize), dch->base + CH_XSIZE);
+> +	writel_relaxed(le32_to_cpu(cmd->xsizehi), dch->base + CH_XSIZEHI);
+> +	writel_relaxed(le32_to_cpu(cmd->src_transcfg), dch->base + CH_SRCTRANSCFG);
+> +	writel_relaxed(le32_to_cpu(cmd->dst_transcfg), dch->base + CH_DESTRANSCFG);
+> +	writel_relaxed(le32_to_cpu(cmd->xaddrinc), dch->base + CH_XADDRINC);
+> +	writel_relaxed(le32_to_cpu(cmd->trigincfg), dch->base + trig_reg);
+> +	d350_write_addr(dch, CH_LINKADDR, le64_to_cpu(cmd->link_addr));
+
+Not sure if your dma engine support dymatic add new desc during running.
+
+I suppose enable channel should be last one, But I don't know which bit to
+control it at above registers.
+
+> +}
+> +
+> +static void d350_start_next(struct d350_chan *dch)
+> +{
+> +	/* Preserve the failed cookie's status until the channel is terminated. */
+> +	if (dch->status == DMA_ERROR)
+> +		return;
+> +
+> +	dch->desc = to_d350_desc(vchan_next_desc(&dch->vc));
+> +	if (!dch->desc)
+> +		return;
+> +
+> +	list_del(&dch->desc->vd.node);
+> +	dch->status = DMA_IN_PROGRESS;
+> +	dch->cookie = dch->desc->vd.tx.cookie;
+> +	dch->residue = d350_desc_bytes(dch->desc);
+> +
+> +	if (is_slave_direction(dch->desc->direction))
+> +		d350_load_slave_cmd(dch);
+> +	else
+> +		d350_load_mem_cmd(dch);
+>
+>  	writel(CH_CMD_ENABLE, dch->base + CH_CMD);
+>  }
+> @@ -773,7 +1082,7 @@ static irqreturn_t d350_irq(int irq, void *data)
+>  		else
+>  			vd->tx_result.result = DMA_TRANS_ABORTED;
+>
+> -		residue = d350_get_residue(dch);
+> +		residue = d350_get_sg_residue(dch);
+>  		vd->tx_result.residue = residue;
+>  		dch->status = DMA_ERROR;
+>  		dch->residue = residue;
+> @@ -881,6 +1190,7 @@ static int d350_probe(struct platform_device *pdev)
+>  	dmac->dma.device_free_chan_resources = d350_free_chan_resources;
+>  	dma_cap_set(DMA_MEMCPY, dmac->dma.cap_mask);
+>  	dmac->dma.device_prep_dma_memcpy = d350_prep_memcpy;
+> +	dmac->dma.device_prep_slave_sg = d350_prep_slave_sg;
+
+If support dymatic adjust burst len for each transfer, you can simple
+implement device_prep_config_sg()
+
+If not, it is also okay for now.
 
 Frank
+>  	dmac->dma.device_pause = d350_pause;
+>  	dmac->dma.device_resume = d350_resume;
+>  	dmac->dma.device_terminate_all = d350_terminate_all;
+> @@ -933,6 +1243,11 @@ static int d350_probe(struct platform_device *pdev)
+>  		dch->vc.desc_free = d350_desc_free;
+>  		vchan_init(&dch->vc, &dmac->dma);
+>
+> +		if (d350_slave_supported(dch)) {
+> +			dma_cap_set(DMA_SLAVE, dmac->dma.cap_mask);
+> +			dmac->dma.directions |= BIT(DMA_MEM_TO_DEV) |
+> +						BIT(DMA_DEV_TO_MEM);
+> +		}
+>  	}
+>
+>  	if (memset) {
+> --
+> 2.54.0
+>
