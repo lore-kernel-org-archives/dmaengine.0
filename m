@@ -1,53 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797239283;
-	b=3a0Zd5TJlxi2HkW7Obv9RJ5KbHxg7t5yF2gpS4jcdg6lwLDPtkb9cdURVp4U1qvJtb68
-	 tIzX2HOhhkVDXsicHLECJhHSkYHv8/Ej1GCyXFGGru6LzC4r3xpTxzkoqA0QmKv7N/oXu
-	 /liE0iAfPzQTQCq0EXWfdEIDXf1iYrzawMHP4/ELUvzCshLHXEncod1ILNCfZKEaGwQNf
-	 Ulhwxjb2uZW8KmTgI5IMTaUKn4VtSt6X0+UtFdRKDuqAc5inuoi6631ZxFwKIqWEwvvBd
-	 yROhgHA3Yl2BdUL2IL+VO3Yn3kuWzx+XU7UY6WsxrkrxB77+o+slBKJjOFSdjNbXAfw==
+	t=1797239284;
+	b=wJVBlHCOAzO4V0RVSprWe6Qqv5JvPm/+AdWGIqa3vSAVKMDrwNg6/2LOjlMtVk69iI4s
+	 e4SuIaSA3MDDZ+xgl/n+bA8LaJgbvUxZvwb4FKWMnPebmwhH3MpQF5GM+rXIoW9MiPaS6
+	 c/ShPYCxm5irIxJQebdLKF86X41CVhSI0qlM4itiCxwbsD7lOe+aFoSOUzkWHJUucJyQ/
+	 6wok2YKM6J67KKemcGY4hQVC3aQ2jTYmNoqXVoDzUYZbt/pkay6xR4HME5CE0AGrfbuiU
+	 tMBp4Gry7q4UZWRYQK3Qdyf8aLq8hhvw09FqY0UH791IU3bzDkyuRFmJwpzDBEwVECQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797239283;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797239284;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=/WuW+JJMidF3LXzXBZPwiPfVUteg1WjD8akjySmnu0k=;
-	b=0sY8LJafzsSExRjamXDj7MyjVBBrQz7yaNeiaKadANpj5/k1ubPXLza841sULOMT5mTs
-	 4lKp44EiVwx7iwBjFttxK9ACCbTuH+GGHaFhSNCc0PcC+VxOmxGxY9rGboe77pUNQT/uA
-	 QYJCtg/iOsewI788+apfP+Hi2M89zUyNcd/PqnU/huQYanuf4y40wUGcEDD34orfknpVJ
-	 veCm63eV2tisZCHlKuuFbLoYGHSwavItU1djQKkIy2I5RO5p576Cw/N029f88YYAqQvoK
-	 PK3pCyf6RWJOHxSBjKDTJmO0RTvE+qneAYE9TJMx1nr+AfByA4U+Dk2I9EW0kUULrEQ==
+	bh=LxU+YvpRgIMLHc3NY2BhjPukSFEdbWafqAA9i64Keps=;
+	b=NZMhysG2b5I3znAbs0DHK2n2ywln50Zdk5Q1rO9dYOGTyrxZODSa8xoJwFgvO+FMLCR3
+	 ntJB0DgnN5O8wXq5iHk3Q5VZzJQ+CJwc7Jn713aQR9dywlQpd98I8mfgEneMAy1OcFma6
+	 D/HDJz7njTP0SZxxiKmECmM6/dsksn5ZZc3fmxA1YgVkz1idI8gOhArEEam6JcauTJI+N
+	 cCHPP9f4+do1LSZ8BFEGpNjm2qJJVddWMg6u+qK/MpW6oXyOh8CqEDmaC6IxE8MCg8hDm
+	 nQvfqZ4HQlPA8YF+ix0hVLB9ZsSGPyxRynCkUVxD+kamQDgDsfxuCsKtGV5LqFNMukA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YSE5itpw;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mEm5drYQ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D5C76072C98;
-	Mon, 14 Dec 2026 09:08:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34DC56073946;
+	Mon, 14 Dec 2026 09:08:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YSE5itpw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 88CD31F01D63;
-	Mon, 14 Dec 2026 09:08:02 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mEm5drYQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 71F6B1F01566;
+	Mon, 14 Dec 2026 09:08:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797239283;
-	bh=/WuW+JJMidF3LXzXBZPwiPfVUteg1WjD8akjySmnu0k=;
+	s=k20260515; t=1797239284;
+	bh=LxU+YvpRgIMLHc3NY2BhjPukSFEdbWafqAA9i64Keps=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=YSE5itpwngA+EurEZ0yuQuMVsb5kunFYXtTXpVAa+Zn7k4plztuDPTpd79QECmJT9
-	 a2x0E0Z0ZLEppkaeqxnUvaapILM2bT9WVE1KrACasHTSfzcGpbR0GOey9p0TaQ7ckm
-	 3qpPwDNO+TCLZJ3VU98YAoJXeU8EcUF2c0VKBve2G8aMOtRwHxDEimhbkoVWuKPeD6
-	 okPARDX+u0XO5cGiDjnAOuzEmIBh4b0kShUaIgClN5A56i3DZtntlN6zP6HNfi9Ifw
-	 y8BYL5zTxaeQskxt7HZQf+gCbj9GgMz8vThQVcIPAGaz02A56eRVpHdl3qWce7tHOl
-	 MLsWKpzRzRhWQ==
-Date: Mon, 14 Dec 2026 10:08:00 +0100
+	b=mEm5drYQeD9LNBrBOULajDjZ7/DnOSYiBXuBggRnGKzKLG/oFVg8yBH9o7eShE+7V
+	 erFL8NrhFlgIhO5rI4sx/43H4CjUQj6PC+T9Oz4373IL69x65wE269KGkyBNnOZpX/
+	 H25H5fwA7mK6D4iJr3H5jUeZeirQZdQEmN1iVOYFfMXmgDAJ2F+YW1Bzfz9QBJyITJ
+	 RpKcXB7hnHd+ULJ0+ZV693jgulnGjDwDNS3TynIJcFUATX9fGKa118SnarE1cACO2Z
+	 kj3yPJ7T8Ia4ZD2wD9makWOlOI80ujNXtA6UoOASHDUpLwArung4WYiJa8JER+2U3M
+	 jlpVivFKnJOqg==
+Date: Mon, 14 Dec 2026 10:08:01 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: stable@vger.kernel.org, Vinod Koul <vkoul@kernel.org>, 
-	Frank Li <Frank.Li@kernel.org>, linux-kernel@vger.kernel.org, dmaengine@vger.kernel.org
-Subject: Re: [PATCH] dmaengine: pl330: initialize the DMAC before the IRQ
- request
-Message-ID: <20261214-influential-honorable-dolphin-434aff@quoll>
-References: <20261212073342.3130174-1-yuanfuxie@stu.pku.edu.cn>
+Cc: Frank Li <Frank.Li@kernel.org>, stable@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, dmaengine@vger.kernel.org, 
+	Patrice Chotard <patrice.chotard@foss.st.com>, linux-arm-kernel@lists.infradead.org, 
+	Vinod Koul <vkoul@kernel.org>
+Subject: Re: [PATCH] dmaengine: st_fdma: request the IRQ after slim_rproc init
+Message-ID: <20261214-opalescent-flawless-lionfish-3aeeb9@quoll>
+References: <20261212034656.2882414-1-yuanfuxie@stu.pku.edu.cn>
 X-Mailing-List: dmaengine@vger.kernel.org
 List-Id: <dmaengine.vger.kernel.org>
 List-Post: <mailto:dmaengine@vger.kernel.org>
@@ -59,85 +60,77 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261212073342.3130174-1-yuanfuxie@stu.pku.edu.cn>
+In-Reply-To: <20261212034656.2882414-1-yuanfuxie@stu.pku.edu.cn>
 
 
-On Sat, 12 Dec 2026 15:33:41 +0800, Yuanfu Xie wrote:
-> pl330_probe() requests the interrupt before it initializes the parts of
-> the DMAC that the handler uses.  The IRQs are requested at
-> drivers/dma/pl330.c:3074 and pl330_add() is only called at :3087; it is
-> the function that does spin_lock_init(&pl330->lock) (:1967) and
-> tasklet_setup(&pl330->tasks, pl330_dotask) (:1986).  pl330 itself comes
-> from devm_kzalloc_obj() at :3027, so until pl330_add() runs the lock is a
-> zeroed spinlock_t and the tasklet has func == NULL.
+On Sat, 12 Dec 2026 11:46:55 +0800, Yuanfu Xie wrote:
+> st_fdma_probe() publishes the interrupt handler before the state that the
+> handler reads exists.  devm_request_irq() is called at
+> drivers/dma/st_fdma.c:772, while fdev->slim_rproc is assigned at :779 and
+> each fchan->fdev in the loop starting at :791.  fdev comes from
+> devm_kzalloc_obj() (:749) and stays zeroed until then.
 > 
-> The IRQs are enabled as soon as devm_request_irq() returns (flags 0, no
-> IRQF_NO_AUTOEN), so an interrupt delivered in that window reaches
-> pl330_irq_handler().  pl330_update() takes pl330->lock before it looks
-> at anything (:1650).  With pl330->pcfg.num_events still 0, the check at
-> :1676 reduces to "any set ES bit", so a set event bit sets
-> dmac_tbd.reset_dmac and jumps to updt_exit; :1736 then calls
-> tasklet_schedule(&pl330->tasks) on a tasklet that was never set up.
-> When the softirq runs, tasklet_action_common() takes the !use_callback
-> path and calls t->func(t->data), which is NULL (kernel/softirq.c:999).
+> No IRQF_NO_AUTOEN is passed, so __setup_irq() starts the interrupt line
+> and installs the action before request_threaded_irq() returns
+> (kernel/irq/manage.c:1773 irq_startup(), :1796 *old_ptr = new).  An
+> interrupt that arrives in that window runs st_fdma_irq_handler() against
+> the zeroed device.  Its first access is
+> fdma_read(fdev, FDMA_INT_STA_OFST), which drivers/dma/st_fdma.h:166
+> expands to readl((fdev)->slim_rproc->peri + 0xFD0), so the handler
+> dereferences slim_rproc before looking at anything else.  An interrupt
+> that arrives after :779 but before :791 reaches the same kind of
+> dereference through fchan->fdev in fchan_read().  Either way the fault is
+> in interrupt context and panics the machine.
 > 
-> On a v7.3 test kernel a DMAC that still reports an event bit at probe
-> time gives:
+> Trace from the unmodified driver on a v7.3 KASAN test kernel:
 > 
->  INFO: trying to register non-static key.
->  ...
->   register_lock_class+0x6ae/0x7a0
->   lock_acquire+0x187/0x2f0
->   _raw_spin_lock_irqsave+0x40/0x60
->   pl330_irq_handler+0x41/0x510 [pl330]
->  ...
->  BUG: kernel NULL pointer dereference, address: 0000000000000000
->  #PF: supervisor instruction fetch in kernel mode
->  Oops: Oops: 0010 [#1] SMP KASAN NOPTI
->  RIP: 0010:0x0
+>  BUG: KASAN: null-ptr-deref in st_fdma_irq_handler+0x56/0x4e0 [st_fdma]
+>  Read of size 8 at addr 0000000000000040 by task repro/80
 >  Call Trace:
 >   <IRQ>
->   tasklet_action_common+0x187/0x200
->   handle_softirqs+0xf8/0x570
->   __irq_exit_rcu+0xf3/0x150
->   sysvec_apic_timer_interrupt+0x70/0x80
+>   st_fdma_irq_handler+0x56/0x4e0 [st_fdma]
+>   __handle_irq_event_percpu+0x115/0x430
+>   handle_irq_event+0x59/0xc0
+>   handle_simple_irq+0xdf/0x100
+>   irq_sim_handle_irq+0x165/0x170
 >   </IRQ>
+>  BUG: kernel NULL pointer dereference, address: 0000000000000040
+>  RIP: 0010:st_fdma_irq_handler+0x56/0x4e0 [st_fdma]
+>  Kernel panic - not syncing: Fatal exception in interrupt
 > 
-> Before f6f2421c0a1c, pl330_update() returned early while pi->pl330_data
-> was NULL (it is assigned in pl330_add()); that commit removed the early
-> return together with the struct merge and left the handler running
-> against a half-initialized DMAC.
+> 0x40 is the offset of peri in struct st_slim_rproc, and the faulting
+> instruction reads that field first (mov 0x40(%rbx),%rax with rbx zero)
+> before it loads FDMA_INT_STA_OFST from the result.
 > 
-> Move the pcfg->periph_id assignment and pl330_add() ahead of the IRQ
-> loop so the handler always finds the lock and the tasklet set up.
-> pl330_add() only needs pl330->base and pl330->ddma.dev, both set before
-> this point.  On a failed request, free the IRQs already requested and
-> then call pl330_del() to undo pl330_add().
-> 
-> Fixes: f6f2421c0a1c ("dmaengine: pl330: Merge dma_pl330_dmac and pl330_dmac structs")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-> ---
-> 
-> Tested on a v7.3 x86_64 QEMU guest with KASAN, lockdep and CONFIG_DEBUG_LIST.
-> The test kernel has no CONFIG_ARM_AMBA, so drivers/amba/bus.c was built as a
-> module (its two initcalls folded into one, three symbols stubbed) and a test
-> module registered an amba_device for periphid 0x00041330 backed by a reserved
-> 4 KiB page and a fake IRQ line.  drivers/dma/pl330.c was built from the
-> unmodified tree source (sha256 7241bf8e4258), with -DCONFIG_ARM_AMBA only to
-> work around the #ifdef in include/linux/amba/bus.h on x86_64.  A kretprobe on
-> devm_request_threaded_irq held probe for 1500 ms after the handler was
-> published, and the fake IRQ was raised from a timer/irq_work in hardirq
-> context throughout: 3/3 runs gave the two reports above, and with this patch
-> the same setup completed probe ("Loaded driver for PL330 DMAC-41330 ...
-> Num_Events-1") and powered down in 1/1 run.  Build with W=1 on the same
-> kernel: no new warnings before or after.  checkpatch --strict is clean.  The
-> order in pl330_probe() is unchanged on master, where the patch applies.
+> Move platform_get_irq() and devm_request_irq() after the slim rproc
+> allocation and the channel loop, so the handler is only published once
+> everything it dereferences is set up.  Both new failure paths jump to
+> err_rproc, which releases the slim rproc and the channels; the channel
+> list and the vchan state have been initialised by then, so st_fdma_free()
+> only acts on set-up objects.
 > 
 > A reproducer is available privately on request.
 > 
->  drivers/dma/pl330.c | 23 +++++++++++++++--------
->  1 file changed, 15 insertions(+), 8 deletions(-)
+> Fixes: 6b4cd727eaf1 ("dmaengine: st_fdma: Add STMicroelectronics FDMA engine driver support")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+> ---
+>  drivers/dma/st_fdma.c | 24 +++++++++++++-----------
+>  1 file changed, 13 insertions(+), 11 deletions(-)
+> 
+> Tested in a QEMU guest on a v7.3 kernel with KASAN and lockdep, with
+> st_fdma built as a module from the unmodified v7.3 source.  A kprobe held
+> the probe thread for 3 s right after request_threaded_irq() and an
+> interrupt was injected into that window: the handler dereferenced the
+> zeroed fdev->slim_rproc in 3/3 runs, RIP st_fdma_irq_handler+0x56, CR2
+> 0x40, ending in "Fatal exception in interrupt".  With this patch applied
+> the same injection ran 28 times inside the window and the driver probed to
+> completion in 1/1 run, with no warning and no panic.  The test kernel has
+> CONFIG_REMOTEPROC unset, so the module was linked against a small stub
+> providing st_slim_rproc_alloc(), st_slim_rproc_put(), rproc_boot() and
+> rproc_shutdown(), and the device was provided by a test module; the driver
+> source itself was not modified.  On master only git am and checkpatch
+> --strict were run.
 > 
 
 You sent multiple independent patches, to multiple independent
