@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.84.2
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.72.11
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797357123;
-	b=UB8akueUAMR0ngSIeeJ8W5ps1B6TBh/leNmVdicCbStsp8gjQuf8Rz2/f9W/T6nqN8ac
-	 3JO7v73jldyUMCQHGqnPGvg1kQRdd7HnOwn1eGsQWXNr4EVuWyrSFfEA6/8l6TR471/dq
-	 mVFH1Wd0bg48P9gLoCyffGQWxlRZ+Pnc+wCgAhxLZzC+MvFNR8kfWdrtkBdWKh0un/E+z
-	 C6R2DRA9oW4Kl36TLrm208Oh8/vnQ4cO/rZOax+HVKi/kFyoSi9rOmd5OdPr8dIV3YiXE
-	 PRY9dueKN+635sIwo9M3WKoIZl1TrnFcJOrkvZkJqxLJbAWpP3bwii254GMIrAhfD4Q==
+	t=1797362365;
+	b=iCdoCOVLZxQtCWa9njTgpCCNAC7k7mMcfCPSYJM4/mL5Ja/gX3z6Gl9paiD1EXalzkI3
+	 PIxYQROHbcBFz5BBa0l1j2jKx+ue4N/YyrfvLTO0+CxUetFItNbgjeDbiayu2BoeR3Xoz
+	 2qP0xCg45N2BIK0IJjaPcAkzMzCN9FcVq4sMl6RLgHJpg+HUymDSVjzeEDzBe1A2fDJoz
+	 mSLT5BxfSriqPWYV91cc8h5hY+52GEw/hb7FcFgiQ1D9Xd8BtN6fT3SYnsmhYC9jhyKry
+	 lTN5tb+7+39RuTeqCp9zC6NypBkrMiBo60WAiXVLFj2qinubd6nNJH6rBW7oIP0sD0w==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797357123;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797362365;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
 	 Subject:Message-ID:References:Content-Type:Content-Disposition:
 	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
@@ -24,73 +24,74 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
 	 X-MS-Exchange-CrossTenant-UserPrincipalName:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=Fc7RRjHGd1KKMC4VJAmRZnFjwhs08UP3jU0VcrvHH5g=;
-	b=vyvVEJNbGhnarAIl8Y3u8VNbc5FULs5NQHfbwUaXlBgXWrwwilKKvfmYEmW5cZkrmEun
-	 12kACQjFVYRVUZtcyx66Ol5Nn1J/iBCMQv29Yw4LvywTrgGPwlsl3TvvB5PS6M0D1wXDG
-	 bpNa26J5OXwRdqwO8nTLXr8WdaBNgd4zezV3ErmA/uUtTp2LxRSd75b7BctsD1Spod7k7
-	 BCdYksVcgTkrQtCSzbzddZS7BpM1PovPO7ht2nWzniKp+gBHnTCw/wJP8cXsY2GLR4PMi
-	 p+0zBFmMs1ypDItaXfKDf9vKwvu8Q6ECUvN0ej8UPkQB6r6zgWQvV52StXYWBsm+Nxw==
+	bh=cHqxwFWGgW4iJ2wnBjb6ICTDK2skTc6Wlh9baVU0/SU=;
+	b=D/ksPFIM0Q1mPBJzhCTSdbFvvvkjvVHA3K5oolwdmFnBDhlkJn1klCBTcNvpXEBoJJZ3
+	 9ryePX1pFSqqI9nPeAF/RAyLCoynqLl5vD4SNS28fw0qdujPsvLA/69cuh4X73135/bQp
+	 ZZjmjR9xBn8uwye0fgptxzcUbjpZqd1TCXz3aXVdTk2YhGYf8mDNmN+WQywGblFl3Uwkd
+	 PE/NlRv9RiOsXEH2uUd/Va9wdkZ3O601Bklai0bR0auPXV2LRWHzk45hSpF/ec9ItAWQX
+	 6QtXL/zsfZcGMFnPCElw4J+jWf9XDp6yql82B5wzvZo5XxGD3yk/dWpJwNnIWD7gdZg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.nxp.com;
 	spf=pass smtp.mailfrom=oss.nxp.com;
-	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=aTU1PEpC;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.84.2
-Received: from DB3PR0202CU003.outbound.protection.outlook.com (mail-northeuropeazon11010002.outbound.protection.outlook.com [52.101.84.2])
+	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=wjIkqliz;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.72.11
+Received: from AM0PR02CU008.outbound.protection.outlook.com (mail-westeuropeazon11013011.outbound.protection.outlook.com [52.101.72.11])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4CDCC606A31D;
-	Tue, 15 Dec 2026 17:52:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4CDCC606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E9D0606A31D
+	for <dmaengine@vger.kernel.org>; Tue, 15 Dec 2026 19:19:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6E9D0606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=aTU1PEpC
+	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=wjIkqliz
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=xGsz8Nt38Tl0W2bnRWDvjB0q5TFRry84LSaLf26mmt7AKe3Myk5LXWGrqKt7yFOKHnjnq37kfUktELACxgILYlWFhfL8w33+tGqQ2KsV/sDZ/dkfJAEQU1F9sKh7nvu2IztaCKl64W1UXUP8QzW17dDnB80wnC1IUxowJyOnjVjewtTQ9bR1FftHxqRoEidXTmFzp82q01Os/iKAW6I621fvV68Oup6DS9f0emsU3/hgJLSJs0OftM2vJTorvf6/400Uts+nu9ftqKmj3DTwInASzOmeWJuMLxL68TzzoCbBdWpQtYxWVRLtNKLkFCH2LBa8ROWuCWBZ4dKDLWNhTg==
+ b=LdtmV43Mwh7wKUj3+dbgcIDWoEvqS3RgJGFfAhokP1ZntxCYaCOxctj/yMLCIVoR1DZxwtbs4MamyiKlxOGWJSVJqf5tyBq2De/XrGQ8Fs1yvgg/mtQwwhU1xlqa5MzvIIpLUQk/QZu4M+u8W1lgkt9phK94MiP+z6eCVFubpGDIu8SvlKN6qJ0ZExuCG2YuWSYN2flFuZQoq0TkqLlqEC11Y02KaeNTxpejuJbzagO9XkmKcF0slGLFhYJcTXKtsF/lZ0teSW9i8wdpKcSGXninS70s7b7H7QI6KwcRBKAA61/QvKZT8hWw2PXvHKnQOt7Mf6sCB41TbDAekPQCyg==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=Fc7RRjHGd1KKMC4VJAmRZnFjwhs08UP3jU0VcrvHH5g=;
- b=fKozpDHzfgO9MdR+3M+b6kxPY0IU+vkRBWa0r119uBx9J1r41VXpmzcQHEmnFOR207SYXGB4/22ki/Cajd2MvO5uIh1fFy725Yeqw8Lg48h6K7yulW9704nmF0Ny629Rurz7q+xokmo5OvPHqdA5DzaLS5etksJhxSFTm+0YesW8kZkJvscNnZOBuAj/yfq0ziFr/cmZQuU7H2f2a9wIBQRjZ9bzJ1k4u8k/X3iO6Awanr/iZXY5RMA7QCce6T0QPEIlESOZ+45NtZoO009OqHWXZ9fZ/OC2aygWCjokKMlLEaRBBcIVHpqWsPA6AaJ3rDeZXN7j1pIWZ6dIp93S8g==
+ bh=cHqxwFWGgW4iJ2wnBjb6ICTDK2skTc6Wlh9baVU0/SU=;
+ b=KvpuBEei/fEseCyfL5i3jlwL4spQ/547snZItp7T+ndzTBCW0Yk4PcUjtKIbhpMzEJ5APbPhkrB2q93fyPCFaI4mmmAiO014GMv7ERz5xp2tdX0jDDgZPHeWhPM/qDMYyjeyIhRx2XPiLYtESzEnZQNtmGcMIJkw7t6VAumTyAySOu5rfoVXf+t2UCCtBy36+KmMnfjnngRwKOcHPlBXiC7XbtJcka+mJmCoXkuLtngE+LZrzK8tYMlD6Z+0RNti1SlkIkbq26XpSwR1iNS1G6qIJLgs1BGnmNcCvlG6MdY/ZAz9wYLmXw6oKG9I5h9kn+eeRUeTSImLR3dJDnlF4w==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
  dkim=pass header.d=oss.nxp.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
  s=selector1-NXP1-onmicrosoft-com;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=Fc7RRjHGd1KKMC4VJAmRZnFjwhs08UP3jU0VcrvHH5g=;
- b=aTU1PEpC37z2vagIeBLn5xl5weFelUsozcQDVXdcyAUfpaP9Tke+cRXvLOmwqhazm0fbVJD8kJXyg3mZ8ZUSPf4dPt8A2awKnMdrWgmWXaNvOjoV2fm4OzRmsRsoaY+/9Rtanwl+L+bbEGvQKlMgQ0zY4JvF3c3pYuePvoWE5w5S1EaOxqscH4/3qBOFlGaUJg+nXuBY58L9aIABaN8qkk+gx6MG03zS8zMIZa7jFh3mScu0mjQIhW5M+KhqcpdGr7qc/hnIV1NoK/GLAK/ECPI8aNijGt+9BQBufsCU+vASjNwnSgmgpubLPv1XtNHy0lx+FrmievQyNv1MXtALKQ==
+ bh=cHqxwFWGgW4iJ2wnBjb6ICTDK2skTc6Wlh9baVU0/SU=;
+ b=wjIkqlizJWc3XjaHP8oGT6VkIjrWJvQmcp4SgswRMp5CSx+FidfXW1yDDWxWizrfr5Vob8mJF37UKmgJyN6dRUKZUtX6SMMijWE0eLV/f12V/rDmBADl1bLD9XvhwVpLOguli2q3LvRhE/GMUk1RLTCBV4Pe4+RUHQytUwxL631BLwJ5iRoYL7fj+O40Njva57mmADZd/+mV/NsxXqbfxg2hXMeit1aYIi+xfu0F6GM+GdvChpmjj9KVgIRhDKmzE8YxeIPT/aRiVB12gbku+1jNUOIWXr/4DCJuKXSmsUhy+farYkgr/3vHVSYvVqmOi8XRppikmMn+V+2w5YluvQ==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=oss.nxp.com;
 Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
- by BR0PR04MB317912.eurprd04.prod.outlook.com with HTTP via P2P; Tue, 15 Dec
- 2026 17:51:59 +0000
+ by DU6PR04MB11205.eurprd04.prod.outlook.com with HTTP via P2P; Tue, 15 Dec
+ 2026 19:19:19 +0000
 Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
  ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
  ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0709.014; Tue, 15 Dec 2026
- 17:51:59 +0000
-Date: Tue, 15 Dec 2026 12:51:53 -0500
+ 19:19:19 +0000
+Date: Tue, 15 Dec 2026 14:19:12 -0500
 From: Frank Li <Frank.li@oss.nxp.com>
-To: James Hilliard <james.hilliard1@gmail.com>
-Cc: Eugeniy Paltsev <Eugeniy.Paltsev@synopsys.com>,
-	Vinod Koul <vkoul@kernel.org>, Frank Li <Frank.Li@kernel.org>,
-	Sergey Khimich <serghox@gmail.com>,
-	Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
-	Sia Jee Heng <jee.heng.sia@intel.com>,
-	Baruch Siach <baruch@tkos.co.il>,
-	Mitch Barnett <mitch@accuratesound.ca>, dmaengine@vger.kernel.org,
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH v9 5/9] dmaengine: dw-axi-dmac: preserve pending pause
- requests
-Message-ID: <ayF-OV7FcqkCBE8G@lizhi-Precision-Tower-5810>
-References: <20261120-submit-dw-axi-dma-stop-pause-v1-v9-0-48ab58961d6e@gmail.com>
- <20261120-submit-dw-axi-dma-stop-pause-v1-v9-5-48ab58961d6e@gmail.com>
+To: Tian Xuechen <202300460064@mail.sdu.edu.cn>
+Cc: vkoul@kernel.org, Frank.Li@kernel.org, florian.fainelli@broadcom.com,
+	bcm-kernel-feedback-list@broadcom.com, ray.jui@broadcom.com,
+	scott.branden@broadcom.com, daniel@zonque.org,
+	haojian.zhuang@gmail.com, robert.jarzmik@free.fr,
+	amelie.delaunay@foss.st.com, mcoquelin.stm32@gmail.com,
+	alexandre.torgue@foss.st.com, dmaengine@vger.kernel.org,
+	linux-rpi-kernel@lists.infradead.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-stm32@st-md-mailman.stormreply.com
+Subject: Re: [PATCH 1/3] dmaengine: bcm2835: Unregister the OF DMA controller
+ on teardown
+Message-ID: <ayGSsJYws9R2aNOY@lizhi-Precision-Tower-5810>
+References: <20261210115256.122293-1-202300460064@mail.sdu.edu.cn>
+ <20261210115256.122293-2-202300460064@mail.sdu.edu.cn>
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261120-submit-dw-axi-dma-stop-pause-v1-v9-5-48ab58961d6e@gmail.com>
-X-ClientProxiedBy: CPBP307CA0003.DNKP307.PROD.OUTLOOK.COM
- (2603:10a6:380:1::15) To MI3PR04MB12438.eurprd04.prod.outlook.com
+In-Reply-To: <20261210115256.122293-2-202300460064@mail.sdu.edu.cn>
+X-ClientProxiedBy: CPH1EPF0000054C.DNKP307.PROD.OUTLOOK.COM
+ (2603:10a6:388::657) To MI3PR04MB12438.eurprd04.prod.outlook.com
  (2603:10a6:290:76::14)
 X-Mailing-List: dmaengine@vger.kernel.org
 List-Id: <dmaengine.vger.kernel.org>
@@ -101,332 +102,111 @@ List-Unsubscribe: <mailto:dmaengine+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:dmaengine+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|BR0PR04MB317912:EE_
+X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|DU6PR04MB11205:EE_
 X-MS-PublicTrafficType: Email
-client-request-id: f1a919c0-3a30-4f29-9417-50f548902f71
-request-id: 9f00e0c1-7eb7-4cc4-2fbf-08df5ad41df1
-X-MS-Office365-Filtering-Correlation-Id: 9f00e0c1-7eb7-4cc4-2fbf-08df5ad41df1
+client-request-id: 8cebfd5c-b542-4d73-a28d-f66fa37956b8
+request-id: 07ec7463-f842-447a-0c47-08df5ae0513c
+X-MS-Office365-Filtering-Correlation-Id: 07ec7463-f842-447a-0c47-08df5ae0513c
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|19092799006|366016|7416014|376014|1800799024|5023799004|11063799006|56012099006|4143699003|261009223027099003|18002099003|22082099003|261028144727099003|261022075727099003|261021121427099003|261102123227099003|261026121527099003|261022105027099003|261026140227099003|261021123027099003|10067099003;
+	BCL:0;ARA:13230040|19092799006|23010399003|1800799024|366016|7416014|376014|11063799006|56012099006|4143699003|261009223027099003|22082099003|18002099003|261021123027099003|261102123227099003|261022105027099003|261021121427099003|261028144727099003|261022075727099003|261026140227099003|10067099003|41080700001;
 X-Microsoft-Antispam-Message-Info:
-	CZ13IWdjEpwDkaUoekGk2fPFMy9NN0rkLNFi/XBFhVig3LMhn6W/50GGPYmq4LI/6wyYwCpXOerX46OGOAjeGDoUgqSgh7VqLorY5ShTl2xjzCVvd1MST32Xy/kS7qAmvHthVuNCtnk0iGn3VuPfWn7/DkI7SF4s427/Y8Tsp1OReSd/Zt2KGkxh9bVD81xFM6p3rCC1gl7kpqaOtQa6HhJcepUFQVunMMh9PHokTOjJyUaFgV7HQn92mMbwEF9Ee/HkSKv9tH3xLvBwe/oNB+7KSRqlPCGWneMxVPiBATtwsKj/l+Tg7GYa/bJgcf/hL/H00mqp0qVSHdv4paWAY9Ey+TkEXz5L8v6toYYQdwCtIQdtHI6Y15//hxqT1cQ6kolbmN8COfj56ZAhqrljG7yhph2kceNoeOkmXj8N5m1m4xFVzDIfN1sVOQoamabvxVElzU9Ax7KoG3hq07UvIe1xYkOKkmUeQdXF8llZ5TCvVGZI26hisBcrpFwT94S/yyq7MZoKKkTu9kv9lrCxSNtk+FIk+B0qLLZ/vS6rBiIxx5mOEdhe2bsczfuJVrFVNbS5hsiarE+e/TvALl9RLDvnvI5W1efz0UsbfSSvXvxRraVgFqbRGSVxVZlCeJ7z+zV21uiHP35kNtQT0hub9ANwIioUnuPbvNxqT79vdRw=
+	iz1X2LTIW+BEOm36oXnNgohj+ESIS4B5d3NXBPzRky8DF7k9Tl9/KdMjnEj92Hj2qGO5jUoo7W7vi4VJQZ8atK7MroHD2wWhf486yv04fv65pc0MBIeTTP1jqEvNtksu2sj06lhLEttb3MtK/gwL0V+zN+YkHMh5NgI79oRvF9oBlF74rgWCIVSmLmTX5skgkKDzEieMQLzSGQjA4oarfWT9rndBjc98mvWmw2H1cqSYXiX1jQKyvxcbCwK4RWCa6Stp4mB4qMcP8VDVcR5FMbxDCME5WoOCeWyihAnCPmDcHpGf77mptsUiy77HPFEc53qhyYiVkS5aqQ4J0q2i3Z2Wd2ckNM29g1Kzq1Pe4O9QoftLoqZXKcHiJrkMpkiYcfhfem0eqf31VdBCdkvsiNZFfNlkki+zRpOOxpfrbbG/Tlw1/ISqCF4DuaJOLmVpV7gzEeO82NQV9bTOm1W9UI+0zuJhWIPR06SnX83FDGYmEQM/+20Nw6cmLWF+1l204/mBLzKa4CinsnlqyBl07BTXqB3foqLYESEewEkqB3/eNc2hY0LfvsLNI9bjIUmP6I8dOr79rsCA2yDhvbObH6HlF+JD2Jwz2RlwWflZH0BdAUxjeNg1pOQqYIrGbSH8+NBr86Or56EnxxwQ56lPa30WsVj7q+f5jQkzImSvmsULgmjSZcAZPNNe6LtCzbQAacdmM+RcaomW21B4dMDbKMkQp+Kxv53PKn7kjs+oFnk=
 X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(19092799006)(366016)(7416014)(376014)(1800799024)(5023799004)(11063799006)(56012099006)(4143699003)(261009223027099003)(18002099003)(22082099003)(261028144727099003)(261022075727099003)(261021121427099003)(261102123227099003)(261026121527099003)(261022105027099003)(261026140227099003)(261021123027099003)(10067099003);DIR:OUT;SFP:1101;
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(19092799006)(23010399003)(1800799024)(366016)(7416014)(376014)(11063799006)(56012099006)(4143699003)(261009223027099003)(22082099003)(18002099003)(261021123027099003)(261102123227099003)(261022105027099003)(261021121427099003)(261028144727099003)(261022075727099003)(261026140227099003)(10067099003)(41080700001);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?7mEOQrdaGeIyfhUFumwJT1XV29T14hL4GPxVtBWQwLI+qC6E7GhH9Z910lJ/?=
- =?us-ascii?Q?OqLlyS9kLrrJJLksQ0NlIUj4N9iDfLAHjQpiPHXf6VocKN0h7iseVoPS96Ck?=
- =?us-ascii?Q?6XZkzi8sFC0dWmMcATLsDjMF9fe0YZDasNBzH20PzqLBLAbQ+Gn1f6FbsptF?=
- =?us-ascii?Q?G/HqDSB0fFTQrYG+WlTb6LSAxBb7zzJloYaoHUJGwIkeb7/DgBeUk1ZM9utM?=
- =?us-ascii?Q?PAu4lLnwJbFOfgAqEzEulT8i7jG06+0unkyKofAD95AwXU6LD32qWc1/pmsq?=
- =?us-ascii?Q?K03kiEXgd1bXjlpbyEFjsF7RC+ixMXoHdfI9LuQSdMKzLMhvgGQJmgTlaDN2?=
- =?us-ascii?Q?GGsL40KmruVM7ecgW539hU9nc1kFWjMph2zvE079GZqXO8xjDiU9tbH2hLjW?=
- =?us-ascii?Q?+f85hiYAvTET9z8OO7zezQKRWnLLg/XDSiOpq1B1GkxnyV8y5l1CKHVbrrS0?=
- =?us-ascii?Q?gS23BKOHQiQF3keisWbcaVm7oFQsCbVd0c7+6ucYMtcNusBxXOp7k/ZElhIc?=
- =?us-ascii?Q?M9bP8G6t5H8P+8El1FhXTkgjKOngcuB18yvhLg3p5dCOhHmq/n/r2UzwfYsb?=
- =?us-ascii?Q?xXwWru5XKx4E5LcKNuhgfa14d5amZ8cUcTHbgUJVw5lFpAUzPzLZRG7chj+g?=
- =?us-ascii?Q?30PUkbjrwaMfPSrq773ahup+2zw8M1rdDud9/bUJnrohACd3wC3UhGfM5fcA?=
- =?us-ascii?Q?HlBicMI2qyuyisqUo5sRCDYuRW4jQG2xSlBroKlDNIRSPWuz9L88TIgCDKxB?=
- =?us-ascii?Q?+s5Ddlj9NX+ebK/J4YR3JXHDr06zQL8eZaj8SiPkxHn0gjm8c61P13menll8?=
- =?us-ascii?Q?q1s2BH8cBm7tz7dHCKTZMq4x2jimzmN3QwHzzfNdcYrTz5P/LYi5Zm8GNVL1?=
- =?us-ascii?Q?dJk23/mfKWVpWoOqARrNqpcu5JlALjC9VoA0qOLhehyZJFb0V0a9iN8vsyL6?=
- =?us-ascii?Q?VFY52Zc839B/W6PIZAhrwpORulsfFp5YqRw032/iELss3cVWuGVvtAj7T+SS?=
- =?us-ascii?Q?v2iW8VoSkGcOJbD2P5VPBrm1U0/wT7M6NepG2C/HOMfq9SGawsjDZMPLJfAA?=
- =?us-ascii?Q?AR1hUTS9Qxs/0LLlzKw1RFK3gC2VhgXQvMmDEdCsJXr6NFgcysv1DcRruJ6c?=
- =?us-ascii?Q?x6yGxopVr18svwZDv22XNJxPmcxL91xiEV6Fp/P2Zl3G3wJ88mG90hlk4wKs?=
- =?us-ascii?Q?nZ0P1dO1H+9jkGhhITtl4hnKdmAnbreQuivSs39SafmL2TVJjMl9ud6uMvg2?=
- =?us-ascii?Q?lbKPCqe+JqNv0jHxSNk/dGlsyxAlot+tZCXMDwvrTfNI4jVMMUVnNGEGEAE/?=
- =?us-ascii?Q?INzSjC+JUdqahBi+b9T56MBz4eZB/RuB+3BqbzPgJazAYScV5kohVEpU32bR?=
- =?us-ascii?Q?HctdpR1+t1E4bGs74kpXtqmor78avKk2tO+7Sgc50bsM3h/08vDAd3/QGR0Z?=
- =?us-ascii?Q?pZJLENm3S/bsmS9u215RotycbDH5wCLpdWOH2nFSwuNmjMWkRN9mI3YDEwlO?=
- =?us-ascii?Q?QCpBmnMy7baV637ZJ/cJsPawdi+hN8WjQSXI/WaM7ZgaaU7IDUhloBxibs09?=
- =?us-ascii?Q?wka4gfArs88/mT8eU6edevjf9IBinN6I5HDBce/ViqUyLGTDn9z7rIb3CJVR?=
- =?us-ascii?Q?nCuExhW4ZwWXnYbSjqqYh/ohwOVNyAqnYoO2SfrNWHI/YSjDP/dlvExtaZCs?=
- =?us-ascii?Q?C/uhyJpZpvyT6Hz6gM7cJm1fvbcFXbwtUd17tOHX0jpgZNyHZg9FxWoIXSr7?=
- =?us-ascii?Q?MSX7ExSNgoOdPigrQUzbsVH4UCKmBwxycDElTQW4NwEUME1ys52N?=
+	=?us-ascii?Q?CMNEqjzsNFrIMBUfug/VKzw7OCU5zAcICrRapDGGN4IV4vuCjpzOuaHmHK79?=
+ =?us-ascii?Q?ghPcF2dLI7s4RiK0eZmlXrwJBS3sxsmqrowgvzLIC1A087mANI8IZZlSfdSo?=
+ =?us-ascii?Q?qUHMJe18WYqFRgMrVPP31CL268j/gQW0oDVQF/pRglUuPH7+mh52NKLumEp2?=
+ =?us-ascii?Q?CgGBlxrx3TN55KqhNB7xrYMUmQXR6SChZExUTUT0IDJwCic+lL02bDKHWME8?=
+ =?us-ascii?Q?Y+YZLmM3tV8Gb28pRlWfLMV350YqUaMScj2llvwz9+FnscTN1JJg81D+IEcO?=
+ =?us-ascii?Q?c84RvA+6D8wr8RJKC9qqEm8IoVxmBV+L0AAjOqPBDYyTEXK/H3rNqX9zIT57?=
+ =?us-ascii?Q?+39PfHYdk53w2Cm3/uibch/UT+Io5CW0J4p6Xr8OxAvtzXdpXM1q+JnPi+aM?=
+ =?us-ascii?Q?Jr/0hOilMmnNRMiPrKTCMxMF7peYl46DmkNIAd6gAwR4E+iXXr5rGRfzNu+v?=
+ =?us-ascii?Q?pOaxjgmGgtmZsUkzsccZgcFmw8WBwjQn7YLcfuMmwjVXwKcerzaSnlPmkDu0?=
+ =?us-ascii?Q?SrXQqUc65Q/lqIB8o11eik+5F3+vWOSIIzNzwz5X3nOJRN8RoDFLOdgpIAGs?=
+ =?us-ascii?Q?82nn0fuSHkc0QL80s0LTBpabpGDetoXmlxGB1bQ23ey5cmOOTamavZWf7InA?=
+ =?us-ascii?Q?v5bXuJ9TtxnSvZfxfTjUx9hXvecbsw/YN0O8pcjsLmuo54k2vC424MAxKspU?=
+ =?us-ascii?Q?MtaAIYX3urU6FADNdRhGsGRTKrX06wnGobwIx3Su/B+zZBBhz7cB5UicKAP6?=
+ =?us-ascii?Q?AvhkoHz5A3ujD91j6OfyiuITeX63s3Hy+QM4p9fet1bsc0ihsNszHGusvsQt?=
+ =?us-ascii?Q?OTN0beUu0dDdij+UsxS1IZhQcbD8iMXUNamiLC+YMzvaxRthxb4jyu/VLh8T?=
+ =?us-ascii?Q?QShxDNPTd/p1A+zZDuTADK5XQXbLBejMtJosTZczyAXXK/MmT3xewOiYoVbR?=
+ =?us-ascii?Q?8Yj2evyucPCGVweGUbifjQA3zgtlRuaWDCGwEBVIFNlWNWoYT5VH+KgEJjFa?=
+ =?us-ascii?Q?N586JXDCRYFDMsNCdldWtjh/8IJ8HiXkSuHLx1NGxm5F4zsZ2eyV/Hp8uftk?=
+ =?us-ascii?Q?8eoFc3+MU+A1ykylVCsjWsgpP5EOZrUF4JxMet/gwear3leXiLzfU9hJBxlj?=
+ =?us-ascii?Q?bNsI8ewpAG/TEadCsYlhugj8LTNU1eRCYC0pnemASEvB52USQPG1cacG4a5h?=
+ =?us-ascii?Q?GMUn4TnrZVswGxH/nAmk18ZtDT37KlINFRPjUAPaDtjefRZ+/wdIdCRJEL/q?=
+ =?us-ascii?Q?zPjJ6RMtnPrGm217/xAy9B460XjE36ylvGxPqGq/DjtetFx8cPRK238q49rz?=
+ =?us-ascii?Q?gxKggHtnbppiD9mMrlVtRIJ0oSR6PHLEUiBxvhiMIfiZkCR9oR4AlgH6FCni?=
+ =?us-ascii?Q?11xTUXHge4g0ExwUYTeIKOh7uusRsNCpf6dBF5IYZkox0F4dUrF7/KLNM+aF?=
+ =?us-ascii?Q?amElWselU23Bs6XiMi44N0PUeVelkCLYdoPxnyy70z6Bsfj0hVzjkV3idYl9?=
+ =?us-ascii?Q?BRmuRX5MfNUBwbZmDiU0PIauQgJWAt6OS1jhYe3qiA77bXF02wy2wqIKBkIw?=
+ =?us-ascii?Q?0qMO1qbX3IUNsSXsNh7jYCsHsIgbnr9jpMOXCLzt39q1LWOgDlrI4S5gs8Rn?=
+ =?us-ascii?Q?nVjh5IiwvOLA+X1h0ONJhZAYh1EDyayAvaxvLOL65CkiECihh4oIHBUznzrG?=
+ =?us-ascii?Q?g3LTeewZHCOvBlCsspaPDhq32u3x8h9XlJRlogW/FIjWxYF5OmRY/BdAPGV3?=
+ =?us-ascii?Q?dedBt+6jzWB3FTuIGPdawzRUynotgQzjW9Vetphh1o6gtCFdEKFg?=
 X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 9f00e0c1-7eb7-4cc4-2fbf-08df5ad41df1
+X-MS-Exchange-CrossTenant-Network-Message-Id: 07ec7463-f842-447a-0c47-08df5ae0513c
 X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 17:51:59.3760
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 19:19:19.2917
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: Br6oiaezZcOwdGLgugZzR/S7a1MD5Ejkr43eaQDWMcQCVZIXU9Oj9gDzixz8nU+6OnMyZ0smD6QDrL5Tc6ZT4rbmrsP0g7o42/9aJ57UT3JnHdMb9Xpb6ciRucIaqTC2
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: BR0PR04MB317912
+X-MS-Exchange-CrossTenant-UserPrincipalName: B0Ld5Vp1MidNOVKKDmYue6V8JXxIn5UabWHABSJj0PG1mJQFO6lNMlLjROxz/zTv4454Q8bRi29mvD5onNsQHAvbUKRKUrHLB0Btu6D/35xiIhzq6pJzzFCFDC6ib57m
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DU6PR04MB11205
 
-On Fri, Nov 20, 2026 at 12:13:55PM -0700, James Hilliard wrote:
-> dma_chan_pause() clears SUSPENDED even when polling times out. Hardware
-> can set that status after the last poll, and the unconditional clear then
-> discards an acknowledgment the caller never observed. Another channel's
-> interrupt can also consume the status because the shared IRQ handler
-> clears every channel's status before taking its lock.
+On Thu, Dec 10, 2026 at 07:52:54PM +0800, Tian Xuechen wrote:
+> A failed DMA engine registration and driver removal both leave the OF
+> controller registered after its channels are freed. Withdraw the
+> controller before releasing the channels on either path.
 >
-> Leave SUSPENDED to the pause and resume paths. The channel latches the
-> status for polling but does not enable its interrupt signal, so leaving
-> the bit set does not assert the IRQ. Track the suspend request separately
-> from its acknowledgment so a timeout can be followed by either a pause
-> retry or a resume. Wait for acknowledgment before clearing the hardware
-> request, since hardware ignores an earlier clear. If that wait also times
-> out, return -EAGAIN with the request still pending.
+> We found this issue with a static analyzer we are developing to track
+> memory objects that escape to kernel frameworks.
+
+Needn't this paragraph.
+
 >
-> A completed transfer is also quiescent, but its completion handler may
-> still need to advance a cyclic descriptor. Defer that restart while a
-> pause is pending, and resume it without reprogramming the first LLI.
-> Track the active descriptor until its completion handler runs so that
-> resume and issue_pending cannot restart a completed cyclic segment or
-> reissue a completed noncyclic descriptor while its IRQ is pending.
-> Start queued work after the active descriptor is retired, respecting the
-> pause request.
->
-> Clear stale suspension status at the start of a new descriptor rather
-> than at each cyclic restart. Reset the software state after successful
-> termination and when allocating a channel for a new client.
->
-> Store the lock-protected pause flags as bitfields in existing padding.
->
-> Fixes: 1fe20f1b8454 ("dmaengine: Introduce DW AXI DMAC driver")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
+> Fixes: 96286b576690 ("dmaengine: Add support for BCM2835")
+> Signed-off-by: Tian Xuechen <202300460064@mail.sdu.edu.cn>
 > ---
-
-Reviewed-by: Frank Li <Frank.Li@nxp.com>
-
->  drivers/dma/dw-axi-dmac/dw-axi-dmac-platform.c | 99 ++++++++++++++++++++++----
->  drivers/dma/dw-axi-dmac/dw-axi-dmac.h          |  8 ++-
->  2 files changed, 91 insertions(+), 16 deletions(-)
+>  drivers/dma/bcm2835-dma.c | 5 ++++-
+>  1 file changed, 4 insertions(+), 1 deletion(-)
 >
-> diff --git a/drivers/dma/dw-axi-dmac/dw-axi-dmac-platform.c b/drivers/dma/dw-axi-dmac/dw-axi-dmac-platform.c
-> index 8c115d20728b..99b648d4ca76 100644
-> --- a/drivers/dma/dw-axi-dmac/dw-axi-dmac-platform.c
-> +++ b/drivers/dma/dw-axi-dmac/dw-axi-dmac-platform.c
-> @@ -482,6 +482,8 @@ static void axi_chan_block_xfer_start(struct axi_dma_chan *chan,
->  	irq_mask |= DWAXIDMAC_IRQ_SUSPENDED;
->  	axi_chan_irq_set(chan, irq_mask);
->
-> +	axi_chan_irq_clear(chan, DWAXIDMAC_IRQ_SUSPENDED);
-> +	chan->desc = first;
->  	axi_chan_enable(chan);
->  }
->
-> @@ -490,6 +492,9 @@ static void axi_chan_start_first_queued(struct axi_dma_chan *chan)
->  	struct axi_dma_desc *desc;
->  	struct virt_dma_desc *vd;
->
-> +	if (chan->desc || chan->pause_requested)
-> +		return;
-> +
->  	vd = vchan_next_desc(&chan->vc);
->  	if (!vd)
->  		return;
-> @@ -544,6 +549,10 @@ static int dma_chan_alloc_chan_resources(struct dma_chan *dchan)
->  		pm_runtime_put(chan->chip->dev);
->  		return -ENOMEM;
+> diff --git a/drivers/dma/bcm2835-dma.c b/drivers/dma/bcm2835-dma.c
+> index d41b0f6ec427..aaf67f97ac6c 100644
+> --- a/drivers/dma/bcm2835-dma.c
+> +++ b/drivers/dma/bcm2835-dma.c
+> @@ -1011,13 +1011,15 @@ static int bcm2835_dma_probe(struct platform_device *pdev)
+>  	if (rc) {
+>  		dev_err(&pdev->dev,
+>  			"Failed to register slave DMA engine device: %d\n", rc);
+> -		goto err_no_dma;
+> +		goto err_free_controller;
 >  	}
-> +	chan->desc = NULL;
-> +	chan->pause_requested = false;
-> +	chan->is_paused = false;
-> +	chan->cyclic_restart = false;
->  	dev_vdbg(dmaengine_chan_dev(dchan), "%s: allocating\n", axi_chan_name(chan));
+>
+>  	dev_dbg(&pdev->dev, "Load BCM2835 DMA engine driver\n");
 >
 >  	return 0;
-> @@ -1088,6 +1097,8 @@ static noinline void axi_chan_handle_err(struct axi_dma_chan *chan, u32 status)
->  	vchan_cookie_complete(vd);
 >
->  	/* Try to restart the controller */
-> +	chan->desc = NULL;
-> +	chan->cyclic_restart = false;
->  	axi_chan_start_first_queued(chan);
->
->  out:
-> @@ -1135,11 +1146,18 @@ static void axi_chan_block_xfer_complete(struct axi_dma_chan *chan)
->  			}
->  		}
->
-> -		axi_chan_enable(chan);
-> +		if (chan->pause_requested) {
-> +			chan->is_paused = true;
-> +			chan->cyclic_restart = true;
-> +		} else {
-> +			axi_chan_enable(chan);
-> +		}
->  	} else {
->  		/* Remove the completed descriptor from issued list before completing */
->  		list_del(&vd->node);
->  		vchan_cookie_complete(vd);
-> +		chan->desc = NULL;
-> +		axi_chan_start_first_queued(chan);
->  	}
->
->  out:
-> @@ -1161,6 +1179,8 @@ static irqreturn_t dw_axi_dma_interrupt(int irq, void *dev_id)
->  	for (i = 0; i < dw->hdata->nr_channels; i++) {
->  		chan = &dw->chan[i];
->  		status = axi_chan_irq_read(chan);
-> +		/* Leave suspension status for the pause and resume paths. */
-> +		status &= ~DWAXIDMAC_IRQ_SUSPENDED;
->  		axi_chan_irq_clear(chan, status);
->
->  		dev_vdbg(chip->dev, "%s %u IRQ status: 0x%08x\n",
-> @@ -1200,6 +1220,12 @@ static int dma_chan_terminate_all(struct dma_chan *dchan)
->  			dw_axi_dma_set_byte_halfword(chan, false);
->
->  		vchan_get_all_descriptors(&chan->vc, &head);
-> +
-> +		axi_chan_irq_clear(chan, DWAXIDMAC_IRQ_SUSPENDED);
-> +		chan->desc = NULL;
-> +		chan->pause_requested = false;
-> +		chan->is_paused = false;
-> +		chan->cyclic_restart = false;
->  	}
->
->  	if (ret) {
-> @@ -1215,16 +1241,49 @@ static int dma_chan_terminate_all(struct dma_chan *dchan)
->  	return 0;
->  }
->
-> +static bool axi_chan_is_suspended(struct axi_dma_chan *chan)
-> +{
-> +	if (axi_chan_is_hw_enable(chan))
-> +		return axi_chan_irq_read(chan) & DWAXIDMAC_IRQ_SUSPENDED;
-> +
-> +	/* A completed transfer cannot acknowledge a new suspend request. */
-> +	axi_chan_disable(chan);
-> +	return true;
-> +}
-> +
-> +/* A timed-out request can still be acknowledged. */
-> +static int axi_chan_wait_for_suspend(struct axi_dma_chan *chan)
-> +	__must_hold(&chan->vc.lock)
-> +{
-> +	bool suspended;
-> +	int ret;
-> +
-> +	if (chan->is_paused)
-> +		return 0;
-> +
-> +	ret = read_poll_timeout_atomic(axi_chan_is_suspended, suspended, suspended,
-> +				       2, 40, false, chan);
-> +	if (ret)
-> +		return -EAGAIN;
-> +
-> +	axi_chan_irq_clear(chan, DWAXIDMAC_IRQ_SUSPENDED);
-> +	chan->is_paused = true;
-> +	return 0;
-> +}
-> +
->  static int dma_chan_pause(struct dma_chan *dchan)
+> +err_free_controller:
+> +	of_dma_controller_free(pdev->dev.of_node);
+>  err_no_dma:
+>  	bcm2835_dma_free(od);
+>  	return rc;
+> @@ -1027,6 +1029,7 @@ static void bcm2835_dma_remove(struct platform_device *pdev)
 >  {
->  	struct axi_dma_chan *chan = dchan_to_axi_dma_chan(dchan);
->  	unsigned long flags;
-> -	u32 status;
->  	int ret;
->  	u64 val;
+>  	struct bcm2835_dmadev *od = platform_get_drvdata(pdev);
 >
->  	spin_lock_irqsave(&chan->vc.lock, flags);
->
-> +	chan->pause_requested = true;
-> +	if (chan->is_paused || !axi_chan_is_hw_enable(chan))
-> +		goto wait;
-> +
->  	if (chan->chip->dw->hdata->nr_channels >= DMAC_CHAN_16) {
->  		val = axi_dma_ioread64(chan->chip, DMAC_CHSUSPREG);
->  		if (chan->id >= DMAC_CHAN_16) {
-> @@ -1251,17 +1310,11 @@ static int dma_chan_pause(struct dma_chan *dchan)
->  		}
->  	}
->
-> -	ret = read_poll_timeout_atomic(axi_chan_irq_read, status,
-> -				       status & DWAXIDMAC_IRQ_SUSPENDED,
-> -				       2, 40, false, chan);
-> -
-> -	axi_chan_irq_clear(chan, DWAXIDMAC_IRQ_SUSPENDED);
-> -
-> -	chan->is_paused = true;
-> -
-> +wait:
-> +	ret = axi_chan_wait_for_suspend(chan);
->  	spin_unlock_irqrestore(&chan->vc.lock, flags);
->
-> -	return ret ? -EAGAIN : 0;
-> +	return ret;
+> +	of_dma_controller_free(pdev->dev.of_node);
+>  	dma_async_device_unregister(&od->ddev);
+
+Use devm version API to fix this problem
+
+Frank
+
+>  	bcm2835_dma_free(od);
 >  }
->
->  /* Called in chan locked context */
-> @@ -1295,6 +1348,8 @@ static inline void axi_chan_resume(struct axi_dma_chan *chan)
->  		}
->  	}
->
-> +	axi_chan_irq_clear(chan, DWAXIDMAC_IRQ_SUSPENDED);
-> +	chan->pause_requested = false;
->  	chan->is_paused = false;
->  }
->
-> @@ -1302,15 +1357,31 @@ static int dma_chan_resume(struct dma_chan *dchan)
->  {
->  	struct axi_dma_chan *chan = dchan_to_axi_dma_chan(dchan);
->  	unsigned long flags;
-> +	int ret;
->
->  	spin_lock_irqsave(&chan->vc.lock, flags);
->
-> -	if (chan->is_paused)
-> -		axi_chan_resume(chan);
-> +	ret = 0;
-> +	if (!chan->pause_requested)
-> +		goto out;
-> +
-> +	/* Hardware ignores resume until the suspend request is acknowledged. */
-> +	ret = axi_chan_wait_for_suspend(chan);
-> +	if (ret)
-> +		goto out;
-> +
-> +	axi_chan_resume(chan);
-> +	if (chan->cyclic_restart) {
-> +		chan->cyclic_restart = false;
-> +		axi_chan_enable(chan);
-> +	} else {
-> +		axi_chan_start_first_queued(chan);
-> +	}
->
-> +out:
->  	spin_unlock_irqrestore(&chan->vc.lock, flags);
->
-> -	return 0;
-> +	return ret;
->  }
->
->  static int axi_dma_suspend(struct axi_dma_chip *chip)
-> diff --git a/drivers/dma/dw-axi-dmac/dw-axi-dmac.h b/drivers/dma/dw-axi-dmac/dw-axi-dmac.h
-> index 3c86e5d468ea..b18c9880711a 100644
-> --- a/drivers/dma/dw-axi-dmac/dw-axi-dmac.h
-> +++ b/drivers/dma/dw-axi-dmac/dw-axi-dmac.h
-> @@ -42,6 +42,12 @@ struct axi_dma_chan {
->  	void __iomem			*chan_regs;
->  	u8				id;
->  	u8				hw_handshake_num;
-> +
-> +	/* Protected by vc.lock. */
-> +	bool				pause_requested:1;
-> +	bool				is_paused:1;
-> +	bool				cyclic_restart:1;
-> +
->  	atomic_t			descs_allocated;
->
->  	struct dma_pool			*desc_pool;
-> @@ -50,8 +56,6 @@ struct axi_dma_chan {
->  	struct axi_dma_desc		*desc;
->  	struct dma_slave_config		config;
->  	enum dma_transfer_direction	direction;
-> -	/* these other elements are all protected by vc.lock */
-> -	bool				is_paused;
->  };
->
->  struct dw_axi_dma {
->
-> --
-> 2.53.0
->
