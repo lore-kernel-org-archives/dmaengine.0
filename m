@@ -1,48 +1,48 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797322023;
-	b=es7g7CpKUJi/YLEpolRXqj/o1DWrTS1Pkq166xQeR8cVLKCaNS43oGXUfPbfJ4IpFOZN
-	 TS3lMbn5g5p1WSvqkT+DMyw4nkZ7vPiVATSgWIh+ByMuSFRXTlYoeeY+aOYyHAeXy9LXi
-	 LQOaBfPY49PChBmGEthpt/HzBJ6cgjjDZ0D05CU/3TtAhR5UAUPKvFZFQz8WcwpIF+85H
-	 iyaZyTWThTxPOZj2B4D99tDzN9gbQSYj3SKi1lu/c43ZrhrFDkXW6HbyR4CJS/2QkHkB5
-	 jfWW2WiWsvMCXMwwCIEcHl/RBZLQnOsLCMa64zX2B2ueH79shZBa78s4oMCOxbjejRQ==
+	t=1797322024;
+	b=PGxjD6tKIie43VRPsdwhD6CTaAIqKM4nHmLc27D8dbUo/yRyV2720QWXr3e8iPSEwM1b
+	 SZr5uQhOkRGEDYVmBHD+L5cUkCW6RSLH/iQ5iAO/M/G4uQg+tR5w6spAc7jtoZfwoJ5BY
+	 yFvCb8KAEdU4ZJ+bP0hCAeY2pXqzg3SrV2DemV1huwRI0eD/JqcU+DdooxBn9/99vEMV6
+	 Vx8F5ZyotBy5+68DQx1HSlyOKTyEUJOyBsXA0zpsEOUYM5sR7HJ80ozARJBeYRe/hD/bD
+	 mpfUMdiUf9I/g0Hidww4RCoJm2BMQ2/RBg96b2Ax3eRTz6sBRcyfUrDMzILyeqT0Tog==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797322023;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797322024;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
 	 X-Originating-IP:X-CM-SenderInfo;
-	bh=/UYeoKPSlDhoiXGY2GsHBU052owQi5uLgcj59l3RcYU=;
-	b=FK9Rufc6ngJB+CHt2aetUtJ0GfMw0TnF13mXWY64nGxoS4xlut3vs4FYGf7AWaJjhTI6
-	 6ikCNPpPXwIDU+qd532mCHNHr7Z4xbyMrZS5TcEIguvQDNP1tTgV71ttPKzqyihq6hDEP
-	 a7Yte11HxWSBhMfPbwkCHEIR1sW9In3LdOrrljpZIZyDwsHugXIYTqLVUSjEF71ZzvxdX
-	 f//OgoaMZ3w8yZz8N/Mpjq9v36feVHUC8SuCjaeWHOmYZL7Ciiv5unq6vU/+lbfTccg2L
-	 kwpTtKYGjR2DxGfrwHU8s+DrR98XjQSFjZjl5uBzocfO8KvotzNjeI0abCRJxv9IgWw==
+	bh=omSzDTgWIJ/uUDlgMVytbgwHVgo6TxHCcReOCecRM6k=;
+	b=ivhzFsDd3KfuKyVL+dlrt5d2wv+5XvFTyDIQfDuZWXIkJLA9xTogKBETr6lG6nLtnaPG
+	 jNX0w6Ur1HmnXCjidXCqcePQJcmTRApk/V4vxct4kE2g329SN/JBOfXWLUkDPPtpq/UrZ
+	 YKMJkAC+vwT1Oh6EE0G6I9l7f8VQ4ZM38xzJ3oyLPI4Ysotu5Gj5RWvXQkjVeDMGXEpdR
+	 Y93mA3wdIhBt0B1zkBc019oGsQwd/uMgwbDTyH5KuxZHR3BSMvawv3kfq8RPT3PSH6XFe
+	 JzdwBCdylBpeFNn8tCNxdyqG+8fiP+o01QcVBaqi1oLz5qNZvpYhE7rezyuYrnjyD7g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=ligS5iNK;
-	arc=none smtp.remote-ip=117.135.210.5
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.5])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=lOIL4FI7;
+	arc=none smtp.remote-ip=220.197.31.4
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86287606A32E
-	for <dmaengine@vger.kernel.org>; Tue, 15 Dec 2026 08:07:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 86287606A32E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41D3E606A32C
+	for <dmaengine@vger.kernel.org>; Tue, 15 Dec 2026 08:07:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 41D3E606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=ligS5iNK
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=lOIL4FI7
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=/U
-	YeoKPSlDhoiXGY2GsHBU052owQi5uLgcj59l3RcYU=; b=ligS5iNKHDnJ2+JRfs
-	p24EZmJR8uBU/Yz1deupPcAC6FxEFzyrqOPUJ+zIyZcTtQVh6L5spWWgg70cWTlJ
-	Yw8wtTzEei3MPP3QL9gJkkAYTjCZo/1s774nlPcTo2FL2C+ZqCSHUaqsDeQ+yCYs
-	4qNhCRltgwlT3cmBx378a4wdM=
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=om
+	SzDTgWIJ/uUDlgMVytbgwHVgo6TxHCcReOCecRM6k=; b=lOIL4FI77tnXN+m4Ob
+	f070E2VZvhCQXSlXwIcmlLMlWzaPfVXntSAvdpEIgHcVdijr+Pyv73mAABHkZX4U
+	5vscbLBZpOOVdw78FoNZvmmtc8ydyCzNISLYbB3L4y/R3a6YirgZA8+MvrpwrLQj
+	6yVGiadyGQ1pRXYsy3QIW5QOM=
 Received: from thomas-vm (unknown [])
-	by gzsmtp5 (Coremail) with SMTP id QCgvCgCn2J_89CBrVouYLw--.54253S3;
-	Tue, 15 Dec 2026 16:06:40 +0800 (CST)
+	by gzsmtp5 (Coremail) with SMTP id QCgvCgCn2J_89CBrVouYLw--.54253S2;
+	Tue, 15 Dec 2026 16:06:32 +0800 (CST)
 From: Thomas Zhang <zht_304@163.com>
 To: vigneshr@ti.com,
 	vkoul@kernel.org
@@ -50,13 +50,12 @@ Cc: Frank.Li@kernel.org,
 	tony@atomide.com,
 	dmaengine@vger.kernel.org,
 	Thomas Zhang <zht_304@163.com>
-Subject: [PATCH v2 1/2] dmaengine: ti: omap-dma: factor out residue calculation
-Date: Tue, 15 Dec 2026 16:05:57 +0800
-Message-ID: <20261215080558.479620-2-zht_304@163.com>
+Subject: [PATCH v2 0/2] dmaengine: ti: omap-dma: Bring back errata i378 workaround
+Date: Tue, 15 Dec 2026 16:05:56 +0800
+Message-ID: <20261215080558.479620-1-zht_304@163.com>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261215080558.479620-1-zht_304@163.com>
+In-Reply-To: <20261214053147.372439-1-zht_304@163.com>
 References: <20261214053147.372439-1-zht_304@163.com>
- <20261215080558.479620-1-zht_304@163.com>
 X-Mailing-List: dmaengine@vger.kernel.org
 List-Id: <dmaengine.vger.kernel.org>
 List-Post: <mailto:dmaengine@vger.kernel.org>
@@ -67,78 +66,50 @@ List-Owner: <mailto:dmaengine+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:QCgvCgCn2J_89CBrVouYLw--.54253S3
-X-Coremail-Antispam: 1Uf129KBjvJXoW7Ar17Gr1ktw1DCw1xXrW8WFg_yoW8ur47pa
-	9rKay3CrWjqr43Xay8Jw4jqwn8urn3tFWIgrWxG3sY9F1DAr17X3ZxJa4jyFWDJa4UZrWF
-	qa1Dtw1rCw4UKrJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pNLvtUUUUUU=
-X-CM-SenderInfo: 52kwsjiqu6il2tof0z/xtbC6RFkKGsg9RGfXgAA3a
+X-CM-TRANSID:QCgvCgCn2J_89CBrVouYLw--.54253S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7Ar1DAF4UCF4kAFy7AFW8JFb_yoW8Gw4xpa
+	ySgwsIy3sFq34akw4fWF4jqFy5Cr4rGrW5Jrn7Gwn8J345Cw1vvFy3K3Wjga4UAFyfZw1j
+	yFsxCr1Durn0kaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pi2jg7UUUUU=
+X-CM-SenderInfo: 52kwsjiqu6il2tof0z/xtbC6gliJmsg9QmtZgAA3b
 
-The number of bytes left in the currently running descriptor is
-computed inline in omap_dma_tx_status(). Pull that logic out into a
-omap_dma_get_residue() helper so it can be reused to report the
-residue of a transfer that terminated with an error, in addition to
-tx_status().
+Errata i378 requires software to explicitly disable the channel
+after a transaction error. That workaround was lost when the IRQ
+handling moved into the dmaengine driver; DMA_ERRATA_i378 is still set
+up in arch/arm/mach-omap2/dma.c but has no consumer left.
+So bring it back.
 
-No functional change
+Here is the AM57XX SoC errta i378 description from TI doc:
+CRITICALITY
+Medium
+DESCRIPTION
+In case of destination synchronized transfer on the write port (or source
+sync with SDMA.DMA4_CCRi[25] BUFFERING_DISABLE = 1), if a transaction
+error is reported at the last element of the transaction, the channel is
+not automatically disabled by DMA.
+WORKAROUND
+Whenever a transaction error is detected on a transaction on the write
+side of the channel i, software must disable the channel(i) by setting the
+DMA4_CCRi[7] ENABLE bit to 0.
 
-Signed-off-by: Thomas Zhang <zht_304@163.com>
----
- drivers/dma/ti/omap-dma.c | 27 +++++++++++++++++----------
- 1 file changed, 17 insertions(+), 10 deletions(-)
 
-diff --git a/drivers/dma/ti/omap-dma.c b/drivers/dma/ti/omap-dma.c
-index 93b6a4682085..26103bde6a21 100644
---- a/drivers/dma/ti/omap-dma.c
-+++ b/drivers/dma/ti/omap-dma.c
-@@ -230,6 +230,8 @@ static struct of_dma_filter_info omap_dma_info = {
- 	.filter_fn = omap_dma_filter_fn,
- };
- 
-+static u32 omap_dma_get_residue(struct omap_chan *c, struct omap_desc *d);
-+
- static inline struct omap_dmadev *to_omap_dma_dev(struct dma_device *d)
- {
- 	return container_of(d, struct omap_dmadev, ddev);
-@@ -884,6 +886,20 @@ static dma_addr_t omap_dma_get_dst_pos(struct omap_chan *c)
- 	return addr;
- }
- 
-+static u32 omap_dma_get_residue(struct omap_chan *c, struct omap_desc *d)
-+{
-+	dma_addr_t pos;
-+
-+	if (d->dir == DMA_MEM_TO_DEV)
-+		pos = omap_dma_get_src_pos(c);
-+	else if (d->dir == DMA_DEV_TO_MEM  || d->dir == DMA_MEM_TO_MEM)
-+		pos = omap_dma_get_dst_pos(c);
-+	else
-+		pos = 0;
-+
-+	return omap_dma_desc_size_pos(d, pos);
-+}
-+
- static enum dma_status omap_dma_tx_status(struct dma_chan *chan,
- 	dma_cookie_t cookie, struct dma_tx_state *txstate)
- {
-@@ -904,16 +920,7 @@ static enum dma_status omap_dma_tx_status(struct dma_chan *chan,
- 		goto out;
- 
- 	if (d) {
--		dma_addr_t pos;
--
--		if (d->dir == DMA_MEM_TO_DEV)
--			pos = omap_dma_get_src_pos(c);
--		else if (d->dir == DMA_DEV_TO_MEM  || d->dir == DMA_MEM_TO_MEM)
--			pos = omap_dma_get_dst_pos(c);
--		else
--			pos = 0;
--
--		txstate->residue = omap_dma_desc_size_pos(d, pos);
-+		txstate->residue = omap_dma_get_residue(c, d);
- 	} else {
- 		struct virt_dma_desc *vd = vchan_find_desc(&c->vc, cookie);
- 
+Changes in v2:
+- Add a commit to factor out residue calculation to
+  omap_dma_get_residue()
+- Address review comments from Frank and Sashiko AI: also include cyclic
+  into the workround.
+- Update the residue in the abort process for non-cyclic desc. It's
+  suggested by Sashiko AI.
+
+Thomas Zhang (2):
+  dmaengine: ti: omap-dma: factor out residue calculation
+  dmaengine: ti: omap-dma: Bring back errata i378 workaround
+
+ drivers/dma/ti/omap-dma.c | 81 ++++++++++++++++++++++++++++++---------
+ 1 file changed, 63 insertions(+), 18 deletions(-)
+
+
+base-commit: b3b75d4f18c4fe2f2be3cb718095483d46330808
 -- 
 2.53.0
 
