@@ -1,59 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797338025;
-	b=RG6Mec428im/cBWBCTU8HrkH7qgSUKO9S5RHK6IlmEydFBKn7YuaDkvt2XjlLrVXJzLe
-	 u+5dGKx61gyeI4oYy6ALG8u13O3Zq/TF+FZkeVO1j2Z9KpNaoPMtU8U1LUwRGTbOk3GGm
-	 AE1yqXMWvDjg/j6TS6FAZZu0374dptTeJaOAX8iNbBy3kp5CyZ6f0VwmiWk4UaX1Jt5sT
-	 NBwrmbYxibF39Rl1K/VtEeKQQXElRSDd1bgt+gQGZAql5W8Vcxjj++ZLaOp/fdR0hnCCS
-	 KKDKov1nL/yBs2tSN5S+xqaMG7EB4QYMDOcZxoQI/Kdt6/gCT6YbUeARbGnpvYgcKPA==
+	t=1797338258;
+	b=vY7s52ptf1XWYJj+clUQoXUAXabQI9ov4j6GYkG/F4NNX3r+XmquNqjlNgkRhHViWwrI
+	 dtPFk1Amxau0iVV69+MTdnFzDoaKIdFsikni61NsbVY0HssbiDmcg9PW2o7pB0zrY0i4E
+	 3ce+dGVOjpjZmbTNKhpb/fg7bQItiMK7rZwUyj65e41zxetJGfeDAkZ031zgC5t72BmYq
+	 6qOVIPjMFFUoFum50qD/ZgsMZqSwAFY8gC7b9e4VCgdqeR6NDle1jlwNDEzUrIKZ942AK
+	 acHtp3hLoFYL8Ns1Ahqr062h5OsfxaGSoqEY9/6/5LLX3wPNoWO7S+/O39+0QY9D7yQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797338025;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=RYR765OC80xnWP3xGHB0DyKwOMg/+ECk0+NRhv0sriA=;
-	b=4ai+vrrqOvYJr88EdKFmXZzVxnl6sIiICx4fsUDcPjjkPN4+TSXAUhpLkgm0qKtEahbx
-	 jpnCE+JSxu9A8EHVkgGdLA+s6EDpG0sIhbT/vgBMhI4/k81g6LYh50odvJVjQUAj/23wk
-	 E2+KRJtcuzk/mOdMYnhoCNmTUTBbrEZcK2DD/y/Hvj8xbqYxMJKwbvxn1UuiXSdSd5t/n
-	 QSuts83EGlV2oVO4KrOUPk67ftieLp0gDdWHl1yNwQUVoEuBHT481cYd0nzi78jtDcdKs
-	 xHogNzIx/PfWo/qpSz2dT+/trsgrY4yPPUlAUkusUOqGqb+ZP4jOV9xD4xyzvV+OGJA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797338258;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer;
+	bh=CZEyUBNidgcJFKADf9S+R5hk9qhHn0bM0eYwbFynIMs=;
+	b=j7omSz52AAEOjM1ir5bDCzEl95HYreAN6eq+vUt534hbf8b8axmOzr+o4hc/y/7yGhC7
+	 JUIqz5gzgN6fSVji1eXfGfz4Sc9dbcYzgeanBzdUIFv9TFMQAw6TZ7anXLhQ9I/E/h86x
+	 v9JzM3+wtwldSEbZ+Zp97FwvVY57lunQstV+HKmvXFDRoGmzQIyUnRAm8AqDTkeiQ8MMh
+	 6BAg6JuRqqtclpHSBPN93/3H4ojz3Y9ag1CNkqvnI+QeY4Wo2dlef3+kWo9dfdoDjG/wR
+	 OippQiABBwNrucWMz9N4DOLWOO1lFV89KZt5HdLwNBVXjVCzRvhr58HU5QeSMSq7L5g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jDYFL1ny;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KZjKADqb;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D978C606A31D;
-	Tue, 15 Dec 2026 12:33:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC3E5606A31F;
+	Tue, 15 Dec 2026 12:37:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jDYFL1ny
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9D8371F00936;
-	Tue, 15 Dec 2026 12:33:44 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KZjKADqb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7037F1F00936;
+	Tue, 15 Dec 2026 12:37:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797338025;
-	bh=RYR765OC80xnWP3xGHB0DyKwOMg/+ECk0+NRhv0sriA=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=jDYFL1nyEjjnvMH7BKIUHH3BI963V91+YVJZEb9wndqhU0VuGL/4cKs6dX0oSM7f9
-	 yFtICTwvQPFOiDh3BnwazShj261BvZFVQmNoEg4sQr0aIoyNw5IHzdGyOy2a+LSDng
-	 mWdnIxYFGZUZ5M7dZC6SL2ea3twydLgSdHJvzDOcUsMrgqwsd0svJSoKwMtc3Njr8l
-	 JcnFIgZZ8/rzVoQ+hx6PR9eFjmz+6hie6NUQnI5VPs0FXVIb8iKvorTY67ihS/hioM
-	 MxNqV4wOdzPZLzyd10uk+0hjg7flCUv/eIRr+bFTejxSd1CbNyIk0S0V0z8wxvn51i
-	 KxAvxPICOS6ug==
-Date: Tue, 15 Dec 2026 18:03:41 +0530
+	s=k20260515; t=1797338258;
+	bh=CZEyUBNidgcJFKADf9S+R5hk9qhHn0bM0eYwbFynIMs=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=KZjKADqbaij+GunEXzfu5WvaBPEf1WZ9RRoWwy7tzFSF0azXgFmJmAZt84ServBhR
+	 4CKO2jtLKovWvw/uRJdhYSgJjFFGikypWvelbDde2/wjZX8qUPzn/EWzXM8XMUwzup
+	 cdHWnYgM3IaOhyYGtx6i9Yn36fgTvyGGCmr3q3jRo7oYQUFjKYBssW06Bpw5fsviiX
+	 8LCqGh2o6h1dRcIqhMjf4x+HhVZxy7PbC5Di3lcXOvMoopeiYkyXvyP10PJ+y0+oun
+	 tDrY4GdSkSq4EtHL6j4rEm3IvX9sY6r1anXQTExKgHdR5ddJrIjJZk3d1HtiXUgog+
+	 QanOOtmNzUwbg==
 From: Vinod Koul <vkoul@kernel.org>
-To: Frank Li <Frank.li@oss.nxp.com>
-Cc: Lee Jones <lee@kernel.org>, Frank Li <Frank.Li@kernel.org>,
-	Rosen Penev <rosenp@gmail.com>, Sylvain Munaut <tnt@246tnt.com>,
-	Andrey Volkov <avolkov@varma-el.com>,
-	Dale Farnsworth <dfarnsworth@mvista.com>,
-	Grant Likely <grant.likely@secretlab.ca>, dmaengine@vger.kernel.org,
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH v3 6/9] dmaengine: bestcomm: Defer publishing bcom_eng
- until initialisation completes
-Message-ID: <ayEzpcFimZ27fvQn@parshuram>
-References: <20261213165545.3432049-1-lee@kernel.org>
- <20261213165545.3432049-7-lee@kernel.org>
- <ayAs7JSeeiK_7Asf@SMW015318>
+To: Frank Li <Frank.Li@kernel.org>, dmaengine@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Frank.Li@oss.nxp.com
+Cc: imx@lists.linux.dev, Frank Li <Frank.Li@nxp.com>
+In-Reply-To: <20261014145334.1449465-1-Frank.Li@oss.nxp.com>
+References: <20261014145334.1449465-1-Frank.Li@oss.nxp.com>
+Subject: Re: [PATCH 1/1] dmaengine: dmatest: use dmaengine_submit() and
+ dmaengine_desc_set_callback()
+Message-Id: <179733825601.276377.15763350699389987028.b4-ty@kernel.org>
+Date: Tue, 15 Dec 2026 18:07:36 +0530
 X-Mailing-List: dmaengine@vger.kernel.org
 List-Id: <dmaengine.vger.kernel.org>
 List-Post: <mailto:dmaengine@vger.kernel.org>
@@ -63,33 +59,28 @@ List-Unsubscribe: <mailto:dmaengine+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:dmaengine+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <ayAs7JSeeiK_7Asf@SMW015318>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.14.3
 
-On 14-12-26, 11:52, Frank Li wrote:
-> On Sun, Dec 13, 2026 at 04:54:46PM +0000, Lee Jones wrote:
-> > mpc52xx_bcom_probe() assigns the newly allocated struct bcom_engine to
-> > the global bcom_eng pointer before calling bcom_engine_init().  A
-> > concurrent call to bcom_task_alloc() can observe a non-NULL bcom_eng
-> > pointer before its spinlock, prefetch control, and task descriptor
-> > table are initialised.
-> >
-> > Initialise the engine via a local pointer (disabling prefetch directly
-> > on eng->regs), publish bcom_eng with smp_store_release() only once
-> > initialisation has completed, and pair it with smp_load_acquire() in
-> > bcom_task_alloc().
-> >
-> > Fixes: 2f9ea1bde0d1 ("[POWERPC] bestcomm: core bestcomm support for Freescale MPC5200")
-> > Closes: https://sashiko.dev/#/bug/linux-0a202799-4946-44bf-b035-fbb2e329e666
-> > Cc: stable@vger.kernel.org
-> > Signed-off-by: Lee Jones <lee@kernel.org>
-> > ---
+
+On Wed, 14 Oct 2026 10:53:33 -0400, Frank.Li@oss.nxp.com wrote:
+> Direct assignment to tx->callback and tx->callback_param bypasses the
+> dmaengine descriptor API. Replace them with dmaengine_desc_set_callback()
+> and replace the tx->tx_submit() call with dmaengine_submit(), which are
+> the proper interfaces for dmaengine clients.
 > 
-> This patch is okay, but not sure why need global variable bcom_engine.
+> Prepare to make struct dma_async_tx_descriptor private.
+> 
+> [...]
 
-Right, lets avoid that and also drop fixes for these.. I dont want them
-to be backported.
+Applied, thanks!
 
+[1/1] dmaengine: dmatest: use dmaengine_submit() and dmaengine_desc_set_callback()
+      commit: 8896baba84abffa384132b9ed9c1c000c35ea776
+
+Best regards,
 -- 
 ~Vinod
+
+
