@@ -1,13 +1,13 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.159.34
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.130.53
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797367421;
-	b=v6ZnLtbGPfwBayAN5EulKvQVMfuP/RNY5B6XrtTp9C4/hXhRuO3EKZYHSAqciyLqEXFf
-	 LGYpGjcDAm+ViZ0ov3VwXiqzsiIP+frzpvTEeA8Cq9E+jwCSQo7X0E5gBMcGAUwfqSfJh
-	 o2/I1+avHLN5nQjGexV42Dg3WX3StnIr18xpKXdrENXiC2/tJLlMCTZWd1jcGg/VhN6Lp
-	 kZuUrXREtmpUoavq0Lcy8oaZAv8fnZfFed1PgXY5Nx765ffdVIZZDv3xx6nMmWPlGM6qW
-	 v5GC+GMebBBGjCA38E9qS1IsgRVNq0jJK+IEtFjC6RduHdPwP3xPFroujd2zDgHIOgA==
+	t=1797367612;
+	b=J5hOQT356tdmhbQvVqSdrYeCAWjEMpzbOjGa0ZYHocm4dGW7Vok7EM/rAJJ7U8OtADD1
+	 Q0By9vTwF9MgPcBr2BA+qj6Mf8eLz3Xs3IKZtny6iNCY2XA2QvO04sarKl3WJ+Yy9ogQ/
+	 cQdtyg/qzXJPPcCdnT9jVpNKRMKnh3h8xTbzHdGD82diA9FrNsN10ULdNWG6AuLvinLel
+	 xTnF+Kd8Md2m43mc3Zh0XQ1KPu4ZDcE1hZNJrtsrOAq+SeOgU9LVIbkdP4Pz6J+VRVYib
+	 SIO/pcZISyNDyHvpByZEslTrpZzt8Hhrb6uvhTb/SvXMsNt3SWzgm3uc+yRgFRwW5Eg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797367421;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797367612;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
 	 Subject:Message-ID:References:Content-Type:Content-Disposition:
 	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
@@ -24,71 +24,69 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
 	 X-MS-Exchange-CrossTenant-UserPrincipalName:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=DuR1vO3h6/a4APrL8J3WZ+ZzFJRgHylgHvSGsmBgUPk=;
-	b=lQC9M4znGQ6KELEDZJRZcoN45PrsvRjP2nB2G4bSlGAWJZbOgKz5EVcmdfetvCpQyPTD
-	 H6g063ZFjtDuV8WohJtHardrMIw0NRXMkYkPpTK33oyOW9q0HaFr6eTxAtIUjAyrFv4jp
-	 1lvp74Rf+nefGqcheHqQI1+q4RJP1rP+k5v4lWqRYpzTO1c+/6RKlwwQ8fKa12aKEJQdA
-	 GwlZLZmBKG1U6Ly5k1WdXZvvZxM9Di4n9lRk42akZg8t8y9dE6dOMtixKwiGRyl5filZw
-	 ZfdTqH1e9NMfpC8v60hUPoVtRUOfDqDZt7JVEPh1pUE3L7djXOdzSFL8WcY9ConR/tQ==
+	bh=XOETbfk5U1g1p0yKFKrP/xeUxfkLPhZkiaXCgn2h130=;
+	b=2SszF3pZ3cFnXL3sVLgmAaWNTJqMIH5fapw8+jE+I1FYoS+ptOlq9WS0aqK4YiBajmEp
+	 QL49FJzzAC8Rf38X8Hsj3u31CcgVFHJ9mRVCqwmSF9dE/BCvuetZJ36qephnY87mGonyD
+	 3b040Me8bY/fGzG4Ue/yWID2mC+ltXGYrEG437jTcdYTP6rghXMN/uErcjk28L0fMRiT9
+	 w8dI0Gghj21ksCsEOgFrjpvu2EHNLX+eFeZtmEyOlGaoFDmBniZN0rM1h99YTYLXiu/BO
+	 cEf4mo7dqdEqmP1tkVku6PUV4FAXpYERJqupAsefwL/bdCPUKv9TWVceubwjYLEZgUg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.nxp.com;
 	spf=pass smtp.mailfrom=oss.nxp.com;
-	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=ky13smsJ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.159.34
-Received: from OSPPR02CU001.outbound.protection.outlook.com (mail-norwayeastazon11013034.outbound.protection.outlook.com [40.107.159.34])
+	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=nK5PXPV6;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.130.53
+Received: from MRWPR03CU001.outbound.protection.outlook.com (mail-francesouthazon11011053.outbound.protection.outlook.com [40.107.130.53])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7820606A31D;
-	Tue, 15 Dec 2026 20:43:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C7820606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B605E606A31D;
+	Tue, 15 Dec 2026 20:46:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B605E606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=ky13smsJ
+	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=nK5PXPV6
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=Iqf9Gotzlv2S3OEjb14y+CSrnnssQXXyx+kjsntrOoSkp8IPr9Sns5U+mgErmmsfqE+dSNQanRcfbhwE2x9Qid44FN6aV0JtVg2ExFzEU0TO92Ra5/SP75QvLSVzn3U7j78v3ZRPb3UGpPLUHlp6sk7ncAOhUAXYm4qJhynNrwzRIHdCTynhpHCRZJPe1fnV3mQZegGpU/h+6pjzeNtS+9LmeeXpVZUejs8qX6VgVqj1Azl3z3aA+MoEr+06/XOB9Hx/ICunr8ETLIlqEN8uxmwLmENf99isywjd59MH/wZEmIOd1v26Y8J9qiiy8LQXxQxeRDOWKChBxG1GoNWhJw==
+ b=hAKPnHro7wCrG7AWpO2mySVxFZqQ4N2gb6M/sV1cPFmN0k2VLq/GUOfEM/weYLhP12SzKnwELRDWYfZr/04GKtouN8RHzCVpMiuioPrYjonmV47AlgDrrqhjjEDG7NyVIIHLA2cHrq52FqRfogyxMbNmTAxe1ZLeny1RxgvyN074NZqCIX88WeDY6NL4ZAtvVdvdQ1xBanGrUg7bEOVn3arBofjePhIxHqXJxQGfCandBYIbh12h7JZ7SP+JvRzdXs341fa0zVD1FL63L0ZReVbK/RvHrAc9Uxm9bkzAMIlbDW7N0/IaLw6jkjhRRfOTppkvaIyh1pGmwJQdSfkPMA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=DuR1vO3h6/a4APrL8J3WZ+ZzFJRgHylgHvSGsmBgUPk=;
- b=CE4cLzwc0lQjXV9ohiCuzvDhBeAD+9NTciHGeRT+X6ZPE7gnC6wOaNIn6O1Xny/8JuHsaonqopW9Z3NONBxf48yFn2dtKCblzdSl6iLF0Zormmzz6wtM6Oe8BSe4ELsnciTYqTtJ1MLw3ff+uALn6sba0BoxfYS/nNLrRu7vFg3SNJ5gJXQnS0jQVc0A9HS7kgxVlq/u386BoUBhX3gdhjUVDHsZudiOFAsNsMugIrVhr7jZryMC98RYu5EGLduPKfsykB4JhuMzU5XpuEXx1mjO7OveIyDKP9rN5WdcODiOZxWKZR7dwPUJAyJoLoyAFyQJWGdo9JoGxW1wGz3VVA==
+ bh=XOETbfk5U1g1p0yKFKrP/xeUxfkLPhZkiaXCgn2h130=;
+ b=AoKnuNBxYWsVpWRY9FTZs/2BmbhfOGOLH+EpiI1pnoRgO+rRYTnUnxvomf+Yxplr57WaaIh4cZTFQDYZbG3v01T5uVzpAL1dldlonkGWEuF6e7/0T4+AYSpZdIOxxkSwofw0oGmfqMCcN+Xun298W01PtKpQBA3rujS1TQA1jkCw8j+t76a/Szn3v6RpmX/pqCYNIR7r6hfP66LE584O26xtVGS+l2ffwzisPj6qL0Iyy49qXgGs5RF+XheEoIB6Oo/pHxE0mHntrUYRk/r47htbEYAeLw/Y7o14kllWYNKmfJG+D1zFs1VEAA9FWGMuyAazghVl8s8Tm9Wx1nbxrA==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
  smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
  dkim=pass header.d=oss.nxp.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
  s=selector1-NXP1-onmicrosoft-com;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=DuR1vO3h6/a4APrL8J3WZ+ZzFJRgHylgHvSGsmBgUPk=;
- b=ky13smsJLS0g83Lxyh0Y6ZLgI+Mtj3UhmsppWm6F6xXsbOSr4MbTsjJiu4pw6EWGFZQCIaNlSyZL10YAWNN517nX5EQ/KxmukviM3ov3Zs91n7MTQRChzDVFwkEozfRQqz+6zaBH0tLNq9wDDlCyIkUHIo3JXYYOQ+0v1uc+BwuvqAWJCZMMQdHu1xx0mYEISzd0iImE10w00OzdlFs2ruRlcoslZbCbQdCIMm6py2GxL5Cx8/qIaNu+68WGRK/nGqnmRvRGHAF0yAsPABEORTLq7LNq9KkUce4Gb2koK+fzhllW5QXIm8i+LMf5WV+TLb0Vn69hHxHc6kCEh5uCGw==
+ bh=XOETbfk5U1g1p0yKFKrP/xeUxfkLPhZkiaXCgn2h130=;
+ b=nK5PXPV6UkNLsds2omorU83vUr10PfhbWdEzVokVo3e6YzjUlLCSp/wY1PrmwPmSsGuLyFwl1qbrlvWV4QXncfYB5LV4fJ1ZlXxfEIVfNyGhhayIYdFldcz3zmHJNWsAReVFj8SAvLlsBA0Y7hvWoOf4IMGvjWDGbRGYI4FRPzwSvhug4Gh5AxLfhOjBXOZ9zULcrYHg3gdKqKvBMftPXPmIVfcCiZBzI/JqZZ5j/6PZcokb7blk/HU/E+Qz3BukX2g2akkyqgqizNxfYzH9wO/Vlk68HGwREO57vcTUGjd5U4lyzoHIa1zYNMyc/aG46H6mvaWnqPYkOiMmqZpA7g==
 Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
  header.d=none;dmarc=none action=none header.from=oss.nxp.com;
 Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
- by VI1PR04MB9785.eurprd04.prod.outlook.com with HTTP via P2P; Tue, 15 Dec
- 2026 20:43:36 +0000
+ by PA4PR04MB9344.eurprd04.prod.outlook.com with HTTP via P2P; Tue, 15 Dec
+ 2026 20:46:48 +0000
 Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
  ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
  ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0709.014; Tue, 15 Dec 2026
- 20:43:36 +0000
-Date: Tue, 15 Dec 2026 15:43:31 -0500
+ 20:46:48 +0000
+Date: Tue, 15 Dec 2026 15:46:42 -0500
 From: Frank Li <Frank.li@oss.nxp.com>
 To: Vinicius Costa Gomes <vinicius.gomes@intel.com>
 Cc: Dave Jiang <dave.jiang@intel.com>, Vinod Koul <vkoul@kernel.org>,
 	Frank Li <Frank.Li@kernel.org>, Fenghua Yu <fenghuay@nvidia.com>,
 	Shuai Xue <xueshuai@linux.alibaba.com>, dmaengine@vger.kernel.org,
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org,
-	Zhenzhong Duan <zhenzhong.duan@intel.com>
-Subject: Re: [PATCH v2 7/8] dmaengine: idxd: Do not release interrupt handles
- on terminate_all()
-Message-ID: <ayGmc9mwi0laxqYr@lizhi-Precision-Tower-5810>
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 8/8] dmaengine: idxd: Don't flush the descriptors on
+ terminate_all()
+Message-ID: <ayGnMiGtlLctXyeZ@lizhi-Precision-Tower-5810>
 References: <20261125-wt-idxd-fixes-v2-0-25a4691dfb9e@intel.com>
- <20261125-wt-idxd-fixes-v2-7-25a4691dfb9e@intel.com>
+ <20261125-wt-idxd-fixes-v2-8-25a4691dfb9e@intel.com>
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261125-wt-idxd-fixes-v2-7-25a4691dfb9e@intel.com>
-X-ClientProxiedBy: CPBP307CA0017.DNKP307.PROD.OUTLOOK.COM
- (2603:10a6:380:2::13) To MI3PR04MB12438.eurprd04.prod.outlook.com
- (2603:10a6:290:76::14)
+In-Reply-To: <20261125-wt-idxd-fixes-v2-8-25a4691dfb9e@intel.com>
+X-ClientProxiedBy: CPBP307CA0015.DNKP307.PROD.OUTLOOK.COM (2603:10a6:380:2::9)
+ To MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
 X-Mailing-List: dmaengine@vger.kernel.org
 List-Id: <dmaengine.vger.kernel.org>
 List-Post: <mailto:dmaengine@vger.kernel.org>
@@ -98,143 +96,251 @@ List-Unsubscribe: <mailto:dmaengine+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:dmaengine+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|VI1PR04MB9785:EE_
+X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|PA4PR04MB9344:EE_
 X-MS-PublicTrafficType: Email
-client-request-id: c9eef18c-5ffc-41ec-ab79-f084fb0a21e7
-request-id: 61440fce-b60f-425a-e0fe-08df5aec17bd
-X-MS-Office365-Filtering-Correlation-Id: 61440fce-b60f-425a-e0fe-08df5aec17bd
+client-request-id: e55e57de-f71a-4966-8da9-b6f5572d6d34
+request-id: 7a8308d3-b4c3-4fdb-8e0a-08df5aec8a3b
+X-MS-Office365-Filtering-Correlation-Id: 7a8308d3-b4c3-4fdb-8e0a-08df5aec8a3b
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|7416014|19092799006|366016|23010399003|1800799024|11063799006|56012099006|4143699003|261009223027099003|22082099003|18002099003|261102123227099003|261021121427099003|261028144727099003|261026140227099003|261022075727099003|261022105027099003|261021135927099003|261021123027099003|10067099003;
+	BCL:0;ARA:13230040|1800799024|366016|19092799006|23010399003|376014|22082099003|18002099003|261021135927099003|261022105027099003|10067099003|261022075727099003|261028144727099003|261026121527099003|261026140227099003|261102123227099003|261021121427099003|261021123027099003|261009223027099003|6133799003|11063799006|5023799004|56012099006|4143699003;
 X-Microsoft-Antispam-Message-Info:
-	vCGE8Wpb0lzzgBS+HQC3FqtRa3wIAUpLC0gdGQ1lWBnjXduDG3Kp1rP7QKZgu8ZnqR6JloEu9ev/AObD5nksp/H+ThG/wGgqIJcY46lq0viCfPwyo8CiT2tlFIH9n8yUVDFdtAvT2QCjXyWGZzUISXlzdI/ojdhkNIBOgrUeGM6dExJuYf23qqMjytK3gqvhWRgFConvW3Z2/DYgGwyZeRkAO/mjpameuQQdyBqptru7ZQCPC0r2O0pVt2ffP95nTwAQKsEBR+yQX9F2wQgJ8zutj96OVLYM4YKdH5cqcwDdjofDv7h3gFZoAfPqJzMI567KBAnNBmSKgJ1IpS7I79DWt5fE6unGOltc1DU0FRJmHg6OucR4LuaLYjP8rUxlv46y5jN4xva8EGkIFxok23KdDqvSrLCxVsE0GoawKEixCEAr0E5mpdnBWPPjMqBH6jPIp15nzHhww8gYWTquEemyrmYjCVzTx5yNLY69eyywyP9EcMWgZb1jhNeuvVjg1WUw+jC77EDKRYJKjWdRxavgT2gH4tq0eDvSLSl4YCAHCUGr9zY4wC4KcAxNRO43qGp0uJsjrkIBRSW5Iy/encUMeihpnQYV2QC2nT86hYSpc1t3s+UQ2cq/QyefMRfqag2x7rGeAWSA/ploNQk/NX1LxLtnCYmzlQYI3R0a/68=
+	E/R58Gpsq1saIED6V1rMjw9Ryg3aOrRQr8J9JF0/5Myeu3gE9hgci64+2R1synRetgsOPx9b9IjC2YeGTZQAU7o0wQ8ZyMjTXc1zGtpYNNgKqqFoXLP4m7GpXardHh8IhY1EdGCzy/16PiqoN97fFh5NO1GFjhmNqQTNw9/FQvuRzFg16IjDVNHtnb2G8TnuRPz2QDeW6xB3oCYQ8x7kVCnwYuc/kpfomSuPjxoznchebty1e576fZthX9Ql+IptY0A3yBgZ2S8Udbq9x74iUBcx87aj2b2HZy8+HSizyewPPMGcSdXv0lkFK1yANcFiVOgVzca5l5UBfOoqStExFFdmOr74Qd9Hf6wGluRSYVaczNO+qDavD8vVdX90bB2H45/kRXIiGOPX7k2YJSxTDDRa5RK24k6l5BuE9dAXhihNjgFk7IUEytdh0uh1Lz+3Zx6HK25BjFnqMNxLnEluc1EmOxCwyiXBHUhobdwcwgDwhDE69aNMGgrc7LpWY06KntT6jiDLX/scSTFyXf+9Vnw86TmZOoFs2nao/2kzDWypJNmv581RyhwEmDXbmKzo+l3M4DTchLpC7L/3a+y2cVB2zluliXW6ZyXIhAkqxm3b5qSLmXayVqpZ0j4voYoPVUE5u27g38edIaek1a9lH+ZJMj0nykdPteeD89E7yxo=
 X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(376014)(7416014)(19092799006)(366016)(23010399003)(1800799024)(11063799006)(56012099006)(4143699003)(261009223027099003)(22082099003)(18002099003)(261102123227099003)(261021121427099003)(261028144727099003)(261026140227099003)(261022075727099003)(261022105027099003)(261021135927099003)(261021123027099003)(10067099003);DIR:OUT;SFP:1101;
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(366016)(19092799006)(23010399003)(376014)(22082099003)(18002099003)(261021135927099003)(261022105027099003)(10067099003)(261022075727099003)(261028144727099003)(261026121527099003)(261026140227099003)(261102123227099003)(261021121427099003)(261021123027099003)(261009223027099003)(6133799003)(11063799006)(5023799004)(56012099006)(4143699003);DIR:OUT;SFP:1101;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?rzEWHVg5W7AHSbd1RnYMHKdp5KpndWyIfFulrSQp13+zVZjx1IQT6JV7Kt+Y?=
- =?us-ascii?Q?mfls9VP46x9UsTBa4k/rU1ygBsqNH85TDMO8shzq+nnovID2vg+nwU03V2Hr?=
- =?us-ascii?Q?yqkWTMTjaG0MtFSlbv5KkSndPUTvlz1NGBmtFuVGW4pdx/6lW5AhG87/fOdK?=
- =?us-ascii?Q?tLq2ykZg37ONhOx92YAsdEU9JcRqGQJj2Eq16OlhsASXsuiiHKYRLo9+MeVX?=
- =?us-ascii?Q?WBWJA8oCXpvAph4ZxYAqMdX1HhCTjaeUkzgXkY35zZiGHw1h32V27cxtRvgq?=
- =?us-ascii?Q?mNsmZzjdjqPWGvZQ/yBPljRGrWQXjhswDmcUZB0V4VF+xUspApw6VM+/7bd9?=
- =?us-ascii?Q?VRsvbZLwVzUwO68C0ilcZ5/qv+f7vekzPMH62oCjiA/EoLwKy0KFjFP8poGk?=
- =?us-ascii?Q?pGvnNqi5i2OjqqOpmD7YJbLVDLIvYWXA5smiGoElaFiRZCu4qOkH5367WFY8?=
- =?us-ascii?Q?Ui6UNCyPirTJ2I9w2h+yehJdeOoJERMyL1512kFLT24+ooZXlXJmxpiGhLpV?=
- =?us-ascii?Q?NlC8uQ43Rhh019w7ReypKkgHH80dPsl7OYFFnMXLLTXRPoRPiCzkF4kTxfko?=
- =?us-ascii?Q?gfowAP68+yeHqVzkesDqw+QJIQdE2astnyZFn9xhtI4JwdDwhDLZlqfIUI8o?=
- =?us-ascii?Q?EKvsE8i0HMEBlhU06IlvsXbv64jS0tNzXx3bfJvpE3ff+jjNzyBCnIGESpeF?=
- =?us-ascii?Q?7Jeh77Z+8RlN16+RKlHwkU38vvJkrjv5fjSxGpIvdDaM8vrKmnuvGCjV4tFU?=
- =?us-ascii?Q?tCS8u5U8Hig8Xkwqm0odqUSZFQSGhaFHG697+K1jyJZK1G+pdulyqaiz4ds3?=
- =?us-ascii?Q?ley0QqWvhkz+X7eLIPjc7oRG7pmtUB/1rJIZ7YnHxS92CqMjORDaN+dzjl2g?=
- =?us-ascii?Q?0G1zKj2dCfdJVsePDbkVhowp7OuZH+flZWoog+ah2/f23sly2M6pSf2XWyDw?=
- =?us-ascii?Q?Z5lAzX4dXTQtCfzyy3tIHwCcaqKAHvq2W/5omhaZ0n4q/ZoKrruiPJyl7AdA?=
- =?us-ascii?Q?oetCtnkAVMKBWV8s/dGfEdGGA4hi7XqLnFTbFiLQ3LovlYnRSgQlZvImB/Ro?=
- =?us-ascii?Q?1f+iXCIq0OcppSXgqWTD16cVQAY5ALvUxMvM0/pQYbjfr9+lv3rKBGq4p8ue?=
- =?us-ascii?Q?nmYtkSvzg8Vrr5Rxq8Kyf0/M2s3FcS3pc+UJlMyeNsMSum3lFbT1iLuU7oah?=
- =?us-ascii?Q?gaDZaH8am70ZcaLYHsPqXPve9KwgPbjTIDZ6FVRLblw+LXcgI1vpnIJ6Um9Z?=
- =?us-ascii?Q?uOSN3f11E3e9ST3ihU06CedpxyljMmyKCgYMv08Q7E2L10YyCwVlOmaaCHTv?=
- =?us-ascii?Q?kubVw4ivpKmd1krg/olh/CEXxJSsrArAuE4xKOTuj9/k5a2ys1AO7L09S+D9?=
- =?us-ascii?Q?6lfUoxMPUc7HJqMEqo20uNeY2Gp0VNGoZIccqTDZUZQxTuAcW2C/QN0FJjnM?=
- =?us-ascii?Q?sAThIB19zl5m+HK/Kgz3cKr+lkGC5VSFU0sVpOkO7hwnFiSwkqk1dJ6fEMEQ?=
- =?us-ascii?Q?7uhSb5FJ1+cE8GvYlvOGnfoyIYBm278Eruxu0opRWuIb+CMADIDi+hst3Xwu?=
- =?us-ascii?Q?OE7a0c4WQBy/rjhy5h+brUx6GnFWjjSLP9DvBXI9/v95/+ngfqt4REWTKaza?=
- =?us-ascii?Q?Kl39M+hVBVuNgF58hbIDFU9rWaMrCRxiVrduAufEsBGreRvAkpj+8+i6p3j4?=
- =?us-ascii?Q?g/q09z+ALuwUXjddCwcG1Tk1+m/1dyFsIangPyVj+NZRPoyujhMfR918f+aQ?=
- =?us-ascii?Q?F6moa9Fkoi9REMGgXSNvLtfLArh2Tr5Htmsg77zxl3YuydPyTZ06?=
+	=?us-ascii?Q?1Wl8b8vGTQK+UqUIwBGQXF+zj9787tDkIgg9CzYT3xqchWlLAZ3iGheX/uTh?=
+ =?us-ascii?Q?CIQSn5YCX3LOfE4cV2jrfO5Jct35tT4K1U/3vl+tVDmf4BflXvxjeELhTV/p?=
+ =?us-ascii?Q?w0+7k6T5S5KDMuefYEFZq7Wb7Vw3oy8gp22+BKSvoL4bwqqglNNbD4/TafCn?=
+ =?us-ascii?Q?Jd8Qi1dx9EUs9S3c0Hl6jbVmfxfLM2HiF3bqTLiB2VknXhpYCEWELdDdtlDN?=
+ =?us-ascii?Q?Q05x+1UQA+jYZXKUUCbtODoX///tbXhwzxsMXZk9UHIGtrPybgkpDgMBnBef?=
+ =?us-ascii?Q?OHWSL4+nPubQ/BXztMDSrO3chjW8BPA1jg99aCWVS0KrbWrrmfVxIOntmGSR?=
+ =?us-ascii?Q?urkUMxjdnEOoYucLxkpTE0m7Gik01NlOFkZeMf/uiLAuWQvgjXj1m49VKGJa?=
+ =?us-ascii?Q?6yDzjE+Z7V92mqTuMfwqFGQ1a9u/95k/oyhkRTMZqBSWpQvK25zU2A10+9AI?=
+ =?us-ascii?Q?qGAaukumMjPVs9XnwblnR+nk8ozQRty/sG4fo7EGiPp1revH6S8gHyuVvKlo?=
+ =?us-ascii?Q?THPwtyhZv3hv0gvVZpHTRzE14m552xlB78keMPnL4FjV5QZKhqhLwu7FCk19?=
+ =?us-ascii?Q?RFOC5al3y2JMVqL2WFwi36TO0zWOZFtNNT0y+QaIRmtgIdhOSOlTNr+7ZKhi?=
+ =?us-ascii?Q?RRuEgXgOYuDZtLDiQAEYXP57jvTOoR3s/6VFRnvIBF3Mi5jq7GlHYVOM/jJg?=
+ =?us-ascii?Q?yJxud89mIiki8M+sOAovnnNlYIpkFUGjh3iiaeQFeCdp55fyFPxCNPeVHRu5?=
+ =?us-ascii?Q?qcJcODn/FZalQFz3agpS3RmFwwmAIvRXgLsyjrDW8+RZDIbjmId9KpuCrQgm?=
+ =?us-ascii?Q?e810zyr4o6IQlZf4Rll2eecHudJGmbT7dldR9izHLZHlVizHlRDFuV2rg2QI?=
+ =?us-ascii?Q?oRS+9VRM//E2DGpHG3YVR4CM+g6qXy3v+Lc9642OWuG5F9F/PdYaUXfLoLiT?=
+ =?us-ascii?Q?yAIiHObZf/PS5dYGyoB5AchNgbzjlCr/u0ADGy4Kr8mh68A9xIfVzOtSN09o?=
+ =?us-ascii?Q?kc5W8aF8acswXk2oNZWJWnqeWkJ28ZvVto6LO4pjLrjFbqnJGA/s5RRRDhwm?=
+ =?us-ascii?Q?qNfARXmCVFqhxq6Z7Zw+F4GTtGm1jXriewzQ+INvMrYgiUtU8gWLVgvwA/2c?=
+ =?us-ascii?Q?xasqXFl+wNFMeFyi7AoJ6jvW49k19mcwzzln2OtAcDm4/0NSZSgkb5vcnlPn?=
+ =?us-ascii?Q?T4m5Awql/1+HeawbRJLuItoLx2RGWwMk06j14Ba2UyUeXDfdsUaq3cCNhw4D?=
+ =?us-ascii?Q?J4moRko33p11F2kO1xsDPUzdAFsRD0EubMRlffFYyblJXOoL0ruM7o/q+KEz?=
+ =?us-ascii?Q?jHovbMyq+55gvj1vQEpeVX3hqXIVELgsofjqfLjspUVE+LhyZgPaKNfL3LMc?=
+ =?us-ascii?Q?J/vUX42fHJckxLpkCspt1794+noExB1eXqJrtXeDvyKbIUGccslPgF8kzebn?=
+ =?us-ascii?Q?k5FFZTYBO0NGugOoQQa7WMxuGFNnOOfl0aBhBX5N/AhknTfd2h8Y4YCMmsIC?=
+ =?us-ascii?Q?zywTrqBkMRzTztISu2hj0EsrTp2+dA1AKOYGkbxCa5zSnpxSF3WL+aYszrJy?=
+ =?us-ascii?Q?os97d6K3TtBnM/XHlup5PRpNe+8ljbnm05piOIHuNDspEVum3ss4rzNNodWy?=
+ =?us-ascii?Q?ecK4eazIl+EZqr0GAhOrggltyRj80LMUYnNxkxEcQY5Ixm5KDbg45dXDgrUf?=
+ =?us-ascii?Q?MzDerDo4CQz2iCLLiaK0TtBE0ee49pHlB525HqDIXeodU45GpB1ZfTgBgU98?=
+ =?us-ascii?Q?O02jIeoRCJMlAYE2CNN9+bgRjJmLfvOzp0XVF3hF0hqe/tH9v7Xo?=
 X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 61440fce-b60f-425a-e0fe-08df5aec17bd
+X-MS-Exchange-CrossTenant-Network-Message-Id: 7a8308d3-b4c3-4fdb-8e0a-08df5aec8a3b
 X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 20:43:36.7540
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 20:46:48.8545
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
 X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: V78X+0NWdZwajkFp9S2Tr0bCl+r7rCObH4yjlZZ+Dr8nQkzRCj4U1f7ryOSxoow741nEj8hzzoLMZKZKfUdCEByLET/Y0sX58ApxN0y3YwINxNF6xNdHOFeFe4vjNvVg
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: VI1PR04MB9785
+X-MS-Exchange-CrossTenant-UserPrincipalName: RRVy2GqxAYqaYXFbKnjF5JJDgSlJ4GrYK6P0WLHVcsKSIPzRSK5Zy1XrOnaQawJYu9WYgZ05chgjShFEm5VQYoBAjXfOhsMu1mKwsspmtxqJ/k8J4SLNatIM79S86Kj4
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PA4PR04MB9344
 
-On Wed, Nov 25, 2026 at 03:49:05PM -0800, Vinicius Costa Gomes wrote:
-> idxd_dma_terminate_all() calls idxd_wq_flush_descs(), which also
-> releases the WQ's interrupt handle. The WQ stays enabled, but the
-> handle is never requested again, so the device fails every later
-> descriptor with "Device error 0x19" (invalid interrupt handle).
-> dmatest shows it on its second run on a channel.
+On Wed, Nov 25, 2026 at 03:49:06PM -0800, Vinicius Costa Gomes wrote:
+> idxd_dma_terminate_all() has two problems:
 >
-> Move the release to idxd_wq_release_int_handle(), called only from the
-> FLR path, which needs both. Skip a handle that is already invalid, as a
-> failed refresh after a revoke leaves it.
+> - It unmaps and frees the pending descriptors while the device may
+>   still process them. The device can then write to unmapped buffers,
+>   or to the completion record of a reused descriptor.
 >
-> Fixes: 2a93f5747d0e ("dmaengine: idxd: Flush all pending descriptors")
-> Cc: stable@vger.kernel.org # 7.0.x
-> Reported-by: Zhenzhong Duan <zhenzhong.duan@intel.com>
-> Signed-off-by: Vinicius Costa Gomes <vinicius.gomes@intel.com>
-> ---
+> - It takes wq->wq_lock, a mutex, but terminate_all() can be called from
+>   atomic context and must not sleep.
+>
+> terminate_all() only has to keep the callbacks of the terminated
+> transfers from running. Mark the channel terminated, and skip the
+> callbacks while it is marked. synchronize() does the rest:
+>
+>  idxd_dma_synchronize()
+>  |-idxd_wq_drain()
+>  |   The device has completed every descriptor.
+>  |-synchronize_irq()
+>  |   The IRQ thread has put back what it found still running.
+>  |-idxd_flush_pending_descs()
+>  |-synchronize_irq()
+>  |   The IRQ thread is done with what it took before the flush.
+>  \-Clear the mark.
+>
+> The flush holds a wq_active reference, not wq->wq_lock:
+> dma_release_channel() calls synchronize() with dma_list_mutex held, and
+> idxd_dmaengine_drv_remove() takes dma_list_mutex under wq->wq_lock. The
+> remove path waits for the wq_active references before it frees the
+> descriptors.
+>
+> Calling dma_async_issue_pending() between terminate_all() and
+> synchronize() is undefined in the dmaengine API.
+
+We should define it. Anyways
 
 Reviewed-by: Frank Li <Frank.Li@nxp.com>
 
->  drivers/dma/idxd/device.c | 15 ++++++++++++++-
->  drivers/dma/idxd/idxd.h   |  1 +
->  drivers/dma/idxd/irq.c    |  1 +
->  3 files changed, 16 insertions(+), 1 deletion(-)
+> idxd starts descriptors
+> at tx_submit(), so this also relies on clients not submitting in that
+> window: then the descriptors completed while the channel is marked were
+> all submitted before the terminate.
+>
+> Some users, like ntb_transport, terminate and release the channel
+> without calling synchronize(). The mark is still cleared, as
+> dma_release_channel() calls synchronize() itself.
+>
+> Fixes: 2a93f5747d0e ("dmaengine: idxd: Flush all pending descriptors")
+> Signed-off-by: Vinicius Costa Gomes <vinicius.gomes@intel.com>
+> ---
+>  drivers/dma/idxd/device.c |  9 ++++-----
+>  drivers/dma/idxd/dma.c    | 47 ++++++++++++++++++++++++++++++++++++++---------
+>  drivers/dma/idxd/idxd.h   |  3 +++
+>  3 files changed, 45 insertions(+), 14 deletions(-)
 >
 > diff --git a/drivers/dma/idxd/device.c b/drivers/dma/idxd/device.c
-> index 131138483b87..21a0c32325ea 100644
+> index 21a0c32325ea..91cad6b0f955 100644
 > --- a/drivers/dma/idxd/device.c
 > +++ b/drivers/dma/idxd/device.c
-> @@ -1349,6 +1349,16 @@ void idxd_wq_free_irq(struct idxd_wq *wq)
+> @@ -1269,7 +1269,7 @@ int idxd_device_load_config(struct idxd_device *idxd)
+>  	return 0;
 >  }
 >
->  void idxd_wq_flush_descs(struct idxd_wq *wq)
-> +{
-> +	guard(mutex)(&wq->wq_lock);
-> +
-> +	if (wq->state != IDXD_WQ_ENABLED || wq->type != IDXD_WQT_KERNEL)
-> +		return;
-> +
-> +	idxd_flush_pending_descs(&wq->ie);
-> +}
-> +
-> +void idxd_wq_release_int_handle(struct idxd_wq *wq)
+> -static void idxd_flush_pending_descs(struct idxd_irq_entry *ie)
+> +void idxd_flush_pending_descs(struct idxd_irq_entry *ie)
 >  {
->  	struct idxd_irq_entry *ie = &wq->ie;
->  	struct idxd_device *idxd = wq->idxd;
-> @@ -1358,7 +1368,10 @@ void idxd_wq_flush_descs(struct idxd_wq *wq)
->  	if (wq->state != IDXD_WQ_ENABLED || wq->type != IDXD_WQT_KERNEL)
->  		return;
+>  	struct idxd_desc *desc, *itr;
+>  	struct llist_node *head;
+> @@ -1293,10 +1293,9 @@ static void idxd_flush_pending_descs(struct idxd_irq_entry *ie)
+>  		list_del(&desc->list);
+>  		ctype = desc->completion->status ? IDXD_COMPLETE_NORMAL : IDXD_COMPLETE_ABORT;
+>  		/*
+> -		 * wq is being disabled. Any remaining descriptors are
+> -		 * likely to be stuck and can be dropped. callback could
+> -		 * point to code that is no longer accessible, for example
+> -		 * if dmatest module has been unloaded.
+> +		 * No callbacks: the transfers were terminated, or the WQ
+> +		 * is being disabled or reset and they may point to
+> +		 * unloaded code.
+>  		 */
+>  		tx = &desc->txd;
+>  		tx->callback = NULL;
+> diff --git a/drivers/dma/idxd/dma.c b/drivers/dma/idxd/dma.c
+> index 9937b671f637..f8ce06274ef4 100644
+> --- a/drivers/dma/idxd/dma.c
+> +++ b/drivers/dma/idxd/dma.c
+> @@ -7,17 +7,20 @@
+>  #include <linux/device.h>
+>  #include <linux/io-64-nonatomic-lo-hi.h>
+>  #include <linux/dmaengine.h>
+> +#include <linux/interrupt.h>
+>  #include <uapi/linux/idxd.h>
+>  #include "../dmaengine.h"
+>  #include "registers.h"
+>  #include "idxd.h"
 >
-> -	idxd_flush_pending_descs(ie);
-> +	/* Revoked and not re-acquired, or released by an earlier FLR */
-> +	if (ie->int_handle == INVALID_INT_HANDLE)
+> -static inline struct idxd_wq *to_idxd_wq(struct dma_chan *c)
+> +static inline struct idxd_dma_chan *to_idxd_dma_chan(struct dma_chan *c)
+>  {
+> -	struct idxd_dma_chan *idxd_chan;
+> +	return container_of(c, struct idxd_dma_chan, chan);
+> +}
+>
+> -	idxd_chan = container_of(c, struct idxd_dma_chan, chan);
+> -	return idxd_chan->wq;
+> +static inline struct idxd_wq *to_idxd_wq(struct dma_chan *c)
+> +{
+> +	return to_idxd_dma_chan(c)->wq;
+>  }
+>
+>  void idxd_dma_complete_txd(struct idxd_desc *desc,
+> @@ -47,7 +50,8 @@ void idxd_dma_complete_txd(struct idxd_desc *desc,
+>  	if (complete && tx->cookie) {
+>  		dma_cookie_complete(tx);
+>  		dma_descriptor_unmap(tx);
+> -		dmaengine_desc_get_callback_invoke(tx, &res);
+> +		if (!READ_ONCE(to_idxd_dma_chan(tx->chan)->terminated))
+> +			dmaengine_desc_get_callback_invoke(tx, &res);
+>  		tx->callback = NULL;
+>  		tx->callback_result = NULL;
+>  	}
+> @@ -196,18 +200,43 @@ static void idxd_dma_release(struct dma_device *device)
+>
+>  static int idxd_dma_terminate_all(struct dma_chan *c)
+>  {
+> -	struct idxd_wq *wq = to_idxd_wq(c);
+> -
+> -	idxd_wq_flush_descs(wq);
+> +	/* The device still runs them, synchronize() waits for it */
+> +	WRITE_ONCE(to_idxd_dma_chan(c)->terminated, true);
+>
+>  	return 0;
+>  }
+>
+>  static void idxd_dma_synchronize(struct dma_chan *c)
+>  {
+> -	struct idxd_wq *wq = to_idxd_wq(c);
+> +	struct idxd_dma_chan *idxd_chan = to_idxd_dma_chan(c);
+> +	struct idxd_wq *wq = idxd_chan->wq;
+>
+>  	idxd_wq_drain(wq);
+> +	if (!READ_ONCE(idxd_chan->terminated))
 > +		return;
 > +
->  	if (idxd->request_int_handles)
->  		idxd_device_release_int_handle(idxd, ie->int_handle, IDXD_IRQ_MSIX);
->  	idxd_device_clear_perm_entry(idxd, ie);
+> +	/*
+> +	 * Not wq_lock: dma_release_channel() calls this under dma_list_mutex,
+> +	 * which the WQ removal takes under wq_lock. The removal waits for
+> +	 * wq_active instead.
+> +	 */
+> +	if (!percpu_ref_tryget_live(&wq->wq_active)) {
+> +		wait_for_completion(&wq->wq_resurrect);
+> +		/* The WQ is quiesced, disabling it flushes them */
+> +		if (!percpu_ref_tryget_live(&wq->wq_active))
+> +			return;
+> +	}
+> +
+> +	/*
+> +	 * The IRQ thread can still put back the descriptors it saw running
+> +	 * before the drain, or complete the ones it took: wait for it on both
+> +	 * sides of the flush.
+> +	 */
+> +	synchronize_irq(wq->ie.vector);
+> +	idxd_flush_pending_descs(&wq->ie);
+> +	synchronize_irq(wq->ie.vector);
+> +	WRITE_ONCE(idxd_chan->terminated, false);
+> +	percpu_ref_put(&wq->wq_active);
+>  }
+>
+>  int idxd_register_dma_device(struct idxd_device *idxd)
 > diff --git a/drivers/dma/idxd/idxd.h b/drivers/dma/idxd/idxd.h
-> index ce78b9a7c641..f4aed90560e0 100644
+> index f4aed90560e0..3d0747be193a 100644
 > --- a/drivers/dma/idxd/idxd.h
 > +++ b/drivers/dma/idxd/idxd.h
-> @@ -804,6 +804,7 @@ int idxd_wq_init_percpu_ref(struct idxd_wq *wq);
+> @@ -185,6 +185,8 @@ enum idxd_op_type {
+>  struct idxd_dma_chan {
+>  	struct dma_chan chan;
+>  	struct idxd_wq *wq;
+> +	/* Set by terminate_all(), until synchronize() */
+> +	bool terminated;
+>  };
+>
+>  struct idxd_wq {
+> @@ -803,6 +805,7 @@ void idxd_wq_quiesce(struct idxd_wq *wq);
+>  int idxd_wq_init_percpu_ref(struct idxd_wq *wq);
 >  void idxd_wq_free_irq(struct idxd_wq *wq);
 >  int idxd_wq_request_irq(struct idxd_wq *wq);
+> +void idxd_flush_pending_descs(struct idxd_irq_entry *ie);
 >  void idxd_wq_flush_descs(struct idxd_wq *wq);
-> +void idxd_wq_release_int_handle(struct idxd_wq *wq);
->
->  /* submission */
->  int idxd_submit_desc(struct idxd_wq *wq, struct idxd_desc *desc);
-> diff --git a/drivers/dma/idxd/irq.c b/drivers/dma/idxd/irq.c
-> index 6a25e1fd0e62..26d75d744797 100644
-> --- a/drivers/dma/idxd/irq.c
-> +++ b/drivers/dma/idxd/irq.c
-> @@ -405,6 +405,7 @@ static void idxd_wqs_flush_descs(struct idxd_device *idxd)
->  		struct idxd_wq *wq = idxd->wqs[i];
->
->  		idxd_wq_flush_descs(wq);
-> +		idxd_wq_release_int_handle(wq);
->  	}
->  }
+>  void idxd_wq_release_int_handle(struct idxd_wq *wq);
 >
 >
 > --
