@@ -1,54 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797338302;
-	b=aLujhIrIoHwuKYpPYbuD/loNFitVduO9FHL8ijwExRV/iMg8zkIQZXLhUi9YrPnHJCD0
-	 fbfnIEjVu8+WBVkHe3lx+LRPrxZ31M1EF//Xia78sA1J0ASbcjD05KtoOTy1XXmomrfJZ
-	 X6ABxkR3DtU9fd8RsRQPg3+hFYxNJsTCOInb8zZPBO1jl4IzZeyGH72f8IZ28Odf5UcOW
-	 KXc7blnSHkL1/jv4/HOsn/GORv7uFJQYReMkncm5iNG8EQvClhDdCMkGLpDIKB3lQe7bs
-	 wiAPdKhzn9DcNsxhWDjSDN6XsSVlH+fHTmewWfn/vubQNBGPIfPyJ6c7lpLT7BuCx6w==
+	t=1797338310;
+	b=AeXSE1E8jOgL57uacERu0nRfXgKZRZ2UqcwNdY7e2dRDlEtTrfOhiAQYPJ2XYwfBEb3F
+	 Hfm0kK/T1rd/AF1YqFhl/E4+RwBaOe7WiJsY7etzHG5zVjJCIIuq1rq5APd8Mocm8aujA
+	 omepYy6TGREXqH8hSm9NmTo6Ruh/AfDmiKRDtmDrYII7o6rkP2AeJKhPZzm/i9yEYmoNm
+	 yyPuXTNsxmLFIIZ68KzAYMjpb83hYThwccju4TExVFAZkt7GM4OoJMrBfW4otimx92IU7
+	 dtThsCpKCvBfSixZnMPxUeKkGtSM501QyrU0GxkYKED34DQV1awGDdZ1hBsG2EMTBjA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797338302;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797338310;
 	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
 	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 X-Mailer;
-	bh=1UVoaFrXW9Tm3dYZvpnuJqeDlSUApcXasqTXbtqsh80=;
-	b=mBDZlo3Y3fzUe0Mfp2OjTISPkHuDZt8fEO39QEwBlPDajqbZhTKEyzMInE5cZozE1FBZ
-	 5uIlfx4FAiFDM91zBYP1rgFBrZVzQV7eGXfei0CSI4A3DBPC5nwurZ5p+vvNEUg8ySDZx
-	 +pLqp9tDMP3BDMKB3i1qWhv3RaOu1ljZVNWklh61uRUy9AJhd+uPk97dq82Wc2bD8HpCh
-	 0i995Hp6A8fW8AzqWNuvPzROvDDUFcH7nTls2aGh120kUYyaPzoXy1w1XAKBYD5k2Ove/
-	 EmEUxsx2SqYQjEs8VNmXCrLsZjC9RFQR7gorfsJNGwGnK3U2S2RHSM80VW/RttGJERg==
+	bh=VZJlLrHZNaUKq+F8t3qHat/e58m3Y9jPaqrFQOl5nrc=;
+	b=EYTNIj3kFwpCHBxDOVaT/DfbtaIgnxeBrgPccrh2+yQEQIVWJpH3V7y9JcfPaATAd0Wi
+	 NfTKjLKCWpiBoxXPWh2C82cWgacnZ78atFmChLRlP6ux8tuaTXhWLzgF6F7JinTl/9Uuh
+	 gZzVJBSCUr7LXFBbbADTk1p9FVBovsuti6Dh6w1zUK3p+tQQ5fF2h/obT4GrTYo9vzLbs
+	 Nzyryt2yZR9X/MH1kW1cWNXCy7zG1C/dH/+IAbj8Cdqh70cCE0kCYaHTO5smqNVHAXl+1
+	 dcSJFAaiwf9TqyVegwH1TynOINdQU92oqlGO15LPSpzrtIHUHZ1SvPHohk0u1ks7fRw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SSFe3nHn;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ANNdwIqS;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1340F606A33D
-	for <dmaengine@vger.kernel.org>; Tue, 15 Dec 2026 12:38:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4796F606A327;
+	Tue, 15 Dec 2026 12:38:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SSFe3nHn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EB2F91F00936;
-	Tue, 15 Dec 2026 12:38:19 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ANNdwIqS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B5EDB1F00936;
+	Tue, 15 Dec 2026 12:38:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797338301;
-	bh=1UVoaFrXW9Tm3dYZvpnuJqeDlSUApcXasqTXbtqsh80=;
+	s=k20260515; t=1797338310;
+	bh=VZJlLrHZNaUKq+F8t3qHat/e58m3Y9jPaqrFQOl5nrc=;
 	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=SSFe3nHnG5xtCqSRASBXpW1YFq6O7ZXQdLTg/ev2417NpPbpFcTeWNYv+P1+xNCHz
-	 SmzO/FQ83DQEJnh+PcHPkHeGFaFctYKow6vNeg8kTtyKijcvrvkb9FqY+uS3CX1SEr
-	 zzjEMkJ4K2H+QxuV9z7dwtmz7TPDJAVut4r99/wQwriJwL8mc3WS64GEQAJwadK321
-	 qox0xNXdcRZhhAWCe1LREd+C4Pdm7EkbVthh0Bt+ED1hTt2RblSnpbGfWGMXR+T4ZU
-	 nP6yA+cR9xdfuWgLICUaxW2e0BQq6YPYXIKLF7E2hyHYPzCNsNiTpaWYYM1kQBjox0
-	 aEZNZH32Ng8rw==
+	b=ANNdwIqSuP6ULlONK4gwMdzzP6FBbDfQJZwC2fRnqJZRd+6TjjslN84lbSyd/Ai7Y
+	 iuuRd1QIuiJBJAcNTwWo6Yp91qfpOTjQc/GsR55Bl9VJ3GVgF3+dAOIA4gVM0fBvAB
+	 6WTWBwa5ZBja2bgpeEoo9lvLop8K960XTXejNBWA3U6P2e3dfttMMTEewtGjlpAl8m
+	 9zEjbrtxqQZqjlPZnzyUzTrpCcMD8NKZpPiLWadeW+QcvZ4fnXM2jzUzfkeYb+XiK9
+	 VURGzyNXPpvxxMFtyQWKPuU1V8rWlGya2S5YzJT+2FrHzSS5Q0rku4nXvISW6VDohV
+	 ixlQTcVkxBATQ==
 From: Vinod Koul <vkoul@kernel.org>
-To: Julian Braha <julianbraha@gmail.com>
-Cc: Frank.Li@kernel.org, dave.jiang@intel.com, peng.fan@nxp.com, 
- rosenp@gmail.com, dmaengine@vger.kernel.org
-In-Reply-To: <20261203173623.2525466-1-julianbraha@gmail.com>
-References: <20261203173623.2525466-1-julianbraha@gmail.com>
-Subject: Re: [PATCH v4] dmaengine: ppc4xx: remove dead 440SP code
-Message-Id: <179733829952.276377.2025499772576088125.b4-ty@kernel.org>
-Date: Tue, 15 Dec 2026 18:08:19 +0530
+To: dmaengine@vger.kernel.org, "Jeff C. Jensen" <kernel@nullptr.com>
+Cc: Frank Li <Frank.Li@kernel.org>, Michal Simek <michal.simek@amd.com>, 
+ Suraj Gupta <suraj.gupta2@amd.com>, 
+ Radhey Shyam Pandey <radhey.shyam.pandey@amd.com>, 
+ Alex Bereza <alex@bereza.email>, 
+ Folker Schwesinger <dev@folker-schwesinger.de>, 
+ Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>, 
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+In-Reply-To: <20261115-xilinx-dma-work-v2-0-681ed00c15a1@nullptr.com>
+References: <20261115-xilinx-dma-work-v2-0-681ed00c15a1@nullptr.com>
+Subject: Re: [PATCH v2 0/3] dmaengine: xilinx_dma: Fix AXI DMA descriptor
+ ring ordering
+Message-Id: <179733830630.276377.1428119797461492879.b4-ty@kernel.org>
+Date: Tue, 15 Dec 2026 18:08:26 +0530
 X-Mailing-List: dmaengine@vger.kernel.org
 List-Id: <dmaengine.vger.kernel.org>
 List-Post: <mailto:dmaengine@vger.kernel.org>
@@ -63,21 +69,25 @@ Content-Transfer-Encoding: 7bit
 X-Mailer: b4 0.14.3
 
 
-On Thu, 03 Dec 2026 17:36:23 +0000, Julian Braha wrote:
-> The 440SP config option can never be enabled, making all references to it
-> dead code.
+On Sun, 15 Nov 2026 19:43:03 -0800, Jeff C. Jensen wrote:
+> This series fixes descriptor handling problems in the AXI DMA driver
+> that I ran into while streaming from programmable logic into a single
+> S2MM channel on a Zynq-7020.
 > 
-> The only board using CONFIG_440SP was IBM LUAN, which was commented out by
-> commit f65573314e4e ("[POWERPC] Re-organize Kconfig code for 4xx in
-> arch/powerpc") then removed by commit ff5f483f3091 ("powerpc: 4xx: remove
-> commented out Kconfig entries").
+> Patches 1 and 2 are small fixes to the preparation paths. A transfer
+> whose entries are all zero length built a descriptor with no segments,
+> and the cyclic period count could be truncated on 64-bit builds.
 > 
 > [...]
 
 Applied, thanks!
 
-[1/1] dmaengine: ppc4xx: remove dead 440SP code
-      commit: b0179771c2a2d94462856cf3b94f0528b310cdda
+[1/3] dmaengine: xilinx_dma: Reject transfers that map no data
+      commit: 0dce3ce985e86f62a2b73cb7ed193f3d7a951277
+[2/3] dmaengine: xilinx_dma: Fix cyclic period count truncation
+      commit: e93c9b0d5f7d731bf15ea7835ede1c633cd1f282
+[3/3] dmaengine: xilinx_dma: Allocate AXI DMA segments in ring order
+      commit: 2b6e4a69e43061bccff1e697578cf2b7c2f03058
 
 Best regards,
 -- 
