@@ -1,59 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797338272;
-	b=sjL+w05pypOurpXqFSfwVBvewFyXhzxiVtauNaYkSYi2BiGpo2IAxgAOaKbLYEsYBYu6
-	 XRcLTjBM+hDFsolbHfo7RfI6mFt+Ip+IRN0c6Yni7Dm1e6lu74cikEP4dUuwvzBXWRTHo
-	 AV1SFQXBYV6OIUhfFGc73SL4Y5pVZNYj2nvs1YtD18VBKeJDvjNSXhLC4b3D+Ev6Bu2oR
-	 jqCsvljxKdysDh/6MXSKliwEKNB0ICOwwSq1YjxietbMRK1TZn47Ptt20aCD6CJtIWuDN
-	 A9ZsSRuGGRiJeN1RlDvF44Z5/b1sAqCHz682AmgMTDK0hoJFjVmt1B8wAjNXg29mGHA==
+	t=1797338264;
+	b=4orzq7li/Tvz6w2QaGYecxoQtcil3sjHo4K+1SMsII9cc3dqBfHlyt+EggU3dxRrhK0E
+	 2BdzkG0iR8bSopioQYlwLSy3sBP/kZcJaNOx2ILp7ybkbzyAaQ8+cJRLOQzgB7kC1jiuc
+	 h99AfdwxRV73XPHGDc0E+qi+8wnMeAe6NhUD2xOkSXvLMA6kB+pao13OGTxlaTnhSKdLx
+	 QzF6TGYBDmsEn7x6idq/HPfBtT3ES0O6Cu17fnJdm2kxqlgLukao81FX13Lmv/9i2JCvF
+	 tZiaguNGF/kyyV6NGaxLRapP8K5PjVhh9bOJT5aGANMZin0aBxbmdSXk4AiYVUiHqig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797338272;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797338264;
 	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
 	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 X-Mailer;
-	bh=YyDMyaN4HleO65j/AmEmnRNviUK8D8xoHa1PTYYr6As=;
-	b=OY7zmZejZqj9YJyI1OKvUbvDVdeLXxqH4gG4SRAf4tG4c/4hpa1n1hB0hlwWbGArLTxu
-	 aFrBq+h8u7OCUeetjqcZB642KYFhUHJUJnd2k+yXHCloZdCwiumXOStzp3pm2TH5cElod
-	 lrsSZbnSrqJ8UaT9wh1K8cKsOpbuUqw6Z7fW7TWwU4Tnv7L+jCi+pmZwKaJZYiIkUP+Pp
-	 dKVcl0fisbXoqLRSQiD+nwIHNWEqt+daDNYcvZ6bkwdsq4apcn+1IDaRIGMxuyrCq5bQb
-	 RxkHholTHj7TcffqzwAaeDhiPz6gegUuAEsaFScWYsaYtP5F0ijwie9oj1QqB7lWHIQ==
+	bh=/fO+2v0K7drMXdmbG5QjPs9wA512S4S3C8IUXcxpcsQ=;
+	b=o1AYZENomxIsf06HF8ir2kAW7JrjjL38e91CSXgEWdGlXQqoxMZNjv5biJELUE2EtgYK
+	 Sa4uv6HWong1tv3oYNUuQ05Go/GLjhAb2LUnZ1a70hO4qPleav/8s64Msv6rken670utU
+	 GxgFX4lpQsNw8qL6tsggnt+//Mo7/BaVbYH1P/Yp8a3phqnRe+VJ/KPt21B+lZ9OlWf9l
+	 xsoHte4fRHy3utDX7rVLsYOn0bEaEBrDBLKIzedJoXg5OcmfCeG2ducdzKb1dpiaADPgj
+	 sBTZGQ8hqvkHySjMqKob6Q/JgRXeEXwl0Doqo2Eli3lBibHs+jnQD+Pfp4EHw2bQPQA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PIBQpFTo;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bSzuTTiC;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00367606A31D;
-	Tue, 15 Dec 2026 12:37:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5138606A31F;
+	Tue, 15 Dec 2026 12:37:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PIBQpFTo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E36671F01566;
-	Tue, 15 Dec 2026 12:37:47 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bSzuTTiC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 230051F00936;
+	Tue, 15 Dec 2026 12:37:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797338271;
-	bh=YyDMyaN4HleO65j/AmEmnRNviUK8D8xoHa1PTYYr6As=;
+	s=k20260515; t=1797338264;
+	bh=/fO+2v0K7drMXdmbG5QjPs9wA512S4S3C8IUXcxpcsQ=;
 	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=PIBQpFTo3aEZ6UxcuhQSzSGTLEZXfH3WgjIKz5Ctu69S7/eWjvF4nvHu8To4PLGfK
-	 A7w5sWEgwq6jZ5re3CMe3W3BOgObmCcutHEu5dgm6fsfx67Otku30q18k7PMRPdkb3
-	 8SYBbPUCMbpBMMlWvqO5NrYYNQxTMyfUYLZ8vSiXHt1Uw5XbNaY8TwamKLXbzKtibi
-	 KhvYt8BzqzvM7sWXF7IyVNGybqpebsTtGJqMZ4dgMumtfDlW1yMR077GMAA3qYqijm
-	 NRfwDHxz0WqxRozstoNzz1uGIsmXMtU9ggJ+I/5itu9ie016O/GS4a68X2ev15BVYJ
-	 dSEihhEsdQqDA==
+	b=bSzuTTiCq0Q1Du5912Ea58oGYLfcyr3s7Xl4deHyi3efIQH/oFXXjSg2YrcwU0WDS
+	 4Xb3Xw1pVBMsBp7AGjYSyHtCKOROWZts2O8c8vtoYxN/RihwNo0q8wqvpYbN3FrTgf
+	 MNLPX+w2+9XxmuTuDfZOK9K3gCy7yqbhhbHrR4bpUS2WwanYpHX3qd5Cp+uzhbxlzO
+	 X6S6KFyZcTwjX3s7WwXIZ3CQPiyMti2S69f+WxjmUpO4lpZbkV6NobPVRKGYZrRshP
+	 8gHSM1Uwyhm6DWunnZzGZBBLBLjO2TN3RWgUqQbkIMOAIH05NNZ5KG1uRtl3ld279B
+	 cCy36o2QoFPOg==
 From: Vinod Koul <vkoul@kernel.org>
-To: Binbin Zhou <zhoubb.aaron@gmail.com>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Frank Li <Frank.Li@kernel.org>, 
- dmaengine@vger.kernel.org, Huacai Chen <chenhuacai@kernel.org>, 
- Binbin Zhou <zhoubinbin@loongson.cn>
-Cc: Huacai Chen <chenhuacai@kernel.org>, Xuerui Wang <kernel@xen0n.name>, 
- loongarch@lists.linux.dev, devicetree@vger.kernel.org, 
- Keguang Zhang <keguang.zhang@gmail.com>
-In-Reply-To: <cover.1792986696.git.zhoubinbin@loongson.cn>
-References: <cover.1792986696.git.zhoubinbin@loongson.cn>
-Subject: Re: [PATCH v3 0/2] Add Loongson-2K0300 APB DMA mux support
-Message-Id: <179733826749.276377.6540028360975865599.b4-ty@kernel.org>
-Date: Tue, 15 Dec 2026 18:07:47 +0530
+To: Dan Williams <djbw@kernel.org>, 
+ Herbert Xu <herbert@gondor.apana.org.au>, 
+ "David S. Miller" <davem@davemloft.net>, Frank Li <Frank.Li@kernel.org>, 
+ Jon Mason <jdmason@kudzu.us>, Dave Jiang <dave.jiang@intel.com>, 
+ Allen Hubbe <allenbh@gmail.com>, Ard Biesheuvel <ardb@kernel.org>, 
+ Andrew Morton <akpm@linux-foundation.org>, 
+ Eric Biggers <ebiggers@kernel.org>, linux-crypto@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, dmaengine@vger.kernel.org, 
+ ntb@lists.linux.dev, Frank.Li@oss.nxp.com
+Cc: imx@lists.linux.dev, Frank Li <Frank.Li@nxp.com>
+In-Reply-To: <20261015155118.3063149-1-Frank.Li@oss.nxp.com>
+References: <20261015155118.3063149-1-Frank.Li@oss.nxp.com>
+Subject: Re: [PATCH v4 1/2] dmaengine: change dmaengine_get_unmap_data()
+ first arg to dma_chan
+Message-Id: <179733825870.276377.10178335211665557567.b4-ty@kernel.org>
+Date: Tue, 15 Dec 2026 18:07:38 +0530
 X-Mailing-List: dmaengine@vger.kernel.org
 List-Id: <dmaengine.vger.kernel.org>
 List-Post: <mailto:dmaengine@vger.kernel.org>
@@ -68,25 +71,23 @@ Content-Transfer-Encoding: 7bit
 X-Mailer: b4 0.14.3
 
 
-On Mon, 26 Oct 2026 12:33:04 +0800, Binbin Zhou wrote:
-> Loongson-2K0300 integrates a CMC DMA controller with 8 physical
-> channels. Peripheral DMA requests are not hard-wired to these channels;
-> they are routed through the CHIP_CTRL13/14/15 DMA_MAP fields.
+On Thu, 15 Oct 2026 11:51:05 -0400, Frank.Li@oss.nxp.com wrote:
+> Replace the struct device *dev argument with struct dma_chan *chan so
+> callers do not need to reach into the dma_device internals to obtain
+> the device pointer.  The implementation now derives the device via
+> dmaengine_get_dma_device(chan), which correctly handles the per-channel
+> IOMMU mapping case.
 > 
-> This series adds support for that DMA request router.
-> 
-> Patch 1 adds the DT binding constants for the peripheral request IDs
-> and yaml file for the DMA mux.
-> Patch 2 adds the driver, Kconfig symbol and Makefile entry.
+> Prepare to make dma_device private and make dmaengine API consistent.
 > 
 > [...]
 
 Applied, thanks!
 
-[1/2] dt-bindings: dma: Document DMA mux support for Loongson-2K0300
-      commit: 05ccef110a722deeca7ec9196daaec68c57ca9a2
-[2/2] dmaengine: loongson: Add Loongson-2K0300 APB DMA mux driver
-      commit: 1fd90981c779cbaaa53fb330efcda4f423a2f97d
+[1/2] dmaengine: change dmaengine_get_unmap_data() first arg to dma_chan
+      commit: 33be173da1099681778a95a04afe69ce68bac246
+[2/2] dmaengine: replace dma_maxqp() with dmaengine_maxpq() taking struct dma_chan *
+      commit: 58cb653c05ddd38fdfcda30e20936ebe6a4b4eb6
 
 Best regards,
 -- 
