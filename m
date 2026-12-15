@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797376316;
-	b=uOyvAnWCFEH5Bo4qsgo4iP8ZA2kWtrZmdzTW01QM9yCOmcZU0l4lPEpFU9ZVGc/tV08J
-	 x6gF/SE5tZi1fzOtXK36FhB/YjM1z0VLaLoSb10RiEJIVYN+S3hxbbFA0PKTzbHe7ToIo
-	 6mXnrkT0XzTyAoEWYCRYMoEe/pSonuVTQbV1DByE75h+gtiCU562jEsrt+aiSFMrfNLLl
-	 TZDO0orl8TyISeQ+qtTc5IQ3+r+eJJKtTRD2YXr8sx4kGMoZxslKCKisTtsZlWRIHM37c
-	 J7Wg3v0eA1BDzebjzqsOnOD1z4pwI3Ozxco4cxWxHrIr1joNcitGl2tVWnd29wEreQw==
+	t=1797376502;
+	b=AZQpFh5xCG5NvV4zZE6idsYRGjNjveLz1o16A5NHURJ7iYrXFrawPZtxlSdMmHxtkUg4
+	 ddhcIYdknv/LyxHmCu9v5VBIM+ynwnoKrYaPZyJE19kfc//CR3IDl47rJQ2IpC4pazA9Y
+	 JchNNmDxppY5uu0X/2hxRhsbbsYHcK239YMA/cp7cEkwV6DdPwNhxUILyU1d1vo9gpl2p
+	 gwpytirVAKzC6MlU+Z0JwbDGI8aKRERz7vTJIJzeIBPk810iFpRoS2cFbaCbYmhqZZswo
+	 nX+tbsbHuJH5geYU8Yxp2EPZEJ3bmINeY0u/4htPRP9N1I1ePuIHjjFjgEiHX+TAQAA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797376316;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797376502;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=i4hO7GV77t95W0eeBcpq35PNXLS49K+0EeZ9TBNBOFQ=;
-	b=GbkQqsx0+KbjPpLgqFsGSIcIloOooCXV23uxQ54R6Y/KMdeNEVkAWDrO/yjQKk/j5F1+
-	 SBeGh3yhztJSPWP0W346frUMYVhsDFBtamwKAATcx3Vag0sNnW/dlI13CKxaqMkEOZzDG
-	 e77ER/AyY1b5gytwgciwQabB7zDQVQJP5woG/mo9/EOWha/YKlLTYB6uWHh2DDjQlKhaU
-	 RLK1fcajNp7scRAQ5mGevmb0LQ6p7zqx/2Oge/30dH9ArbKi9aroF4xJOG0r0moqi0kPd
-	 1Yj8n44gtjVSvRbQjGSzzkvT+dzjpe7LOMzMzqvPlkFurR+1EllDeqgkypnaLZr/I5w==
+	bh=0XZaBi5Z4HDkiTaqxmOoUPcd3ALlmbkKOlmL+lsd/c0=;
+	b=WI3YRJr4VFC5o8TUApa3hWlcFaF/mUBJyarX7ZaS5TkQ5nfCmErPERnkYsMNKMa1cz/k
+	 lP/8h8HSdqn3eThHfQUAe9UI+KK0Mtu8/sohlov06SHiOzH7/HjlkThnEqyQGzrET46w2
+	 wej/5APU+hmUmCVLQEuid2M2KZP3gDWvpZeGY1vWPeNGmLoshwoG+pUGJxXt/MQZWtcjb
+	 L2kebfyi5acZlPe/Uis6Exlt4gk4czvu8R/PtLFkNGW/6+Gg7tTkAAVGqngj5zpwav2a3
+	 UIcEZHVHWi9NpmRz7g9C71d3xTzg3sL9hsvXr4oMhbGU518RfK6H89QuuKOjpSU9c0Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LN1Ph31s;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UB+BxwEd;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3962606A329;
-	Tue, 15 Dec 2026 23:11:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7B89606A31D;
+	Tue, 15 Dec 2026 23:15:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LN1Ph31s
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 334E61F00936;
-	Tue, 15 Dec 2026 23:11:56 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UB+BxwEd
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3FD901F01566;
+	Tue, 15 Dec 2026 23:15:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797376316;
-	bh=i4hO7GV77t95W0eeBcpq35PNXLS49K+0EeZ9TBNBOFQ=;
+	s=k20260515; t=1797376502;
+	bh=0XZaBi5Z4HDkiTaqxmOoUPcd3ALlmbkKOlmL+lsd/c0=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=LN1Ph31sACUiB4jhvDrlDp55Xm0+KlGn++f2s+8FCNRQMfxDSyrGRYSePgYBZ+XyX
-	 kkKEGJX54pkPZ2imJyj7zLOFWhAuLdwMBfl2QETVBUdvOoOQEC4u4xrkSTUqse3VCL
-	 pQoeFcYjnrueWf9NXMWCke7s30m6NwAKR0So3zKJpWogK0HnPYWsYN/627TiM47iqi
-	 F5/Yml2ngtcc5QgXZE3cZxkW8AGHoYTrhvOIs5B3TsohzzEg+DXCfmtwtDkAAGmLc/
-	 HNipNtTMd+pfr5f2wPIzovFMtz16Wzxnsb74yARQYgKNdWDJloTxk091DWVUanu3Rn
-	 1BWMqzENPv49g==
-Message-ID: <sashiko-outbox-271570@kernel.org>
+	b=UB+BxwEdc6AswT2dwMzaDO5MIG/9xQ0rzYoo1r9dc7uxdkQPHXQJUkaIApUIj2C+W
+	 WSXyrjSSp6OmMYUvKq7fEq+d9hhM20oe0HpyJgpRttRhYl1hOdQsY7CEmIUusuaoAX
+	 uaXjJsd4NdQWl7xeLEzStaCY4bG3aXIVXIAVCe3rceN8Tmx+dWzoFfDo3CCKwvtF8F
+	 Ws8u5iSCD5AZGVrqOG8OpDJKBKs7fts2GQqBCGnjgaC4tA3tlEsOjFK+tLN8UL/b2U
+	 602CeGrJE1JPQNdF60ED4KwHptwO9D/p1W9ZnpITcThjuwv5jzwW/GiZFUMNr9+E+n
+	 6a4GNs5CViwpw==
+Message-ID: <sashiko-outbox-271578@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 8/8] dmaengine: sun4i: limit IRQ redispatch to
- channels needing service
+Subject: Re: [PATCH v4 7/8] dmaengine: sun4i: retire interrupt state before
+ channel reuse
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "James Hilliard" <james.hilliard1@gmail.com>
 Cc: dmaengine@vger.kernel.org, linux-sunxi@lists.linux.dev, vkoul@kernel.org, Frank.Li@kernel.org
-In-Reply-To: <20261215-submit-sun4i-dma-callback-lifetime-v1-v4-8-e71a5e5a8994@gmail.com>
+In-Reply-To: <20261215-submit-sun4i-dma-callback-lifetime-v1-v4-7-e71a5e5a8994@gmail.com>
 References: <20261215-submit-sun4i-dma-callback-lifetime-v1-v4-0-e71a5e5a8994@gmail.com>
- <20261215-submit-sun4i-dma-callback-lifetime-v1-v4-8-e71a5e5a8994@gmail.com>
+ <20261215-submit-sun4i-dma-callback-lifetime-v1-v4-7-e71a5e5a8994@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: dmaengine@vger.kernel.org
@@ -61,58 +61,126 @@ List-Unsubscribe: <mailto:dmaengine+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:dmaengine+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 23:11:55 +0000
+Date: Tue, 15 Dec 2026 23:15:01 +0000
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] dmaengine: sun4i: shared waiting bitmap causes cross-pool IRQ
-  retries
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] dmaengine: sun4i: masked non-cyclic half bits add redundant
+  IRQ lock and MMIO
+- [Low] dmaengine: sun4i: unacknowledged masked pending bits force
+  redundant IRQ pass
 --
 
-commit 6c98f46721eb571d00b5d9c53dcb766b8fbd28d8
+commit cd0aa1a62e8c0ecf30f3e739989578f8322fd101
 Author: James Hilliard <james.hilliard1@gmail.com>
 
-dmaengine: sun4i: limit IRQ redispatch to channels needing service
+dmaengine: sun4i: retire interrupt state before channel reuse
 
-This commit records virtual channels that failed to claim a physical channel
-in a bitmap and limits post-completion redispatch in sun4i_dma_interrupt() =
-to
-those waiters and the channels that just completed, instead of scanning all
-virtual channels.
+This commit reworks sun4i-dma interrupt handling and physical channel
+retirement so pending and enable bits are masked, cleared, and flushed
+before a physical channel is made available for reuse.
 
 > diff --git a/drivers/dma/sun4i-dma.c b/drivers/dma/sun4i-dma.c
-> index 0f3fe170749c9..0a5b27cd5c7ce 100644
+> index 8363ecd04ba8e..0f3fe170749c9 100644
 > --- a/drivers/dma/sun4i-dma.c
 > +++ b/drivers/dma/sun4i-dma.c
 
 [ ... ]
 
-> @@ -369,8 +374,19 @@ static void release_pchans(struct sun4i_dma_dev *pri=
-v, unsigned long end_irqs)
->  	/* Flush the whole batch before making any channel available. */
->  	readl(priv->base + SUN4I_DMA_IRQ_PENDING_STATUS_REG);
+> @@ -1130,37 +1113,38 @@ static void sun4i_dma_issue_pending(struct dma_ch=
+an *chan)
+>  static irqreturn_t sun4i_dma_interrupt(int irq, void *dev_id)
+>  {
+>  	struct sun4i_dma_dev *priv =3D dev_id;
+> +	void __iomem *pending =3D priv->base + SUN4I_DMA_IRQ_PENDING_STATUS_REG;
+>  	struct sun4i_dma_pchan *pchans =3D priv->pchans, *pchan;
+>  	struct sun4i_dma_vchan *vchan;
+>  	struct sun4i_dma_contract *contract;
+>  	struct sun4i_dma_promise *promise;
+> -	unsigned long pendirq, irqs, disableirqs;
+> -	int bit, i, free_room, allow_mitigation =3D 1;
+> +	unsigned long pendirq, end_irqs;
+> +	int bit, i, allow_mitigation =3D 1;
 > =20
-> +	/* Only IRQ completion dispatches work. Failed retries queue again. */
-> +	if (retry) {
-> +		bitmap_copy(retry, priv->waiting, SUN4I_DMA_NR_MAX_VCHANS);
-> +		bitmap_zero(priv->waiting, SUN4I_DMA_NR_MAX_VCHANS);
-> +	}
+> -	pendirq =3D readl_relaxed(priv->base + SUN4I_DMA_IRQ_PENDING_STATUS_REG=
+);
+> +	pendirq =3D readl_relaxed(pending);
+> =20
+>  handle_pending:
+> +	end_irqs =3D 0;
+> =20
+> -	disableirqs =3D 0;
+> -	free_room =3D 0;
+> -
+> -	for_each_set_bit(bit, &pendirq, 32) {
+> +	for_each_set_bit(bit, &pendirq, 2 * priv->cfg->dma_nr_max_channels) {
+>  		pchan =3D &pchans[bit >> 1];
+>  		vchan =3D READ_ONCE(pchan->vchan);
+>  		if (!vchan) /* a terminated channel may still interrupt */
+>  			continue;
+> =20
+>  		spin_lock(&vchan->vc.lock);
+> -		if (vchan->pchan !=3D pchan || !vchan->processing) {
+> +		/* The channel may have been reused since pendirq was sampled. */
+> +		if (vchan->pchan !=3D pchan || !vchan->processing ||
+> +		    !(readl_relaxed(pending) & BIT(bit))) {
+>  			spin_unlock(&vchan->vc.lock);
+>  			continue;
+>  		}
+>  		contract =3D vchan->contract;
+> +		/* Non-cyclic ends are acknowledged during channel retirement. */
+> +		if (!(bit & 1) || contract->is_cyclic)
+> +			writel_relaxed(BIT(bit), pending);
+
+[Severity: Medium]
+Does reading the unmasked pending register cause sun4i_dma_interrupt() to do
+redundant locking and MMIO on every non-cyclic completion?
+
+find_and_use_pchan() leaves SUN4I_DMA_IRQ_HALF(i) disabled for non-cyclic
+transfers, yet hardware still latches the half-transfer status bit before t=
+he
+end bit fires.  With pendirq unmasked, the loop visits that even bit first,
+locks vchan->vc.lock, reads and writes pending, and does nothing.
+
+It then re-locks vchan->vc.lock for the end bit, and release_pchans() clears
+the same half bit a second time.  This adds an extra lock cycle and MMIO pa=
+ir
+per non-cyclic completion in hardirq context and delays cyclic DDMA audio
+restarts behind lower-numbered NDMA channels.
+
+Masking pendirq against enabled interrupts would avoid this overhead.
+
+[ ... ]
+
+> -	/* Writing 1 to the pending field will clear the pending interrupt */
+> -	writel_relaxed(pendirq, priv->base + SUN4I_DMA_IRQ_PENDING_STATUS_REG);
+> +	/* Retire completed channels together before dispatching more work. */
+> +	if (end_irqs) {
+> +		release_pchans(priv, end_irqs);
+
+[ ... ]
+
+>  	if (allow_mitigation) {
+> -		pendirq =3D readl_relaxed(priv->base +
+> -					SUN4I_DMA_IRQ_PENDING_STATUS_REG);
+> +		pendirq =3D readl_relaxed(pending);
+>  		if (pendirq) {
+>  			allow_mitigation =3D 0;
+>  			goto handle_pending;
 
 [Severity: Low]
-Should priv->waiting be split between normal and dedicated channels?
+Can a lingering masked pending bit on a terminated channel force a redundant
+second handle_pending pass on every later DMA interrupt?
 
-find_and_use_pchan() allocates from disjoint normal and dedicated physical
-channel pools based on vchan->is_dedicated, so freeing a channel in one pool
-cannot satisfy waiters in the other.
+Bits whose pchan->vchan is NULL are now skipped without being cleared.  If a
+terminated channel latches a masked status bit after release_pchans() flush=
+es
+pending, that bit stays set until find_and_use_pchan() reuses the channel.
 
-When one pool is saturated (for example, all normal channels held by cyclic
-audio), every non-cyclic completion in the other pool drains those waiters
-into retry.  sun4i_dma_interrupt() then takes vchan->vc.lock and priv->lock
-for each of them in hardirq context, scans the full pool, and re-sets them.
-
-Tracking waiters in two bitmaps indexed by is_dedicated and draining only
-the pool(s) released in end_irqs would avoid these futile hardirq retries.
+Because allow_mitigation reads the raw unmasked pending register, pendirq
+stays non-zero and triggers a second handle_pending pass on every subsequent
+DMA interrupt until that pchan is reallocated.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215-submit-sun=
-4i-dma-callback-lifetime-v1-v4-0-e71a5e5a8994@gmail.com?part=3D8
+4i-dma-callback-lifetime-v1-v4-0-e71a5e5a8994@gmail.com?part=3D7
