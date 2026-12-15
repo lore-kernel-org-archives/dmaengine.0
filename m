@@ -1,56 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797338292;
-	b=2hcSS9/SwkIMN7RqUg+ODF7VVV9SD4BbOHr4R9p74Hz/F2OgGcjq5FX0FSKZBOchbI4F
-	 ADgYErmTfUfuX0+4lZSyzcTsh3+Ij4NDgjjx9xwxRsqRLJ98T32yNzKhO8Uu1NO1ZOhIK
-	 Fgz70AQxC6BFQwzIubBnnF6re+jj5T+0ig/GTFiqCqlpiSNYUuiX5GZpgnWINMLqzwZep
-	 1rI9mME3LjzvKO1Pa+1p5I6+49DiJ0VtgMrCCNR/MpYAnDifJgecRDpHcZK0m+4Z0MVjb
-	 jhyuiXSLQFopEiSKBAZf6Y+Zs8ZuOPngJQpY2QfZH2M/guiO0R8ZiqDAkqisaNf65dA==
+	t=1797338299;
+	b=j6x4Ru8jjSEF5woI+jzRJQgh9qx4WV1OV0yNq72/Rqafz2jHctX6qPK9WxJ+IcF/jbLW
+	 HjEPbRRWXuviuR59MF/QEb75XkqVna4LXwNQeGkbq1FCyPoLSqEBRr0qrFhEovFLfY5PZ
+	 fnfQkq02hIP9wjtaaJaI2iBZyoQcJDVZNZ25L8iXHKmtEQb4m9RVEFQxfNk/7cn5mjl6S
+	 ohI6xGYwslJRwhSv1MStW2uUdp8P7AJH2qep7KWYOj5L/2ZO7FdwKrL2JdZciOdEVhU1M
+	 X2zo3ia6HK7etJ7Lkrkvvb6Dp9xIIEI/Sn+ElH2dHmlL2AQAFey15n0BDNf6R/RuK6Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797338292;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797338299;
 	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
 	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 X-Mailer;
-	bh=G4v/U9uGL3wtVzz7Wn3C1clHUlI5LLQquOZAwbg66YI=;
-	b=uZ9BGXAIFkCcntrm9EMS26Q8olj2c5pyEzdlpRz/dS8MKuT9t9kmbCTd3R55AkiUgSWU
-	 0tu7K2mmFRG/FWdj9/gikq42+M8zi4iqntCDEwOb9X6grNHF3SN+hKLJ1rLdTAFo/xq5D
-	 jCU7XFws7mIZWuLilxNCrqBKZ342KnwzmniSb7kbI1F+c6X6m3vxnTT4OfrWsZXyqv2jg
-	 UD1S7zKNUM2nox3FRVm7AEgMyFBFGJCdMURgjtnwSz+z3NDMkc3ymRZ6yc0iTzm+2eui8
-	 rivnKRu4AJOt/VqPHtqpIY2jiKIw00Qjj7XXkqjmZcsLpUfFZGN30VZ/PgEAT051YsA==
+	bh=dWyah8klPZ9HAUW4O2OC7/qAahphVZtDxqLjSaMwHGI=;
+	b=mELSQVJqvEEzV0EOQhH4JBJVbmI0kR1fbkie7jtO+s9ZRFauHQ8d9XQARfZIjBS6d1N9
+	 hEfofXrQyRDKJl+n8u3mmaeYtaR7Dgdgk0RFU2EDfPqoinS68L+uy7z2iY3GbkErmgCho
+	 vH2QGjWs8Qj+xPTwPbld7ivEWpeR9Si9jpuK0ijI4mlkXZ+jipRq3ScSfjnc7NOpuQgAU
+	 p1Rvz9oP6b4PhPjOieb+SX/x0BYPtx3/HxkeXRToP4tbufIEnDh90OX/GSyYZfS50bIdt
+	 jby26kyoEqHzZow8vZf7cmshtL7NmKWAdC8AUfS7kxg51a4mCctMLMM9cpgklQN9r2A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FlhTr7Qu;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XNhTdiuh;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D264606A31F;
-	Tue, 15 Dec 2026 12:38:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A143C606A31F;
+	Tue, 15 Dec 2026 12:38:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FlhTr7Qu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9F9761F00936;
-	Tue, 15 Dec 2026 12:38:09 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XNhTdiuh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 945F11F01567;
+	Tue, 15 Dec 2026 12:38:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797338292;
-	bh=G4v/U9uGL3wtVzz7Wn3C1clHUlI5LLQquOZAwbg66YI=;
+	s=k20260515; t=1797338299;
+	bh=dWyah8klPZ9HAUW4O2OC7/qAahphVZtDxqLjSaMwHGI=;
 	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=FlhTr7Qubjj3UZCVdbvLrQWsb6kYr57u/8OKFN9HOn+z7Qr1Hslq9Gnj0VITvHEwS
-	 QwzLCdqnE0373HLcopFipg3jIpZ9yFnxtLES/XO9jTFMqTY6FbhDEU8LD8mgaYHc5W
-	 QUO4eF1NxyoWTEP/tGrBUUpA9tbyfTCWVizhXyQCoiASYLBxLKZCA1qeZPuzIBXFK3
-	 /Dmfd8SCXxb34wIiblJwgmZk5MWy6gb3dtzL0hAQOTBXwGtmTix7sq0XIDI/9T8WIB
-	 kBLQtivrFWE7UJaBTy6bcHooyjtSEy6WAddNQa/ed+5ErRy9sJwpxHbw4PFEOHei59
-	 S7hLS/aypQ6xw==
+	b=XNhTdiuhm7ZKJAbC14Jwud1JFE9TbdFoeVuIJ5448zSBadT1YXGWZlW7gxaXlRuWb
+	 eueoE7LZi0OijOrfJChFerGtRpD3qSzz6lUG/swiRRsnNOm7mvQMzt3K4pCXS1QtX+
+	 uKd+dljP6Kgff4jw9YieVgYNQAkhMVtqweIvJ/j5nZjkSZkTZmqVIfWUjRwvpMEFBl
+	 eVJffXrPSRAdUU+pPWlK532bdB6wEH8kuCxWqmf/YdOmvJbpoqblNKe5tzTWVG2efR
+	 QGHX5ZthWYocOR4FEURwus8kj2Fz39fzp2Z/gwhRu4EEmW4MsBr+smONTKa48FtP1w
+	 fFtOJ11RYZZAg==
 From: Vinod Koul <vkoul@kernel.org>
-To: Frank Li <Frank.Li@kernel.org>, Linus Walleij <linusw@kernel.org>
-Cc: linux-arm-kernel@lists.infradead.org, dmaengine@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Ulf Hansson <ulfh@kernel.org>, 
- linux-pm@vger.kernel.org, Frank Li <Frank.li@oss.nxp.com>
-In-Reply-To: <20261123-ux500-dma40-powerdomain-v3-1-823bd3879d2c@kernel.org>
-References: <20261123-ux500-dma40-powerdomain-v3-1-823bd3879d2c@kernel.org>
-Subject: Re: [PATCH v3] dmaengine: ste_dma40: Use power domain for LCLA
- SRAM
-Message-Id: <179733828921.276377.12272167782682864671.b4-ty@kernel.org>
-Date: Tue, 15 Dec 2026 18:08:09 +0530
+To: Frank Li <Frank.Li@kernel.org>, Brian Masney <bmasney@redhat.com>
+Cc: linux-arm-msm@vger.kernel.org, dmaengine@vger.kernel.org, 
+ linux-kernel@vger.kernel.org
+In-Reply-To: <20261106-dma-gpi-subsys-v1-1-b37dcb4ba3c4@redhat.com>
+References: <20261106-dma-gpi-subsys-v1-1-b37dcb4ba3c4@redhat.com>
+Subject: Re: [PATCH] dmaengine: qcom: gpi: convert to
+ subsys_platform_driver()
+Message-Id: <179733829716.276377.4701207981991315757.b4-ty@kernel.org>
+Date: Tue, 15 Dec 2026 18:08:17 +0530
 X-Mailing-List: dmaengine@vger.kernel.org
 List-Id: <dmaengine.vger.kernel.org>
 List-Post: <mailto:dmaengine@vger.kernel.org>
@@ -65,21 +64,21 @@ Content-Transfer-Encoding: 7bit
 X-Mailer: b4 0.14.3
 
 
-On Mon, 23 Nov 2026 01:01:58 +0100, Linus Walleij wrote:
-> Replace the LCLA ESRAM regulator with runtime PM of the SRAM device
-> owning the ESRAM34 power domain.
+On Fri, 06 Nov 2026 20:00:18 -0500, Brian Masney wrote:
+> Reduce boilerplate code in this driver and convert it over to use
+> the macro subsys_platform_driver().
 > 
-> Use the existing LCLA SRAM phandle instead of the never-set
-> use_esram_lcla flag and the obsolete named memory resource.
-> The bool indicating if we use LCLA SRAM seems pointless, let's just
-> check if it's NULL or not. Simpler.
+> Note that this driver is configured in the Kconfig to be a tristate,
+> the driver doesn't have suppress_bind_attrs set, and there is no __exit
+> function defined. This change will add an __exit function that
+> unregisters the platform driver.
 > 
 > [...]
 
 Applied, thanks!
 
-[1/1] dmaengine: ste_dma40: Use power domain for LCLA SRAM
-      commit: 3c6c0122346bdabc517453a595af2a90338d7ecf
+[1/1] dmaengine: qcom: gpi: convert to subsys_platform_driver()
+      commit: a7f64590ee3354031c785136186845edeaa65e49
 
 Best regards,
 -- 
