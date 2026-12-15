@@ -1,64 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797336764;
-	b=FRY3W9gX3KVqymwZvRDHcxIiykI488U7u0jvMX7q83DOKS2777snu7FCKxXusNJm7I0q
-	 gf1bItdDj4DAMIf5iBxT4d0r61uVfdjsPYtFglJ7OcwJO7z8R9lJ6ErK23mTcAyABKZaE
-	 uq/aOUyJ6zsmCrw0CC1YFaTlrlHcw8rBwxqxQW3ZTUaKERPrPEvvxpAY+SkdRlvKwh/Oq
-	 iP8CU46OnPRNEfs/WaxGHdWsZcZB8C30NW7NphgtXST9zWqNJW+98aQ/slXkd6TzgOAaI
-	 micwxTiT2i+TQqlCKL9BE1ruAaU7RpyUOYwr8Ge0WVmN3Sv9h5iAeLlrOM6brjkjKNQ==
+	t=1797337877;
+	b=M5h7i6cvukUr5peO42jLpU7plOBpHO2i6bAK7sWwhQZvss4hVDGyQ4x5NxsnCkSrTorm
+	 DVgvrtkphZfMJk6NNfJeqBbtCo29dEEooHd2ZIUz1jDpktG+Hdsn7mCIt9qjpywXXSImL
+	 BmTqPuiC99iRuPGzl1+0HI9DkwV/UvQGhNYOD12TTnnhi07iRKun/bNivPht08SedJhNo
+	 ZdotPLVGuRYxgeXaZWDQFVrDnjDkOSK0+rZO4DqGwtXmtKaWabK1n+3VpsLYCmXCdcVmV
+	 TbtDtOLKAy/YZTIKQ1eAiMzo6c0xGTBlnqUpOrzH3PsJGhaqPzFyxwYb+dlpy7yBjzA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797336764;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797337877;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=cqm6hgbwgEl9aXeUKFgPeiyR8HpMZZb0Kdc3ejcivbE=;
-	b=eCCk6vFrQz79SginM1A0RfmNrKqbuGj6E2cBsiuhCJMzEZAinZfvOfD9zYAkVUWVzhMP
-	 z9tuVQwmF+CbqrwzZgruaEWRO0lb0VsEnXQKTAXPPzP6zd88a3iS9VVCghipPL/JMUiBP
-	 SjGXp+y2+sfo7MhaQWdQpbAZuwLzSdjL36eAOc1jzOLCLQdgKisSXjrDLiikmdQb6q5ba
-	 AvuyhQugnb88unYzgdrYAixh1JgjLPpDgC/FGo3rVWzI0LR+gxyHtbRLM8WJgECR/3T21
-	 9VXSPn6+pTGkavrI7S4sdPls9ZVJtobGW1kkmn5L7EOW8YJm1hYtevrxc2RlX/Ggk1A==
+	bh=j/AJ+1WjADVGKrxs6yunsRDl6homhymcVyjIoTFqTrQ=;
+	b=GNVOu7VNljFForoeFlVHKxMh6sNrD1McBwSZwOUD++/Hh0VwRZo3cNw40vyhCHvmyK8z
+	 MR/O6haZ/4KoRVtxW/DNX8T+QhsSG8TvX3/M3Y3kLq8SFoJDZnkx9qH+5yrWn6HILkHqO
+	 +mMKfTTXwa6XnqEp1+WMwhJspywP7BQyJjakGzb0CQ9b5GcKVLJMnZQYan0HtyL9k+b16
+	 V45Y2FZcqa6+41WtEwaU1E4MevYW4P5SGf1/Kyd+cpyTI1iazmQ8yPl58ZugMUhHQ+UlI
+	 OKlavm7HICG4unv6RHYXeWqNQ3Hck9f/qVuwf2p1rAJwO45P1kjOqNEGy4A/Z/FghtA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SLXvz+u8;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="DkCsOS/C";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E6B1606A322;
-	Tue, 15 Dec 2026 12:12:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42883606A31D;
+	Tue, 15 Dec 2026 12:31:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SLXvz+u8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0C1071F01565;
-	Tue, 15 Dec 2026 12:12:42 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DkCsOS/C
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 414D31F01567;
+	Tue, 15 Dec 2026 12:31:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797336763;
-	bh=cqm6hgbwgEl9aXeUKFgPeiyR8HpMZZb0Kdc3ejcivbE=;
+	s=k20260515; t=1797337877;
+	bh=j/AJ+1WjADVGKrxs6yunsRDl6homhymcVyjIoTFqTrQ=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=SLXvz+u8IEPMPZbeO63bu52OqMSIK4R0ZqujEmMCldwkyfu4nuyQBRDs3WpSNS1/q
-	 6KGBh/2E7j3VmoW1kVN7mf3MMu+KnHY0OXcV0iTsnplpR3/42kCZjWQABclwb9gXs8
-	 ZbTQzDfMXLWQdR0ct1OFPBgnln0E68L2QMrjOpjACs0H/WVgrBa81OEqTmmmeQ+ACh
-	 yIqu/MTFOLwlvYTcWGZTtSiYeKTn0+OH5z1VGpTL2jwqoUKSpigYTLEyTl1NuKo+tP
-	 YOTMZzLGEkFDYc7dNW7fRbh4S28cSWJJv8oPBl1/YzRKSffD2CtUBAwKrjmxnKjO2v
-	 /pMrH2dteY50A==
-Date: Tue, 15 Dec 2026 17:42:39 +0530
+	b=DkCsOS/CoWO3cu4DYH39fXpzHOZmYn+201//V1bRzqICqM2xbx1Q3tKmhSspalcAE
+	 jlWkIHSr55dR6LBEAzHKAg0YBSHLd6p7LEPtZZ2XYoS6o1UGvzdBGxStvDAkGHUBTq
+	 bh+H7woiUmHQykBgZGRx6NNqUySAdh6M/bduXQmkloQDHmf6+7ucyaBeCoJEXqkRWa
+	 XsHvwn3KsYxlukouiAZus1pAvRaVNkM6cPb7HCywQg+EWUV1/wQTBOfrY6sAUh5hmW
+	 oTvkrFg6p9LokifYgx6rSSZH6zshukv9p7cZ9DlCpmAroVcxz6bO8mifFeYbStev6L
+	 Br06ZXHb/8QrQ==
+Date: Tue, 15 Dec 2026 18:01:13 +0530
 From: Vinod Koul <vkoul@kernel.org>
-To: James Hilliard <james.hilliard1@gmail.com>
-Cc: Frank Li <Frank.Li@kernel.org>, Chen-Yu Tsai <wens@kernel.org>,
-	Jernej Skrabec <jernej.skrabec@gmail.com>,
-	Samuel Holland <samuel@sholland.org>, Arnd Bergmann <arnd@arndb.de>,
-	Maxime Ripard <mripard@kernel.org>,
-	Jens Kuske <jenskuske@gmail.com>,
-	Jean-Francois Moine <moinejf@free.fr>,
-	Hongling Zeng <zenghongling@kylinos.cn>,
-	Chengfeng Ye <cyeaa@connect.ust.hk>,
-	Nguyen Minh Tien <tien.nguyenminh@embeddedlinux.blog>,
-	dmaengine@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	linux-sunxi@lists.linux.dev, linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org, Frank Li <Frank.Li@nxp.com>,
-	Sashiko <sashiko-bot@kernel.org>
-Subject: Re: [PATCH v4 0/9] dmaengine: sun6i: fix interrupt routing and
- channel lifetime
-Message-ID: <ayEut-1VCGgsUazs@parshuram>
-References: <20261115-submit-sun6i-dma-lifetime-next-v1-v4-0-043cd476a45f@gmail.com>
+To: Daniel Byrne <daniel1.byrne@intel.com>
+Cc: dmaengine@vger.kernel.org,
+	Vinicius Costa Gomes <vinicius.gomes@intel.com>,
+	Dave Jiang <dave.jiang@intel.com>, Frank Li <Frank.Li@kernel.org>,
+	Dan Williams <djbw@kernel.org>, Ruoyu Wang <ruoyuw560@gmail.com>,
+	Zhejun Huang <zhejun_huang@linux.alibaba.com>,
+	Changyul Lee <lcy8047@gmail.com>, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 0/5] dmaengine: fixes for channels registered and
+ removed at run time
+Message-ID: <ayEzEQZ0hAh9cbV7@parshuram>
+References: <20261211152138.597608-1-daniel1.byrne@intel.com>
 X-Mailing-List: dmaengine@vger.kernel.org
 List-Id: <dmaengine.vger.kernel.org>
 List-Post: <mailto:dmaengine@vger.kernel.org>
@@ -70,35 +63,23 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261115-submit-sun6i-dma-lifetime-next-v1-v4-0-043cd476a45f@gmail.com>
+In-Reply-To: <20261211152138.597608-1-daniel1.byrne@intel.com>
 
-Hi James,
+On 11-12-26, 07:21, Daniel Byrne wrote:
+> These five patches change the dmaengine core and idxd's use of it.
+> Patch 2 adds two core helpers for a channel that is added to a
+> registered device or removed from it, and patches 3 and 4 convert idxd
+> to them. Patch 3 was patch 4 of v1 of "dmaengine: idxd: fixes found by
+> an in-kernel polling client", and the others were not in v1. The other
+> idxd fixes do not depend on them, so they are a series of their own.
+> They apply to v7.4-rc2 on top of two fixes from the list that are not
+> applied yet, see "Patches on the list" below. The patches meant for
+> stable carry a Cc: stable line with the first affected release. Patch 2
+> has the line without a Fixes tag, since it prepares patches 3 and 4.
+> Patches 1 and 5 have a Fixes tag and no stable line.
 
-On 15-11-26, 02:32, James Hilliard wrote:
-> Correct interrupt routing and serialize physical-channel ownership across
-> allocation, completion, pause and termination. Keep paused virtual channels
-> off the allocator, drain completion callbacks before releasing resources,
-> and associate cyclic state with the descriptor that owns it.
-> 
-> The first patch carries Hongling Zeng's physical-channel indexing fix [0],
-> adapted to the configurable interrupt-bank size introduced for A733. The
-> second handles partially populated banks, including H3's twelve channels.
-> The ownership work is split into lock ordering, physical-channel locking,
-> completed-descriptor retirement and interrupt cleanup. Pause bookkeeping,
-> callback synchronization and per-descriptor cyclic state follow separately.
-> 
-> Based on DMAengine next at 6628e7d4c6b, with the posted IRQ-safe locking
-> fix [1], channel pause-bit fix [2], and shared virt-dma synchronization
-> helper [3] applied first. The synchronization patch uses that helper for
-> the sun6i device_synchronize callback.
-> 
-> [0] https://lore.kernel.org/r/20260706064123.66035-1-zenghongling@kylinos.cn
-> [1] https://lore.kernel.org/r/20260926171049.841335-1-tien.nguyenminh@embeddedlinux.blog
-> [2] https://lore.kernel.org/r/20261021-submit-sun6i-dma-pause-bit-v1-v1-1-38d286b69dab@gmail.com
-> [3] https://lore.kernel.org/r/20261027-submit-mtk-uart-dma-synchronize-v1-v3-1-aad7a6b3c62e@gmail.com
-
-Can you please collate all dependencies, rebase on next and post
-together. some of them have missed and aren't applying
+This fails for me on next, can you please rebase and while at it address
+Dave's comments
 
 -- 
 ~Vinod
