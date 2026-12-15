@@ -1,57 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797338315;
-	b=oJ24uMtiFztt6T+nH5hxO0lhBxXq9NUfqnVBptdCLf4Qb6/yHYNBTAA+5/u5SkCJhIcH
-	 czEu23P5Ipn/1fAFdBOMYsghZOE8kU5J5FsCmGyC7cWmIUzpjlu23ZwBAUjzRs75fP7Aq
-	 eAlbU1mD+vmkmuvlI/V2aAahIDSgjZnIGJyeVyX3B92qqrasGQo6zQQPp8B3Jx+DA9bXb
-	 mUpdPc2ERgijIyL0x3WiviZdB2Eg2AgkyFUEw+f3fiQIQWbChLqYbYnUfxxZXWu4820Wv
-	 BwwY0XCaEPlqGIVDl1WS+75KIb4kZRYp9R4pN/1icP+FQOVGcHI2y+7a0/yoc8FCzKw==
+	t=1797338317;
+	b=bO+KUOMoAfewWRSEmTHigNAdRzlPmhlaCfpdMaht/kOhFZl6rXQzb7OkW8844fxR2COL
+	 ZaVOSlwV6+BZ4hLB36vv//NCHn24C3aFBN7RbsX/jtz4rtCnjXPpL840B5YwqRZBaUl2R
+	 EHGicxFkbJcxQg1J48dOp8g8BzlJusIRVh08tivHx6aCOOo8DDDXEPpzg1HjHSVUsol0b
+	 i1Ip57+nqIlO4YOg9kD2gX4lUNheTMyZQUHfI4aGBn9h6u+kLNnzcYkH4tlLUIP9fCeU3
+	 yhk7z3LD08NJk80Cik+1zYquGgCufTa8/PePI62SZKheYmbHAvuYRxmAlVtAVziMInw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797338315;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797338317;
 	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
 	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 X-Mailer;
-	bh=3K8qhb3wYdmliM44na7Jnxrn3/0Yy3kRQc7S3vwDPlY=;
-	b=h/OLCsQh4Cj2HjCkSe6OD8GVP2ao4AaAsbskKHLxCYnBcjoJRHOuo4yOYjHnx2YDZjkh
-	 dqv6QoMUfx3GDJoFdXNvoSplmLmjSTFDtMGnbTkXYQ85wy8m4jKHjgZfngRDwcyAhuopy
-	 8y2GumYlLMP7+CjjqMz6PNyegZclnmy4XizLTmempwa42JseeCBsioOmik2WNlwKuq9KJ
-	 o29wj7uQLHR5l6WXA0AcoDHLP9WBZ98/ejm2/J6JXRc9R+NAav90wicMwpI4n/7mWJEND
-	 OFBFdy/S6KrHQ8NJkGl/Hw/udgf/9C8n2KEf+kOuGaO+deEo0LzmiRH17jRyCKRbP6A==
+	bh=2XcPJ4AQ7Ex/QrDCcrbLMswPZXJ2OdBUgGwzoZSF5bc=;
+	b=vB6a/80iTa+f2lEqiL/ZaKVLIBKWL19hgQuyo9y9hHy7HXBxDtL0H5WPptDqEqOKrGno
+	 s/BS5q6P3lW86asJVq11tdFfcyLV+/+nQ0FLoaJn/Xi1TkN3QvJw+uGJv9qc+0P/urqld
+	 9TGHaShQaArxujkGwuMZu0bIJgmuJFrAEFPz+cv4sgao1lNvLjUl/+KOgOO6IL3aiumLr
+	 8C11UXuhYoayEp7H8eQ6ZUSjSSq6sXEOprUfL1rzaE0H/v0nqlAcWWLEda4aOUkV9joea
+	 Iziyvedvcyr6a8Ooqmf0a23eP3OCiWr8kXiV1MafETbSB0WrgV7Hk5RtPFWInLD5gjA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dxzZEw78;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FUJZwTqU;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B1ED606A31F;
-	Tue, 15 Dec 2026 12:38:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE036606A329;
+	Tue, 15 Dec 2026 12:38:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dxzZEw78
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D01F41F00936;
-	Tue, 15 Dec 2026 12:38:30 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FUJZwTqU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C3AA81F0156A;
+	Tue, 15 Dec 2026 12:38:35 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797338315;
-	bh=3K8qhb3wYdmliM44na7Jnxrn3/0Yy3kRQc7S3vwDPlY=;
+	s=k20260515; t=1797338317;
+	bh=2XcPJ4AQ7Ex/QrDCcrbLMswPZXJ2OdBUgGwzoZSF5bc=;
 	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=dxzZEw78Z6uJZT4oCcnfHB3lKKYP0od17EHwAn6sSy6sSQ04FOYligy436+pcVBhM
-	 eNO815dZhiFPAdoxO1rP/Ekd9Yq2dEWM3Eonf+SmytyJJ8KTUWoqID5kU0rzX0mXn9
-	 4n6lesSySTkpLwIBf3cHrsb7s3VmoRolnfvvSAWwb79j6mcK9kLLT4MoOp47HGBiYH
-	 aw8nRZet3DHBRMv6WlLyEwsWkY+vVcLffW8u/112WRKR9i2kPPML1reE/k/3g55cMx
-	 Y/RdC3+oVmL1e3wF7ksjPiML0aKlOwilFKCrv+8zW565UdpGbzhzdoyO8ORHS4Ox9X
-	 FUOAvLtl5UCdA==
+	b=FUJZwTqUsLjV7EFsIRQ0FCqVUdkdN38XeAh9jO+Z9Uxa26wVucouVP4h1nkIw3sud
+	 bd6omTASDDKpQ4fdx6Q/M/V0HEpQR4jIn2+eEWtz1z+4nmgtY4kaV+SxB7Hsc0NOFS
+	 anaUBbCM3ZjBUXn4B7GuzszB149+cfQADKyqmnYwNAjjAXnsrcvu1/s4OTqh843c8P
+	 NeLLXexAIBYmHY7OYbQZyMnXYeCDIC1zwLXi33kmoHM2ii783q9bQhoMU/KTl7538X
+	 qMUSWBlY4GFfk8TewxqiWDtuMK+P0l7XLx5BGxzwpOs7QO9jWSklZ7D+8LhdDYJg8a
+	 Is0M5nwIVoPFw==
 From: Vinod Koul <vkoul@kernel.org>
-To: robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org, 
- Sheetal <sheetal@nvidia.com>
-Cc: Frank.Li@kernel.org, ldewangan@nvidia.com, jonathanh@nvidia.com, 
- thierry.reding@kernel.org, mkumard@nvidia.com, spujar@nvidia.com, 
- dmaengine@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-tegra@vger.kernel.org, linux-kernel@vger.kernel.org
-In-Reply-To: <20261120050254.1343679-1-sheetal@nvidia.com>
-References: <20261120050254.1343679-1-sheetal@nvidia.com>
-Subject: Re: [PATCH v2 0/3] dmaengine: tegra210-adma: Add Tegra268 support
-Message-Id: <179733831041.276377.12459678165700651020.b4-ty@kernel.org>
-Date: Tue, 15 Dec 2026 18:08:30 +0530
+To: Frank Li <Frank.Li@nxp.com>, "Peng Fan (OSS)" <peng.fan@oss.nxp.com>
+Cc: Frank Li <Frank.Li@kernel.org>, imx@lists.linux.dev, 
+ dmaengine@vger.kernel.org, Peng Fan <peng.fan@nxp.com>
+In-Reply-To: <20261123-edma-fixes-v1-0-59d5da374a16@nxp.com>
+References: <20261123-edma-fixes-v1-0-59d5da374a16@nxp.com>
+Subject: Re: [PATCH 0/3] dmaengine: edma: fix vchan cleanup and improvement
+Message-Id: <179733831536.276377.13921883701468741818.b4-ty@kernel.org>
+Date: Tue, 15 Dec 2026 18:08:35 +0530
 X-Mailing-List: dmaengine@vger.kernel.org
 List-Id: <dmaengine.vger.kernel.org>
 List-Post: <mailto:dmaengine@vger.kernel.org>
@@ -66,25 +63,25 @@ Content-Transfer-Encoding: 7bit
 X-Mailer: b4 0.14.3
 
 
-On Fri, 20 Nov 2026 05:02:51 +0000, Sheetal wrote:
-> Tegra268 reuses the Tegra264 ADMA register layout but has ten DMA
-> channels, five request IDs, six pages and a different uniform FIFO size.
-> Add its binding and SoC data, and derive the shared page configuration
-> masks from these limits.
+On Mon, 23 Nov 2026 09:32:52 +0800, Peng Fan (OSS) wrote:
+> To avoid delaying the fix because of the iommu discussion [1], I separate three
+> patches that not relavant to iommu from patchset [2].
 > 
-> Make the Tegra264 FIFO size explicit first so Tegra268 can select its
-> FIFO size without changing the existing devices' FIFO programming.
+> Patch 1 is a fix, patch 2,3 are for cleanup.
+> 
+> All three patches have been reviewed by Frank Li. There might be a sashiko
+> warning about BIT_ULL in patch 2, that is false alarm, ignore it.
 > 
 > [...]
 
 Applied, thanks!
 
-[1/3] dt-bindings: dma: nvidia,tegra210-adma: Add Tegra268 support
-      commit: 239620dbd62bf34838dc56e01c86e2aebe42a401
-[2/3] dmaengine: tegra210-adma: Make Tegra264 FIFO size explicit
-      commit: 332f882070b8c2fb27aa7cb29c9ad4c38d06fe65
-[3/3] dmaengine: tegra210-adma: Add Tegra268 support
-      commit: b6c39a6db58091aeeac468547e5767b35095332d
+[1/3] dmaengine: fsl-edma: unregister channels before vchan cleanup
+      commit: 83e163c1bfd93378308ce44dc71bc0ac35e74e72
+[2/3] dmaengine: fsl-edma: use BIT_ULL for 64-bit channel mask
+      commit: 7aa84922fb69001437bc973adc2de17ab0781f1c
+[3/3] dmaengine: fsl-edma: use dmaengine_get_dma_device()
+      commit: 01a6cad6dad50c9227c66d6ed1cb60b3c70712c7
 
 Best regards,
 -- 
