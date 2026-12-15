@@ -1,47 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797302444;
-	b=r9nglriiCzlBaOH28Q/IordVvnX9Sd8xLspDzs6x7hHCkzYuvAx/fQcSCx34i0ofMEiF
-	 tP7mPmzj0saYe26Uto0QR84Nkh7vNabe6aVChctSI8wlY7j4o/uGGXswKP3cClRlkvOQx
-	 gA70bf7E34LVFOO4f5iC2n5rSKTUf5ibjR4dTfDeiNp8CijHBgiS2crWiKuj8SasFEPVq
-	 ZTG0TMJxLmViDWEPPyetcWagTbgmxKtagdryzlw9o+gozLPLpX9GaLEAsN8llBiy0xIhg
-	 0sYMBFwVF+ipP+WYl9+TG5rhTqSYSLDS+Z7X4rURx8OTEc3TNqcyt+EHe8vaGagf+gQ==
+	t=1797315426;
+	b=qBPBiY4/XtzC+L3AAsCH90WfU3tXRQ/AcQsyZRcHJV/3hYeJ3KyFtNJvxu4WRG5+z0Qb
+	 6ftVS29P9MKApMHjzPN31+oMpubFlJgnALAqfZtPLCylODVAOXqnxMuZfg8axBUCJBzwj
+	 EAIJGErODaEoNdiWBB9wAy8RK4nYFwdVXg6FCIHxOcpLfdb9ZL/IMC/CyaDft6DCYMxA6
+	 yW3Gfjd8IOGmUrzMZkkKbfSiUcuFVN2ZqFcegzoBzCfMCTHsxTLDjZ8IR0mB4NRFZLhlu
+	 WGyq1NvDMAbmYshCAGvePqy1PLukkPswxaAwEiE0ShcRu6P5AS8wq8GlZDggpjcpFPw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797302444;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=t8sVaW0zcNAoFJED3ja3ZyF1EuL/FInU+4gXXh/uEc8=;
-	b=CgUkQmVAj7TUf7Ts5FdGeKFlO/p5YceLapfwdFH8Nrc3oNew3kwH+/hu39GHVDdfpTUD
-	 CLSjoWgK1O09WlMozLUYZh9wz1blFPkj2X9CWx7HvVlpliEexk3z5EUuEI2NSQBkkBGH+
-	 aXSBvi2bSZNlDxW0y5BRxuvGmQshk8AUswcm4fm7ytRhpMz7m5KRptIqk92xuKN7lkt9S
-	 jn10QN7+bYd9rk3maOWt5BOxqGkYlAs8sfpnJrJBGJ/tkQep9OfI2MKjg/yROOmp5ygOI
-	 wDNL0ZI67w6QwlaIA66r4yi8VQIvPTWuuPrVPPt6vKHJ+kgBi1f0KSkOdtd3I2QhXYA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797315426;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:Mail-Followup-To:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-Originating-IP:X-CM-SenderInfo;
+	bh=Iyn4Qw973As9glnuZaEFGbpIJKzjGIXc+JgpCnNEFu8=;
+	b=y9MsGLUYEF0qkBZVBCxNiHnTx7Dwv126cHK6YXy1aLhb1xdwUol6JAEA+UXzhn167JFH
+	 xhWt8PLy40ZfsnVA2IR+ZkcipDPWps+jnvJZ2vHSlhQszt3F9X01HUa88KX/HrbP8v8qd
+	 ZtvWN8pVBjPvggWl3+X0gaaTV54XUZc8iCYsnkt6h/QTPdJixvndjEGT4PFuwCDrPSjLD
+	 TkFMqKkUYSODIdoLKn8EHIWgygDU8MUjQnAob0qcQQ1b2iVsHAntBgN2kFa8WkJW23KFh
+	 Jdku9AYkUY0SwtG9tKbCCx/0qKhes3QHgAUKIT2qUCij53Jdke3GI5/NOIF8GlO83Pg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oab9JFCt;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=PphdbrHB;
+	arc=none smtp.remote-ip=220.197.31.4
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BFF8606A31D;
-	Tue, 15 Dec 2026 02:40:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F482606A31D
+	for <dmaengine@vger.kernel.org>; Tue, 15 Dec 2026 06:17:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2F482606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oab9JFCt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 178611F00936;
-	Tue, 15 Dec 2026 02:40:30 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797302443;
-	bh=t8sVaW0zcNAoFJED3ja3ZyF1EuL/FInU+4gXXh/uEc8=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=oab9JFCtN/Fz2CLd/GTzn+p8mrkMy0VinC1ZIVi68j9th/Jw2w3GdyC5UD00/v6QG
-	 tvWyxpgpA6gmVZtzCP2jR460WI94AsHfiC4lDkVTGWNk5EOK9sDItUP11eyZnw9oPP
-	 Y5o8n4z7wFptVYmYJv0Z5G2wCQnfZeyCkZowous68uZJrPCQGuPA/doQ0CewFNbWDr
-	 4bWyoY2/zYkX7cVppNmcNHnHemqj2xqMYJ3/0cYjzzJY12o3No45hs5cWEUBc4g4/8
-	 lMWC8lItV7MWuzGNjUMRnfL9pNITlZ76ptGWbcDhTC3ILnpI1/D1Woypl71ZDpNZHh
-	 ObWMlM/7qy1VQ==
-Message-ID: <5687de4f-1c89-41be-a533-19208490f09d@kernel.org>
-Date: Tue, 15 Dec 2026 03:40:28 +0100
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=PphdbrHB
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=Date:From:To:Subject:Message-ID:MIME-Version:
+	Content-Type; bh=Iyn4Qw973As9glnuZaEFGbpIJKzjGIXc+JgpCnNEFu8=;
+	b=PphdbrHBVM17GOXkz3aChYvAss1F81EFb46fhag7078wgOjUDHgbxZUNozXSIq
+	XipQ1wYDIykwbE85PBUwrJuiulPjLw/sbpcPY8NRTE9a3aT68u1KkqHjM4B4hmy8
+	hdpB0bKWfNnB1HDvz7ImKtJ/SuZiNpV8PfqjtUcVaW8mc=
+Received: from thomas-vm (unknown [])
+	by gzga-smtp-mtada-g1-4 (Coremail) with SMTP id _____wD3_7g42yBrQipSOg--.19960S2;
+	Tue, 15 Dec 2026 14:16:26 +0800 (CST)
+Date: Tue, 15 Dec 2026 14:16:23 +0800
+From: Thomas Zhang <zht_304@163.com>
+To: Frank Li <Frank.li@oss.nxp.com>
+Cc: vigneshr@ti.com, vkoul@kernel.org, Frank.Li@kernel.org, 
+	tony@atomide.com, dmaengine@vger.kernel.org
+Subject: Re: [PATCH] dmaengine: ti: omap-dma: Bring back errata i378
+ workaround
+Message-ID: <ayCtxuXMMv_4ehHG@thomas-vm>
+Mail-Followup-To: Frank Li <Frank.li@oss.nxp.com>, vigneshr@ti.com, 
+	vkoul@kernel.org, Frank.Li@kernel.org, tony@atomide.com, dmaengine@vger.kernel.org
+References: <20261214053147.372439-1-zht_304@163.com>
+ <ayAkAI-xbPABDWuW@SMW015318>
 X-Mailing-List: dmaengine@vger.kernel.org
 List-Id: <dmaengine.vger.kernel.org>
 List-Post: <mailto:dmaengine@vger.kernel.org>
@@ -51,101 +64,51 @@ List-Unsubscribe: <mailto:dmaengine+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:dmaengine+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 00/22] arm64: dts: qcom: Add initial support for Camano
- and the OnePlus Nord CE 4
-To: Aditya Choudhury <mail@inferno0230.in>,
- Bjorn Andersson <andersson@kernel.org>,
- Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
- Vinod Koul <vkoul@kernel.org>, Neil Armstrong <neil.armstrong@linaro.org>,
- Manivannan Sadhasivam <mani@kernel.org>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Thomas Gleixner <tglx@kernel.org>,
- Radu Rendec <radu@rendec.net>, Will Deacon <will@kernel.org>,
- Robin Murphy <robin.murphy@arm.com>, "Joerg Roedel (AMD)" <joro@8bytes.org>,
- Jassi Brar <jassisinghbrar@gmail.com>, Srinivas Kandagatla
- <srini@kernel.org>, Amit Kucheria <amitk@kernel.org>,
- Thara Gopinath <thara.gopinath@gmail.com>,
- "Rafael J. Wysocki" <rafael@kernel.org>,
- Daniel Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>,
- Lukasz Luba <lukasz.luba@arm.com>, Herbert Xu <herbert@gondor.apana.org.au>,
- "David S. Miller" <davem@davemloft.net>, Robert Marko <robimarko@gmail.com>,
- Guru Das Srinagesh <linux@gurudas.dev>,
- Viresh Kumar <viresh.kumar@linaro.org>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
- Wesley Cheng <quic_wcheng@quicinc.com>, Frank Li <Frank.Li@kernel.org>,
- Bartosz Golaszewski <brgl@kernel.org>, Georgi Djakov <djakov@kernel.org>,
- Ulf Hansson <ulfh@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org, linux-phy@lists.infradead.org,
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, iommu@lists.linux.dev,
- linux-pm@vger.kernel.org, linux-crypto@vger.kernel.org,
- linux-usb@vger.kernel.org, dmaengine@vger.kernel.org,
- linux-mmc@vger.kernel.org
-References: <20261214-sm7550-soc-id-v1-v2-0-05cf157bf454@inferno0230.in>
-From: Krzysztof Kozlowski <krzk@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=krzk@kernel.org; keydata=
- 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
-In-Reply-To: <20261214-sm7550-soc-id-v1-v2-0-05cf157bf454@inferno0230.in>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <ayAkAI-xbPABDWuW@SMW015318>
+X-CM-TRANSID:_____wD3_7g42yBrQipSOg--.19960S2
+X-Coremail-Antispam: 1Uf129KBjvdXoWrtr15Jr1UWFWkGr4fWFW3Jrb_yoWkZrg_ua
+	n09Fyv9345A34Syws8Jrn8CrZ7GFWDZa1kWr4jkF9aq397AayrAryvvr93Gw1qqay3K3ZF
+	k3sIva1fX397ZjkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
+	9fnUUvcSsGvfC2KfnxnUUI43ZEXa7IUj48B5UUUUU==
+X-CM-SenderInfo: 52kwsjiqu6il2tof0z/xtbC6Rrnq2sg2zpZVwAA3b
 
-On 14/12/2026 12:06, Aditya Choudhury wrote:
-> Changes in v2:
-> - Send the SoC ID together with the SoC support, as Krzysztof asked.
-> - Use the Camano codename, as Konrad asked.
-> - Drop the qcom,ids.h patch. New SoC IDs go in
->   include/linux/soc/qcom/socinfo.h now (commit d7875a9f4dbb), so the
->   socinfo patch adds the define there.
-> - Krzysztof, I dropped your Reviewed-by from the socinfo patch because it
->   changed. Please take another look. Konrad's Reviewed-by was on the
->   qcom,ids.h patch, which is gone.
-> - Add the bindings, the SoC dtsi and the board dts.
+On Mon, Dec 14, 2026 at 11:14:40AM -0600, Frank Li wrote:
+> On Mon, Dec 14, 2026 at 01:31:47PM +0800, Thomas Zhang wrote:
+> >  static void omap_dma_start_sg(struct omap_chan *c, struct omap_desc *d)
+> >  {
+> >         struct omap_sg *sg = d->sg + c->sgidx;
+> > @@ -612,19 +624,42 @@ static void omap_dma_callback(int ch, u16 status, void *data)
+> >         struct omap_chan *c = data;
+> >         struct omap_desc *d;
+> >         unsigned long flags;
+> > +       struct omap_dmadev *od = to_omap_dma_dev(c->vc.chan.device);
+> >
+> >         spin_lock_irqsave(&c->vc.lock, flags);
+> >         d = c->desc;
+> > -       if (d) {
+> > -               if (c->cyclic) {
+> > -                       vchan_cyclic_callback(&d->vd);
+> > -               } else if (d->using_ll || c->sgidx == d->sglen) {
+> > +
+> > +       if (!d)
+> > +               goto out;
+> > +
+> > +       if (c->cyclic) {
+> > +               vchan_cyclic_callback(&d->vd);
+> 
+> why cyclic needn't such fix?
+> 
+> Frank
 
-Please do not remove the link to previous version. It was added
-automatically on purpose.
+Thanks Frank for reviewing it.
 
-Best regards,
-Krzysztof
+Cyclic desc should also be affected by this errta. I previously thought
+it was not clear how to recover from transaction error for cyclic desc.
+I'll update a V2 patch to include cyclic. only do the abort but keep the 
+channel disabled, don't complete the cyclic descriptor. i.e. expect dma
+client to restart the request.
+
+Thomas
+
