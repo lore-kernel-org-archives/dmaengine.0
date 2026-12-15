@@ -1,56 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797338267;
-	b=gNbof+CCZDWHqWuD8hiiE+s1uT1QgR9VQnGn29GqvuSu/8A+Ez/IMwHjq4HWVtiFkz+b
-	 YArfT1MULoyY5IqlVnk/fokJewGJhYZhHNFaHyl9JYFuMwf/vtfainTmwKh8iHsB7dVIf
-	 d0xOD5IPPZtRGM1z5kZtNjFrZ49BPvmbXDxqbd1fx5dCu8eo2JpfJAk7DRzLOiiyisfG5
-	 OQKfyYidVazCZ2rCDyx6bDze3DnGyWtNqMiXDGRJyjNlXzfvB5kz2bJ072y9GCAbB1U2d
-	 y2Q1sTMs9yXnZ25R15dhFJ+aA/MDwz1TWXv7jLUm4l6FbVoSFqjVxgIOryCdOHZcakw==
+	t=1797338272;
+	b=sjL+w05pypOurpXqFSfwVBvewFyXhzxiVtauNaYkSYi2BiGpo2IAxgAOaKbLYEsYBYu6
+	 XRcLTjBM+hDFsolbHfo7RfI6mFt+Ip+IRN0c6Yni7Dm1e6lu74cikEP4dUuwvzBXWRTHo
+	 AV1SFQXBYV6OIUhfFGc73SL4Y5pVZNYj2nvs1YtD18VBKeJDvjNSXhLC4b3D+Ev6Bu2oR
+	 jqCsvljxKdysDh/6MXSKliwEKNB0ICOwwSq1YjxietbMRK1TZn47Ptt20aCD6CJtIWuDN
+	 A9ZsSRuGGRiJeN1RlDvF44Z5/b1sAqCHz682AmgMTDK0hoJFjVmt1B8wAjNXg29mGHA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797338267;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797338272;
 	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
 	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 X-Mailer;
-	bh=GEMAMK7JVL4aZrFa0NYzBCT/hipP+sL/kjeZ89vS88A=;
-	b=Jp1Mx6QEi6YqXVsJd+yaapiNeflhc/BcPiKmVG8tmS2FrvKEgKqW40vx7LPAqa8N1cUQ
-	 o/ykobJV54crUpOnzxluiMBYQeh4eX2Xbvq3xU5tmIYYA/uk3bfHHqBz+GX0/q6KOXiLT
-	 1of/EHvafwPTRhoyWW5czdnJ8C/hGiKIWZeUuQsOpSe8DEMphsYjL/ZB7883wGgLMsmp6
-	 01fT5UVTyF+JMhPJp9P6zVmLJWlrQG7wpGdCqkJYdi6WO6mbTC+B0PdHJbWfaWzcz/9HJ
-	 KuKcTNfGeFK9j7J6g35l6PkeESRThAIm3HkJba7Fz7qkEXFBV2/LTMLCUz+stEyUPAA==
+	bh=YyDMyaN4HleO65j/AmEmnRNviUK8D8xoHa1PTYYr6As=;
+	b=OY7zmZejZqj9YJyI1OKvUbvDVdeLXxqH4gG4SRAf4tG4c/4hpa1n1hB0hlwWbGArLTxu
+	 aFrBq+h8u7OCUeetjqcZB642KYFhUHJUJnd2k+yXHCloZdCwiumXOStzp3pm2TH5cElod
+	 lrsSZbnSrqJ8UaT9wh1K8cKsOpbuUqw6Z7fW7TWwU4Tnv7L+jCi+pmZwKaJZYiIkUP+Pp
+	 dKVcl0fisbXoqLRSQiD+nwIHNWEqt+daDNYcvZ6bkwdsq4apcn+1IDaRIGMxuyrCq5bQb
+	 RxkHholTHj7TcffqzwAaeDhiPz6gegUuAEsaFScWYsaYtP5F0ijwie9oj1QqB7lWHIQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R+Q86cBW;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PIBQpFTo;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C857606A31D;
-	Tue, 15 Dec 2026 12:37:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00367606A31D;
+	Tue, 15 Dec 2026 12:37:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R+Q86cBW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EB3891F00936;
-	Tue, 15 Dec 2026 12:37:44 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PIBQpFTo
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E36671F01566;
+	Tue, 15 Dec 2026 12:37:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797338267;
-	bh=GEMAMK7JVL4aZrFa0NYzBCT/hipP+sL/kjeZ89vS88A=;
+	s=k20260515; t=1797338271;
+	bh=YyDMyaN4HleO65j/AmEmnRNviUK8D8xoHa1PTYYr6As=;
 	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=R+Q86cBWGc49bj3khS0AhO/JsN8/lBKI/TNimMP4RS86MBVNCjG+xAkiewIVsNDLr
-	 VWkgKWgZRW6eKlClVsI2RUCHvltg55dd+xYLGMmBI0QN9KhljhC/iTjSIQyGkir27J
-	 38/W3UFCi5L/6y2/Lrhd2ooU+HrGcD2yDjELUMe586Sy2PGQdbu4K4XRTmZbvx4w/x
-	 tcQ4B72hvFHl0R8f8zB1Acq/jA9tDn8tCsApbigoLrs1Zx9Vz61490lwoV9eZIbSj/
-	 rZT2JuP1uogCGqbuGhuALlpf00m+KM0fRm446ziORNuDTCgWAGcoxdGIBoEMcyS/WJ
-	 MKov5sVjptFng==
+	b=PIBQpFTo3aEZ6UxcuhQSzSGTLEZXfH3WgjIKz5Ctu69S7/eWjvF4nvHu8To4PLGfK
+	 A7w5sWEgwq6jZ5re3CMe3W3BOgObmCcutHEu5dgm6fsfx67Otku30q18k7PMRPdkb3
+	 8SYBbPUCMbpBMMlWvqO5NrYYNQxTMyfUYLZ8vSiXHt1Uw5XbNaY8TwamKLXbzKtibi
+	 KhvYt8BzqzvM7sWXF7IyVNGybqpebsTtGJqMZ4dgMumtfDlW1yMR077GMAA3qYqijm
+	 NRfwDHxz0WqxRozstoNzz1uGIsmXMtU9ggJ+I/5itu9ie016O/GS4a68X2ev15BVYJ
+	 dSEihhEsdQqDA==
 From: Vinod Koul <vkoul@kernel.org>
-To: Frank Li <Frank.Li@kernel.org>, Rosen Penev <rosenp@gmail.com>, 
- dmaengine@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Frank.Li@oss.nxp.com
-Cc: imx@lists.linux.dev, Frank Li <Frank.Li@nxp.com>
-In-Reply-To: <20261015155616.3068503-1-Frank.Li@oss.nxp.com>
-References: <20261015155616.3068503-1-Frank.Li@oss.nxp.com>
-Subject: Re: [PATCH v2 1/1] dmaengine: ppc4xx: adma: remove unused
- async_tx.h include
-Message-Id: <179733826452.276377.8651322941827509265.b4-ty@kernel.org>
-Date: Tue, 15 Dec 2026 18:07:44 +0530
+To: Binbin Zhou <zhoubb.aaron@gmail.com>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Frank Li <Frank.Li@kernel.org>, 
+ dmaengine@vger.kernel.org, Huacai Chen <chenhuacai@kernel.org>, 
+ Binbin Zhou <zhoubinbin@loongson.cn>
+Cc: Huacai Chen <chenhuacai@kernel.org>, Xuerui Wang <kernel@xen0n.name>, 
+ loongarch@lists.linux.dev, devicetree@vger.kernel.org, 
+ Keguang Zhang <keguang.zhang@gmail.com>
+In-Reply-To: <cover.1792986696.git.zhoubinbin@loongson.cn>
+References: <cover.1792986696.git.zhoubinbin@loongson.cn>
+Subject: Re: [PATCH v3 0/2] Add Loongson-2K0300 APB DMA mux support
+Message-Id: <179733826749.276377.6540028360975865599.b4-ty@kernel.org>
+Date: Tue, 15 Dec 2026 18:07:47 +0530
 X-Mailing-List: dmaengine@vger.kernel.org
 List-Id: <dmaengine.vger.kernel.org>
 List-Post: <mailto:dmaengine@vger.kernel.org>
@@ -65,20 +68,25 @@ Content-Transfer-Encoding: 7bit
 X-Mailer: b4 0.14.3
 
 
-On Thu, 15 Oct 2026 11:56:14 -0400, Frank.Li@oss.nxp.com wrote:
-> The async_tx.h header is not directly used in adma.c; all required
-> types and functions come from dmaengine.h which is already included.
-> Remove the redundant include.
+On Mon, 26 Oct 2026 12:33:04 +0800, Binbin Zhou wrote:
+> Loongson-2K0300 integrates a CMC DMA controller with 8 physical
+> channels. Peripheral DMA requests are not hard-wired to these channels;
+> they are routed through the CHIP_CTRL13/14/15 DMA_MAP fields.
 > 
-> Reduce async_tx.h user to prepare deprecate aysnc_tx framework.
+> This series adds support for that DMA request router.
 > 
+> Patch 1 adds the DT binding constants for the peripheral request IDs
+> and yaml file for the DMA mux.
+> Patch 2 adds the driver, Kconfig symbol and Makefile entry.
 > 
 > [...]
 
 Applied, thanks!
 
-[1/1] dmaengine: ppc4xx: adma: remove unused async_tx.h include
-      commit: e41543a4c5c7f3bd7877c46890f3677a3ae6ded8
+[1/2] dt-bindings: dma: Document DMA mux support for Loongson-2K0300
+      commit: 05ccef110a722deeca7ec9196daaec68c57ca9a2
+[2/2] dmaengine: loongson: Add Loongson-2K0300 APB DMA mux driver
+      commit: 1fd90981c779cbaaa53fb330efcda4f423a2f97d
 
 Best regards,
 -- 
