@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797338299;
-	b=j6x4Ru8jjSEF5woI+jzRJQgh9qx4WV1OV0yNq72/Rqafz2jHctX6qPK9WxJ+IcF/jbLW
-	 HjEPbRRWXuviuR59MF/QEb75XkqVna4LXwNQeGkbq1FCyPoLSqEBRr0qrFhEovFLfY5PZ
-	 fnfQkq02hIP9wjtaaJaI2iBZyoQcJDVZNZ25L8iXHKmtEQb4m9RVEFQxfNk/7cn5mjl6S
-	 ohI6xGYwslJRwhSv1MStW2uUdp8P7AJH2qep7KWYOj5L/2ZO7FdwKrL2JdZciOdEVhU1M
-	 X2zo3ia6HK7etJ7Lkrkvvb6Dp9xIIEI/Sn+ElH2dHmlL2AQAFey15n0BDNf6R/RuK6Q==
+	t=1797338295;
+	b=2tmS1rql/0qoS10OSTa2UB+TsZt9UUTw/KPhs6IbSlR0uqPh+2geIufLjh4HgU+8xbWc
+	 lIQaAO9ilJIHaO4KdBsgDgQZLZGW+CKVtipMfFFl9sJ/bw7Bv9U4xlOeRq5Voff7rplav
+	 bMKOzttojhi7uXBIY0G9H5a6MjQ4Ryu9MK9iaYpIc0XGhFRNxt6TR1Rz2jD1Sa6TJrHL0
+	 62dTvpGbomvFOP/2lSzsk61otia3rygTaX7Z/Oe5cYV0dv+qc5ArSxmL+SaV7y3XgwJZQ
+	 bW1HGLNAzwPhsWmZOugrIJe5TMDJ5pkNSQx/yvj/DeoPj1byZKjyR50/rpZuO2MohDA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797338299;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797338295;
 	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
 	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 X-Mailer;
-	bh=dWyah8klPZ9HAUW4O2OC7/qAahphVZtDxqLjSaMwHGI=;
-	b=mELSQVJqvEEzV0EOQhH4JBJVbmI0kR1fbkie7jtO+s9ZRFauHQ8d9XQARfZIjBS6d1N9
-	 hEfofXrQyRDKJl+n8u3mmaeYtaR7Dgdgk0RFU2EDfPqoinS68L+uy7z2iY3GbkErmgCho
-	 vH2QGjWs8Qj+xPTwPbld7ivEWpeR9Si9jpuK0ijI4mlkXZ+jipRq3ScSfjnc7NOpuQgAU
-	 p1Rvz9oP6b4PhPjOieb+SX/x0BYPtx3/HxkeXRToP4tbufIEnDh90OX/GSyYZfS50bIdt
-	 jby26kyoEqHzZow8vZf7cmshtL7NmKWAdC8AUfS7kxg51a4mCctMLMM9cpgklQN9r2A==
+	bh=qhPP9m9WAI1hqjIzOqh3PBhHMycxHRcg86p4sWOj3Z4=;
+	b=fd/NZmvxrLHZat1QOrymlzrcZAa4rj3F9FROd3AiVjxYNYFBTPW17b7V1eRIw8J+s9uw
+	 cyGU9GKP3c23hRxeBGWzLWSdoorw2hmVrQWOt5ek6wfRa/m9bXCVH/MPuacBCeMCVs2qy
+	 2Na7G+WqiDBUTiSooWM3pm72gctNgz1LShwga75xYh5EJGq3OMEZu2PyMCEhZKAcY/6OF
+	 NlG0PwG/EZf7B5ZSwnj9e8WNSSCZHfM4ub/3Lw6Nyf9VUWo3rDAiGdNPPR+v+ipZuMMqE
+	 C893g6ORGgBPUqls2NHMwOmeYqIuFIBSZBiz1g3CsTDkwHxlUEhpLSA5wafML9RiGJg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XNhTdiuh;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fphyBQBV;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A143C606A31F;
-	Tue, 15 Dec 2026 12:38:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0028B606A32F;
+	Tue, 15 Dec 2026 12:38:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XNhTdiuh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 945F11F01567;
-	Tue, 15 Dec 2026 12:38:17 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fphyBQBV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D6EBC1F0156B;
+	Tue, 15 Dec 2026 12:38:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797338299;
-	bh=dWyah8klPZ9HAUW4O2OC7/qAahphVZtDxqLjSaMwHGI=;
+	s=k20260515; t=1797338294;
+	bh=qhPP9m9WAI1hqjIzOqh3PBhHMycxHRcg86p4sWOj3Z4=;
 	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=XNhTdiuhm7ZKJAbC14Jwud1JFE9TbdFoeVuIJ5448zSBadT1YXGWZlW7gxaXlRuWb
-	 eueoE7LZi0OijOrfJChFerGtRpD3qSzz6lUG/swiRRsnNOm7mvQMzt3K4pCXS1QtX+
-	 uKd+dljP6Kgff4jw9YieVgYNQAkhMVtqweIvJ/j5nZjkSZkTZmqVIfWUjRwvpMEFBl
-	 eVJffXrPSRAdUU+pPWlK532bdB6wEH8kuCxWqmf/YdOmvJbpoqblNKe5tzTWVG2efR
-	 QGHX5ZthWYocOR4FEURwus8kj2Fz39fzp2Z/gwhRu4EEmW4MsBr+smONTKa48FtP1w
-	 fFtOJ11RYZZAg==
+	b=fphyBQBVMD+BjlvSvew9Mg/0sGJh1DrxrTNGYKXvtFa8jWpFomPDfabdLxjO6JAuY
+	 d2fC0TLazvwXfEsIlj2DDPcD7pZz9mVO1BAYhbzIfqssec6KzcdTS72+0PbnuqDllA
+	 7/ZtDLoK16YNT105h6b5pb1qK4NF2k9BN+imw1UKj2gSJ8BqzYPlnboQGv1f8MWs5e
+	 3E9cUlwer1KJBQZwzqB+0XXBV9VF9HDIwzDke763Th4W2KNHefsIYWSfzGZjthJv+I
+	 UUlICWNTTu8qJLWEq+lFP3JvzcXimdC7vshyXx93wHAwXXWVLgX63Su37dYG2vIBRZ
+	 uDjbm9io6DfOw==
 From: Vinod Koul <vkoul@kernel.org>
-To: Frank Li <Frank.Li@kernel.org>, Brian Masney <bmasney@redhat.com>
-Cc: linux-arm-msm@vger.kernel.org, dmaengine@vger.kernel.org, 
- linux-kernel@vger.kernel.org
-In-Reply-To: <20261106-dma-gpi-subsys-v1-1-b37dcb4ba3c4@redhat.com>
-References: <20261106-dma-gpi-subsys-v1-1-b37dcb4ba3c4@redhat.com>
-Subject: Re: [PATCH] dmaengine: qcom: gpi: convert to
- subsys_platform_driver()
-Message-Id: <179733829716.276377.4701207981991315757.b4-ty@kernel.org>
-Date: Tue, 15 Dec 2026 18:08:17 +0530
+To: Changyul Lee <lcy8047@gmail.com>
+Cc: Frank Li <Frank.Li@kernel.org>, Dave Jiang <dave.jiang@intel.com>, 
+ dmaengine@vger.kernel.org, linux-kernel@vger.kernel.org
+In-Reply-To: <20261106005154.1669214-1-lcy8047@gmail.com>
+References: <20261106005154.1669214-1-lcy8047@gmail.com>
+Subject: Re: [PATCH] dmaengine: Free channel and device IDs correctly
+Message-Id: <179733829243.276377.11020849770429804681.b4-ty@kernel.org>
+Date: Tue, 15 Dec 2026 18:08:12 +0530
 X-Mailing-List: dmaengine@vger.kernel.org
 List-Id: <dmaengine.vger.kernel.org>
 List-Post: <mailto:dmaengine@vger.kernel.org>
@@ -64,21 +63,23 @@ Content-Transfer-Encoding: 7bit
 X-Mailer: b4 0.14.3
 
 
-On Fri, 06 Nov 2026 20:00:18 -0500, Brian Masney wrote:
-> Reduce boilerplate code in this driver and convert it over to use
-> the macro subsys_platform_driver().
+On Thu, 05 Nov 2026 19:51:54 -0500, Changyul Lee wrote:
+> Commit 0821009445a8 ("dmaengine: fix channel index enumeration") added
+> device->chan_ida and moved freeing device->dev_id from chan_dev_release()
+> to dma_async_device_unregister(). Since then, two paths handle these IDs
+> incorrectly.
 > 
-> Note that this driver is configured in the Kconfig to be a tristate,
-> the driver doesn't have suppress_bind_attrs set, and there is no __exit
-> function defined. This change will add an __exit function that
-> unregisters the platform driver.
+> __dma_async_device_channel_unregister() frees chan->chan_id before
+> device_unregister() removes the channel's sysfs entry. A channel
+> registered on the same device in that window can get the same ID, and
+> its device_register() fails:
 > 
 > [...]
 
 Applied, thanks!
 
-[1/1] dmaengine: qcom: gpi: convert to subsys_platform_driver()
-      commit: a7f64590ee3354031c785136186845edeaa65e49
+[1/1] dmaengine: Free channel and device IDs correctly
+      commit: d366a85e86ce6831970d82f4ddb628ba9ec14500
 
 Best regards,
 -- 
