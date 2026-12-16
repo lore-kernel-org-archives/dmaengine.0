@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797399601;
-	b=xWuQHyRH/z/FdHRbE164l33ou0zfRaak629uj3ECanNAXA0sT7caRXRlDhym/DotWAVG
-	 VYyrOGr7isoHCEqQIaGQowaF+WPc+o2lwD3Eny7JbD73DGDUw3DHMaRdlZsf7+G+5WeAX
-	 zhUyTscArlBIeJ1XBcsPY3LGTABdLlJX0XMHFJPJs5L+VWDVF6YFcV7WRcq2Q3yoLKaPF
-	 wJOd7xfcLZtAPCH1VFreLDSJnn1YOXbPi+7RONSyUWJ21R1S7qb+FB/56IoAgmKjpnKQ9
-	 o3mnEt9uoZc0UljN8g+0q3+WFgDJL0T593qpTxje4hwQ7XJh0xuP7S8XqpbzrAYWGUA==
+	t=1797399649;
+	b=iPfvYbEaWQ4bF1RSA2Iqg7P/Tszvb6UyYjkGpInZlz7CFVT+kaTAPOk5GTaYR/xbh+dT
+	 0vob/ZmJ19dPgnPGLm3+AFv7XzPfIsBrbCw1FxxgqBjiZ6riS0gRj3jDQ1Gzbs4WDtiuz
+	 UWu+c7X+NexT6XLbk+OX99+car15x1yozenFLiDEsQGXogWNFsM5BgiXI0JtK2WspTznp
+	 SPm3iBM52e8pOoDwa7QD2ta/33Nm9FusLpVCSSs22qea+xZwuL2K1EVPO6GMGTJt+WB/A
+	 CGyqXfKlEd2/ODzcYwnSCAw9PWtgFHffxURZ2tiX+hTdHYATNLV+48Yw01pI6bW6Z4A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797399601;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797399649;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=ddZ2Hfi5yL7e3d0YucIJKVsv7B5kRM9p66gEaMiPgYU=;
-	b=NRFyE6EhaWXpZEuqTaCZaflLO7T8e6BfCuFAItKgVjdgnj8ekl4KzoX+VMF1t7WbbvMh
-	 JCNHLut7uAzOQ6RQU8sJnVSdOYKqLik/75elxRwCy0T+V0lrUBfz4jPPmh3vPGnJhLPUu
-	 994+Lwg3m6Nfbkuki28lC2vKTmL6SNIiWUCHCOSKwjkWoFv5qGw5C4PoSM8lu2f+MQPD2
-	 xoIuZaTapnkAbhmxN1hQZJFUAbshXkwFLeP062X2nzIWGtKjyBpKz4IzpT9RNH1wCefOF
-	 voZmgPDS3mDGvT7Y6QkYjrk+CoBq8PXOrvapPVHG6O7ywxWtZEdMwGMQ3t8gLGJMlTQ==
+	bh=zwtw8F3vSGicWZqKrwdeHTsTjyqeJKlN8icAOaeXaQI=;
+	b=qx+pzo/SUdFc17VheaSbOXKYe67rc1yD6+5bv7ZW/rEJgJ3aXcWG8oOiT2URVDW17BDk
+	 JzJ/DV004LevuUGVn0jMhsymd+52nl8AR1kenY/A7hhUdN8JWYN/hq2AP2L9U/TadGd2z
+	 ynq2vJuKGJCBYAmijvOqM2krcgnpJOWIfQgV5C46VyWwV+hihnS4+tyIMkuXe0zLbqYRc
+	 DLySWyX5QQvqe8nqcTpQY7UAqjNBrCQAVhNm9tzipEkNox/eh7xUPnCEEtwOWilu3ZRsb
+	 dGyTGPR9FnCf5hRJ04NpsNjo/th7Lp/WKFcOVmY9bw2VJWOBdG85aiHlzvFPocejqNA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UhtjpT2e;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aXm9Jen8;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E3D3606A31F
-	for <dmaengine@vger.kernel.org>; Wed, 16 Dec 2026 05:40:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5948B606A31D
+	for <dmaengine@vger.kernel.org>; Wed, 16 Dec 2026 05:40:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UhtjpT2e
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BE37C1F00936;
-	Wed, 16 Dec 2026 05:40:00 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aXm9Jen8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C0BE01F01567;
+	Wed, 16 Dec 2026 05:40:48 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797399600;
-	bh=ddZ2Hfi5yL7e3d0YucIJKVsv7B5kRM9p66gEaMiPgYU=;
+	s=k20260515; t=1797399649;
+	bh=zwtw8F3vSGicWZqKrwdeHTsTjyqeJKlN8icAOaeXaQI=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=UhtjpT2eefwD3qiffBcL8irDsiGrfiH7Sojbt9up/1vVKx5lwLewTr3jj4i1kmLN4
-	 VPaAha51IqVTj/JBCP6dCkJOy/YVsRM1mMBeNAi2WjATfcewFTAWuAFkDW1KZVM/Ga
-	 eMPTaMWgxGcu18V8tVfHieZ0DDqmRcLULq8zFxsw4CupE8u354uLX+JbaZouIjowUq
-	 iM7HMn8A/JwKzq8rUYDBvKNj0Yh7PDi+8Gzb7tFlAMKG1A0UB1ExRGRoaCK+C/+bV7
-	 /XtMBS6+DmP3VDp2sEV2M5cfsjnDGrXG8HIXf/kJjvg+b6kQYDAJrof3M5j0I0EMLS
-	 sbWtFkOUt35nQ==
-Message-ID: <sashiko-outbox-272186@kernel.org>
+	b=aXm9Jen89lnLs9vLcDkWBLZq2C976DLWQFBtu+EFLkE2uAYVtseVJAcWEde9E/YBF
+	 hET86Xm8EAG0YlJz6i5vOV876yLRAMISPiKQ6mftLXTYH9X9s6LokuejwZvcHDH6ne
+	 ZGUkEFT+AEm4J1TqJ3a+ChW07bdxp1DG13wWrEAxYFp6aDLHl2AAM+AHSgzcckxT8k
+	 /yfXxyBWFzlzYQXmjb72SAowHoNWmtwo4aRcTN6BZYRi7Y1J74MXtNSpX0d6s45nTZ
+	 HBjW3Bqrf+Reg7bg0uDJCr6tmkkeEJFJm+fIL4lp0oSqhvxSV39QR4+3AkWxLAyK2P
+	 h1m6oFZJA4vDQ==
+Message-ID: <sashiko-outbox-272189@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v10 6/9] dmaengine: dw-axi-dmac: retain descriptors
- until callbacks drain
+Subject: Re: [PATCH v10 3/9] dmaengine: dw-axi-dmac: retain descriptors when
+ termination times out
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "James Hilliard" <james.hilliard1@gmail.com>
 Cc: dmaengine@vger.kernel.org, vkoul@kernel.org, Frank.Li@kernel.org
-In-Reply-To: <20261215-submit-dw-axi-dma-stop-pause-v1-v10-6-ee1f07a2d5fc@gmail.com>
+In-Reply-To: <20261215-submit-dw-axi-dma-stop-pause-v1-v10-3-ee1f07a2d5fc@gmail.com>
 References: <20261215-submit-dw-axi-dma-stop-pause-v1-v10-0-ee1f07a2d5fc@gmail.com>
- <20261215-submit-dw-axi-dma-stop-pause-v1-v10-6-ee1f07a2d5fc@gmail.com>
+ <20261215-submit-dw-axi-dma-stop-pause-v1-v10-3-ee1f07a2d5fc@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: dmaengine@vger.kernel.org
@@ -61,94 +61,158 @@ List-Unsubscribe: <mailto:dmaengine+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:dmaengine+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 05:40:00 +0000
+Date: Wed, 16 Dec 2026 05:40:48 +0000
 
-Thank you for your contribution! Sashiko AI review found 2 potential
+Thank you for your contribution! Sashiko AI review found 3 potential
 issues to consider:
-- [High] dmaengine: dw-axi-dmac: async terminate leaks non-cyclic
-  descriptors
-- [Medium] dmaengine: dw-axi-dmac: APB handshake not restored for
-  retained descriptors
+- [High] dmaengine: dw-axi-dmac: dma_chan_terminate_all() holds lock
+  across 50ms poll
+- [Medium] dmaengine: dw-axi-dmac: IRQ restarts channel after
+  terminate_all() timeout
+- [Medium] dmaengine: dw-axi-dmac: terminate timeout leaves stale head
+  on desc_issued
 --
 
-commit 3300d7e5ecc0eff2a24d9d04ab00095bcbf73ab3
+commit b752697ab6fecc9ddb1a137c8071c24a0ae6c27c
 Author: James Hilliard <james.hilliard1@gmail.com>
 
-dmaengine: dw-axi-dmac: retain descriptors until callbacks drain
+dmaengine: dw-axi-dmac: retain descriptors when termination times out
 
-This commit switches dma_chan_terminate_all() to
-vchan_terminate_engine_owned_descriptors(), placing engine-owned descriptors
-on vc.desc_terminated for vchan_synchronize() to free while leaving prepared
-descriptors on vc.desc_allocated.
-
-Link: https://lore.kernel.org/r/tencent_C00D995A9F70206DFD1330DCB1222EEBCB0=
-7@qq.com/
-Link: https://lore.kernel.org/r/YT6PR01MB63707769A78186335441B06879D87F2@YT=
-6PR01MB637077.CANPRD01.PROD.OUTLOOK.COM/
+This commit holds chan->vc.lock across channel disable, enable-bit
+polling, and descriptor detachment in dma_chan_terminate_all(), and
+returns the polling error without freeing descriptors or updating
+peripheral routing when the channel fails to stop.
 
 > diff --git a/drivers/dma/dw-axi-dmac/dw-axi-dmac-platform.c b/drivers/dma=
 /dw-axi-dmac/dw-axi-dmac-platform.c
-> index 05db8b191bd76..3ea291e8a5530 100644
+> index 44c188d6c4375..19c19fb349270 100644
 > --- a/drivers/dma/dw-axi-dmac/dw-axi-dmac-platform.c
 > +++ b/drivers/dma/dw-axi-dmac/dw-axi-dmac-platform.c
 
 [ ... ]
 
-> @@ -1219,7 +1218,13 @@ static int dma_chan_terminate_all(struct dma_chan =
-*dchan)
->  		if (chan->direction =3D=3D DMA_MEM_TO_DEV)
->  			dw_axi_dma_set_byte_halfword(chan, false);
+> @@ -1180,30 +1181,32 @@ static irqreturn_t dw_axi_dma_interrupt(int irq, =
+void *dev_id)
+>  static int dma_chan_terminate_all(struct dma_chan *dchan)
+>  {
+>  	struct axi_dma_chan *chan =3D dchan_to_axi_dma_chan(dchan);
+> -	unsigned long flags;
+> -	bool enabled;
+>  	int ret;
+>  	LIST_HEAD(head);
 > =20
-> -		vchan_get_all_descriptors(&chan->vc, &head);
-> +		/*
-> +		 * A running cyclic callback can still reference a descriptor
-> +		 * moved to desc_completed on error. Defer freeing the whole
-> +		 * list until vchan_synchronize() drains callbacks.
-> +		 */
-> +		vchan_terminate_engine_owned_descriptors(&chan->vc, NULL,
-> +							&chan->vc.desc_terminated);
-
-[Severity: Medium]
-Can submitting a retained descriptor after termination stall on platforms
-with APB wrapper registers?
-
-dma_chan_terminate_all() still calls dw_axi_dma_set_hw_channel(chan, false)
-just above, clearing DMAC_APB_HW_HS_SEL_0 to UNUSED_CHANNEL.  Unlike
-dw_axi_dma_set_byte_halfword(), dw_axi_dma_set_hw_channel(chan, true) is
-only called in the prep paths and never in axi_chan_block_xfer_start().
-
-If a client prepares a slave or cyclic descriptor before termination and
-submits it afterward, the channel starts with its hardware handshake
-disconnected and stalls.  Calling dw_axi_dma_set_hw_channel(chan, true) in
-axi_chan_block_xfer_start() would restore it for retained descriptors.
-
-[ ... ]
-
-> @@ -1234,8 +1239,6 @@ static int dma_chan_terminate_all(struct dma_chan *=
-dchan)
->  		return ret;
->  	}
+> -	axi_chan_disable(chan);
+> -
+> -	ret =3D read_poll_timeout_atomic(axi_chan_is_hw_enable, enabled, !enabl=
+ed,
+> -				       1 * USEC_PER_MSEC, 50 * USEC_PER_MSEC,
+> -				       false, chan);
+> -	if (ret)
+> -		dev_warn(dmaengine_chan_dev(dchan),
+> -			 "%s failed to stop\n", axi_chan_name(chan));
+> +	scoped_guard(spinlock_irqsave, &chan->vc.lock) {
+> +		bool enabled;
 > =20
-> -	vchan_dma_desc_free_list(&chan->vc, &head);
+> -	if (chan->direction !=3D DMA_MEM_TO_MEM)
+> -		dw_axi_dma_set_hw_channel(chan, false);
+> -	if (chan->direction =3D=3D DMA_MEM_TO_DEV)
+> -		dw_axi_dma_set_byte_halfword(chan, false);
+> +		axi_chan_disable(chan);
+> +		ret =3D read_poll_timeout_atomic(axi_chan_is_hw_enable, enabled, !enab=
+led,
+> +					       1 * USEC_PER_MSEC, 50 * USEC_PER_MSEC,
+> +					       false, chan);
 
 [Severity: High]
-Does deferring all engine-owned descriptors to vc.desc_terminated leak
-non-cyclic descriptors across repeated dmaengine_terminate_async() calls?
+Can holding chan->vc.lock across read_poll_timeout_atomic() stall the
+controller interrupt handler and other DMA channels for up to 50 ms?
 
-vchan_complete() detaches non-cyclic descriptors onto its local list under
-vc.lock and frees them itself, so any non-cyclic descriptor still on
-desc_submitted, desc_issued, or desc_completed cannot be referenced by a
-running callback.
+poll_timeout_us_atomic() busy-waits with udelay(1000) per iteration, and
+stopping a channel normally takes at least 40 ms on StarFive JH7110 per
+commit ce62432cb8bb ("dmaengine: dw-axi-dmac: Increase polling time to
+DMA transmission completion status").
 
-Clients such as 8250_dma call dmaengine_terminate_async() on every UART RX
-timeout in serial8250_rx_dma_flush() without synchronizing until port close.
-Those unfreed descriptors keep chan->desc_pool growing via GFP_NOWAIT
-coherent allocations until axi_desc_get() fails and UART RX drops to PIO.
+Local interrupts stay disabled for up to 50 ms on normal termination,
+such as an unprivileged ALSA PCM user triggering SNDRV_PCM_TRIGGER_STOP
+via snd_dmaengine_pcm_trigger().
 
-Collecting into a local list, moving only cyclic descriptors onto
-vc.desc_terminated, and freeing the rest with vchan_dma_desc_free_list()
-would avoid retaining non-cyclic descriptors.
+If dw_axi_dma_interrupt() fires on another CPU during that poll, it
+masks controller-wide interrupts via axi_dma_irq_disable(chip) before
+spinning on chan->vc.lock in axi_chan_block_xfer_complete(), starving
+all other channels and any devices sharing the IRQF_SHARED line.
+
+Masking channel interrupts or recording a terminating state under
+chan->vc.lock before dropping the lock to poll would prevent restarts
+without holding an IRQ-off spinlock across the busy-wait.
+
+> +		if (ret)
+> +			break;
+> =20
+> -	spin_lock_irqsave(&chan->vc.lock, flags);
+> +		if (chan->direction !=3D DMA_MEM_TO_MEM)
+> +			dw_axi_dma_set_hw_channel(chan, false);
+> +		if (chan->direction =3D=3D DMA_MEM_TO_DEV)
+> +			dw_axi_dma_set_byte_halfword(chan, false);
+> =20
+> -	vchan_get_all_descriptors(&chan->vc, &head);
+> +		vchan_get_all_descriptors(&chan->vc, &head);
+> +	}
+
+[Severity: Medium]
+When read_poll_timeout_atomic() times out and releases chan->vc.lock,
+can an interrupt still re-enable the channel before the caller retries
+termination?
+
+The timeout path leaves channel interrupts enabled and descriptors on
+chan->vc.desc_issued without recording a terminating state:
+
+CPU0                              CPU1
+dma_chan_terminate_all()
+  lock(&chan->vc.lock)
+  axi_chan_disable(chan)
+  read_poll_timeout_atomic()
+    -> -ETIMEDOUT
+  unlock(&chan->vc.lock)
+                                  dw_axi_dma_interrupt()
+                                    axi_chan_block_xfer_complete()
+                                      lock(&chan->vc.lock)
+                                      vd =3D vchan_next_desc(&chan->vc)
+                                      axi_chan_enable(chan)  <-- restarted
+
+The same issue occurs on error interrupts, where axi_chan_handle_err()
+calls axi_chan_start_first_queued(chan) and starts the next queued
+descriptor.  Masking channel interrupts or checking a terminating flag
+in the interrupt path would prevent the channel from restarting.
+
+> -	spin_unlock_irqrestore(&chan->vc.lock, flags);
+> +	if (ret) {
+> +		dev_warn(dmaengine_chan_dev(dchan),
+> +			 "%s failed to stop\n", axi_chan_name(chan));
+> +		return ret;
+> +	}
+
+[Severity: Medium]
+What happens when a DMA client ignores this -ETIMEDOUT return and reuses
+the channel?
+
+In-tree clients such as snd_dmaengine_pcm_trigger() on
+SNDRV_PCM_TRIGGER_STOP ignore the return value of
+dmaengine_terminate_async().  Because axi_chan_disable() was already
+written, hardware can finish stopping shortly after the timeout.
+
+dw_axi_dma_synchronize() only calls vchan_synchronize() and never
+detaches the retained descriptors, so after the client frees its old
+buffers and submits a new transfer, dma_chan_issue_pending() appends the
+new descriptor behind the stale head on chan->vc.desc_issued.
+
+axi_chan_start_first_queued() then fetches the stale descriptor via
+vchan_next_desc() and restarts DMA against freed or unmapped buffers
+while starving the new transfer.
+
+For dmaengine_terminate_sync() callers, returning an error also causes
+dmaengine_terminate_sync() to skip dmaengine_synchronize(), leaving
+pending vchan_complete() callbacks undrained.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215-submit-dw-=
-axi-dma-stop-pause-v1-v10-0-ee1f07a2d5fc@gmail.com?part=3D6
+axi-dma-stop-pause-v1-v10-0-ee1f07a2d5fc@gmail.com?part=3D3
