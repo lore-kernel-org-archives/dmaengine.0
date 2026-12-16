@@ -1,57 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.3
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797400111;
-	b=ekF+LmShHpKeMlmqVmNM/TRKoD27nfgVLXxGGr+i/mSoxZdQJsVPOl3InzdkcniktN++
-	 VE+EwKqWVT29ziPI67obhNMPPFmmIO5mlZaS1X1HOLmpMdgJZFycdW0hgw2mBek6YlgYm
-	 kaqb5P5Q/ejvWlcpvyIMvuXCPJd41uPsJL7tKiVmiojDUofBYubisf5h/7Rz24dmQOONi
-	 sjAnreo/3G6dhtWFdN8aS4/ul6URBPJvr/otBXRS3toaRYiLOPFKXO9fnw5Ae3xoxeE17
-	 TOz0hmz025ZJ+PkfsrTo2v4gsWiRSJ7U5hpIritX1ivNS0gIH29eaL9VDXOJVj9U/JA==
+	t=1797400258;
+	b=zyRyCwbSQvD3BGYrrHt8DWtyETGiSHsvi6kqQzdUJxcp/HaoQnfKCBJMvcUbt4AHPjd0
+	 UDFMXCBu1mXoZu6qGE0aYrDb9Z4FGXPedES53ZhNy/n/AOUgiQtZr/HS36Fqw5qnZNfZt
+	 CPPNsj81X0fKdhCBIbzTEzon65hPOdpBaMHI6IDaZx5G7vTZKPQ4rbYa3mFyJi/Y5tfKj
+	 BDAUkEflEr5/c6xbnLdgPYB1TRCsXG+72DwpOqyNPVQJzAFO7yWztgoQbeB3zvmaCuvba
+	 iy0m4F1gZC5b14bqjfvfBe1ZR+JkwGTwGJla9s15qizOjkhH9nKhCX/zsQgbaZM5JTQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797400111;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=qBjUFLEuP59qXcL4Yq/Wmpshk2zDDKjVXRtL4TtW/HE=;
-	b=P6KU2IyiWFjB8KhUQwUmdmVCCMMfiT5Mqf8IiiW5bujy57jC+WLyEkfPvol5jv7elfYF
-	 zPgkXM7F34/7bK1M2fdILuZ34S3jp8I3ldjcqOeSMEKVIzNYZi6bMVghzaMg2Ri3HsfqJ
-	 uFcXczpQrHQKWJHoFnOiKHav1BD5H3Q6WY8NdqaTTWJnRF8sDRGf5Gv4AcBU8Y4epeg5o
-	 1Sa1clM6VdaFYpV4Ep0PortACjyqVT9HgY8n6tjhVxg/xK5Obnh0MxK7MgFShDaQIWN2e
-	 idnxdH2+pfKQZsVwt+IeUQJscKL+62lHgB9LGHYVXH5b0QAd1VjwrwDa3qIPV6YZI1w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797400258;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:Mail-Followup-To:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-Originating-IP:X-CM-SenderInfo;
+	bh=ixSvVk4APD44XsAy0LcbXXlWvCb1yTYt6l3UdSTboH8=;
+	b=3CzyvjW9lVkPdwIxv3cUpC3G5gIp4ONwVy8VtYVR+1CckRTDOpCZnfCwn+qV6Qu2vr+H
+	 OO1NoSl7ZFJD/dJJORvlCG98R7TslUtgLiR1TkPjUSgtN3yE/N5mSJB8PBAu2i1eJ3hY7
+	 lC1o8lDuHimdmXOOD2H2+QC6YRp4+gGB+y58rIEW15yC4t9VID7LNB9KmlsKizQHqf2yH
+	 g4Ceo1sN1NIrJ7w/7Xri35jQ+++PMLaS8I/Phl4fXj69f3m89ckIpmhAvvveY4CYV2d++
+	 pVl/LPRZXr0z9rIUIa7c+X9BOtgVrVF87l6Q8kdVbxZeEUPhwaYp+YPB9Ej8bPNdIrw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AWXNUiO+;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=kZbRpYAv;
+	arc=none smtp.remote-ip=220.197.31.3
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.3])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E20E9606A322
-	for <dmaengine@vger.kernel.org>; Wed, 16 Dec 2026 05:48:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4ABD4606A31D
+	for <dmaengine@vger.kernel.org>; Wed, 16 Dec 2026 05:50:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4ABD4606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AWXNUiO+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 55F601F00936;
-	Wed, 16 Dec 2026 05:48:30 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797400110;
-	bh=qBjUFLEuP59qXcL4Yq/Wmpshk2zDDKjVXRtL4TtW/HE=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=AWXNUiO+ZLgrmdNBBAjjyObEhJxneq8s7tFUCPb1jaQf3wEiFOI6nEAR2MAE5wfvF
-	 SyqminH6nWB5H6ULbrbBXKpDw86T9t8WbgmejJ1zpqPI+Dnzv42xFWCLGP3tXikEdL
-	 zWbYNNAlH74ryazMFaXLjhVpfa2kpzpmjhb/PQY4CpBs/deUysquqPcHvG7ccAxjtR
-	 CbVLQy81zIvZdF4GyZ452Qm0mTevR5ZC7Wtxbi06oA7v0WuSceZxFgnro8ukpGspKY
-	 eKKihCnizY6SvfNrNenIamsBiuWS3zZ1QRsF+PCIS5N3gUSm71G2J6hyR3Q9PIB9nN
-	 lodfdyogLS96w==
-Message-ID: <sashiko-outbox-272208@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v10 9/9] dmaengine: dw-axi-dmac: guard shared IRQs
- across the controller lifetime
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "James Hilliard" <james.hilliard1@gmail.com>
-Cc: dmaengine@vger.kernel.org, vkoul@kernel.org, Frank.Li@kernel.org
-In-Reply-To: <20261215-submit-dw-axi-dma-stop-pause-v1-v10-9-ee1f07a2d5fc@gmail.com>
-References: <20261215-submit-dw-axi-dma-stop-pause-v1-v10-0-ee1f07a2d5fc@gmail.com>
- <20261215-submit-dw-axi-dma-stop-pause-v1-v10-9-ee1f07a2d5fc@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=kZbRpYAv
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=Date:From:To:Subject:Message-ID:MIME-Version:
+	Content-Type; bh=ixSvVk4APD44XsAy0LcbXXlWvCb1yTYt6l3UdSTboH8=;
+	b=kZbRpYAvDd8Artcz5CBp8vfrjhIDon58KuyFU8fWFd3wQQYh/nLBhCuvtN+4ho
+	6zahcnx+pvGEiipILwK43taG6arwvDqk2MaCSXVaOpCOpPlDF0xnEtmHCnRqA5eH
+	JwlbIs71AUCMEAkNLTGDflTDpnFYkapO//bxamv4W+Lws=
+Received: from thomas-vm (unknown [])
+	by gzga-smtp-mtada-g1-4 (Coremail) with SMTP id _____wD3H1WfJiJr5VlCOw--.9971S2;
+	Wed, 16 Dec 2026 13:50:25 +0800 (CST)
+Date: Wed, 16 Dec 2026 13:50:22 +0800
+From: Thomas Zhang <zht_304@163.com>
+To: Frank Li <Frank.li@oss.nxp.com>
+Cc: vigneshr@ti.com, vkoul@kernel.org, Frank.Li@kernel.org, 
+	tony@atomide.com, dmaengine@vger.kernel.org
+Subject: Re: [PATCH v2 1/2] dmaengine: ti: omap-dma: factor out residue
+ calculation
+Message-ID: <ayIlW57cJ6AP_UqD@thomas-vm>
+Mail-Followup-To: Frank Li <Frank.li@oss.nxp.com>, vigneshr@ti.com, 
+	vkoul@kernel.org, Frank.Li@kernel.org, tony@atomide.com, dmaengine@vger.kernel.org
+References: <20261214053147.372439-1-zht_304@163.com>
+ <20261215080558.479620-1-zht_304@163.com>
+ <20261215080558.479620-2-zht_304@163.com>
+ <ayFedIvtzKlronwr@SMW015318>
 X-Mailing-List: dmaengine@vger.kernel.org
 List-Id: <dmaengine.vger.kernel.org>
 List-Post: <mailto:dmaengine@vger.kernel.org>
@@ -61,113 +66,105 @@ List-Unsubscribe: <mailto:dmaengine+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:dmaengine+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 05:48:29 +0000
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <ayFedIvtzKlronwr@SMW015318>
+X-CM-TRANSID:_____wD3H1WfJiJr5VlCOw--.9971S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxArWxZFWxCrWrAr47GFWktFb_yoW5AryrpF
+	9rta13Cw4jqrW7Ca18Xw4UXrn8urn5tFWIqrWxG34F9Fn0vr12g3ZxGa4Y9F97AayUArWS
+	va1Dtwn3Cwn0yrDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07UBa0dUUUUU=
+X-CM-SenderInfo: 52kwsjiqu6il2tof0z/xtbC6gEV2GsiJqHQfwAA3H
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issues to consider:
-- [Medium] dmaengine: dw-axi-dmac: global irq_lock contention in
-  dw_axi_dma_interrupt()
-- [Low] dmaengine: dw-axi-dmac: false sharing between irq_lock and MMIO
-  pointers
---
+On Tue, Dec 15, 2026 at 09:36:20AM -0600, Frank Li wrote:
+> On Tue, Dec 15, 2026 at 04:05:57PM +0800, Thomas Zhang wrote:
+> > [You don't often get email from zht_304@163.com. Learn why this is important at https://aka.ms/LearnAboutSenderIdentification ]
+> >
+> > The number of bytes left in the currently running descriptor is
+> > computed inline in omap_dma_tx_status(). Pull that logic out into a
+> > omap_dma_get_residue() helper so it can be reused to report the
+> > residue of a transfer that terminated with an error, in addition to
+> > tx_status().
+> >
+> > No functional change
+> >
+> > Signed-off-by: Thomas Zhang <zht_304@163.com>
+> > ---
+> 
+> Please don't post new version to old thread.
+> 
 
-commit cfad489bb72337d8f83c33218b9167e75fb1d078
-Author: James Hilliard <james.hilliard1@gmail.com>
+Thanks Frank.
+This little refactor patch is for the next commit.
+Should I re-send this new V2 not linked to V1 changes?
 
-dmaengine: dw-axi-dmac: guard shared IRQs across the controller lifetime
 
-This commit serializes the global interrupt mask and handler readiness
-under a new chip->irq_lock spinlock, delays IRQ registration until after
-hardware initialization, and drains IRQs before powering down the
-controller.
+> >  drivers/dma/ti/omap-dma.c | 27 +++++++++++++++++----------
+> >  1 file changed, 17 insertions(+), 10 deletions(-)
+> >
+> > diff --git a/drivers/dma/ti/omap-dma.c b/drivers/dma/ti/omap-dma.c
+> > index 93b6a4682085..26103bde6a21 100644
+> > --- a/drivers/dma/ti/omap-dma.c
+> > +++ b/drivers/dma/ti/omap-dma.c
+> > @@ -230,6 +230,8 @@ static struct of_dma_filter_info omap_dma_info = {
+> >         .filter_fn = omap_dma_filter_fn,
+> >  };
+> >
+> > +static u32 omap_dma_get_residue(struct omap_chan *c, struct omap_desc *d);
+> > +
+> 
+> this is new added function, why need forward declear
+> 
+> Frank
+> 
 
-Link: https://lore.kernel.org/r/sashiko-outbox-219846@kernel.org/
+beacuse it's to be called in the omap_dma_callback() in the next commit.
+d->vd.tx_result.residue = omap_dma_get_residue(c, d);
+Do I need to move such forward desclaration into the next commit?
 
-> diff --git a/drivers/dma/dw-axi-dmac/dw-axi-dmac-platform.c b/drivers/dma=
-/dw-axi-dmac/dw-axi-dmac-platform.c
-> index 676b6a277600c..92ab4953243d1 100644
-> --- a/drivers/dma/dw-axi-dmac/dw-axi-dmac-platform.c
-> +++ b/drivers/dma/dw-axi-dmac/dw-axi-dmac-platform.c
+> >  static inline struct omap_dmadev *to_omap_dma_dev(struct dma_device *d)
+> >  {
+> >         return container_of(d, struct omap_dmadev, ddev);
+> > @@ -884,6 +886,20 @@ static dma_addr_t omap_dma_get_dst_pos(struct omap_chan *c)
+> >         return addr;
+> >  }
+> >
+> > +static u32 omap_dma_get_residue(struct omap_chan *c, struct omap_desc *d)
+> > +{
+> > +       dma_addr_t pos;
+> > +
+> > +       if (d->dir == DMA_MEM_TO_DEV)
+> > +               pos = omap_dma_get_src_pos(c);
+> > +       else if (d->dir == DMA_DEV_TO_MEM  || d->dir == DMA_MEM_TO_MEM)
+> > +               pos = omap_dma_get_dst_pos(c);
+> > +       else
+> > +               pos = 0;
+> > +
+> > +       return omap_dma_desc_size_pos(d, pos);
+> > +}
+> > +
+> >  static enum dma_status omap_dma_tx_status(struct dma_chan *chan,
+> >         dma_cookie_t cookie, struct dma_tx_state *txstate)
+> >  {
+> > @@ -904,16 +920,7 @@ static enum dma_status omap_dma_tx_status(struct dma_chan *chan,
+> >                 goto out;
+> >
+> >         if (d) {
+> > -               dma_addr_t pos;
+> > -
+> > -               if (d->dir == DMA_MEM_TO_DEV)
+> > -                       pos = omap_dma_get_src_pos(c);
+> > -               else if (d->dir == DMA_DEV_TO_MEM  || d->dir == DMA_MEM_TO_MEM)
+> > -                       pos = omap_dma_get_dst_pos(c);
+> > -               else
+> > -                       pos = 0;
+> > -
+> > -               txstate->residue = omap_dma_desc_size_pos(d, pos);
+> > +               txstate->residue = omap_dma_get_residue(c, d);
+> >         } else {
+> >                 struct virt_dma_desc *vd = vchan_find_desc(&c->vc, cookie);
+> >
+> > --
+> > 2.53.0
+> >
 
-[ ... ]
-
-> @@ -1167,8 +1168,11 @@ static irqreturn_t dw_axi_dma_interrupt(int irq, v=
-oid *dev_id)
-> =20
->  	u32 status, i;
-> =20
-> -	/* Disable DMAC interrupts. We'll enable them after processing channels=
- */
-> -	axi_dma_irq_disable(chip);
-> +	scoped_guard(spinlock_irqsave, &chip->irq_lock) {
-> +		if (!chip->irq_ready)
-> +			return IRQ_NONE;
-> +		axi_dma_irq_disable(chip);
-> +	}
-> =20
->  	/* Poll, clear and process every channel interrupt status */
->  	for (i =3D 0; i < dw->hdata->nr_channels; i++) {
-> @@ -1189,8 +1193,10 @@ static irqreturn_t dw_axi_dma_interrupt(int irq, v=
-oid *dev_id)
->  		spin_unlock_irqrestore(&chan->vc.lock, flags);
->  	}
-> =20
-> -	/* Re-enable interrupts */
-> -	axi_dma_irq_enable(chip);
-> +	scoped_guard(spinlock_irqsave, &chip->irq_lock) {
-> +		if (chip->irq_ready)
-> +			axi_dma_irq_enable(chip);
-> +	}
-> =20
->  	return IRQ_HANDLED;
->  }
-
-[Severity: Medium]
-Can acquiring chip->irq_lock twice per interrupt cause contention on
-multi-IRQ controllers?
-
-axi_req_irqs() binds up to DMAC_MAX_CHANNELS per-channel IRQs to this
-handler and the same chip->irq_lock.  Both sections hold the lock across
-uncached DMAC_CFG read-modify-writes in axi_dma_irq_disable() and
-axi_dma_irq_enable(), serializing concurrent channel IRQs across CPUs.
-
-When the controller is runtime-suspended on a shared IRQ line, every peer
-interrupt also acquires chip->irq_lock just to check !chip->irq_ready,
-where a lockless fast-path check could avoid the lock.
-
-[ ... ]
-
-> diff --git a/drivers/dma/dw-axi-dmac/dw-axi-dmac.h b/drivers/dma/dw-axi-d=
-mac/dw-axi-dmac.h
-> index b18c9880711a1..80e4632c0d552 100644
-> --- a/drivers/dma/dw-axi-dmac/dw-axi-dmac.h
-> +++ b/drivers/dma/dw-axi-dmac/dw-axi-dmac.h
-
-[ ... ]
-
-> @@ -70,6 +71,8 @@ struct dw_axi_dma {
->  struct axi_dma_chip {
->  	struct device		*dev;
->  	int			irq[DMAC_MAX_CHANNELS];
-> +	spinlock_t		irq_lock; /* Protects irq_ready and the global IRQ mask. */
-> +	bool			irq_ready;
->  	void __iomem		*regs;
->  	void __iomem		*apb_regs;
->  	struct clk_bulk_data	clks[2];
-
-[Severity: Low]
-Does placing irq_lock right before regs and apb_regs introduce cacheline
-false sharing?
-
-irq_lock sits in the same 64-byte cacheline as the read-only regs and
-apb_regs MMIO base pointers on both 32-bit and 64-bit targets.  Every
-dw_axi_dma_interrupt() dirties irq_lock while other CPUs concurrently read
-chip->regs and chip->apb_regs to manage other channels.
-
-Moving irq_lock and irq_ready to their own cacheline (for example, at the
-end of struct axi_dma_chip with ____cacheline_aligned_in_smp) would avoid
-this.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215-submit-dw-=
-axi-dma-stop-pause-v1-v10-0-ee1f07a2d5fc@gmail.com?part=3D9
