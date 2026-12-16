@@ -1,91 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797379433;
-	b=EoibaFWtvaAiqKmBWbVb8ds0FxUlqLLbCsSG2SHDNczPlSb5+e9OCm+8zoRumvORUemS
-	 KOKSxIHod5DR9WrrqtyHQ3vSWGB4/4NJJrKKhLSmEW+OEQhjnI0Q0yxyZ09iYIsAIM8G2
-	 LmW5iBdKfpt6vbzY9LUg9om1LL7XEBPiE+94Kpe+dAvCnLbdT4uiPn+lFyjNHkPBdXu7O
-	 unJ7QIqv8HnwaTpDEzUThbABCpx4lEW+913lXsPMA0p5Bqm+sEdD/fL0YBhsEBnZ/+DcY
-	 VEjPjCtyUE/SRxm/RAf9dTJBd6/FvkqdD98BnsbqcV4kSqdbCR788Dmqc4j6gccDUUA==
+	t=1797380195;
+	b=pnoPF6bDzCAasCZT05owrVLQ6ue7AzRcUP0DqlqMl3aKrSLUbC0KbMvzOBon+dMyhHlZ
+	 WfT6T2l7B1MIrkHPr23XUMPihsHJC/ia86N0BBIykQZVqKo03VI22IbhA1nzPt/xSQs2H
+	 0TXVg+sqrDXz7BxJzfqL/DrLyv48Nan81JyCaknQ1LF+B+GHFwgIL0qD58fHNmmsdAXRE
+	 kj1dAu2BJbSBkq7FGSE2C/damodJpn9mt0CcHWuX/bqRTsJOH1v/JjZbUFUw/sA+H08PV
+	 8NmhmdJm4O3MEIsqKLi9X4rBAeBP60ySW9ebpIysaueO8U6WgOs9YHjvPQZMqB+0F4g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797379433;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=1hAPItWLbNTc1vpqulqh3HN1gWqFnfBjywhYVxzcR8U=;
-	b=uj9JT2dtygHLqkXJJuCHjh5amYLt7kFPW3z+TpXfi5PZEAW+IIMa74PY2Ho12KT//9TO
-	 Ch2kA7jP1ruNBLh8v7c69XQDDELp3euX57uS9K8+xRfkwsGlWWHchQZjV77qnFp7Fg+/9
-	 6EluaLrI+MQ28IPch9ZavIe5tPoy44J7lK4r3e4quCkl6TJUBPPNVjvGcADiIrOD9Gh9v
-	 enakLdo7Q9qP0PIwMQV/ryjJw4g2tBa6LStKc03KNd6bRMepyCi7cXjdpEc3EIYiP16mL
-	 O6z6a4OZGeOZTViS56Ev0LaYFUTkfrLG04eiD27svg7XgvywtDxkaujbzm8YqryA5SQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797380195;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=vOMDiatla8yQZSk1ksz1I6yj8zi7bBUWkHjJOj1Wh3A=;
+	b=Sn1n6MUIAp26I+r5z1pxeUJl8Zy0YjN2w1XmkFiZeDOHUxzr5TYrDLxTr73DVPxEfM5p
+	 nCY+Rgw5hoztRyXChzpv+aiPwccfz/ijh5OxYXPr6F9NRXG7brE0+M2f+UJVZyUYICfz8
+	 NYxyu+Nd01kghb1kBfhEOcuH0LanhtGfVheoTwTpoYjsOzxoKrrtxdhKcLQiBvCB85lX4
+	 71M72mBlqhD4xZq/vdaomY6YEG1Wq6Y+wl7/S7sfig/559+5gSvHZ9JXRbolS/v/gBcef
+	 5PUQFGWmnJv+KnyiX03vkB0ZXau+gVpJGoXkcceXJedWX+iSPkeieNMQ5TXHdjAWxQA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uhSR+S5q;
-	arc=none smtp.remote-ip=209.85.210.41
-Received: from mail-ot1-f41.google.com (mail-ot1-f41.google.com [209.85.210.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b="Nlct/AfJ";
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=Rmla99HC;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95DE060A3835
-	for <dmaengine@vger.kernel.org>; Wed, 16 Dec 2026 00:03:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 95DE060A3835
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53CB5606A322
+	for <dmaengine@vger.kernel.org>; Wed, 16 Dec 2026 00:16:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 53CB5606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uhSR+S5q
-Received: by mail-ot1-f41.google.com with SMTP id 46e09a7af769-844a8bf7e25so774805a34.1
-        for <dmaengine@vger.kernel.org>; Tue, 15 Dec 2026 16:03:52 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Nlct/AfJ;
+	dkim=pass (2048-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=Rmla99HC
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797380194;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=vOMDiatla8yQZSk1ksz1I6yj8zi7bBUWkHjJOj1Wh3A=;
+	b=Nlct/AfJgWGQt/JlMwQr5KSUfhZMjba3uh58VTXeK0j+HcSCvrSqEt94uKySixrg/Q/duy
+	wSwrDzXuFuyLiVa1/4upijjXtMCVOOVBSm+dypjhBLiAnQJkLEd2IjGX3OIXV/uhXz1zND
+	qLkMbFT8e8LBsosWOQZvFZNxsNHYsy4=
+Received: from mail-dy1-f198.google.com (mail-dy1-f198.google.com
+ [74.125.82.198]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-274-472rByrjMt2TEEC9toberg-1; Wed, 16 Dec 2026 00:16:32 +0000
+X-MC-Unique: 472rByrjMt2TEEC9toberg-1
+X-Mimecast-MFC-AGG-ID: 472rByrjMt2TEEC9toberg_1797380192
+Received: by mail-dy1-f198.google.com with SMTP id 5a478bee46e88-38355b03cb8so1403201eec.0
+        for <dmaengine@vger.kernel.org>; Tue, 15 Dec 2026 16:16:32 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797379431; x=1797984231; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=1hAPItWLbNTc1vpqulqh3HN1gWqFnfBjywhYVxzcR8U=;
-        b=uhSR+S5q812tBpPN4KognJGbYPPWcpfTeZ4drVGRfhiljVtoNXHO4i1uaFoIntCrdn
-         FODxGpbmpOKGViueIMFLOPI6kBGAg197znSmtslHcprXafDqOMuqRNNco0iyLkyaTEy6
-         qmkKySgn5aco0c9AchXpWXQg5PI4UWka3aWV9YDuVIz7GT2YqypJ9xdAJ4dzbfMeoc4H
-         l3a53qxIXbvBSBsPOjAFjaEvLsfNreRYHxRYsFZAOeoxowbj8koRlZ694AcmR0TRnIJ8
-         nKK8f9Z0PDO8E3ebOaqTLRD/I7nj/xghWcn+lPaZypjMRgSNTGg/V2kJVmbSQPKS0Fy5
-         4g7g==
+        d=redhat.com; s=google; t=1797380191; x=1797984991; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=vOMDiatla8yQZSk1ksz1I6yj8zi7bBUWkHjJOj1Wh3A=;
+        b=Rmla99HCwiuNmN+Lj1+/2j815JXS3dnEDbgIQNiIre9VgzHXk86UcC8CKvRJ8o4SOC
+         INKELzMy1XjT/GVJUJYcPTZz3aMCO8aut4bJ/icuZBRQ5UUWzJXJJf79N3E0jXNng7b5
+         W2KcXzFkndhTPzaUKR/Zqn9H3bU7155wnPmnVsezhza7pi4SC1++9ZRiXZP/03Td1Hko
+         mTMTSlR04ra0gQiGKoEtGjGCt1caPUhrobrsBM98V69yV0/+Ss+LSXtd23ofxG7Ly3e+
+         KkPPEmT6M5tOfgGfNp8AJgynHQsg1BzY6TjRg+cQ2idzLTetXFcuBLn22VVt0LikUYwt
+         0CsQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797379431; x=1797984231;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=1hAPItWLbNTc1vpqulqh3HN1gWqFnfBjywhYVxzcR8U=;
-        b=i6CfSPVs4bR0oYFyhx5UN2Tk/lAfwDmkGx0851agr3rIvWf3S/Qeo2HXpmCdipZ5p3
-         WtA4HmjBaTcX5G7y8mD4oYQdzEa/kA0Q7Sl3Rz4YB8E15LehojFCDtYZW3QeEM2gsjlv
-         cfhqw0wP02L5SFxsSj3HF0sYKOyuNxwtDadbSEqQZDXzn6CcFC143R+UDnRKhOvjMGDE
-         Cee9hBTHPWBbwtH0B80fXKQ2W6PkW446/WQ0PXd5JEu03psakpps5/NLq73HLi1OSXXS
-         SdJrwEGiVHagRmDz7BcWOFhC+2m8t1IG76HG3B+Q5bcoIhTzmuUBDrOwCVsGqpupSI5R
-         ujOQ==
-X-Forwarded-Encrypted: i=1; AL+hErEwtXF01JDk+X764dicV+0z7riSGMYdnMtXEGXtouQd5hupmTiiEddkSz0jgUy/LAr/0GDCiJ5aAs0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHj/ZWVvj/W/uSSNj9n4y3jItCAC1BBUZHTfVUNTnv8KaDKMY7f
-	u5l5gewy0mnkGlvBllvQD6bFuv+sjbI/7iXnKIbGGmkIYynll68fc4DK
-X-Gm-Gg: AZFdTZcwi5rOnH5hM/KZ96vE27b/Txfp5+Q1DY1cIaCrci3JFfHijIqdKrKdJfjs4j2
-	X58l8RZTDBqIM+H9cd2X0lPJaQjctK0ziv1YlMkaVpXFLdDENLWCKUe09pw4wjkN+qbbu16ZWRh
-	CB/oAnLu0+PirU+OmZqWQJn9KpV5n8m2b8sfJ2iWzoOqIxZt315J9mu6mc7yVF9kVwDCSGKJ0A3
-	5meU9whLXLkmnBekfthb9l1WEnD42Lg1t2KqdT+CtktrpFdgbqOBVzMz+GWcTLlMEVFvtUBGtWP
-	AsA1u7d06nb1HC+x0/5nzjOEJ7KAn1SxS6eT/BJ0TtUN/H55jLrGBe5yOJjSsyHwCJh8EqQ218M
-	KxL6nzN2oIVmwpDjiz/cUETgbV9zOo2vgJU2E7XXwAL/MlaSGCZ1Narx5N3KsRlKVs4keyVAHVu
-	UC9hE4iU4Zai9P8cCfnUC+TTE5+3doNUX1w3cwdEjVl2QT/TVXhrLI+GfOC6/SKfr99NhXly8Ut
-	CK3Q5KksDxwFcicPuVDpFamqTjieXrSh53TYYgEJDOOAasWrsqctgnfQuf83quLQcAm42BTrrwi
-	ptiwgJ6jZib6xo5xbjUvOVSeHccoaebTcAXhzXRonXupDDpMBlQ/FNstEZ5cBN8u++Sa0v+mP3y
-	eggBSMaDl1tgAfT8bj1RmnU9CTkJdzPzPrPuDhvfpaWNp6fsXADjLMQLbByMboIU5c9CnnanOCq
-	hL3lEFl6QVzRz2wift9yjOMzQjtmHYIoFVv3VV8iPWhsD2Dujb6hFyGKC47XJILAl9XXWo1qVAH
-	fc=
-X-Received: by 2002:a05:6830:3488:b0:862:a48e:24c8 with SMTP id 46e09a7af769-866196e6738mr1195704a34.14.1797379431254;
-        Tue, 15 Dec 2026 16:03:51 -0800 (PST)
-Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-86618ab6da5sm1069285a34.0.2026.12.15.16.03.50
+        d=1e100.net; s=20260707; t=1797380191; x=1797984991;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=vOMDiatla8yQZSk1ksz1I6yj8zi7bBUWkHjJOj1Wh3A=;
+        b=pIAekB1WZadvJFzMT9sI6RHU6tTevq5mdGvd1o/bm0Hio9yOX6zjORF5S7WHbHRf6M
+         My5/axU8JOoLckwTj1MOcy314uykubMlSbc++wt2uOn0Ga7hTJjJPvMMKY8+i8VtIasw
+         GVrYLOyMzdvqOYy37eAuQ2FBT9jmjg9K0Pq1073CE9UVrvURDijgrO3Lg/XkQFXskcez
+         TWrvqV63JMWnp4eLKfCureQIYo0XQk+d/CeXu44OfmKjyBlGSCykbRk1NqyC1g5lYQj4
+         uuKf8JjwM4l1A4RfI+0AsrB7oONjZ88sHVIJWtpi03ugKjXFXGl3NwOTNYZU8OwM/VQW
+         Em0w==
+X-Forwarded-Encrypted: i=1; AL+hErFebNIpbtr+VLosDgIdQZ3Y0w3iBiXotc1dbM1sBj4VcqBcyd7YkHNGgM6TUr07I8Oam/HfXkkiDyk=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGgle0PXlcEJGbeBGHo/FTlA9a1exb/WT+gkxEPcoeK1/S4Xwgh
+	oHQz8ww0OkL3vP5a/jqBrZEoVxAub/qit+Pqsn2r2GAb6yEmprze2Mwog3yx+kbHC40f/9ueAS9
+	OM0G2FjMBZnUxkAfglYAuMQVPVC+q39cTTKgEdQxbcyOjN89oe4wvLh6TGQrkCg==
+X-Gm-Gg: AZFdTZf827ZXTWKO+uPnOc9YQVdHm0fZUsNmrHxU4E0BtBgxwHw1VFJ64tEhpVTg48L
+	nLHaQg4BD8NrsiJnFIhuLGg/Zn4JDHJYfwZmSDasavmRXbt4c+VFn65VqEDUbOLkDaOsg+jypQ8
+	8oVGYgtF4+8dUoMcM7NLPiZOYJW8XneER18vLRl/uvSjSUjsYvh8lkg3zJPmJFtV26ig0tOl5h+
+	pyY6m4aq7oB9QYC3U4HjQ0lPMsxnIw1suRJy52mcF6v5q33/6YdST7hXsAqVvHAchqAI0+ibumz
+	3gKMkv7bhrE8NEyAOpCAQFsrUNDFqjcuOnUa4cXzO9hA0fEG+LWzMGZo3y4VPNPNk7lIXD5Sn4U
+	lJ7thegQfHq8tWy9LM7SlVtyL9d0hjsMAHYrc9XEmu0lmLtcjazYfsrcIIh42kNepDQYXtvC+3s
+	3XNd9l2HWPng5QNokAejxLyrkyl0s=
+X-Received: by 2002:a05:693c:88da:20b0:387:52b8:e54f with SMTP id 5a478bee46e88-38a575fcd99mr323436eec.10.1797380191438;
+        Tue, 15 Dec 2026 16:16:31 -0800 (PST)
+X-Received: by 2002:a05:693c:88da:20b0:387:52b8:e54f with SMTP id 5a478bee46e88-38a575fcd99mr323387eec.10.1797380190879;
+        Tue, 15 Dec 2026 16:16:30 -0800 (PST)
+Received: from bmasney-x1.rmtuswv.csb ([69.43.42.202])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a419cdbf8sm7884798eec.6.2026.12.15.16.16.27
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 16:03:50 -0800 (PST)
-From: James Hilliard <james.hilliard1@gmail.com>
-Date: Tue, 15 Dec 2026 17:03:15 -0700
-Subject: [PATCH v5 16/16] dmaengine: sun6i: keep transfer status queries
- local to the channel
+        Tue, 15 Dec 2026 16:16:30 -0800 (PST)
+From: Brian Masney <bmasney@redhat.com>
+Subject: [PATCH v2 0/3] dmaengine: convert to subsys_platform_driver() and
+ subsys_platform_driver_probe()
+Date: Tue, 15 Dec 2026 19:15:56 -0500
+Message-Id: <20261215-dmaengine-subsys-v2-0-3b1313a6c2cd@redhat.com>
 X-Mailing-List: dmaengine@vger.kernel.org
 List-Id: <dmaengine.vger.kernel.org>
 List-Post: <mailto:dmaengine@vger.kernel.org>
@@ -97,97 +114,75 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261215-submit-sun6i-dma-lifetime-next-v1-v5-16-71b695390a7b@gmail.com>
-References: <20261215-submit-sun6i-dma-lifetime-next-v1-v5-0-71b695390a7b@gmail.com>
-In-Reply-To: <20261215-submit-sun6i-dma-lifetime-next-v1-v5-0-71b695390a7b@gmail.com>
-To: Vinod Koul <vkoul@kernel.org>, Frank Li <Frank.Li@kernel.org>, 
- Chen-Yu Tsai <wens@kernel.org>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
- Samuel Holland <samuel@sholland.org>, Arnd Bergmann <arnd@arndb.de>, 
- Maxime Ripard <mripard@kernel.org>, Jens Kuske <jenskuske@gmail.com>, 
- Jean-Francois Moine <moinejf@free.fr>, 
- Robert Jarzmik <robert.jarzmik@free.fr>
-Cc: Hongling Zeng <zenghongling@kylinos.cn>, 
- Chengfeng Ye <cyeaa@connect.ust.hk>, 
- Nguyen Minh Tien <tien.nguyenminh@embeddedlinux.blog>, 
- dmaengine@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-sunxi@lists.linux.dev, linux-kernel@vger.kernel.org, 
- James Hilliard <james.hilliard1@gmail.com>
-X-Mailer: b4 0.17-dev
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/2WNQQ6CMBBFr0JmbU2nKBhX3sOwgHYKY0IxHSQSw
+ t0tGFcuX/L++wsIRSaBa7ZApImFh5DAHDKwXR1aUuwSg9GmQNRn5fqaQsuBlLwamUWhsyUWmGu
+ PJ0izZyTP7z15r76czAfZcetsRscyDnHePyfcvF+++M9PqLQqL5rIucbn5G+RXFePRzv0UK3r+
+ gHYOZrRwwAAAA==
+X-Change-ID: 20261105-dmaengine-subsys-1dc716130f14
+To: Ludovic Desroches <ludovic.desroches@microchip.com>, 
+ Vinod Koul <vkoul@kernel.org>, Frank Li <Frank.Li@kernel.org>, 
+ Paul Cercueil <paul@crapouillou.net>, Viresh Kumar <vireshk@kernel.org>, 
+ Andy Shevchenko <andriy.shevchenko@linux.intel.com>, 
+ =?utf-8?q?Andreas_F=C3=A4rber?= <afaerber@suse.de>, 
+ Manivannan Sadhasivam <mani@kernel.org>, Paul Walmsley <pjw@kernel.org>, 
+ Samuel Holland <samuel.holland@sifive.com>, 
+ Vignesh Raghavendra <vigneshr@ti.com>, 
+ Sascha Hauer <s.hauer@pengutronix.de>, 
+ Pengutronix Kernel Team <kernel@pengutronix.de>, 
+ Fabio Estevam <festevam@gmail.com>, Linus Walleij <linusw@kernel.org>, 
+ Zhang Wei <zw@zh-kernel.org>
+Cc: linux-arm-kernel@lists.infradead.org, dmaengine@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-mips@vger.kernel.org, 
+ imx@lists.linux.dev, linux-actions@lists.infradead.org, 
+ linux-riscv@lists.infradead.org, linuxppc-dev@lists.ozlabs.org, 
+ Brian Masney <bmasney@redhat.com>, Frank Li <Frank.Li@nxp.com>
+X-Mailer: b4 0.17-dev-7ca47
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1581; i=bmasney@redhat.com;
+ s=20250903; h=from:subject:message-id;
+ bh=vWC1hF9/D8PQuS0lvw4agVr53R92crZh0ACLAT7qYsI=;
+ b=owGbwMvMwCW2/dJd9di6A+2Mp9WSGLIVb/iG/sudOjV51aGcPSVrPdc53O2MkjKX+b5irev1p
+ J3cEg/6O0pZGMS4GGTFFFmW5BoVRKSusr13R5MFZg4rE8gQBi5OAZiI8h9GhhOavSzh3xTbFz6w
+ rvXfEuImyhRbs/CEhFnvnvWNbtO8exj+1+r+n5flZDt3Ssx+m8bFvSb3HrctPvS/lashXWDGFaO
+ FfAA=
+X-Developer-Key: i=bmasney@redhat.com; a=openpgp;
+ fpr=A46D32705865AA3DDEDC2904B7D2DD275D7EC087
 
-Polling a long scatterlist can delay interrupt handling and starts
-on unrelated physical channels while the driver retries the register
-snapshot or walks the link chain under the controller lock.
+Reduce boilerplate code in these drivers and convert them over to use
+the macros subsys_platform_driver() and subsys_platform_driver_probe().
 
-Assignment, completion and termination already take both the device
-and virtual channel locks. Take the virtual channel lock when pausing
-as well, in the same order as resume. Holding that lock alone then
-keeps the physical channel and descriptor stable throughout a status
-query and serializes the query with pause and resume.
-
-Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
+Signed-off-by: Brian Masney <bmasney@redhat.com>
 ---
- drivers/dma/sun6i-dma.c | 13 +++++++------
- 1 file changed, 7 insertions(+), 6 deletions(-)
+Changes in v2:
+- Rebased onto next-20261215
+- Link to v1: https://patch.msgid.link/20261106-dmaengine-subsys-v1-0-780eeddbf3ef@redhat.com
 
-diff --git a/drivers/dma/sun6i-dma.c b/drivers/dma/sun6i-dma.c
-index 0f71bba0cc4a..bac82b2bc527 100644
---- a/drivers/dma/sun6i-dma.c
-+++ b/drivers/dma/sun6i-dma.c
-@@ -219,7 +219,9 @@ struct sun6i_dma_dev {
- 	struct clk		*clk_mbus;
- 	int			irq;
- 	/*
--	 * Physical channels, pending list and registers; nests outside vc.lock.
-+	 * Physical channel assignment, pending list and shared registers.
-+	 * Nest outside vc.lock when changing ownership or pause state so
-+	 * tx_status can sample its own channel under vc.lock alone.
- 	 * virt-dma also takes vc.lock independently for its lists and cookies.
- 	 */
- 	spinlock_t		lock;
-@@ -957,6 +959,7 @@ static int sun6i_dma_pause(struct dma_chan *chan)
- 	dev_dbg(dmaengine_chan_dev(chan), "vchan %p: pause\n", &vchan->vc);
- 
- 	spin_lock_irqsave(&sdev->lock, flags);
-+	spin_lock(&vchan->vc.lock);
- 	vchan->paused = true;
- 	pchan = vchan->phy;
- 	if (pchan) {
-@@ -967,6 +970,7 @@ static int sun6i_dma_pause(struct dma_chan *chan)
- 	} else {
- 		list_del_init(&vchan->node);
- 	}
-+	spin_unlock(&vchan->vc.lock);
- 	spin_unlock_irqrestore(&sdev->lock, flags);
- 
- 	return 0;
-@@ -1078,15 +1082,13 @@ static enum dma_status sun6i_dma_tx_status(struct dma_chan *chan,
- 					   dma_cookie_t cookie,
- 					   struct dma_tx_state *state)
- {
--	struct sun6i_dma_dev *sdev = to_sun6i_dma_dev(chan->device);
- 	struct sun6i_vchan *vchan = to_sun6i_vchan(chan);
- 	struct sun6i_pchan *pchan;
- 	enum dma_status ret;
- 	unsigned long flags;
- 	size_t bytes;
- 
--	spin_lock_irqsave(&sdev->lock, flags);
--	spin_lock(&vchan->vc.lock);
-+	spin_lock_irqsave(&vchan->vc.lock, flags);
- 	ret = dma_cookie_status(chan, cookie, state);
- 	if (ret == DMA_IN_PROGRESS && vchan->paused)
- 		ret = DMA_PAUSED;
-@@ -1101,8 +1103,7 @@ static enum dma_status sun6i_dma_tx_status(struct dma_chan *chan,
- 
- 	dma_set_residue(state, bytes);
- out:
--	spin_unlock(&vchan->vc.lock);
--	spin_unlock_irqrestore(&sdev->lock, flags);
-+	spin_unlock_irqrestore(&vchan->vc.lock, flags);
- 
- 	return ret;
- }
+---
+Brian Masney (3):
+      dmaengine: convert to subsys_platform_driver()
+      dmaengine: convert to subsys_platform_driver_probe()
+      dmaengine: fsldma: convert to subsys_platform_driver()
 
--- 
-2.53.0
+ drivers/dma/at_xdmac.c          | 12 +-----------
+ drivers/dma/bestcomm/bestcomm.c | 18 +-----------------
+ drivers/dma/dma-jz4780.c        | 12 +-----------
+ drivers/dma/dw/platform.c       | 12 +-----------
+ drivers/dma/fsl-edma-main.c     | 12 +-----------
+ drivers/dma/fsldma.c            | 14 +-------------
+ drivers/dma/imx-dma.c           |  6 +-----
+ drivers/dma/mcf-edma-main.c     | 12 +-----------
+ drivers/dma/moxart-dma.c        | 12 +-----------
+ drivers/dma/owl-dma.c           | 12 +-----------
+ drivers/dma/sa11x0-dma.c        | 12 +-----------
+ drivers/dma/sf-pdma/sf-pdma.c   | 14 +-------------
+ drivers/dma/ste_dma40.c         |  6 +-----
+ drivers/dma/ti/omap-dma.c       | 12 +-----------
+ 14 files changed, 14 insertions(+), 152 deletions(-)
+---
+base-commit: 25e3826fd0e2526f64bf8b664a2da5ea970c2ef0
+base-tree: git://git.kernel.org/pub/scm/linux/kernel/git/next/linux-next.git master
+change-id: 20261105-dmaengine-subsys-1dc716130f14
+
+Best regards,
+--  
+Brian Masney <bmasney@redhat.com>
 
