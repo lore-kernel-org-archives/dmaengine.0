@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797448819;
-	b=L401bjFHU7Wk8QRLJRgQNZvuOT8MxygJc8Ja4Pvi3Vgh6HBdLDqyykHYutj0oWN/a8JF
-	 DKoip0MYqY/cO9Gp8wOKS4beZVOiMD8AZjLQkSYxe93haZZ4pKqW53Ev3SL9WYl5TLyzn
-	 aQAacoSJdEbqCNcCeb5ZupCt+88FJ74B1C6cRDDU4iI3as3JbP+PjrOxXR3mQVGIIsFYS
-	 vfyzNVLZdwzFDTTtygQsdfDsGy3MLezpZn1NBsK2YOZfz3w60gEZT9uTWIZfT9VOLJdgc
-	 CD+/FAEdf+ogWCCOINhDAHN7R7UH0v/XYOO0daDPipaHl99heJupfF6jyxuhcR5aBVw==
+	t=1797448987;
+	b=IfxOIIc+hokFyNJFaV7CFjNRA8vnTDogD7rFfKaoAxF/gBvGlm8p8Ok7eJ/ZiPTlPYI2
+	 ATchP+G+uMud/N60AVYzfE+WcryXWdqolLMrKiMvbcgLcn8lYxe3DmQdgTrVAkP2tzaqt
+	 SBOP+WUUPAgJ2G+FDiF3PK72mttye8/kW0zbk/dZuoGZtO1NdeUFla6Ivf+IuKm4HtdbZ
+	 7rrtO975RIWErwXRekQMqs+K3omFvgtLwod01bTnISTxca/hTVH1SMI6z9tIKvboaLkNo
+	 CAPNtvp61ONHJum/y06melgB2LZdMABSzxNjKjNHRpvGcLet640MuEp+8aMyGpHBsjA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797448819;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797448987;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=anV5tQhYC0rdUIpiHwDkOKZiwfDSaxppqSS7DWOeA0A=;
-	b=MSnrXl6YYbe8YOiE2R8maexxeZUp7cSf/os1b/KOrbAUjR+VGDTQCkr7yJUj182kuzt7
-	 GLzmUHa9r3UH+iQ44JWXouITRChyabImo6zuPkfEo3Bg+xa3fmQxzNpnUdDF8VwvP3blm
-	 isTyu8MLIq0VQtk8+H140VBDBR+I3F1h7FH6uvtILj16NpNKKudr6j7smAwokkS1ZJqSO
-	 aRyWPCHIXMntdPC0M6WZ7lL8XZnUIEkxnxizR0tYDH/yan5kZMr6zmfGmLCzkRw1UOM3G
-	 JbpPW0ez1Sa+oiuYt+L8iZ1+mk98yoGlRB1Zp3ZQxwqOQ+FMtVNebLKTVq7YgRC8s1A==
+	bh=a8QHcGxi7h8og+bP+jKXkzBQF3jdorUoSb+0jFJd9A4=;
+	b=IQWYLx9ht9BQU2iGKmENtvTj1NCG+ZzDRYnxxKLHhGzFK9VarMavHeu0o0OsO9JNMBc5
+	 Z85SB3uNBqYuJNuIua8UCLooh1iwiHn5TUM87p0joeIJtOH+mMnp71FtydUhtq40WB++1
+	 fXvkuQW5sLDujoxnk5aJ/fcSC/4SPpHY+QYSlcS+iSzdh+fOUl00etV6AwyqB6InNN5Hi
+	 n1rNoVa3DpAGYqkUQ4PiT67LwqJ/1IaItTXFTrgPP55Zl86iSJQzvUq6wKHjHxQu0v28M
+	 XGfD8j+F69gWAuI7yMeBiyFrn0v9aycPAOcLTvEZ3ZR51sfpL92iB4MhaKZvNbaPqdg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ls2e3e4S;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kX25nLHN;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66473606A321
-	for <dmaengine@vger.kernel.org>; Wed, 16 Dec 2026 19:20:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB688606A31D
+	for <dmaengine@vger.kernel.org>; Wed, 16 Dec 2026 19:23:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ls2e3e4S
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D2EE61F01562;
-	Wed, 16 Dec 2026 19:20:18 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kX25nLHN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 29EA51F00936;
+	Wed, 16 Dec 2026 19:23:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797448819;
-	bh=anV5tQhYC0rdUIpiHwDkOKZiwfDSaxppqSS7DWOeA0A=;
+	s=k20260515; t=1797448987;
+	bh=a8QHcGxi7h8og+bP+jKXkzBQF3jdorUoSb+0jFJd9A4=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Ls2e3e4SCwW13S+3n43z7VVe9B1EazQQ4IrC/otR807bLxaB2sdl755vI5sykFmUb
-	 GTjy1PFHvDQ/W/mMQo1weDGAkR19k8spk52s7FpS9vqEky+8mAdJXk4qPLJpa/YL4P
-	 YnhSyQaw9O5pE9/GYMa8bZLDfvVSySbVb4e3yyEqhPj1UyRGNaRDxVf2wIsG71AX7p
-	 LgPDkMCHYwOS7VVLv+aPED3HN3xNhatmFrRA22vnmJ0Og6gNheS9BVNbPmrXtUwHDU
-	 /rYUelsiybfUAzDfBLyqZPRSN68v784+4ZXhCDLIkHB4Csw6hWrjC2j0+GOtMZeQwF
-	 WBXb6vgDqJirg==
-Message-ID: <sashiko-outbox-273737@kernel.org>
+	b=kX25nLHNw5oyaPR7jTCao2e3fi16bzMb+/eNDrYObbLiOsBDxBtqRvk6IEmu62URr
+	 12A/NMMes7tm5W7zLHf2vVZq8nwS0uMjsmZoK72jk2Rbt1DLWY5Zg9pE2BVfMWgr24
+	 a+ENdiSi+nqYJJAoh3yB2Vo3wCWr6uR952zv9xxnbQuw/zyGN41pBZfBuD/oMKARzw
+	 NZ+jizpkC1U06ejq8qirPr3Gv1QDGSmV0p7wgLzrPTxfvACBNsq9h7Sbj8ZaDJIx6t
+	 7hF/cGUxmh+oIuh6UUrkHMfpIc1zfJ7FST5uT4eh6nWMomag8GiCAH11pEegXCqTNm
+	 YA/c1dcHQPdFw==
+Message-ID: <sashiko-outbox-273741@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 4/8] dmaengine: amlogic: Allocate free_wq with devm
- to fix probe leak and remove order
+Subject: Re: [PATCH v4 1/8] dmaengine: pl08x: Defer OF DMA controller
+ registration until slave setup
 Reply-To: sashiko-reviews@lists.linux.dev
-To: "Lee Jones" <lee@kernel.org>, linux-amlogic@lists.infradead.org, dmaengine@vger.kernel.org
-Cc: vkoul@kernel.org, Frank.Li@kernel.org, neil.armstrong@linaro.org
-In-Reply-To: <20261216191002.2963792-5-lee@kernel.org>
+To: "Lee Jones" <lee@kernel.org>, dmaengine@vger.kernel.org
+Cc: vkoul@kernel.org, Frank.Li@kernel.org
+In-Reply-To: <20261216191002.2963792-2-lee@kernel.org>
 References: <20261216191002.2963792-1-lee@kernel.org>
- <20261216191002.2963792-5-lee@kernel.org>
+ <20261216191002.2963792-2-lee@kernel.org>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: dmaengine@vger.kernel.org
@@ -61,79 +61,77 @@ List-Unsubscribe: <mailto:dmaengine+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:dmaengine+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Wed, 16 Dec 2026 19:20:18 +0000
+Date: Wed, 16 Dec 2026 19:23:06 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] dmaengine: amlogic: remove() kills tasklets before devm IRQ
-  teardown
+- [Medium] dmaengine: pl08x: UAF and dma_device_list corruption on probe
+  unwind
 --
 
-commit 39bd98639fae5e2dad634cb8f21e54904211972d
+commit 809002469a2dbd35e2ce03a4379868b727036a01
 Author: Lee Jones <lee@kernel.org>
 
-dmaengine: amlogic: Allocate free_wq with devm to fix probe leak and remove=
- order
+dmaengine: pl08x: Defer OF DMA controller registration until slave setup
 
-This commit switches aml_dma->free_wq from alloc_ordered_workqueue() to
-devm_alloc_ordered_workqueue() and drops the explicit destroy_workqueue()
-call from aml_dma_remove().
+This commit splits of_dma_controller_register() out of pl08x_of_probe()
+into pl08x_of_register() and calls it after dma_async_device_register()
+for the slave device, unwinding slave registration on failure.
 
-> diff --git a/drivers/dma/amlogic-dma.c b/drivers/dma/amlogic-dma.c
-> index 684121d13fcab..791bd82743d31 100644
-> --- a/drivers/dma/amlogic-dma.c
-> +++ b/drivers/dma/amlogic-dma.c
-> @@ -620,7 +620,7 @@ static int aml_dma_probe(struct platform_device *pdev)
->  	if (!aml_dma)
->  		return -ENOMEM;
-> =20
-> -	aml_dma->free_wq =3D alloc_ordered_workqueue("aml_dma_free", 0);
-> +	aml_dma->free_wq =3D devm_alloc_ordered_workqueue(&pdev->dev, "aml_dma_=
-free", 0);
->  	if (!aml_dma->free_wq)
->  		return -ENOMEM;
-> =20
-> @@ -712,7 +712,6 @@ static void aml_dma_remove(struct platform_device *pd=
-ev)
->  		if (aml_chan)
->  			tasklet_kill(&aml_chan->vchan.task);
+> diff --git a/drivers/dma/amba-pl08x.c b/drivers/dma/amba-pl08x.c
+> index 33a64693e7595..3fbb8bd548bf0 100644
+> --- a/drivers/dma/amba-pl08x.c
+> +++ b/drivers/dma/amba-pl08x.c
+
+[ ... ]
+
+> @@ -2972,6 +2984,15 @@ static int pl08x_probe(struct amba_device *adev, c=
+onst struct amba_id *id)
+>  			__func__, ret);
+>  			goto out_no_slave_reg;
+>  		}
+> +		if (!dev_get_platdata(&adev->dev) && np) {
+> +			ret =3D pl08x_of_register(adev, pl08x);
+> +			if (ret) {
+> +				dev_warn(&pl08x->adev->dev,
+> +					 "%s failed to register OF DMA controller - %d\n",
+> +					 __func__, ret);
+> +				goto out_no_of_dma;
+> +			}
+> +		}
 >  	}
-> -	destroy_workqueue(aml_dma->free_wq);
->  }
+> =20
+>  	amba_set_drvdata(adev, pl08x);
+> @@ -2982,6 +3003,8 @@ static int pl08x_probe(struct amba_device *adev, co=
+nst struct amba_id *id)
+> =20
+>  	return 0;
+> =20
+> +out_no_of_dma:
+> +	dma_async_device_unregister(&pl08x->slave);
+>  out_no_slave_reg:
+>  	dma_async_device_unregister(&pl08x->memcpy);
+>  out_no_memcpy_reg:
 
 [Severity: Medium]
-Can an in-flight interrupt still reschedule a vchan tasklet after
-tasklet_kill() returns here?
+Can the out_no_of_dma error path free pl08x and its virtual channels while
+pl08x->slave is still linked on dma_device_list?
 
-CPU0                              CPU1
-aml_dma_remove()
-  tasklet_kill(&vchan.task)
-                                  aml_dma_interrupt_handler()
-                                    vchan_cookie_complete()
-                                      tasklet_schedule(&vchan.task)
-                                    aml_dma_start()
-devres_release_all()
-  dma_async_device_unregister()
-  free_irq()
-  clk_disable_unprepare()
-  destroy_workqueue(free_wq)
-  devm_kfree(aml_dma)
-                                  vchan_complete()  <-- use-after-free
-                                    aml_dma_free_desc()
-                                      queue_work(free_wq, ...)
+Neither pl08x->slave nor pl08x->memcpy sets DMA_PRIVATE or provides a
+device_release callback.  If dmaengine_ref_count is non-zero (e.g. after
+async_tx_init() before a deferred probe), dma_async_device_register() calls
+dma_chan_get() on each channel, taking extra device->ref references.
 
-The IRQ stays active until devres_release_all() runs after
-aml_dma_remove().  Neither dma_async_device_unregister() nor free_irq()
-kills vchan tasklets, so a rescheduled tasklet can touch freed aml_dma
-and queue onto the destroyed free_wq.
+If pl08x_of_register() then fails, dma_async_device_unregister() only drops
+the initial registration reference via dma_device_put().  Because channel
+references keep device->ref non-zero, dma_device_release() does not run
+list_del_rcu(&device->global_node) or synchronize_rcu().
 
-In addition, aml_dma_remove() does not halt active channels, so an
-in-flight IRQ calling aml_dma_start() can clear the interrupt mask and
-start a new transfer that runs across clk_disable_unprepare().
-
-Freeing the IRQ and halting active channels before calling
-tasklet_kill() would ensure tasklets finish before free_wq is destroyed.
+pl08x_probe() then immediately runs pl08x_free_virtual_channels() and
+kfree(pl08x), leaving freed dma_device entries linked on dma_device_list
+and causing use-after-free on later dmaengine operations.  Deferring
+teardown to a device_release callback would avoid freeing live objects.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261216191002.2963=
-792-1-lee@kernel.org?part=3D4
+792-1-lee@kernel.org?part=3D1
