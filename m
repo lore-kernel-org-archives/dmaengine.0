@@ -1,108 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797380195;
-	b=pnoPF6bDzCAasCZT05owrVLQ6ue7AzRcUP0DqlqMl3aKrSLUbC0KbMvzOBon+dMyhHlZ
-	 WfT6T2l7B1MIrkHPr23XUMPihsHJC/ia86N0BBIykQZVqKo03VI22IbhA1nzPt/xSQs2H
-	 0TXVg+sqrDXz7BxJzfqL/DrLyv48Nan81JyCaknQ1LF+B+GHFwgIL0qD58fHNmmsdAXRE
-	 kj1dAu2BJbSBkq7FGSE2C/damodJpn9mt0CcHWuX/bqRTsJOH1v/JjZbUFUw/sA+H08PV
-	 8NmhmdJm4O3MEIsqKLi9X4rBAeBP60ySW9ebpIysaueO8U6WgOs9YHjvPQZMqB+0F4g==
+	t=1797380197;
+	b=oZplx+i8NydRNrDwvOruk1k3m6gPn7LWgnJJChAneS93N22Avckl7ROk/gmu9gIGNse9
+	 YWvpNUFQnWsnVJKOQAsvzT8wJ5qHjOWQTz7nnVknhXXQy1NvnM0z+Gb/iz+q+fQeT/d0t
+	 xXEYMGE6tr+bW3VOovHTyPdlyjO8PygDgjZIfPHOColYOjbnuPzAuJexeTRGJl6EN5SY6
+	 4WiVzqpETQyIV7Jqvn8xN94QzNhXIJ/buFryuambwrz5X+SWgOY8S8ZnHVF03VQkbDEGm
+	 v5t7VPtsS6GCZifwyMwLGpJy8Yn1QX4/SpJBdg4+5Y6d86ZYOCWxmTVeqfaF3VXOfnw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797380195;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=vOMDiatla8yQZSk1ksz1I6yj8zi7bBUWkHjJOj1Wh3A=;
-	b=Sn1n6MUIAp26I+r5z1pxeUJl8Zy0YjN2w1XmkFiZeDOHUxzr5TYrDLxTr73DVPxEfM5p
-	 nCY+Rgw5hoztRyXChzpv+aiPwccfz/ijh5OxYXPr6F9NRXG7brE0+M2f+UJVZyUYICfz8
-	 NYxyu+Nd01kghb1kBfhEOcuH0LanhtGfVheoTwTpoYjsOzxoKrrtxdhKcLQiBvCB85lX4
-	 71M72mBlqhD4xZq/vdaomY6YEG1Wq6Y+wl7/S7sfig/559+5gSvHZ9JXRbolS/v/gBcef
-	 5PUQFGWmnJv+KnyiX03vkB0ZXau+gVpJGoXkcceXJedWX+iSPkeieNMQ5TXHdjAWxQA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797380197;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=B3TsGzW+ztLLfuCckgttFSio7SQF56uRMrGZRLC9d+4=;
+	b=l8cleCaLr231BfS7uIeGHfSU9WtQeZHF/TOeTeZ+I4QDDvNoeqvG/8M6vFvphz2G/8is
+	 VZ+yujU6lO0jbXMxTpskPwxIyzjpizr1ip66qj4OVNbfVn1wNVLrQ9n5mwwKRDoP419P5
+	 6Lm+Bm1/Ck5jkJA9o4t0vk0y+Vy/npMi9yxaqs7D/YVoQf1wpmX5DB7xM6HwWf17ghDGG
+	 0JA/kqkhd+heJfKaCCa6VK/7r3i6fUpaL7FEOPrKNa6cdUSV1pQKwGbPHistFYvDjpz44
+	 E2duBySmUlGJB8peMK7sPlFH0J4Jv/Eo95iuK5p7fKRKJvI45DFvfQl+SRuZN6pFbdA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b="Nlct/AfJ";
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=Rmla99HC;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZsPz9WgK;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53CB5606A322
-	for <dmaengine@vger.kernel.org>; Wed, 16 Dec 2026 00:16:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 53CB5606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34838606A327;
+	Wed, 16 Dec 2026 00:16:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Nlct/AfJ;
-	dkim=pass (2048-bit key, unprotected) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=Rmla99HC
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797380194;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=vOMDiatla8yQZSk1ksz1I6yj8zi7bBUWkHjJOj1Wh3A=;
-	b=Nlct/AfJgWGQt/JlMwQr5KSUfhZMjba3uh58VTXeK0j+HcSCvrSqEt94uKySixrg/Q/duy
-	wSwrDzXuFuyLiVa1/4upijjXtMCVOOVBSm+dypjhBLiAnQJkLEd2IjGX3OIXV/uhXz1zND
-	qLkMbFT8e8LBsosWOQZvFZNxsNHYsy4=
-Received: from mail-dy1-f198.google.com (mail-dy1-f198.google.com
- [74.125.82.198]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-274-472rByrjMt2TEEC9toberg-1; Wed, 16 Dec 2026 00:16:32 +0000
-X-MC-Unique: 472rByrjMt2TEEC9toberg-1
-X-Mimecast-MFC-AGG-ID: 472rByrjMt2TEEC9toberg_1797380192
-Received: by mail-dy1-f198.google.com with SMTP id 5a478bee46e88-38355b03cb8so1403201eec.0
-        for <dmaengine@vger.kernel.org>; Tue, 15 Dec 2026 16:16:32 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1797380191; x=1797984991; darn=vger.kernel.org;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=vOMDiatla8yQZSk1ksz1I6yj8zi7bBUWkHjJOj1Wh3A=;
-        b=Rmla99HCwiuNmN+Lj1+/2j815JXS3dnEDbgIQNiIre9VgzHXk86UcC8CKvRJ8o4SOC
-         INKELzMy1XjT/GVJUJYcPTZz3aMCO8aut4bJ/icuZBRQ5UUWzJXJJf79N3E0jXNng7b5
-         W2KcXzFkndhTPzaUKR/Zqn9H3bU7155wnPmnVsezhza7pi4SC1++9ZRiXZP/03Td1Hko
-         mTMTSlR04ra0gQiGKoEtGjGCt1caPUhrobrsBM98V69yV0/+Ss+LSXtd23ofxG7Ly3e+
-         KkPPEmT6M5tOfgGfNp8AJgynHQsg1BzY6TjRg+cQ2idzLTetXFcuBLn22VVt0LikUYwt
-         0CsQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797380191; x=1797984991;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=vOMDiatla8yQZSk1ksz1I6yj8zi7bBUWkHjJOj1Wh3A=;
-        b=pIAekB1WZadvJFzMT9sI6RHU6tTevq5mdGvd1o/bm0Hio9yOX6zjORF5S7WHbHRf6M
-         My5/axU8JOoLckwTj1MOcy314uykubMlSbc++wt2uOn0Ga7hTJjJPvMMKY8+i8VtIasw
-         GVrYLOyMzdvqOYy37eAuQ2FBT9jmjg9K0Pq1073CE9UVrvURDijgrO3Lg/XkQFXskcez
-         TWrvqV63JMWnp4eLKfCureQIYo0XQk+d/CeXu44OfmKjyBlGSCykbRk1NqyC1g5lYQj4
-         uuKf8JjwM4l1A4RfI+0AsrB7oONjZ88sHVIJWtpi03ugKjXFXGl3NwOTNYZU8OwM/VQW
-         Em0w==
-X-Forwarded-Encrypted: i=1; AL+hErFebNIpbtr+VLosDgIdQZ3Y0w3iBiXotc1dbM1sBj4VcqBcyd7YkHNGgM6TUr07I8Oam/HfXkkiDyk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGgle0PXlcEJGbeBGHo/FTlA9a1exb/WT+gkxEPcoeK1/S4Xwgh
-	oHQz8ww0OkL3vP5a/jqBrZEoVxAub/qit+Pqsn2r2GAb6yEmprze2Mwog3yx+kbHC40f/9ueAS9
-	OM0G2FjMBZnUxkAfglYAuMQVPVC+q39cTTKgEdQxbcyOjN89oe4wvLh6TGQrkCg==
-X-Gm-Gg: AZFdTZf827ZXTWKO+uPnOc9YQVdHm0fZUsNmrHxU4E0BtBgxwHw1VFJ64tEhpVTg48L
-	nLHaQg4BD8NrsiJnFIhuLGg/Zn4JDHJYfwZmSDasavmRXbt4c+VFn65VqEDUbOLkDaOsg+jypQ8
-	8oVGYgtF4+8dUoMcM7NLPiZOYJW8XneER18vLRl/uvSjSUjsYvh8lkg3zJPmJFtV26ig0tOl5h+
-	pyY6m4aq7oB9QYC3U4HjQ0lPMsxnIw1suRJy52mcF6v5q33/6YdST7hXsAqVvHAchqAI0+ibumz
-	3gKMkv7bhrE8NEyAOpCAQFsrUNDFqjcuOnUa4cXzO9hA0fEG+LWzMGZo3y4VPNPNk7lIXD5Sn4U
-	lJ7thegQfHq8tWy9LM7SlVtyL9d0hjsMAHYrc9XEmu0lmLtcjazYfsrcIIh42kNepDQYXtvC+3s
-	3XNd9l2HWPng5QNokAejxLyrkyl0s=
-X-Received: by 2002:a05:693c:88da:20b0:387:52b8:e54f with SMTP id 5a478bee46e88-38a575fcd99mr323436eec.10.1797380191438;
-        Tue, 15 Dec 2026 16:16:31 -0800 (PST)
-X-Received: by 2002:a05:693c:88da:20b0:387:52b8:e54f with SMTP id 5a478bee46e88-38a575fcd99mr323387eec.10.1797380190879;
-        Tue, 15 Dec 2026 16:16:30 -0800 (PST)
-Received: from bmasney-x1.rmtuswv.csb ([69.43.42.202])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a419cdbf8sm7884798eec.6.2026.12.15.16.16.27
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 16:16:30 -0800 (PST)
-From: Brian Masney <bmasney@redhat.com>
-Subject: [PATCH v2 0/3] dmaengine: convert to subsys_platform_driver() and
- subsys_platform_driver_probe()
-Date: Tue, 15 Dec 2026 19:15:56 -0500
-Message-Id: <20261215-dmaengine-subsys-v2-0-3b1313a6c2cd@redhat.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZsPz9WgK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 194421F0156A;
+	Wed, 16 Dec 2026 00:16:36 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797380196;
+	bh=B3TsGzW+ztLLfuCckgttFSio7SQF56uRMrGZRLC9d+4=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=ZsPz9WgKHsbvif56iMvLnoMYALDULZQd77TqYWuVEE+QzpfUwidkUg8fkR1iE5BDP
+	 PAe06B4/ZT6fYeLIp6kqu5uoxEvckotHkEnDk0WidQOVhl+KbFVw6X1htzgah0YF2d
+	 zjw1QtTTBSjSMGIfJ4h0L9ckSQqxM4o/PbauvlaiMD5vrfb6+Blp+SDpRlvssoz+3J
+	 VrBIqqaWb96RhVpi7XR7r7/oXu/T7QCQmvH8FzRh+mN11Wt62H2EjmFaaIIlqlz/c2
+	 kh0uA7Ya71+ijDMoopN1PUTL0Go/9qVCfam8M1spLieHde/+Qi+l0CGXGOVOcbzIUw
+	 9NEhow0vSX6QQ==
+Message-ID: <sashiko-outbox-271681@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v5 02/16] dmaengine: sun6i: use the channel pause enable
+ bit
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "James Hilliard" <james.hilliard1@gmail.com>
+Cc: dmaengine@vger.kernel.org, linux-sunxi@lists.linux.dev, vkoul@kernel.org, Frank.Li@kernel.org
+In-Reply-To: <20261215-submit-sun6i-dma-lifetime-next-v1-v5-2-71b695390a7b@gmail.com>
+References: <20261215-submit-sun6i-dma-lifetime-next-v1-v5-0-71b695390a7b@gmail.com>
+ <20261215-submit-sun6i-dma-lifetime-next-v1-v5-2-71b695390a7b@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: dmaengine@vger.kernel.org
 List-Id: <dmaengine.vger.kernel.org>
 List-Post: <mailto:dmaengine@vger.kernel.org>
@@ -112,77 +61,87 @@ List-Unsubscribe: <mailto:dmaengine+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:dmaengine+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/2WNQQ6CMBBFr0JmbU2nKBhX3sOwgHYKY0IxHSQSw
- t0tGFcuX/L++wsIRSaBa7ZApImFh5DAHDKwXR1aUuwSg9GmQNRn5fqaQsuBlLwamUWhsyUWmGu
- PJ0izZyTP7z15r76czAfZcetsRscyDnHePyfcvF+++M9PqLQqL5rIucbn5G+RXFePRzv0UK3r+
- gHYOZrRwwAAAA==
-X-Change-ID: 20261105-dmaengine-subsys-1dc716130f14
-To: Ludovic Desroches <ludovic.desroches@microchip.com>, 
- Vinod Koul <vkoul@kernel.org>, Frank Li <Frank.Li@kernel.org>, 
- Paul Cercueil <paul@crapouillou.net>, Viresh Kumar <vireshk@kernel.org>, 
- Andy Shevchenko <andriy.shevchenko@linux.intel.com>, 
- =?utf-8?q?Andreas_F=C3=A4rber?= <afaerber@suse.de>, 
- Manivannan Sadhasivam <mani@kernel.org>, Paul Walmsley <pjw@kernel.org>, 
- Samuel Holland <samuel.holland@sifive.com>, 
- Vignesh Raghavendra <vigneshr@ti.com>, 
- Sascha Hauer <s.hauer@pengutronix.de>, 
- Pengutronix Kernel Team <kernel@pengutronix.de>, 
- Fabio Estevam <festevam@gmail.com>, Linus Walleij <linusw@kernel.org>, 
- Zhang Wei <zw@zh-kernel.org>
-Cc: linux-arm-kernel@lists.infradead.org, dmaengine@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-mips@vger.kernel.org, 
- imx@lists.linux.dev, linux-actions@lists.infradead.org, 
- linux-riscv@lists.infradead.org, linuxppc-dev@lists.ozlabs.org, 
- Brian Masney <bmasney@redhat.com>, Frank Li <Frank.Li@nxp.com>
-X-Mailer: b4 0.17-dev-7ca47
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1581; i=bmasney@redhat.com;
- s=20250903; h=from:subject:message-id;
- bh=vWC1hF9/D8PQuS0lvw4agVr53R92crZh0ACLAT7qYsI=;
- b=owGbwMvMwCW2/dJd9di6A+2Mp9WSGLIVb/iG/sudOjV51aGcPSVrPdc53O2MkjKX+b5irev1p
- J3cEg/6O0pZGMS4GGTFFFmW5BoVRKSusr13R5MFZg4rE8gQBi5OAZiI8h9GhhOavSzh3xTbFz6w
- rvXfEuImyhRbs/CEhFnvnvWNbtO8exj+1+r+n5flZDt3Ssx+m8bFvSb3HrctPvS/lashXWDGFaO
- FfAA=
-X-Developer-Key: i=bmasney@redhat.com; a=openpgp;
- fpr=A46D32705865AA3DDEDC2904B7D2DD275D7EC087
+Date: Wed, 16 Dec 2026 00:16:35 +0000
 
-Reduce boilerplate code in these drivers and convert them over to use
-the macros subsys_platform_driver() and subsys_platform_driver_probe().
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] dmaengine: sun6i: sticky DMA_CHAN_PAUSE stalls reassigned
+  physical channels
+- [Medium] dmaengine: sun6i: unlocked sun6i_dma_pause() races with
+  channel reassignment
+--
 
-Signed-off-by: Brian Masney <bmasney@redhat.com>
----
-Changes in v2:
-- Rebased onto next-20261215
-- Link to v1: https://patch.msgid.link/20261106-dmaengine-subsys-v1-0-780eeddbf3ef@redhat.com
+commit 37e7ab48a648f5f065b6780e155a3476b39535a9
+Author: James Hilliard <james.hilliard1@gmail.com>
 
----
-Brian Masney (3):
-      dmaengine: convert to subsys_platform_driver()
-      dmaengine: convert to subsys_platform_driver_probe()
-      dmaengine: fsldma: convert to subsys_platform_driver()
+dmaengine: sun6i: use the channel pause enable bit
 
- drivers/dma/at_xdmac.c          | 12 +-----------
- drivers/dma/bestcomm/bestcomm.c | 18 +-----------------
- drivers/dma/dma-jz4780.c        | 12 +-----------
- drivers/dma/dw/platform.c       | 12 +-----------
- drivers/dma/fsl-edma-main.c     | 12 +-----------
- drivers/dma/fsldma.c            | 14 +-------------
- drivers/dma/imx-dma.c           |  6 +-----
- drivers/dma/mcf-edma-main.c     | 12 +-----------
- drivers/dma/moxart-dma.c        | 12 +-----------
- drivers/dma/owl-dma.c           | 12 +-----------
- drivers/dma/sa11x0-dma.c        | 12 +-----------
- drivers/dma/sf-pdma/sf-pdma.c   | 14 +-------------
- drivers/dma/ste_dma40.c         |  6 +-----
- drivers/dma/ti/omap-dma.c       | 12 +-----------
- 14 files changed, 14 insertions(+), 152 deletions(-)
----
-base-commit: 25e3826fd0e2526f64bf8b664a2da5ea970c2ef0
-base-tree: git://git.kernel.org/pub/scm/linux/kernel/git/next/linux-next.git master
-change-id: 20261105-dmaengine-subsys-1dc716130f14
+This commit changes DMA_CHAN_PAUSE_PAUSE from BIT(1) to BIT(0) so that
+sun6i_dma_pause() writes the hardware pause enable bit instead of a
+reserved bit.
 
-Best regards,
---  
-Brian Masney <bmasney@redhat.com>
+> diff --git a/drivers/dma/sun6i-dma.c b/drivers/dma/sun6i-dma.c
+> index 495bf2e239de7..a57f530c6f70c 100644
+> --- a/drivers/dma/sun6i-dma.c
+> +++ b/drivers/dma/sun6i-dma.c
+> @@ -71,7 +71,7 @@
+>  #define DMA_CHAN_ENABLE_STOP		0
+> =20
+>  #define DMA_CHAN_PAUSE		0x04
+> -#define DMA_CHAN_PAUSE_PAUSE		BIT(1)
+> +#define DMA_CHAN_PAUSE_PAUSE		BIT(0)
+>  #define DMA_CHAN_PAUSE_RESUME		0
+> =20
+>  #define DMA_CHAN_LLI_ADDR	0x08
 
+[Severity: Medium]
+Can activating BIT(0) here leave DMA_CHAN_PAUSE latched on a released
+physical channel and stall the next peripheral that reuses it?
+
+When a transfer completes, sun6i_dma_interrupt() sets pchan->done and
+schedules sdev->task while keeping vchan->phy attached.  If a client such
+as serial8250_rx_dma_flush() calls dmaengine_pause() before
+sun6i_dma_tasklet() runs, sun6i_dma_pause() writes BIT(0) to
+DMA_CHAN_PAUSE.
+
+sun6i_dma_tasklet() then detaches and frees pchan without writing
+DMA_CHAN_PAUSE_RESUME, so the client's later sun6i_dma_terminate_all()
+sees vchan->phy =3D=3D NULL and skips clearing it.  Because
+sun6i_dma_start_desc() does not clear DMA_CHAN_PAUSE either, the next
+virtual channel assigned to that pchan stalls until it times out.
+
+This is fixed later in the series by commit "dmaengine: sun6i: track
+paused virtual channels", so ordering this patch after it (or clearing
+DMA_CHAN_PAUSE on channel release first) would avoid regressions during
+bisect and in standalone stable backports.
+
+[Severity: Medium]
+With BIT(0) active, can the unlocked write in sun6i_dma_pause() race with
+sun6i_dma_tasklet() and halt an unrelated channel?
+
+sun6i_dma_pause() reads vchan->phy and writes DMA_CHAN_PAUSE without
+holding sdev->lock or vchan->vc.lock:
+
+CPU0                              CPU1
+sun6i_dma_pause(vchanA)
+  pchan =3D vchanA->phy
+                                  sun6i_dma_tasklet()
+                                    vchanA->phy =3D NULL
+                                    pchan->vchan =3D NULL
+                                    pchan->vchan =3D vchanB
+                                    vchanB->phy =3D pchan
+                                    sun6i_dma_start_desc(vchanB)
+  writel(DMA_CHAN_PAUSE_PAUSE,
+         pchan->base + DMA_CHAN_PAUSE)  <-- stalls vchanB
+
+Because vchanA->phy is already NULL, vchanA's subsequent resume or
+terminate will not clear DMA_CHAN_PAUSE, leaving vchanB stalled until it
+times out.
+
+This race is fixed later in the series by commit "dmaengine: sun6i:
+serialize physical channel ownership", so ordering this change after it
+would preserve bisectability and standalone stable backports.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215-submit-sun=
+6i-dma-lifetime-next-v1-v5-0-71b695390a7b@gmail.com?part=3D2
