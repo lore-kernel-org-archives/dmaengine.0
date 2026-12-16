@@ -1,113 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797439105;
-	b=Z+V6tnaUwv6aPXExFPaweF3/YkpXBZHDa6NVmXXE0p3LlN2ES51bLaxPpi4N1LnDjkGe
-	 6mUd/Ab9qSTjuc8ppeg/8+zOevLnuX/JQI2tXaIcyRk333QGWIb03ZRlMWm5SvZbPItnU
-	 ZGnmhSv3XiFXDl7EC3qL4AaFZOtdgENIV0NKqBngkUnaEfCw3weM0YzlJa++18rJpdGzC
-	 LHAbCfCdAIOo+nOLP10PExxb0ezhC84yhrqfTzkweIVzWj51varb0wCtvmRMvIV6078ms
-	 nJcgOArVIazZOEZobHqNZONfTfv7filYeOF1d3qWjaVKRFMJSVH0XfYw4Dr0r/0toug==
+	t=1797443195;
+	b=KF1eXrIOwZDhdCT+p3xf2k/wpZdwU+EnF0qyKyQEu4nSvJNvNxnLKeZvBJU50zeiO7Va
+	 LTR0ShlEdxntsVMhOjb0Hg7W1x7tjakqlowWETeEVcOrzgq3QQ26mADwUepoqztIEF0IY
+	 9SOZJ/yvrFppfdd7d+9KB5p5l/02m8Rh4jSrclSGeThU7OfvyFjUfioQd2JQDidHhV0ft
+	 Oiwo5r1SbWs+zNeZWXyK+f+kLXLT7VK6RJbcK0R3/dZaxnmfiDo1xazPcEEB+JBA/2dxw
+	 bo8U1kWCdCU/O3n2Z6NkgoR1hD7g/sXUmsMO7LFDridkdwbhMmOvzhuXG14qbfHEMPw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797439105;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797443195;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:X-Google-Original-From:Date:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=WopnT5UUEsxIQV3zyBcgWUVJ3eOuofQ1YLKINyOLtzs=;
-	b=LBOn7KJbFAwEwDHlG4amJt/o59ygHRiCTX02DdVuzWXvFhQfurjIMQSGg3QDi2mX25/u
-	 +5tX5fevSeO5XeJa/ekCUDMNtlG2OT5sVNqPdXzUGYYUUGytzPCHL9UF9P3RY8jWYn/iE
-	 3aTlE7tun9CK7PPSTsJ7E/j4AJu/GwstA9XgUo7dzH3SoxbpdlY7G/9go+6Fo2xOJfiy4
-	 wMw5nB446PDPBJ7vXA566hBTSEereWyj1bx6smLwdYbCrknZB/gUb9nqBh03qcSmzRT3f
-	 AQl7bc5PP3TFD/iA7Z6vjaJofANtYPyUmER5FjWU9cEPGwm1nJI18yzFkYF2klF1Dmg==
+	 MIME-Version:Subject:From:To:Cc:In-Reply-To:References:Date:
+	 Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=PAWlNMl7T8r2bDBv6BDeQg/ZsXLayj5IrTWjguAOvpA=;
+	b=0s5eACvGBJZavilGI8373r1qVaK/ND6A5+ms53f1Jk3aZ+7InYWvmu6CUm9pWmlubH5e
+	 otk6d+m8zXXt4kW4A7mVpsZfJuhnYZAob2dEiJps+OrO79SuMAkHY3+eaMqgagRod0vko
+	 T+lWUiF1/oQEZyQwOrC2JwgFthLBM7Ls8z8hnYbvlwsecd2cDLGl+jyNEGE8Zyl55Ajzv
+	 hrON8ukhBU3FD14eff73cF3P+N2OC0xq3wJ4yjVhERJW31K6+zonbO4hrz2erm944FM6u
+	 kSMqacygGTqUlRRhevYZ+pl0urm7WJfXZmB+J8SQQs7Nzsm3u8/EeixTapRiAKrHdAQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.com;
-	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=TJhLMll1;
-	arc=none smtp.remote-ip=209.85.128.53
-Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
+	dmarc=pass header.from=rivian.com;
+	spf=pass smtp.mailfrom=rivian.com;
+	dkim=pass header.d=rivian.com header.i=@rivian.com header.a=rsa-sha256 header.s=google header.b=ojowZIxD;
+	arc=none smtp.remote-ip=209.85.214.178
+Received: from mail-pl1-f178.google.com (mail-pl1-f178.google.com [209.85.214.178])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2CD3606A320
-	for <dmaengine@vger.kernel.org>; Wed, 16 Dec 2026 16:38:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B2CD3606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2EB39606A324
+	for <dmaengine@vger.kernel.org>; Wed, 16 Dec 2026 17:46:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2EB39606A324
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=rivian.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rivian.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=TJhLMll1
-Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-49d05d51553so16419965e9.2
-        for <dmaengine@vger.kernel.org>; Wed, 16 Dec 2026 08:38:24 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=rivian.com header.i=@rivian.com header.a=rsa-sha256 header.s=google header.b=ojowZIxD
+Received: by mail-pl1-f178.google.com with SMTP id d9443c01a7336-2f402a5e13bso13473405ad.0
+        for <dmaengine@vger.kernel.org>; Wed, 16 Dec 2026 09:46:34 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1797439103; x=1798043903; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:date:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=WopnT5UUEsxIQV3zyBcgWUVJ3eOuofQ1YLKINyOLtzs=;
-        b=TJhLMll1t8HiyD9TMNPtBErGnmUyBXAFETtDuJ3Qj80iTrM9/rXpZIQ7P9+5Qi1bg7
-         GKCzh5SKGk3VLRcYW0z04g6ojC+594autBS0s444VVuZ+wLa259O8esL5dLpdXo4ABiD
-         88RObyicVv1eHDdW1AYi7P3GAsw2VwcN/cB1yUtCiTwhbmoBC6rMPQRwJ8ZwPqIAiRPA
-         SZoavlE8N3S9dkDWzoLHr3EUUF+5CZWi1qqSvFn7rodteAKU756p929zDsvtdk9SiT98
-         p3Te+2Xt7L/wlIIzdT8KxYN9TKOLvQoxz32kWbVpaReZX6BRVZZYf6oKFJajtiLcb9xK
-         ORHw==
+        d=rivian.com; s=google; t=1797443194; x=1798047994; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:message-id:date:references
+         :in-reply-to:cc:to:from:subject:mime-version:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=PAWlNMl7T8r2bDBv6BDeQg/ZsXLayj5IrTWjguAOvpA=;
+        b=ojowZIxDjR+JJR2YTrmRyFfdIAmCj4zhTx5i5GmSmlfLNjx+fP4U0SFxz6LJdvm6wa
+         /7pOmGVrkabpLYW5JZ0RnBTSwbnjlSRq41h7K4ZFCRBa9tilRm/QIU2/OxZnOzgTtvMm
+         eXKugODUEP88Hyxk1hePVFC2oX8B/J6UcKkwrQO/hdAK/ksZMLzSsQFmUOkUGls7nZWy
+         29g17sMKPfyIOt6bheJYSx7Auh2rkJhDSCIVilJYsWxZ9GAYaHkhDDOT8nmP+QsINUp3
+         Znmgyt/Auz9suUSNXC6dz5RHENr3UVC6KG/RR0OTgluzqAp7pz56XBhUOI4j27ZTeELs
+         q4ew==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797439103; x=1798043903;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:date:from:x-gm-gg
+        d=1e100.net; s=20260707; t=1797443194; x=1798047994;
+        h=content-transfer-encoding:content-type:message-id:date:references
+         :in-reply-to:cc:to:from:subject:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=WopnT5UUEsxIQV3zyBcgWUVJ3eOuofQ1YLKINyOLtzs=;
-        b=bGuhsEYSRdQHSv6lH3hKbCmQm5Uq0kkZBDl4aBF30DVIlEUU10pZkkfVRIcS1BFK0H
-         MiPPB2nQJolvexq2NZjq+Mmrg0CY+6SSeozFuklR2v789lTpGmYcZw3vCh6kBLoxX/mK
-         otHlLxfEYzovIjVSUrfQaax4EjweoC/oYCCvrAs4XWnQi/HKvk+HaVa++glq2ravJNnT
-         EpuZ9jGmaAwY0H2LET3S2AF7tGfpW/JuQ+Q7yPSe/OWKd7P0Jze5rDmC4tnC3/fTRxEJ
-         ODEvpLLLn4oYoWI58HiSHHs0SP9l7bpIyo/zNo85peAN4MtW1votAsUG44WsFWpqm2eZ
-         czWA==
-X-Forwarded-Encrypted: i=1; AL+hErHGwIIvYihKsu5mib7/hE5lPgKJjOu7eZSpvJ0Q25Zw2bepJosnUMSZj/EKPkI7MCZPQySXA2Nr+0Q=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGmU7uLrQw2PzKfERX4TNEf16hPnvfIeD8/jSzzNmtuRyPbWX4J
-	Mt0lCS6vmGEZ4EawzAVM742s3xt+TT1ltjfX2+A7n5vrA+JT7yDXQ/bTExEE2uZEY2k=
-X-Gm-Gg: AZFdTZeeSNXXCQXXjF/4BT47gZXsUpggErrL7FY4kiWc7weDJvCOKVxzmm/NKmQfZJY
-	K5DibVwTBsX2O41S8S3KSs5gZpIgLnEtd0RuvoJNkOTHbtUZDIvT1s1jd5ttOQfJypyq/VUPw3f
-	ETAhUaQHDXG7dsKH8Ff0boyWubtv9Qp+mKiWI3kbY6gKxvils6vvGz0uOVBeWdV6wa/BCNMelJd
-	Y3Y4eHuYzIHCQEqu5/8ev2r4WT6YGvAX12hW4TgFWZvfhm7aIOqs+8sotLdSCmwQhElebNgtDdH
-	D30CWWDRLnhV9xysqjrJYgyXEpxJp5k+k3ucisi6GpGx4I2rCd1XQXyBUhwJtFgR8ECjTGbuh4X
-	b94C+22t0N+UotHMO6sje1tVkD4lN1tUBunPK6GsgI9q8uwMibTGiILmSnJnmxSCSU+wrbCelvy
-	HL6BcFRrkae/F2FFbLqoK6Wnl3YYKYDmAAQ0ypxl+3szHgHPqpE8v4Uks5Va41B/VJo5+WuoXJQ
-	zfs4sDXXMAgptTAR75wEkkU1NcpXqT3mhjYiOoIT+3mCz+FTA3rJf2Q63MhXZreNC4CBp+FO7//
-	C5yjWPLSYO7j5OjcFWNmGNzraMNjbw+7P6iXJQmKiu2ZsZusFQ==
-X-Received: by 2002:a05:600c:a10d:b0:4bd:9759:e2d with SMTP id 5b1f17b1804b1-4bd9759104emr26525295e9.2.1797439103035;
-        Wed, 16 Dec 2026 08:38:23 -0800 (PST)
-Received: from localhost ([195.94.148.180])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd928130efsm53522955e9.0.2026.12.16.08.38.22
+        bh=PAWlNMl7T8r2bDBv6BDeQg/ZsXLayj5IrTWjguAOvpA=;
+        b=xWyEYifV24tBLmpH/TeflBpwi5WDCvPd5EDnHMqHJW360JuWdhQvobyPZU8zyHgdpS
+         Er0efiozzRuBygG1ufrTxlEDm1UOTzYY5bjbAzU/NM74pbd3BLQ+KNiLak/MNVz9pif9
+         6+7A+sG6CAN07v69uyPbnNwY8RAVMxergxjAiFsvlDq9GMb0wggN6NAvPWgIBAAOR98O
+         5MTh9Heg7MGo3L/0oeHaDj2P5Y6R+Ca+JirjWfb/IWZlFSgAK6HxUdaFDk8o4W0d0v3N
+         NuwBIXhFd651AAYqpgaAnX96qWHHTbVs2XkdELcbWn8ZquSlMPEjKDG3VLjlNV+pKRk1
+         bDHg==
+X-Forwarded-Encrypted: i=1; AL+hErH3sNs1GJfwFEohKL1NVmaI0SMOnN8O1aVw+igv8gzFdm6ITRqc/Lu8vpbD68Lk/bSCWnO0LPZo2gg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHXRLDtUm72WU8ZsNIP4+v5pNZ2uhi9f2UQwjcN5c/bt5YG7Kn/
+	FEP1SJmwEP42100YIVVcoKnWvIZtHatVhlYmSHK04ESfD0PvnJKuf5P14rlIGgcvpylrw9Q2ijR
+	iEnQ7fbQ8Rqq4CV0O2yG9KIY29El9TEv7mOEMtYJTVmozVMYbdMpjApU=
+X-Gm-Gg: AZFdTZc8RfSoF0sM2HslkTjQqokj7oidiH3LPbZ8TsO8fUgCIKZoPlzNBAqmmuSTxOh
+	AbrsZaF83qD30pAOZuUw4EpmyATVBdQciy0aeEySSe9MEjppdkwdOWDdjdBCjdkTp88Su3XZMcQ
+	kMxoDsf21icjEHGlPUERElucjZRR6KZR+twJNxjPOksbRWPQTVNr+LkBEIjkhVFOi3iVNftRgNc
+	4F+bDFRAhOlH/LxEgLAL7YJL40gJI95LX3Qvch/X2Dgcs52dTFsxH59t6x3NL46HnYZndG4RDeB
+	QXCIKt3j/wyq2+N0gSaL7V7vsnmhh/ki4hgl2sG4FcNLfyUEVm83735BxpxvIqgkNWzK8GLxOLh
+	4rr/UxxKSPYJvFFc4kJtZyD4JO4kBen6QiP+khQIouA745e7mE9MWuRV2BlhsSVnBbSvLhcg0Gf
+	dNYpfmdMTyN+UEVylo0cWrIyrm5e3TXR4i2TULHzsNjizLjSuCJMKO5vjG7/9jXeu1r/wKbzTP2
+	78hSKdoCx9GFzIHEzko7Cq9rz2bBjzz7HFmxzeB2YU7Mta9s6xlY4+R2wJNpJZ5TPC1Oc62mpAD
+	GImth/37oO5wCiSyqNCMBwWU8UcHrQsAcGtAT2D2yPjb+s/8WNXSN7u1IwYHngpddwbQ0hBtwGr
+	rrsebE+dpXZQa3UbhH3h14DTfmHKfkw7I5F0f/zyU36WpZB7Q+3xXB5oOREDjA8rEPJbNt4eGmJ
+	ZMBw==
+X-Received: by 2002:a17:902:dacb:b0:2f1:4efb:5636 with SMTP id d9443c01a7336-2f52129f84fmr31656775ad.61.1797443194255;
+        Wed, 16 Dec 2026 09:46:34 -0800 (PST)
+Received: from ip-10-198-159-19.us-west-2.compute.internal (ec2-44-232-128-107.us-west-2.compute.amazonaws.com. [44.232.128.107])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f509a58521sm51971495ad.36.2026.12.16.09.46.33
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 08:38:22 -0800 (PST)
-From: Andrea della Porta <andrea.porta@suse.com>
-X-Google-Original-From: Andrea della Porta <aporta@suse.de>
-Date: Wed, 16 Dec 2026 17:42:28 +0100
-To: Frank Li <Frank.li@oss.nxp.com>
-Cc: Andrea della Porta <andrea.porta@suse.com>,
-	Vinod Koul <vkoul@kernel.org>, Frank Li <Frank.Li@kernel.org>,
-	dmaengine@vger.kernel.org, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org,
-	Florian Fainelli <florian.fainelli@broadcom.com>,
-	Ray Jui <rjui@broadcom.com>, Scott Branden <sbranden@broadcom.com>,
-	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>,
-	Saenz Julienne <nsaenz@kernel.org>,
-	Stefan Wahren <wahrenst@gmx.net>,
-	Dave Stevenson <dave.stevenson@raspberrypi.com>,
-	Phil Elwell <phil@raspberrypi.com>,
-	Dom Cobley <popcornmix@gmail.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Robin Murphy <robin.murphy@arm.com>,
-	linux-rpi-kernel@lists.infradead.org,
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v4 05/28] dmaengine: bcm2835: Support dma flags for
- multi-beat burst
-Message-ID: <ayK_dMIvqaPo8fMX@apocalypse>
-References: <20261127122236.4976-1-andrea.porta@suse.com>
- <20261127122236.4976-6-andrea.porta@suse.com>
- <axCioYSJjW4EAXd8@SMW015318>
- <axqVdCya06yQCp6s@apocalypse>
- <axxwzJPaGfaXOhBM@SMW015318>
+        Wed, 16 Dec 2026 09:46:34 -0800 (PST)
 X-Mailing-List: dmaengine@vger.kernel.org
 List-Id: <dmaengine.vger.kernel.org>
 List-Post: <mailto:dmaengine@vger.kernel.org>
@@ -117,137 +92,92 @@ List-Unsubscribe: <mailto:dmaengine+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:dmaengine+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <axxwzJPaGfaXOhBM@SMW015318>
+Subject: Re: [PATCH v4 1/2] dt-bindings: dma: snps,dw-axi-dmac: add
+ snps,axi-dma-2.03a
+From: Roland Dreier <rolanddreier@rivian.com>
+To: Krzysztof Kozlowski <krzk@kernel.org>
+Cc: Baineng Shou <shoubaineng@gmail.com>, vkoul@kernel.org, robh@kernel.org, 
+ krzk+dt@kernel.org, conor+dt@kernel.org, Eugeniy.Paltsev@synopsys.com, 
+ Frank.Li@kernel.org, dmaengine@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org
+In-Reply-To: <20261214-durable-toucanet-of-masquerade-4fc345@quoll>
+References: <20261210065513.429109-1-shoubaineng@gmail.com>
+ <20261210065513.429109-2-shoubaineng@gmail.com>
+ <20261214-durable-toucanet-of-masquerade-4fc345@quoll>
+Date: Wed, 16 Dec 2026 17:46:31 +0000
+Message-Id: <179744319136.1414552.517727044591802108.b4-reply@b4>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797443191; l=1807;
+ i=rolanddreier@rivian.com; s=20260814; h=from:subject:message-id;
+ bh=f8h0KgZtWDxs69P56qMp+1oByswsN1b8MkaAi2TgrsI=;
+ b=vavPTvQ5cqniaZmxGK3ab8w40Cm3cvQRyyo9juJ9FTdcCyGxPdQQjMF1J6GmKxx3zX5bz3iEA
+ Py2gNDs2jBYCZUdf/7r4CVtTBc+lDqGpiwq8H+bPUgCr7ZKzE8c7ToW
+X-Developer-Key: i=rolanddreier@rivian.com; a=ed25519;
+ pk=C7SBXsDIlarq7BpINqyDL67XV/AGNqNt09NCCpFcExk=
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Hi Frank,
+On 2026-12-14 11:29 +0100, Krzysztof Kozlowski wrote:
+> On Thu, Dec 10, 2026 at 02:55:12PM +0800, Baineng Shou wrote:
+> > Add the snps,axi-dma-2.03a compatible for the 2.03a IP, which carries
+> > the CHx_CFG SRC/DST_OSR_LMT fields absent from the 1.01a register map.
+>=20
+> I think more of non-soc implementations are discouraged. You kind of
+> received already feedback that a specific compatible is expected.
 
-On 15:53 Fri 11 Dec     , Frank Li wrote:
-> On Thu, Dec 10, 2026 at 01:05:08PM +0100, Andrea della Porta wrote:
-> > Hi Frank,
-> >
-> > On 16:58 Wed 02 Dec     , Frank Li wrote:
-> > > On Fri, Nov 27, 2026 at 01:21:55PM +0100, Andrea della Porta wrote:
-> > > > From: Dom Cobley <popcornmix@gmail.com>
-> > > >
-> > > > Use bit 30 of the dreq value to enable multi-beat bursts on a channel.
-> > > > This improves DMA performance and is required for HDMI audio.
-> > > >
-> > > > Signed-off-by: Dom Cobley <popcornmix@gmail.com>
-> > > > Signed-off-by: Andrea della Porta <andrea.porta@suse.com>
-> > > > ---
-> > > >  drivers/dma/bcm2835-dma.c | 12 ++++++++----
-> > > >  1 file changed, 8 insertions(+), 4 deletions(-)
-> > > >
-> > > > diff --git a/drivers/dma/bcm2835-dma.c b/drivers/dma/bcm2835-dma.c
-> > > > index 7bd1fbb2c36d..d65a93be5fa1 100644
-> > > > --- a/drivers/dma/bcm2835-dma.c
-> > > > +++ b/drivers/dma/bcm2835-dma.c
-> > > > @@ -165,6 +165,8 @@ struct bcm2835_desc {
-> > > >  			BCM2835_DMA_S_WIDTH : 0)
-> > > >  #define WIDE_DEST(x) (((x) & BCM2835_DMA_FLAG_WIDE_DEST) ? \
-> > > >  		      BCM2835_DMA_D_WIDTH : 0)
-> > > > +#define BURST_LENGTH(x) (((x) & BCM2835_DMA_FLAG_BURST) ? \
-> > > > +			 BCM2835_DMA_BURST_LENGTH(3) : 0)
-> > >
-> > > look like burst length is 2bit, why only use at bit30 to controller it?
-> >
-> > Actually, the burst length is 4 bits. I agree this is a little ackish (just
-> > like all the other flags added to the DREQ cell of the DMA node, as already
-> > pointed out by Stefan), and we should change thisi to allow for all the possible
-> > burst values.
-> > Moreover, this is the right moment to do the changes, before freezing the DT
-> > bindings which are ABI: those flags are documented there. Regarding this, it
-> > would be great to have a feedback from a maintainer to this:
-> > https://lore.kernel.org/all/axa_JW8F6yQPeZHX@apocalypse/ - should we move the
-> > flags out of DREQ cell adding a new dma cell? And in case we want to add the
-> > new cell, should we maintain the downstream encoding as a (undocumented) fallback?
-> 
-> New cell look better.
+We have another SoC using DW_axi_dmac where this would help, but just
+increasing SRC_OSR_LMT and DST_OSR_LMT alone isn't enough. In our case
+the IP was synthesized with unique AXI IDs enabled, so we need to
+increase RD_UID and WR_UID too.
 
-Ack.
+Does X5 have unique IDs enabled in its engine?
 
-> 
-> >
-> > We should also ponder about the cons, and I'm not only referring to
-> > compatibility with downstream, which is a desirable 'feature' from the
-> > user perspective. Please see below.
-> >
-> > >
-> > > why not use dma_slave_config to set burst length?
-> >
-> > We can easily implement the maxburst field passed via dma_slave_config, maybe
-> > falling back to the proposed ackish beahaviour (if we decide compatibility
-> > is important) in case maxburst is not set by the consumer.
-> 
-> I perfer use standard dma_slave_config()
+Definitely interested in getting this work into the kernel - we saw
+these big improvements (MB/sec) increasing read/write limits (both OSR
+and UID) and doing single-channel 4MB memcpy:
 
-Fine. I'll fix all the affected drivers then. For all changes, I'll assume
-the kernel can't be used with downstream DT.
+                                1/1     4/1     1/8     4/8
+    Local DRAM to local DRAM   1826    2084    1826    5164
+    PCIe host to local DRAM     850    2118     849    3157
+    Local DRAM to PCIe host    1836    2022    1848    5866
 
-Regards,
-Andrea
+(just changing SRC_OSR without RD_UID, or vice versa did not move perf
+for us, because we need both outstanding reads and UID slots)
 
-> 
-> Frank
-> 
-> >
-> > In that case though, we'll have to fix all the consumer drivers:
-> >
-> > - bcm2835-i2s.c: it sets maxburst=2 but DREQ threshold to 1, which is a bug
-> >   to be fixed.
-> > - spi-bcm2835.c: dma_slave_config is allocated on stack and maxburst field
-> >   are not initialized, so the DMA controller will set arbitrary value for
-> >   the burst, causing all sorts of havoc.
-> > - vc4_hdmi.c: it also currently sets maxburst=2, we should adjust that value
-> >   based on the SoC: 1 beat on BCM28* and 4 beats on BCM27*, presumably
-> >   discriminating based on compatible.
-> >
-> >
-> > I think all the aforementioned issue are quite easy to be fixed, please let
-> > me know what your preferences are.
-> >
-> > Many thanks,
-> > Andrea
-> >
-> > >
-> > > Frank
-> > >
-> > > >
-> > > >  /* debug register bits */
-> > > >  #define BCM2835_DMA_DEBUG_LAST_NOT_SET_ERR	BIT(0)
-> > > > @@ -630,7 +632,8 @@ static struct dma_async_tx_descriptor *bcm2835_dma_prep_dma_memcpy(
-> > > >  	struct bcm2835_chan *c = to_bcm2835_dma_chan(chan);
-> > > >  	struct bcm2835_desc *d;
-> > > >  	u32 info = BCM2835_DMA_D_INC | BCM2835_DMA_S_INC |
-> > > > -		   WAIT_RESP(c->dreq) | WIDE_SOURCE(c->dreq) | WIDE_DEST(c->dreq);
-> > > > +		   WAIT_RESP(c->dreq) | WIDE_SOURCE(c->dreq) |
-> > > > +		   WIDE_DEST(c->dreq) | BURST_LENGTH(c->dreq);
-> > > >  	u32 extra = BCM2835_DMA_INT_EN;
-> > > >  	size_t max_len = bcm2835_dma_max_frame_length(c);
-> > > >  	size_t frames;
-> > > > @@ -661,8 +664,8 @@ static struct dma_async_tx_descriptor *bcm2835_dma_prep_slave_sg(
-> > > >  	struct bcm2835_chan *c = to_bcm2835_dma_chan(chan);
-> > > >  	struct bcm2835_desc *d;
-> > > >  	dma_addr_t src = 0, dst = 0;
-> > > > -	u32 info = WAIT_RESP(c->dreq) |
-> > > > -		   WIDE_SOURCE(c->dreq) | WIDE_DEST(c->dreq);
-> > > > +	u32 info = WAIT_RESP(c->dreq) | WIDE_SOURCE(c->dreq) |
-> > > > +		   WIDE_DEST(c->dreq) | BURST_LENGTH(c->dreq);
-> > > >  	u32 extra = BCM2835_DMA_INT_EN;
-> > > >  	size_t frames;
-> > > >
-> > > > @@ -714,7 +717,8 @@ static struct dma_async_tx_descriptor *bcm2835_dma_prep_dma_cyclic(
-> > > >  	struct bcm2835_chan *c = to_bcm2835_dma_chan(chan);
-> > > >  	struct bcm2835_desc *d;
-> > > >  	dma_addr_t src, dst;
-> > > > -	u32 info = WAIT_RESP(c->dreq) | WIDE_SOURCE(c->dreq) | WIDE_DEST(c->dreq);
-> > > > +	u32 info = WAIT_RESP(c->dreq) | WIDE_SOURCE(c->dreq) |
-> > > > +		   WIDE_DEST(c->dreq) | BURST_LENGTH(c->dreq);
-> > > >  	u32 extra = 0;
-> > > >  	size_t max_len = bcm2835_dma_max_frame_length(c);
-> > > >  	size_t frames;
-> > > > --
-> > > > 2.51.0
-> > > >
+What do you think of adding SoC-specific match data, maybe something like
+
+    struct dw_axi_dma_soc_data {
+            unsigned long flags;
+            u8 max_outstanding_reads;
+            u8 max_outstanding_writes;
+    };
+
+so we could set appropriate limits plus add a flag for whether or not
+UID is needed for each SoC, although I think maybe the UID fields are
+ignored if the IP is synthesized without unique ID support?
+
+Happy to prepare a patch for V5 with this if that's useful.
+
+Thanks!
+  Roland
+
+
+--=20
+*CONFIDENTIALITY NOTE:*=C2=A0This electronic message (including any attachm=
+ents)=20
+may contain information that is privileged, confidential, and proprietary.=
+=20
+If you are not the intended recipient, you are hereby notified that any=20
+disclosure, copying, distribution, or use of the information contained=20
+herein (including any reliance thereon) is strictly prohibited. If you=20
+received this electronic message in error, please immediately reply to the=
+=20
+sender that you have received this communication and destroy the material=
+=20
+in its entirety, whether in electronic or hard copy format. Although Rivian=
+=20
+has taken reasonable precautions to ensure no viruses are present in this=
+=20
+email, Rivian accepts no responsibility for any loss or damage arising from=
+=20
+the use of this email or attachments.
