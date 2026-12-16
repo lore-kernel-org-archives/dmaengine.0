@@ -1,67 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797427320;
-	b=zQwLRRHZ84m4fVUEHJiXs6TxfWGRi2g0V/qRPG9L+6VbPWzzuGMmc0b5rXAlb0yJkdx1
-	 UCioG9QCw4enIxaq/MxnBGpuB/Cn3vEWHLlPggkQgraqmVz1GeqAJGYv0p9s+z9e3/Dkp
-	 UuG3t1+qbxMkY/GQDyqsy98di3DykRu/nhQj/6BTGvhJA05TWpGco/psoWtPbg0vxApQK
-	 +gw/eNw5Vz7eaQzVR0Ficef0ag5fmIlPBvdaZxMw82hZPol/LMXADDVCucwCYdYwfVs1/
-	 EKmdyo5LR6oDzWVVl9SbjRB+TH+cXKrTcw1CuoQU53IS6/VpupcC9RbQOvcOhAiqq0A==
+	t=1797429931;
+	b=fCXhK6ftsCmOxbAZDVsWF2aCKQyVm+ccgrsDuvOtGQk7zkb4XLdBPU6dnONkFmQ0vGuZ
+	 MWj1lKa3jBaeX2dbGwVT0RissdJ8KClx926aJRCbVz+zy8qmk6PH/Y/aofg2pwIAdOVmH
+	 vahJ4QmZ4Uyqrk0Gf3SuyvyEJS6IcruEfWgqMTkczvwMat2+M5UahvEHEkxLlEeqhAQPI
+	 +KaG0HtcOpzJbG75Hop5wYXWZAPVcmcNB56rk4ZVJFwyTUXsGn/+bD0Wk5EiVLMWoIQeu
+	 q3ABlYM0lm14tBoqxsz+E6cHRDLItLrgfysUUCU97c4GOadY3InPnEjehp7eRzV529Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797427320;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=B8nQtNcYmHWf+xOQKYNREjpEOOqDokorvsPQySll2Ro=;
-	b=3W8q8SSF7M3gHBWr8bc64C+cp67s/d1DtNAb8JvpydfiI7+8nIxYqK1OMSCs1d4h14fB
-	 cV3YFdP6lj4WdCrVqbHWYr2fZvL+bbrjZvE2UqMUbM+iQM73SbQQbbBJF4hDY/DxGwT5y
-	 ZHftwWgUsKEznoqyXvBTCdShhAyfCUhgR6e0UOjhai46SKxqQc1m0GLmZ5a2YnP0z5An3
-	 nXlHkU2yq8HcvsqGqAZhAX/vRErgWJAQmIDNr8c971V6QirWWxelJdLqSvvZvIxBYX8M8
-	 5B67m13LvpTchYER5pHBPSckwLipfO1lqAma7X9p6ZS1r2wq3RiL5AjR3YTc1dE5niQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797429931;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
+	 Subject:In-Reply-To:References:User-Agent:Date:Message-ID:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Last-TLS-Session-Version;
+	bh=mYr6LLbrSJ4tMS6qoBdyLIwt+oDvku9msMdjoXX0B7Q=;
+	b=cyTZUBdifQMwq3j8cdTxPN6S56xMceHUbozp7AuuyNuIIybaR3Hrj10aNXjEl3ncC/96
+	 EYxcDPIpGGUMDK/w+N8zgQq67sGArclRprbjQpTYQ5PLlFgS8VaZMHn5QG4c4ie8btxo1
+	 GuUkfq0+tDscbEVZzzTOIsjHlTA8ySuBofJFACVZyl9p7ezPvVYvxr207kDo5eYP+uSRu
+	 9egX88h2ds4xLVbz22Ccwd4/pltKPIENLkJwO8skM5RmzwZ3f/05m+mMTsN4ZekhhOBgT
+	 tzWb4vw8g1/qY6cbcQuRni+15LvBgwDi8WxiWvNDf1F2SDyebdgcRN5j3VW4DiWDxmA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nZhlj9NI;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=EUED4wQq;
+	arc=none smtp.remote-ip=185.246.85.4
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 57B77606A320;
-	Wed, 16 Dec 2026 13:21:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86337606A332;
+	Wed, 16 Dec 2026 14:05:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 86337606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nZhlj9NI
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 9E9291F00936;
-	Wed, 16 Dec 2026 13:21:58 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797427319;
-	bh=B8nQtNcYmHWf+xOQKYNREjpEOOqDokorvsPQySll2Ro=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=nZhlj9NI42FNna8QIB7eGVUiPJyFoLlfGqNhg8bxJCuTrSd2ZX26878I4Hp/I8+83
-	 5qV5u9r89OcIls2RtZpHQXr9sS+viMeElWZJ78dMmOy6SASclsLYUIVCybyldesZud
-	 b823YXpQw+zq/bZzk/OKSWyV/Th1qm4gWbLe/EtM7NSYmrLq4WGmHX1ZESFbYDTGms
-	 ZsTiA4VvOED+7w8Hc2oGhlB2oPLvT8N9YF+sEz/wQpYe0T1CNvi1l3oPAsH9DjNMb3
-	 eFVY7wvdKB3VhE9BPl+h9YjEji9LwHciBs3f27EyY4xMK0Lzz+ApUouRcsFNxwsc8y
-	 gO95yaWosFsxQ==
-Date: Wed, 16 Dec 2026 14:21:55 +0100
-From: Bartosz Golaszewski <brgl@kernel.org>
-To: Frank Li <Frank.li@oss.nxp.com>
-Cc: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>, 
-	Vinod Koul <vkoul@kernel.org>, Jonathan Corbet <corbet@lwn.net>, 
-	Thara Gopinath <thara.gopinath@gmail.com>, Herbert Xu <herbert@gondor.apana.org.au>, 
-	"David S. Miller" <davem@davemloft.net>, Udit Tiwari <quic_utiwari@quicinc.com>, 
-	Md Sadre Alam <mdalam@qti.qualcomm.com>, Dmitry Baryshkov <lumag@kernel.org>, 
-	Manivannan Sadhasivam <mani@kernel.org>, Stephan Gerhold <stephan.gerhold@linaro.org>, 
-	Bjorn Andersson <andersson@kernel.org>, Mukesh Kumar Savaliya <mukesh.savaliya@oss.qualcomm.com>, 
-	Kuldeep Singh <kuldeep.singh@oss.qualcomm.com>, Konrad Dybcio <konradybcio@kernel.org>, 
-	Peter Ujfalusi <peter.ujfalusi@gmail.com>, Michal Simek <michal.simek@amd.com>, 
-	Frank Li <Frank.Li@kernel.org>, Andy Gross <agross@codeaurora.org>, 
-	Neil Armstrong <neil.armstrong@linaro.org>, Vignesh Raghavendra <vigneshr@ti.com>, dmaengine@vger.kernel.org, 
-	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
-	linux-crypto@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	Bartosz Golaszewski <bartosz.golaszewski@linaro.org>
-Subject: Re: [PATCH v25 03/11] dmaengine: qcom: bam_dma: add support for BAM
- locking
-Message-ID: <b26oaf37z3nfb3soenljxbljyybfgw73pr47kd6l7ivgjcpw53@yqjsma4kdb5o>
-References: <20261209-qcom-qce-cmd-descr-v25-0-06fa78ed43f7@oss.qualcomm.com>
- <20261209-qcom-qce-cmd-descr-v25-3-06fa78ed43f7@oss.qualcomm.com>
- <ayGXfVPLFWGWc62s@lizhi-Precision-Tower-5810>
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=EUED4wQq
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-03.galae.net (Postfix) with ESMTPS id 0B8C44E419E1;
+	Wed, 16 Dec 2026 14:05:29 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id D25E360887;
+	Wed, 16 Dec 2026 14:05:28 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 2A97C103C1D48;
+	Wed, 16 Dec 2026 15:05:23 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797429927; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=mYr6LLbrSJ4tMS6qoBdyLIwt+oDvku9msMdjoXX0B7Q=;
+	b=EUED4wQqMqycsTWcEso3k+CyRI2QokL6/IhhMEmkvcLZIEGOtqlrVtnQvmuU2CvQl7qAfD
+	bDZpY+BJE9PDK9eewyoL616ihPghMahWiW2zrsuaR4/aZq3Z10ny7pwAvERmwsVZz3eTgT
+	+cIJjijn0WjZ9t8njZeQBAjF3lXbYbQW8/QQJcdKTqYY/7Zax2fF0yoTKmEKOzaz88ZjFN
+	F2jZtfUQInH1Lrz3VEt9N+c16sEDcLCooqV1dpi3R3xVi4vPYXF2IrcM96QCGz/yqkCcG+
+	lZuq/p+9Kk5jf17OIO3M3tzeknhVzLxc3htPwUaDEux7/4YeXFx4392vm2VICw==
+From: Miquel Raynal <miquel.raynal@bootlin.com>
+To: Nickolay Goppen <setotau@mainlining.org>
+Cc: Vinod Koul <vkoul@kernel.org>,  Frank Li <Frank.Li@kernel.org>,
+  Jonathan Corbet <corbet@lwn.net>,  Shuah Khan
+ <skhan@linuxfoundation.org>,  Randy Dunlap <rdunlap@infradead.org>,
+  Richard Weinberger <richard@nod.at>,  Vignesh Raghavendra
+ <vigneshr@ti.com>,  dmaengine@vger.kernel.org,  linux-doc@vger.kernel.org,
+  linux-kernel@vger.kernel.org,  linux-arm-msm@vger.kernel.org,
+  linux-mtd@lists.infradead.org
+Subject: Re: [PATCH v3 0/3] dmaengine: Add support for immediate commands
+In-Reply-To: <20261211-qcom-bam-dma-immediate-v3-0-16e37f15a672@mainlining.org>
+	(Nickolay Goppen's message of "Fri, 11 Dec 2026 00:13:05 +0300")
+References: <20261211-qcom-bam-dma-immediate-v3-0-16e37f15a672@mainlining.org>
+User-Agent: mu4e 1.12.12; emacs 30.2
+Date: Wed, 16 Dec 2026 15:05:23 +0100
+Message-ID: <871p7hb9ss.fsf@bootlin.com>
 X-Mailing-List: dmaengine@vger.kernel.org
 List-Id: <dmaengine.vger.kernel.org>
 List-Post: <mailto:dmaengine@vger.kernel.org>
@@ -71,70 +76,23 @@ List-Unsubscribe: <mailto:dmaengine+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:dmaengine+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <ayGXfVPLFWGWc62s@lizhi-Precision-Tower-5810>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+X-Last-TLS-Session-Version: TLSv1.3
 
-On Tue, Dec 15, 2026 at 02:39:41PM -0500, Frank Li wrote:
-> On Wed, Dec 09, 2026 at 04:08:35PM +0100, Bartosz Golaszewski wrote:
-> > Add support for BAM pipe locking. To that end: when starting DMA on a TX
-> > channel (DMA_MEM_TO_DEV) - prepend the existing queue of issued
-> > descriptors with an additional "dummy" command descriptor with the LOCK
-> > bit set. Once the transaction is done (no more issued descriptors),
-> > issue one more dummy descriptor with the UNLOCK bit.
-> >
-> > We *must* wait until the transaction is signalled as done because we
-> > must not perform any writes into config registers while the engine is
-> > busy.
-> >
-> > The dummy writes must be issued into a scratchpad register of the client
-> > so provide a mechanism to communicate the right address via slave
-> > config.
-> >
-> > Reviewed-by: Manivannan Sadhasivam <mani@kernel.org>
-> > [Stephan: came up with the solution to write lock/unlock descriptors
-> > directly into the FIFO]
-> > Co-developed-by: Stephan Gerhold <stephan.gerhold@linaro.org>
-> > Signed-off-by: Stephan Gerhold <stephan.gerhold@linaro.org>
-> > Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-> > ---
-> 
-> ...
-> >
-> > +/**
-> > + * struct bam_config - BAM DMA peripheral config.
-> > + *
-> > + * @lock_scratchpad_addr: Peripheral-local register address to use for dummy
-> > + *                        write operations when queuing command descriptors
-> > + *                        with LOCK/UNLOCK bits set. This is not a system
-> > + *                        physical address: BAM command descriptors only
-> > + *                        encode a 24-bit address relative to the peripheral.
-> > + */
-> > +struct bam_config {
-> > +	u32 lock_scratchpad_addr;
-> > +};
-> > +
-> 
-> Sorry, I don't understand overall picture for this. Do you want to DMA
-> write data to lock_scratchpad_addr?
-> 
-> if that, why not use
-> 
-> config()
-> prep_sg()
-> submit()
-> config()     //switch FIFO to this lock_scratchpad_addr
-> sbumit()
-> 
-> issue_transfer()
->
+Hi,
 
-Hi Frank!
+On 11/12/2026 at 00:13:05 +03, Nickolay Goppen <setotau@mainlining.org> wro=
+te:
 
-No, this is the address we put into the command descriptors used to tell
-the BAM to take the lock. As the kerneldoc says: we need to do a dummy
-write to the QCE registers and this is where we write to. But we need to
-transfer that address to the BAM driver. Vinod agreed that the
-peripheral config is the best (or rather: least bad) option.
+> The IPA v2.x block, found on some older Qualcomm SoCs, uses BAM DMA to
+> send and receive packets from the AP. It also uses BAM to receive
+> commands from the AP (and possibly the modem). These commands are
+> encoded as "Immediate Commands".
 
-Bart
+How should these patches be applied? Can I take the mtd patch alone or
+will it break? If I cannot, hopefully the first dma patch can be applied
+this cycle, otherwise I'll need an immutable tag.
+
+Thanks,
+Miqu=C3=A8l
