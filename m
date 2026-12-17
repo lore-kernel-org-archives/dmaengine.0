@@ -1,46 +1,46 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797523913;
-	b=LBoMPXlrSeE0ozPBLc3L7iri9uvg9mMPykhQhvEVyEfFVvy6xcm89YOLTGJU0ckTbC7x
-	 ITqNFUFLlSOWBJQbpdjgguTCwYkeI78Dvfl2yhqxYZrV5GLp5p8CsYhPzPxi/6mOO6zpa
-	 fGxaD7kusELKAVEPkfTTCheIjNT8ZXNj0ZPrhZJ+zoy7f5hYaEKpoE6XmihDJjSPRhaFV
-	 wd/BhGIXoHrV7YR7Q22lLRvFCQ3d9DFABJYi9hoU8Tr5Bg8+o8qpH2IeVY4IdL5AoJgt8
-	 gMVFDRL/NC4PXQX3tjD+i6LsRdNi1eUGjB5iBYrXXBvneo9XL9NvPj/FEcj03Y7Ymlw==
+	t=1797524864;
+	b=kiPaT+fsNTAKL8Y/ZaGLEXrMkGnHks03E09pMZGmZKAcUXqHCJEkPQ18i5jW2VLuW6mi
+	 SlM5Mf3+PVh7KkU9Y7a6aMzg3YCZeEjopsggMik75VBXc2OSjnYIeT2wYvpWweoJjks9w
+	 stZBT9oasW8/GoDNdLvNeOlWVoCMr7cd/o8Lo3nKp+7XqgTd8LuLCDvc17X4DF4nI0yUR
+	 nm6lBnwg6Ae9X6XzJs5Y4hU2869nDEu7kxC1aL7L2fxrXMPD6QeBFJuz/N4MX7ndGey35
+	 2roM1etqH/KuM97E5VT+BvgkZ++nCSxmpXY9gWVA23Sbg7jdRWI5GD2BHQIacrnyTSQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797523913;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797524864;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=gUizLZSgvMDTjEw26BTOfG/C+Dk8sYTnM4htkOiTIS0=;
-	b=xTKqAo9sb+NnGMSiN+OzLELePR6rcYXUeL17kM3tIO9kxwMmE0KtkR7GkPGVNs7CbSdW
-	 pcna04WJURZ/1A2vuxsUnDtV+JrslnOZ1yLfbOS1xovMD2HHIciFvGKCepWF25FIxn51C
-	 kVqBeSBy/ZydOvo1N/qtjxoMwfKjCDTpcli5cTBL7yWC3EAypfJQ3M3U85e2TWXfTh3VF
-	 Rut7bWdDQP0UlQ54Ud1ofb7FkL4kc/71ozqVhE3e4S/CAqIcHvOLf9gj6Gku31lXR6OQu
-	 NCBtdkkdHpmDKgvS3mTgj4ZIEE+5IXoUeHv2as8F5IhCfzziyI5gk78i1BuzFF3PVKg==
+	bh=6UAtOsEzwsJIgkHVOErvqSUBmTYmZ63uKA/eV63pfcA=;
+	b=wAS0ewufcjsen8fSAfx2a1WQUFtBtPcE3ZD0gvhA6BT7xp6YqIvuLBgAUGX4b1CzF/OY
+	 AFPBcq2c6HpDvhw5XnJmEXz2mi19I5QbQZTqR/c0JNV/f+yYoEcJqpMnSLvtJtb8D7VTr
+	 bE+6ETynP4hnolZ7Z4ay7IlKb5NXNd3N3Z1KRfG4u/UyzTcH/xYpppjzodGTXLQpbPHap
+	 Krxgb58nWmKFT7NrjrDhVRlX0PvKCV/wyy9cejeedXJyRbLgp8BmcY3sEgdWs05SVC9XT
+	 BoPtph6HcgQN3oqox2B63NLZQhBbLVG3gv6vnLuGx6ctgn5lL5AcFLGIf+qsUuCSOVA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l5mNlvwh;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TpkXpelt;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60528606A31D;
-	Thu, 17 Dec 2026 16:11:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F77D606A32C;
+	Thu, 17 Dec 2026 16:27:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l5mNlvwh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 749741F0181D;
-	Thu, 17 Dec 2026 16:11:46 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TpkXpelt
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7464B1F000DC;
+	Thu, 17 Dec 2026 16:27:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797523913;
-	bh=gUizLZSgvMDTjEw26BTOfG/C+Dk8sYTnM4htkOiTIS0=;
+	s=k20260515; t=1797524863;
+	bh=6UAtOsEzwsJIgkHVOErvqSUBmTYmZ63uKA/eV63pfcA=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=l5mNlvwhFBl+YP3htLBQ0NAuEauZ+b808xG7FAcw/T3wwMs4KT5bErTjK2cPY8zxk
-	 GeFhMSx4QRsre431fQm67KYeTLo6t7AVolXskM+vTywXvQMBxW8BEvIPvCG9Q0SHtg
-	 FjKcJaSn5cVg6fF9bM47LFI1cY3YCc9P3EWN421+/STXdgk3/6Y3ygzGnkSExImMvP
-	 kU9P9obz8otz+Y/socoXXtl+c+eHrKQ0i8R04E25CpKsw/zA6qE/8zL66MFGahLWOF
-	 TR3H59hyuQaOWdQHCbcx0bu5YqvPdD59V8wR+qkEoApQ/KGe/ppRDwJV4igTW0wGLB
-	 KdP50gWEuRKtA==
-Date: Thu, 17 Dec 2026 16:11:41 +0000
+	b=TpkXpeltDRkC5EA+iZDoTXzYVDcxordRKYHQV5CbQXP2PILLa7KdF3c80xhXG6gSe
+	 AUWGwHILWdzUK8XaafU7xcYJq10zRX16IHLYK4E7ief/oul9Ur2I5BKKu729F0+WDb
+	 MmZtkLGvovlP0QXRIZS80izW80ywdyd74djQleSptzJ9VD80qaVpg2WceZHYkKi+M9
+	 iUX2lS5Xl8WdCvN5WyNdcaOj7bvIaKohs1nMAOs+iRj4y9eiZA+2dAMsTXCMx21b6D
+	 UOrfS6BLgbdVFXcdhz53JNAkKmrsZR8WlTq3d2U/ryxSkrWcbtbJOLpKt3GqnzmAQy
+	 UA4s1a8mcWiFQ==
+Date: Thu, 17 Dec 2026 16:27:33 +0000
 From: Jonathan Cameron <jic23@kernel.org>
 To: Nathan Lynch via B4 Relay <devnull+nathan.lynch.amd.com@kernel.org>
 Cc: nathan.lynch@amd.com, Vinod Koul <vkoul@kernel.org>, Frank Li
@@ -52,12 +52,11 @@ Cc: nathan.lynch@amd.com, Vinod Koul <vkoul@kernel.org>, Frank Li
  Wei Huang <wei.huang2@amd.com>, Wei Xu <weixugc@google.com>,
  dmaengine@vger.kernel.org, linux-kernel@vger.kernel.org,
  linux-pci@vger.kernel.org
-Subject: Re: [PATCH v4 05/25] dmaengine: sdxi: Feature discovery and initial
- configuration
-Message-ID: <20261217161141.0e020f40@jic23-hlaptop>
-In-Reply-To: <20261103-sdxi-base-v4-5-3668ccc7aab8@amd.com>
+Subject: Re: [PATCH v4 08/25] dmaengine: sdxi: Introduce submission queue
+Message-ID: <20261217162733.748dc111@jic23-hlaptop>
+In-Reply-To: <20261103-sdxi-base-v4-8-3668ccc7aab8@amd.com>
 References: <20261103-sdxi-base-v4-0-3668ccc7aab8@amd.com>
-	<20261103-sdxi-base-v4-5-3668ccc7aab8@amd.com>
+	<20261103-sdxi-base-v4-8-3668ccc7aab8@amd.com>
 X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: dmaengine@vger.kernel.org
 List-Id: <dmaengine.vger.kernel.org>
@@ -71,118 +70,119 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
 
-On Tue, 03 Nov 2026 20:49:46 -0600
+On Tue, 03 Nov 2026 20:49:49 -0600
 Nathan Lynch via B4 Relay <devnull+nathan.lynch.amd.com@kernel.org> wrote:
 
 > From: Nathan Lynch <nathan.lynch@amd.com>
 > 
-> Discover the stopped function's version, doorbell stride, supported
-> operation groups, and context and buffer limits. Apply the driver
-> configuration to MMIO_CTL2 after function preparation has removed
-> inherited state.
+> Add the sdxi_sq (submission queue) type and APIs that act on it. The
+> sq contains three control structures shared with hardware: descriptor
+> ring, write index, and context status block (which contains the read
+> index). Define the hardware context-status and generic descriptor
+> layouts, including assertions for their sizes.
 > 
-> Add capability fields and device bookkeeping. Report the SDXI version implemented by the function.
+> The descriptor ring requires only 64-byte alignment, so it's practical
+> to implement it as a flexible array member. The write index and context
+> status are small enough to place in the struct as well, so we have a
+> single DMA coherent allocation to manage.
 > 
-> Co-developed-by: Wei Huang <wei.huang2@amd.com>
-> Signed-off-by: Wei Huang <wei.huang2@amd.com>
 > Signed-off-by: Nathan Lynch <nathan.lynch@amd.com>
-One superficial thing.
 
-> ---
->  drivers/dma/sdxi/device.c | 47 ++++++++++++++++++++++++++++++++++++++++++++++-
->  drivers/dma/sdxi/mmio.h   | 13 +++++++++++++
->  drivers/dma/sdxi/sdxi.h   |  6 ++++++
->  3 files changed, 65 insertions(+), 1 deletion(-)
-> 
-> diff --git a/drivers/dma/sdxi/device.c b/drivers/dma/sdxi/device.c
-> index 23a75beb6912..c03af5833414 100644
-> --- a/drivers/dma/sdxi/device.c
-> +++ b/drivers/dma/sdxi/device.c
+Hi Nathan,
 
-> +/*
-> + * See SDXI 1.0 4.1.8 Activation of the SDXI Function by Software.
-> + */
-> +static int sdxi_fn_activate(struct sdxi_dev *sdxi)
-> +{
-> +	u64 version, cap0, cap1, ctl2;
-> +
-> +	version = sdxi_read64(sdxi, SDXI_MMIO_VERSION);
-> +	dev_info(sdxi->dev, "SDXI %llu.%llu device found\n",
-> +		  FIELD_GET(SDXI_MMIO_VERSION_MAJOR, version),
-> +		  FIELD_GET(SDXI_MMIO_VERSION_MINOR, version));
-> +
-> +	/* Read capabilities and features. */
-> +	cap0 = sdxi_read64(sdxi, SDXI_MMIO_CAP0);
-> +	sdxi->db_stride = SZ_4K;
-> +	sdxi->db_stride *= 1U << FIELD_GET(SDXI_MMIO_CAP0_DB_STRIDE, cap0);
-> +
-> +	cap1 = sdxi_read64(sdxi, SDXI_MMIO_CAP1);
-> +	sdxi->op_grp_cap = FIELD_GET(SDXI_MMIO_CAP1_OPB_000_CAP, cap1);
-> +	sdxi->max_buffer = FIELD_GET(SDXI_MMIO_CAP1_MAX_BUFFER, cap1);
-> +	dma_set_max_seg_size(sdxi->dev,
-> +			     min((u64)SZ_2M << sdxi->max_buffer, U32_MAX));
-> +	sdxi->max_cxtid = FIELD_GET(SDXI_MMIO_CAP1_MAX_CXT, cap1);
-> +
-> +	/* Apply our configuration. */
-> +	ctl2 = FIELD_PREP(SDXI_MMIO_CTL2_MAX_CXT, sdxi->max_cxtid);
-> +	ctl2 |= FIELD_PREP(SDXI_MMIO_CTL2_MAX_BUFFER,
-> +			   sdxi->max_buffer);
-Easily fits on one line. If this is churn reduction for some future
-patch then this fine, otherwise check series one more time for places you
-can avoid unnecessary wrapping. I'm not sure if dmaengine subsystem folk are
-happy with greater than 80 for occasional readability reasons. If they
-are then there are lots of places that may be useful.
+I'm either misreading this (if I am I blame jet lag) or some host side
+stuff is getting exposed to the device that it shouldn't be able to see.
 
 Jonathan
 
-
-> +	ctl2 |= FIELD_PREP(SDXI_MMIO_CTL2_MAX_AKEY_SZ,
-> +			   FIELD_GET(SDXI_MMIO_CAP1_MAX_AKEY_SZ, cap1));
-> +	ctl2 |= FIELD_PREP(SDXI_MMIO_CTL2_OPB_000_AVL,
-> +			   FIELD_GET(SDXI_MMIO_CAP1_OPB_000_CAP, cap1));
-> +	sdxi_write64(sdxi, SDXI_MMIO_CTL2, ctl2);
 > +
-> +	return 0;
+>  #endif /* DMA_SDXI_HW_H */
+> diff --git a/drivers/dma/sdxi/submission.h b/drivers/dma/sdxi/submission.h
+> new file mode 100644
+> index 000000000000..d60897a373c9
+> --- /dev/null
+> +++ b/drivers/dma/sdxi/submission.h
+> @@ -0,0 +1,66 @@
+> +/* SPDX-License-Identifier: GPL-2.0-only */
+> +/* Copyright Advanced Micro Devices, Inc. */
+> +#ifndef DMA_SDXI_SUBMISSION_H
+> +#define DMA_SDXI_SUBMISSION_H
+> +
+> +#include <linux/cache.h>
+> +#include <linux/compiler_attributes.h>
+> +#include <linux/dma-mapping.h>
+> +#include <linux/overflow.h>
+> +#include <linux/types.h>
+> +
+> +#include "hw.h"
+> +#include "sdxi.h"
+> +
+> +/*
+> + * Submission queue: one DMA-coherent allocation holding the
+> + * descriptor ring, write index, and context status (which includes
+> + * the read index). cxt_sts gets its own cache line to avoid sharing
+> + * with write_index.
+
+I'm a little confused by this.  Are that first set actually things we want
+to expose to the device?   Superficially means we are trusting the device
+a lot more than we need to.
+
+> + */
+> +struct sdxi_sq {
+> +	dma_addr_t handle;
+> +	void __iomem *doorbell;
+> +	__le64 write_index;
+
+This you call out as visible to device.
+
+> +	u32 count;
+> +	struct sdxi_cxt_sts cxt_sts ____cacheline_aligned;
+
+and this
+
+> +	struct sdxi_desc ring[] __counted_by(count);
+
+and this, so what about the rest? handle in particular bothers me give
+it is used to find the various DMA buffers.
+
+> +};
+> +
+> +static inline struct sdxi_sq *sdxi_sq_alloc(struct sdxi_dev *sdxi, unsigned int count)
+> +{
+> +	dma_addr_t handle;
+> +	struct sdxi_sq *sq;
+> +	size_t sz = struct_size(sq, ring, count);
+> +
+> +	sq = dma_alloc_coherent(sdxi->dev, sz, &handle, GFP_KERNEL);
+> +	if (!sq)
+> +		return NULL;
+> +
+> +	sq->count = count;
+> +	sq->handle = handle;
+> +	return sq;
 > +}
 > +
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+> +static inline void sdxi_sq_free(struct sdxi_dev *sdxi, struct sdxi_sq *sq)
+> +{
+> +	dma_free_coherent(sdxi->dev, struct_size(sq, ring, sq->count), sq,
+> +			  sq->handle);
+> +}
+> +
+> +static inline dma_addr_t sdxi_sq_ring_dma(const struct sdxi_sq *sq)
+> +{
+> +	return sq->handle + struct_offset(sq, ring);
+> +}
+> +
+> +static inline dma_addr_t sdxi_sq_write_index_dma(const struct sdxi_sq *sq)
+> +{
+> +	return sq->handle + struct_offset(sq, write_index);
+> +}
+> +
+> +static inline dma_addr_t sdxi_sq_cxt_sts_dma(const struct sdxi_sq *sq)
+> +{
+> +	return sq->handle + struct_offset(sq, cxt_sts);
+> +}
+> +
+> +#endif /* DMA_SDXI_SUBMISSION_H */
+> 
 
