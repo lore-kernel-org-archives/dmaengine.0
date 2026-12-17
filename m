@@ -1,92 +1,116 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=5.75.144.95
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797486306;
-	b=C4fBPx4RYjIjDKDeQLps2CvgEnwW2Fb7ielsrG0/7M/N6goI6b3sF/Y22QFQ4xjXODWZ
-	 tDxbf3T7Wl4DY0IDsRDqDTN1TlNb1KrmaFp4Do4ksJdWqQJeGiwjwuET8fE0tXJHVza3N
-	 J2cokfJGheHk3QeGptgyw2OT0UO8b5Gj1B/Tpz2EmGGSAvLc4f0IfbXIQ1Hy+qUBm9fEt
-	 Z81eGRobHlh0W4QrVMeByy8R6F6BiGKaQs3JFfAMl2ldPbJ/gsSfCtJxwXZ8jJlMtEJHX
-	 bUaXv4Os6/d+NKq9QJxz9RglofylvKyJR1tT0oevb2S+pKhFzeUa9qlZK1ITBHkk4bA==
+	t=1797493688;
+	b=S2FRaEu57GawO/+vpV3lquBGqEVsfITnNHGeVOubGtvNFkYje2h+nYugKLqCOadKxbH9
+	 S2n8/3oWlkHVhAaK65xcMFN6+zYR+A+1VaoxyzPIGFBEq2wATsfPJLWEwthppU8bjJPAS
+	 6iJrR/KWmla0Y4DVKC5ZcXq5NTTKA58CUMrl9RPXJaFHysRblVtjxOzgGixL+nJsT5Eu1
+	 iachNpM4vW1aAKlloT2XTIdu0ZKIYQPu/HNcVAyRRk6pnyvIwQ/Uj0iz6rUfNpEhLgCei
+	 7ucQTe6cbU+Qq4RJmuTLUSiPr/wVJ1tUKe2FuHT7fNJTsQetLGsQTixsyqTFU2kE5ZA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797486306;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=4cIVlmy0CZ3H71wDhEFaSUf1XH3z0KfLI6NXvMm1Qpg=;
-	b=lkJO6Q1cxquiTzSvRjz9LKAeZCoXoc4hPH5kIXrDjA30TEM8nf4qfsuVh6a7WmNEsw0B
-	 kX73QT7/ody+VVD24pXvVF2mWfWMHpgwIG9d9ePHYOGUFZjkt97hbDiZcLKJ0NW1EFEP/
-	 LkVSJmSuI1crtknDAuEyxSGm/kDaCweQnLmwK2GpLg9wmvySoUVeF3dR5Vxr2JT71vtBw
-	 ZhVtZG+1mGajyUw8kyV2glvO7u/29deT93oaZcAqoSNKSYU3lK66GGCuOFS8/T3Bgftbk
-	 cWjbTQGJ3iJ5NFKWcrvOLUMuw4CDNVdGMz/mgZEuOGUf1sszKv+qo949pu/NtvwMGxA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797493688;
+	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Message-Instance:
+	 DKIM2-Signature:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=9Asm50R6fYBWVjMPqjiTDxSY2MX8rW9g6HxqQY2BIkI=;
+	b=Q0V30bUQSMn/3cdPWfX98iXirw4qPtuePOIHhXDelBQVcSCi0ep/s40r8bAdy1u22avO
+	 mN2g0b+1Edo5G+QPiTYHvRlRSpkW1v4IVjcgUffV391xrPd57BI9+5+vePcVUXNPjPagd
+	 WHxs6KZID3vUs0Zp6N5PsZVXVf5f3aRvzUqy2omLWsT00OjxK1nIg5OB5ZTplZxpSX097
+	 mfUtc8/L/i4r5dP/6pFNOxwhClhI8nDGfYpU9Gi4NBOUfv1WgWsKhpDWrAMUWvcrLZBGe
+	 BGIVCNAX8D2jAG3MVf/MWtxCowRjb7LpbArRSF5HcOQJq57KgfT20+VkqjFJPpClDOw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=R5dH4lVO;
-	arc=none smtp.remote-ip=209.85.167.41
-Received: from mail-lf1-f41.google.com (mail-lf1-f41.google.com [209.85.167.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=mainlining.org;
+	spf=pass smtp.mailfrom=mainlining.org;
+	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=ed25519-sha256 header.s=v1-ed25519-20261206 header.b=UxAsOLbC;
+	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=rsa-sha256 header.s=v1-rsa-20261206 header.b=QlsngfF6;
+	arc=none smtp.remote-ip=5.75.144.95
+Received: from mail.mainlining.org (mail.mainlining.org [5.75.144.95])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59661606A320
-	for <dmaengine@vger.kernel.org>; Thu, 17 Dec 2026 05:45:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 59661606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DE3B606A31D;
+	Thu, 17 Dec 2026 07:48:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4DE3B606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mainlining.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mainlining.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=R5dH4lVO
-Received: by mail-lf1-f41.google.com with SMTP id 2adb3069b0e04-5c39cf38c31so176995e87.3
-        for <dmaengine@vger.kernel.org>; Wed, 16 Dec 2026 21:45:06 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797486304; x=1798091104; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=4cIVlmy0CZ3H71wDhEFaSUf1XH3z0KfLI6NXvMm1Qpg=;
-        b=R5dH4lVO7fGPJdI9Yf9iSgmPTS9kcOd8NY/rXE1AahkxJ2LpzwYhtAE42R1M/qdTl2
-         p2TZNVjT5GEHpeyDalV4PIt+NsofxoY9pTEVPkc4qd9FG+UrbWoE6u67VACJsmWEKto/
-         U7dkbDB9fzfpLmX8v1+aRvN5I3lN/2dTLH7HTBCqzDL+lIfaGN41ajQiouVKcbclYIwD
-         VD8NoWSvFIWPZ8DEIfks7HoKVOAMGuoKYuk50Xhxge5HuqIxDZ8TubYjyfM75HJlt6Wk
-         cfX22mBDFRfXrH/GFX7I2Wxpwtr9L0RPAlVYfK4hks/YFitxcybRGlWQkJ/whnWvCuIu
-         Lh5w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797486304; x=1798091104;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=4cIVlmy0CZ3H71wDhEFaSUf1XH3z0KfLI6NXvMm1Qpg=;
-        b=UREH6ZgOWj9mdGeCBA+/Ng30/eOefkdktj6MiNk0U21ss1qPv6lJQOwGenyxUiW+0D
-         5ZAB30OnSFbBKeHZzHJtdsHRHaNvXfuTQthQ4ceof+pCs2l7uvL8268pLAlsOiQK4fOB
-         pHXRV+RUZ0W0aWKNTVvElLqz8OMLnkqWqUaacMJ1L7PsQo7ZWg+wkabhBsGIBJ71lNU4
-         Y083psW0QTRNb8jWuMaHhFRnpCKHYpd+pgAKWF+1x7YSaEoDA8lwsK/HwOFSvmiq3Zq+
-         siQtFDEkGNIPrTDdjO8tXKzVW8vRwPJla3divezLRQCjx1ZU/u9Z8ReKkOromy2Z8/ez
-         2aZA==
-X-Gm-Message-State: AB4q+uF0RqH3qoBmnJcxYV2o4RvaToEAC7cenFZlHyjzhNOTQZOWy9Pe
-	32pt8jo5nViRw8Ix/FsYbUI5pSPlNzmW641bc5VLS72PQ0Fi3WnQVZK6
-X-Gm-Gg: AZFdTZd84u38Wnw+RoU/1wN0T56wUnMNZUwIjjPk5Y3oIqp9D8SRSUcNjJg97u7MKdK
-	KMmKqLH5W228Y3Z5GYRqAwpZoASvdrChhEDnmvCakLauQehUiSDsiuEDk20DMX1d2a6j6sDBGSO
-	NHtngY0c4xYHja/mwufhxA36DmeklAC4+lx+ebbMSbSfCp4dQBc/SSozsTCfoZMW4Cogk+WaCaE
-	zzB3X52TLb136249BLYJWEJmDB2aWGusJawHEs/UY7hdjDqsa0Sr68Y3je3PwXwRE4tg5KZ4WHb
-	v++yisp8GkmQxgSFacjcXZsef/h7EmZ82bSd4+h+ga16B7VmeW+HSQFKkg2JYMICHjVC4xYDqT9
-	w/dbljnUfh8/WuhB6AvAfSqlKi+jSsS0XWjS3pLwmeD+tCkGNNukaHp5cLZb81oVNr18NtOTJT9
-	LEqgHwe91Irm6ZDt2f0CU1dwKPBdOhokI9sm84pLwDhAB6XvkGmvrU1CMShXG/ILgC3HVoHHIJ/
-	5ZDb7HaALqxHa9tvZY3hEgqOwjqO2/ncY6ZjuQpNcvOHpoGbe7Ska7OTTIjoXYBzhWEUcXKfG7A
-	fmhhdoHMF+PCvmu8uXsMfd2goYGXEyW0qLJW9Yvr+54FjJlhqhQ7zMAs
-X-Received: by 2002:ac2:4569:0:b0:5c1:4e90:27d0 with SMTP id 2adb3069b0e04-5c55b02cfaamr116064e87.66.1797486304262;
-        Wed, 16 Dec 2026 21:45:04 -0800 (PST)
-Received: from killingmachine ([46.188.59.33])
-        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3b9de4a2dffsm10753011fa.20.2026.12.16.21.45.03
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 21:45:03 -0800 (PST)
-Date: Thu, 17 Dec 2026 08:45:01 +0300
-From: Sergey Matsievskiy <matsievskiysv@gmail.com>
-To: Frank Li <Frank.li@oss.nxp.com>
-Cc: dmaengine@vger.kernel.org, lars@metafoo.de, vkoul@kernel.org,
-	Frank.Li@kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] dmaengine: axi-dmac: change IRQ to threaded mode
-Message-ID: <ayN23cVHaz-s5TOp@killingmachine>
-References: <20261117060124.27914-1-matsievskiysv@gmail.com>
- <ayGkQR1243EnKuq-@lizhi-Precision-Tower-5810>
+	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=ed25519-sha256 header.s=v1-ed25519-20261206 header.b=UxAsOLbC;
+	dkim=pass (2048-bit key) header.d=mainlining.org header.i=@mainlining.org header.a=rsa-sha256 header.s=v1-rsa-20261206 header.b=QlsngfF6
+DKIM-Signature: v=1; a=ed25519-sha256; s=v1-ed25519-20261206; d=mainlining.org; c=relaxed/relaxed; r=y;
+	h=From:To:Subject:Date:Message-ID; t=1797493642; bh=9Asm50R6fYBWVjMPqjiTDxS
+	Y2MX8rW9g6HxqQY2BIkI=; b=UxAsOLbC5f8Z1hbthfvnY3gs86MlrSRk0MVCgxMILLPNxFJyIn
+	9tTU21S2SF002gK+ziLL2HOgQC61uZtdTgCQ==;
+DKIM-Signature: v=1; a=rsa-sha256; s=v1-rsa-20261206; d=mainlining.org; c=relaxed/relaxed; r=y;
+	h=From:To:Subject:Date:Message-ID; t=1797493642; bh=9Asm50R6fYBWVjMPqjiTDxS
+	Y2MX8rW9g6HxqQY2BIkI=; b=QlsngfF6W7w2XKaObR468kmZv7Gp54w8iZanGzBGyaYvalV/wA
+	jYEVGFPEtleduj0RDnMLu/Ej4uTEP48VGuRyQjci6oomFCI3zMHPZva0Qa9Yg/pzEX1CTNTglxB
+	pyytTpxWigheaqYZeAa/AVPtCb8mJMEDbtLMwlSDVs/xIVkw7E7R37Il+XGMB6Rd6WuPG9UKAAU
+	9qi2QSCGo7CON9RGDadB1xpu8on/C8+BGVCYsMb2tZ3QqmKdzUtqVyPHU9TLAEqcVK36lQOozho
+	UsMB+QgcU16TV7jzR4EKBuaHH2P+UvcMeOa2uDb3XlfkfoObNBgCfRZv7i1IXjWlBIA==;
+Message-Instance: m=1; h=sha256:tl0ssyXLeYSyDoD9mG6eYZfZ4zFQCPRDOKjk5WQA
+	B1c=:rwnqQyj83JuXbnpqlRQVSLoSrYvQkM6npuJbT7KKpek=;
+DKIM2-Signature: i=1; m=1; t=1797493642; d=mainlining.org; mf=PHNldG90YXVA
+	bWFpbmxpbmluZy5vcmc+; rt=PG1pcXVlbC5yYXluYWxAYm9vdGxpbi5jb20+,PHJkdW5sYXBA
+	aW5mcmFkZWFkLm9yZz4=,PEZyYW5rLkxpQGtlcm5lbC5vcmc+,PHZrb3VsQGtlcm5lbC5vcmc+,
+	PHNraGFuQGxpbnV4Zm91bmRhdGlvbi5vcmc+,PGxpbnV4LW10ZEBsaXN0cy5pbmZyYWRlYWQu
+	b3JnPg==,PGNvcmJldEBsd24ubmV0Pg==,PHJpY2hhcmRAbm9kLmF0Pg==,PHZpZ25lc2hyQHRp
+	LmNvbT4=,PGRtYWVuZ2luZUB2Z2VyLmtlcm5lbC5vcmc+,PGxpbnV4LWFybS1tc21Admdlci5r
+	ZXJuZWwub3JnPg==,PGxpbnV4LWRvY0B2Z2VyLmtlcm5lbC5vcmc+,PGxpbnV4LWtlcm5lbEB2
+	Z2VyLmtlcm5lbC5vcmc+; s=v2-ed25519-20261206:ed25519-sha256:xAlMY7OgphXz7Bt4
+	Md58CZpVbCAD2xUx2KEcJ8DGmfbvbaZf45djgZXflJs5vO0Uf75zB/xB3N/bUikqk5Y2CQ==|
+	v2-mldsa44-20261206:mldsa44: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
+	AAAAAAAAAA8iLzk=|v2-rsa-20261206:rsa-sha256:Lx6+8KcgRZ9lFfwLIq7ubd4dYquz
+	oS118rD3PggrlryAgqFL+MM1v4OoJP8jrM+TLpqPsZz+vf+9Og0yG8Kxkf50l1rvu/cdbmgh
+	Mk2UXemWU0zuFmXnzAAQrH9cLgVVXzEv+weW1FY00o/hYEekGS+Od89fFaMAjvtb3h4mBY2Z
+	SZwoR19m66UQ+4vbPiagnHISnOlKUcU83/F1PZhvZnCPUQ7u3P/VRsor+Zu+XuTufcDdSUaP
+	qdWUrjDe21VxcCnLFiR0QMUw31J5IL4lluDbhqxgSJoriKtvfTSmmq5IYKy61PN53Av6sXsg
+	rt2MMLbYsinWy3CRUPyxESzKHw==;
+Message-ID: <1fbb0a30-58a6-4124-8e8f-841fa747b487@mainlining.org>
+Date: Thu, 17 Dec 2026 10:47:21 +0300
 X-Mailing-List: dmaengine@vger.kernel.org
 List-Id: <dmaengine.vger.kernel.org>
 List-Post: <mailto:dmaengine@vger.kernel.org>
@@ -96,24 +120,41 @@ List-Unsubscribe: <mailto:dmaengine+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:dmaengine+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <ayGkQR1243EnKuq-@lizhi-Precision-Tower-5810>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 0/3] dmaengine: Add support for immediate commands
+To: Miquel Raynal <miquel.raynal@bootlin.com>
+Cc: Vinod Koul <vkoul@kernel.org>, Frank Li <Frank.Li@kernel.org>,
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
+ Randy Dunlap <rdunlap@infradead.org>, Richard Weinberger <richard@nod.at>,
+ Vignesh Raghavendra <vigneshr@ti.com>, dmaengine@vger.kernel.org,
+ linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-arm-msm@vger.kernel.org, linux-mtd@lists.infradead.org
+References: <20261211-qcom-bam-dma-immediate-v3-0-16e37f15a672@mainlining.org>
+ <871p7hb9ss.fsf@bootlin.com>
+Content-Language: ru-RU, en-US
+From: Nickolay Goppen <setotau@mainlining.org>
+In-Reply-To: <871p7hb9ss.fsf@bootlin.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-> > Additionally, regmap-irqchip requires child devices to handle IRQs in
-> > threaded mode.
+
+16.12.2026 17:05, Miquel Raynal пишет:
+> Hi,
 >
-> What's means? this driver have not use use regmap
+> On 11/12/2026 at 00:13:05 +03, Nickolay Goppen <setotau@mainlining.org> wrote:
+>
+>> The IPA v2.x block, found on some older Qualcomm SoCs, uses BAM DMA to
+>> send and receive packets from the AP. It also uses BAM to receive
+>> commands from the AP (and possibly the modem). These commands are
+>> encoded as "Immediate Commands".
+> How should these patches be applied? Can I take the mtd patch alone or
+> will it break? If I cannot, hopefully the first dma patch can be applied
+> this cycle, otherwise I'll need an immutable tag.
+You can apply the first patch and the mtd patch
+> Thanks,
+> Miquèl
 
-The general problem I'm trying to solve is the incompatibility of this driver
-with some IRQ chip drivers, specifically REGMAP_IRQ-based ones. If a parent IRQ
-controller driver uses threaded IRQs, it simply won't work with this
-non-threaded IRQ driver and throw EINVAL on request_irq() call.
+-- 
+Best regards,
+Nickolay
 
-> Some case need queue new request as soon as possible, not sure other user
-> can tolerant, especial work with some peripheral.
-
-Unfortunately, there's no middle ground here. When connected to the threaded IRQ
-controller, only the thread_fn() of devm_request_threaded_irq() is getting
-called. So, it's either fast queue time or compatibility with threaded IRQ
-controller drivers.
