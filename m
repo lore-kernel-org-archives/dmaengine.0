@@ -1,46 +1,46 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797524864;
-	b=kiPaT+fsNTAKL8Y/ZaGLEXrMkGnHks03E09pMZGmZKAcUXqHCJEkPQ18i5jW2VLuW6mi
-	 SlM5Mf3+PVh7KkU9Y7a6aMzg3YCZeEjopsggMik75VBXc2OSjnYIeT2wYvpWweoJjks9w
-	 stZBT9oasW8/GoDNdLvNeOlWVoCMr7cd/o8Lo3nKp+7XqgTd8LuLCDvc17X4DF4nI0yUR
-	 nm6lBnwg6Ae9X6XzJs5Y4hU2869nDEu7kxC1aL7L2fxrXMPD6QeBFJuz/N4MX7ndGey35
-	 2roM1etqH/KuM97E5VT+BvgkZ++nCSxmpXY9gWVA23Sbg7jdRWI5GD2BHQIacrnyTSQ==
+	t=1797527049;
+	b=zvnDVFeCfu8903jz65f1b7/+zKiTCYQjzSob49O/w6XH2JDVMfvpSJD4XIMM1RMbqbBz
+	 if17VzvzKE+kauU3umTgkP1LfllUbgwNiEI/pZ+DzSejN7g/a9wMZukdvEj4+m27O+fDl
+	 CWdsNgP0+9qFLHPwl0lDgKMjQpTdpRo2XRORXvYU5Xv76Ni6kFrylSK1u250dhA01Keej
+	 5tgV9ubj8wLeU27+Mk3V/6eeAjTktxtDZpi/aoZSaYtLVrmHYyc2erUbDtP/dnL+iEChn
+	 dqX6b/mg9sc8/CcGHmJykbOt4fefteBUYZD0l3tvtZm2gXr14/10ZkSSko9gTcKVnIA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797524864;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797527049;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=6UAtOsEzwsJIgkHVOErvqSUBmTYmZ63uKA/eV63pfcA=;
-	b=wAS0ewufcjsen8fSAfx2a1WQUFtBtPcE3ZD0gvhA6BT7xp6YqIvuLBgAUGX4b1CzF/OY
-	 AFPBcq2c6HpDvhw5XnJmEXz2mi19I5QbQZTqR/c0JNV/f+yYoEcJqpMnSLvtJtb8D7VTr
-	 bE+6ETynP4hnolZ7Z4ay7IlKb5NXNd3N3Z1KRfG4u/UyzTcH/xYpppjzodGTXLQpbPHap
-	 Krxgb58nWmKFT7NrjrDhVRlX0PvKCV/wyy9cejeedXJyRbLgp8BmcY3sEgdWs05SVC9XT
-	 BoPtph6HcgQN3oqox2B63NLZQhBbLVG3gv6vnLuGx6ctgn5lL5AcFLGIf+qsUuCSOVA==
+	bh=6a/qhkFXFXr473h9p2nflw5gl9oxNDxy5BlkH4YsLBY=;
+	b=DDtA2ot6xVdyesc8XK2V/cpBqt4MtI3l1ItD+bq5aSZiPZD2MXQj7TD9a/p1D3z2gCrH
+	 d2qDrGO0MszEOtGQHxNPFQHXbRYv431Rg6Zyw5C3xwTdXbCiZ4eRRhAW54KiFtBG0ZeXW
+	 M3f9b92/vMy3bR+iJ1Q5fohqdgKyR+nnBUk12++FiquFkR+m40EMtfb4Xex61N+CEAkpF
+	 2gWOLV4KzjwJy/zl3EeSEqqX4k5ndby8qByresw317c+i+fsC930orl50mMNK4Lvw1hJk
+	 B/Xl5XlX6IFSxbXKk2yXSOnqJ76rsUi2KSYagrIcF3B9sMZQsNwBnL1mcTqKQ2eSS1A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TpkXpelt;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fYfG4hV9;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F77D606A32C;
-	Thu, 17 Dec 2026 16:27:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BDA6606A336;
+	Thu, 17 Dec 2026 17:04:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TpkXpelt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7464B1F000DC;
-	Thu, 17 Dec 2026 16:27:37 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fYfG4hV9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 32C6C1F000DC;
+	Thu, 17 Dec 2026 17:04:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797524863;
-	bh=6UAtOsEzwsJIgkHVOErvqSUBmTYmZ63uKA/eV63pfcA=;
+	s=k20260515; t=1797527048;
+	bh=6a/qhkFXFXr473h9p2nflw5gl9oxNDxy5BlkH4YsLBY=;
 	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=TpkXpeltDRkC5EA+iZDoTXzYVDcxordRKYHQV5CbQXP2PILLa7KdF3c80xhXG6gSe
-	 AUWGwHILWdzUK8XaafU7xcYJq10zRX16IHLYK4E7ief/oul9Ur2I5BKKu729F0+WDb
-	 MmZtkLGvovlP0QXRIZS80izW80ywdyd74djQleSptzJ9VD80qaVpg2WceZHYkKi+M9
-	 iUX2lS5Xl8WdCvN5WyNdcaOj7bvIaKohs1nMAOs+iRj4y9eiZA+2dAMsTXCMx21b6D
-	 UOrfS6BLgbdVFXcdhz53JNAkKmrsZR8WlTq3d2U/ryxSkrWcbtbJOLpKt3GqnzmAQy
-	 UA4s1a8mcWiFQ==
-Date: Thu, 17 Dec 2026 16:27:33 +0000
+	b=fYfG4hV9rIav9w1Wv8tfD4pyRl6CYaAvOqv60WCkx/sig2yJmjzZ7FKh36KtshYlc
+	 CdCPwUAUzyxIF8nk9ofAsKBXWL+AvjSDM+WJP3B4XBynu6b3M8yceGMwUtAzPqlLOq
+	 NQGi5aBAtHf6YZ5rs50UIxS8zG6pEPz1/oeIG5CnSw7HrpP3fhgVZ4aW6HMMzymWTL
+	 WR9w+21Y2dxC1A8F+sJIsPU1OOzP/E/71F7NORs3jQ6wmwlDapvGwQOFV4Lh38RJdc
+	 J/PnpFfxPtTZQXZ3VQtMgOC+3G8z4b8iWk32axEkzYE4ipZKfuBVzxzu/bgeOOKKdn
+	 YC94CJVh+loRg==
+Date: Thu, 17 Dec 2026 17:03:55 +0000
 From: Jonathan Cameron <jic23@kernel.org>
 To: Nathan Lynch via B4 Relay <devnull+nathan.lynch.amd.com@kernel.org>
 Cc: nathan.lynch@amd.com, Vinod Koul <vkoul@kernel.org>, Frank Li
@@ -52,11 +52,12 @@ Cc: nathan.lynch@amd.com, Vinod Koul <vkoul@kernel.org>, Frank Li
  Wei Huang <wei.huang2@amd.com>, Wei Xu <weixugc@google.com>,
  dmaengine@vger.kernel.org, linux-kernel@vger.kernel.org,
  linux-pci@vger.kernel.org
-Subject: Re: [PATCH v4 08/25] dmaengine: sdxi: Introduce submission queue
-Message-ID: <20261217162733.748dc111@jic23-hlaptop>
-In-Reply-To: <20261103-sdxi-base-v4-8-3668ccc7aab8@amd.com>
+Subject: Re: [PATCH v4 09/25] dmaengine: sdxi: Allocate administrative
+ context
+Message-ID: <20261217170355.3f3e5cc7@jic23-hlaptop>
+In-Reply-To: <20261103-sdxi-base-v4-9-3668ccc7aab8@amd.com>
 References: <20261103-sdxi-base-v4-0-3668ccc7aab8@amd.com>
-	<20261103-sdxi-base-v4-8-3668ccc7aab8@amd.com>
+	<20261103-sdxi-base-v4-9-3668ccc7aab8@amd.com>
 X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: dmaengine@vger.kernel.org
 List-Id: <dmaengine.vger.kernel.org>
@@ -67,122 +68,90 @@ List-Unsubscribe: <mailto:dmaengine+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:dmaengine+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-On Tue, 03 Nov 2026 20:49:49 -0600
+On Tue, 03 Nov 2026 20:49:50 -0600
 Nathan Lynch via B4 Relay <devnull+nathan.lynch.amd.com@kernel.org> wrote:
 
 > From: Nathan Lynch <nathan.lynch@amd.com>
-> 
-> Add the sdxi_sq (submission queue) type and APIs that act on it. The
-> sq contains three control structures shared with hardware: descriptor
-> ring, write index, and context status block (which contains the read
-> index). Define the hardware context-status and generic descriptor
-> layouts, including assertions for their sizes.
-> 
-> The descriptor ring requires only 64-byte alignment, so it's practical
-> to implement it as a flexible array member. The write index and context
-> status are small enough to place in the struct as well, so we have a
-> single DMA coherent allocation to manage.
-> 
+>=20
+> Allocate the administrative context=E2=80=99s control structures and regi=
+ster
+> device-managed cleanup.
+>=20
+> Co-developed-by: Wei Huang <wei.huang2@amd.com>
+> Signed-off-by: Wei Huang <wei.huang2@amd.com>
 > Signed-off-by: Nathan Lynch <nathan.lynch@amd.com>
 
-Hi Nathan,
+Some minor stuff inline.
 
-I'm either misreading this (if I am I blame jet lag) or some host side
-stuff is getting exposed to the device that it shouldn't be able to see.
+> ---
+>  drivers/dma/sdxi/Makefile  |   4 +-
+>  drivers/dma/sdxi/context.c | 101 +++++++++++++++++++++++++++++++++++++++=
+++++++
+>  drivers/dma/sdxi/context.h |  36 ++++++++++++++++
+>  drivers/dma/sdxi/device.c  |  12 ++++++
+>  drivers/dma/sdxi/hw.h      |  27 ++++++++++++
+>  drivers/dma/sdxi/sdxi.h    |   2 +
+>  6 files changed, 181 insertions(+), 1 deletion(-)
+>=20
+> diff --git a/drivers/dma/sdxi/Makefile b/drivers/dma/sdxi/Makefile
+> index 0006edf74d86..cdf8a455077b 100644
+> --- a/drivers/dma/sdxi/Makefile
+> +++ b/drivers/dma/sdxi/Makefile
+> @@ -1,6 +1,8 @@
+>  # SPDX-License-Identifier: GPL-2.0
+>  obj-$(CONFIG_SDXI_CORE) +=3D sdxi-core.o
+> -sdxi-core-y :=3D device.o
+> +sdxi-core-y :=3D \
+> +	context.o     \
+> +	device.o
 
-Jonathan
+Another trivial place to avoid churn.
 
-> +
->  #endif /* DMA_SDXI_HW_H */
-> diff --git a/drivers/dma/sdxi/submission.h b/drivers/dma/sdxi/submission.h
+> =20
+>  obj-$(CONFIG_SDXI_PCI) +=3D sdxi-pci.o
+>  sdxi-pci-y :=3D pci.o
+> diff --git a/drivers/dma/sdxi/context.c b/drivers/dma/sdxi/context.c
 > new file mode 100644
-> index 000000000000..d60897a373c9
+> index 000000000000..4132618ae17a
 > --- /dev/null
-> +++ b/drivers/dma/sdxi/submission.h
-> @@ -0,0 +1,66 @@
-> +/* SPDX-License-Identifier: GPL-2.0-only */
-> +/* Copyright Advanced Micro Devices, Inc. */
-> +#ifndef DMA_SDXI_SUBMISSION_H
-> +#define DMA_SDXI_SUBMISSION_H
+> +++ b/drivers/dma/sdxi/context.c
+
 > +
-> +#include <linux/cache.h>
-> +#include <linux/compiler_attributes.h>
-> +#include <linux/dma-mapping.h>
-> +#include <linux/overflow.h>
-> +#include <linux/types.h>
+> +DEFINE_FREE(sdxi_cxt, struct sdxi_cxt *, if (_T) sdxi_free_cxt(_T))
 > +
-> +#include "hw.h"
-> +#include "sdxi.h"
-> +
-> +/*
-> + * Submission queue: one DMA-coherent allocation holding the
-> + * descriptor ring, write index, and context status (which includes
-> + * the read index). cxt_sts gets its own cache line to avoid sharing
-> + * with write_index.
-
-I'm a little confused by this.  Are that first set actually things we want
-to expose to the device?   Superficially means we are trusting the device
-a lot more than we need to.
-
-> + */
-> +struct sdxi_sq {
-> +	dma_addr_t handle;
-> +	void __iomem *doorbell;
-> +	__le64 write_index;
-
-This you call out as visible to device.
-
-> +	u32 count;
-> +	struct sdxi_cxt_sts cxt_sts ____cacheline_aligned;
-
-and this
-
-> +	struct sdxi_desc ring[] __counted_by(count);
-
-and this, so what about the rest? handle in particular bothers me give
-it is used to find the various DMA buffers.
-
-> +};
-> +
-> +static inline struct sdxi_sq *sdxi_sq_alloc(struct sdxi_dev *sdxi, unsigned int count)
+> +/* Allocate a context and its control structure hierarchy in memory. */
+> +static struct sdxi_cxt *sdxi_alloc_cxt(struct sdxi_dev *sdxi)
 > +{
-> +	dma_addr_t handle;
-> +	struct sdxi_sq *sq;
-> +	size_t sz = struct_size(sq, ring, count);
+> +	struct device *dev =3D sdxi->dev;
+> +	struct sdxi_cxt *cxt __free(sdxi_cxt) =3D kzalloc(sizeof(*cxt), GFP_KER=
+NEL);
+
+kzalloc_obj()
+
 > +
-> +	sq = dma_alloc_coherent(sdxi->dev, sz, &handle, GFP_KERNEL);
-> +	if (!sq)
+> +	if (!cxt)
 > +		return NULL;
 > +
-> +	sq->count = count;
-> +	sq->handle = handle;
-> +	return sq;
-> +}
+> +	cxt->sdxi =3D sdxi;
 > +
-> +static inline void sdxi_sq_free(struct sdxi_dev *sdxi, struct sdxi_sq *sq)
-> +{
-> +	dma_free_coherent(sdxi->dev, struct_size(sq, ring, sq->count), sq,
-> +			  sq->handle);
-> +}
+> +	cxt->sq =3D sdxi_sq_alloc(sdxi, DEFAULT_DESC_RING_ENTRIES);
+> +	if (!cxt->sq)
+> +		return NULL;
 > +
-> +static inline dma_addr_t sdxi_sq_ring_dma(const struct sdxi_sq *sq)
-> +{
-> +	return sq->handle + struct_offset(sq, ring);
-> +}
+> +	cxt->akey_table =3D dma_alloc_coherent(dev, sizeof(*cxt->akey_table),
+> +					     &cxt->akey_table_dma, GFP_KERNEL);
+> +	if (!cxt->akey_table)
+> +		return NULL;
 > +
-> +static inline dma_addr_t sdxi_sq_write_index_dma(const struct sdxi_sq *sq)
-> +{
-> +	return sq->handle + struct_offset(sq, write_index);
-> +}
+> +	cxt->cxt_ctl =3D dma_pool_zalloc(sdxi->cxt_ctl_pool, GFP_KERNEL,
+> +				       &cxt->cxt_ctl_dma);
+> +	if (!cxt->cxt_ctl)
+> +		return NULL;
 > +
-> +static inline dma_addr_t sdxi_sq_cxt_sts_dma(const struct sdxi_sq *sq)
-> +{
-> +	return sq->handle + struct_offset(sq, cxt_sts);
+> +	return_ptr(cxt);
 > +}
-> +
-> +#endif /* DMA_SDXI_SUBMISSION_H */
-> 
+
 
