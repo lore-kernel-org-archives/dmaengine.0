@@ -1,63 +1,71 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797575028;
-	b=KbgUFeDZjyJkQGxnLr+eYHtvqnnz/Kwm3mxLWbcdL11ATHKMwyWCTpzXKTB1cb/AEn76
-	 V1CG+lEUuD5W1+N3pGEZAga67ffw7CHiZgzcVIsUdLL8Tfgs1bWHjNLglbUbOjYTNiXCh
-	 91BN0TAHJ2n/U61A/+inFkN8ubtOYHnNT1obIsufHin3Zz5OSgKT4dLzVgQA/WHbZgSU2
-	 EH288iDYEpxLeSKdrmPcDIWdSwKvchlyTZMBOxbXV4Hvo9omvhi40MenBRZuBdLeHNCMQ
-	 Es7qMPcGSmOqkVSnUCmf77QjhMvemKDX5qvNlyPGcxku9C6WoVzSAW0vz8YbmGpde6g==
+	t=1797583436;
+	b=pGloBFABgqtvdC8HsoDOOWCcKxsredzTUJK+TQrN+qmLzp/o1sMvWpOmSayQt0bUX+Xg
+	 opVCbkkL3ooAKXff7tiixnUW89vT7lh36W2IUTgc7RQ35KcPKThTF27LjMBckptKSzbrX
+	 sIJY7NebdEAr2fBnumozq0GXgy3BfUtJptwZ14pzpS1tqEGRZ5qRGYWB/M/E1TRePAYzV
+	 4CdLZ7aWjScdy/U9Z6cnvzxcD6Tvb4s2mBa40kh3Qpq6MvkQhDl2kWv1+09sktFNqikTf
+	 tEI2ABpKnThRuUEW7SMB2jQzedxb1tjapwJ2BWxfOyt48tzIVPuqCg421fUTJUJ9qyg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797575028;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797583436;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=+zP0Ep0Pl1raf9k2302UtHHkg1SMNBAj1qSkBfSHM/U=;
-	b=uZyF9wn+VRYW87O9P20pHS8M9vEJMl4wLoErV4eX1MihS0irWC0KriUMrS7Gu7KDdzOP
-	 4cBM1FAbwXuxl5JlKg9jBIyU4tYq0ljoui2Uh8S0oeCeyJqrLGve9JLBBRqh7cfxcUHLJ
-	 0YM8f3yJIsrdd26+KCGYxm5yHCHEkge7iuRnwO4sOu2gVveEzBy5QseSaSt0Ow6PgWfz0
-	 zu+pp/RKEUHlKZoyTGN1gLe/QDVkGA/RWvTn92/tWn0J1lH4kgncXG3NF3Iy8uWC1hGEe
-	 9GLFD+KjwoJr82UTwN+v+TtWAgouRmpN+bNMbxmJzL0enmf9IxxQEfKPAQXChxdD1NA==
+	bh=vSMSxf4n3ycZJzTdhzxzN81KHBPQ8eC5puv4JtXiznQ=;
+	b=e00rXPi+skrXoDULjLgGglQjeRchQoqt98YB+iQ31ToRiMRa9AoaT2MIONz+/A1we6Xi
+	 9vGj3aegHJrJHVjY+qaagUyfMPAyhRzCqiierQDDmACMkA581Jyklfl7dCZjgJpoibZXs
+	 vVwmJ4iiwE/i32aoQjkGMqKMyWMLVKBADc1QjBS3t4RYwzJnIKc9VBW9MTisOkHEY1DmS
+	 QKilr/XfrcRDq8QJ89acYEkxzfqQ76Eyim9/7HKcDTLEnv2NTB6bM7sEACQ9ZG6pj++xz
+	 gHvlHonD8yjjnmj2LGumbnVhl+nTCrU0V97AZcK8F8mGB6vMq4Gtms3nkfzSeCuoZQA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SdH9QfmW;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IRoJTips;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B10F5606A32C;
-	Fri, 18 Dec 2026 06:23:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42B7A606A338;
+	Fri, 18 Dec 2026 08:43:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SdH9QfmW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2F58D1F000D9;
-	Fri, 18 Dec 2026 06:23:47 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IRoJTips
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 258A31F000D9;
+	Fri, 18 Dec 2026 08:43:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797575028;
-	bh=+zP0Ep0Pl1raf9k2302UtHHkg1SMNBAj1qSkBfSHM/U=;
+	s=k20260515; t=1797583436;
+	bh=vSMSxf4n3ycZJzTdhzxzN81KHBPQ8eC5puv4JtXiznQ=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=SdH9QfmW5VI6mNjt4e3CrzYlax3S+QkKiPz69mDmcVtkmS+qhFgGoG0sSdu5St0Zk
-	 p9UPvd7UjH8xstPHiCIMCVzHJ4tiK+9lAVwdHy5jhXiyZ5VB6at5u19orVA9W2i9eJ
-	 MCdZ3BIkljblu5ZS7zbz4aR3wP/f0sc2zHA+4jg0Pu97dpx+ptlwxrBrtcvk3QHDXZ
-	 jgxJY/XX40yQQFAf7cnZ7GcqfH0hOUlFL1wR9cj37PO/eB4GeFsenA2dwdzuYsXob6
-	 7VEWv72l0OLHRGMO2c5xKgDisZw7hSmjA5rDaAI19+L0pfRnAUNcLGA8XNFMdpLG74
-	 t5HD0sM7lA1Tg==
-Date: Fri, 18 Dec 2026 07:23:44 +0100
+	b=IRoJTipslSGRJ3epJ8+3zQPtokznkSmnRL9K4gJDQn/2BuugUc83ixi9I7UpB45lm
+	 Q6vEHIRY9cRECehwEJSN9ku4G8mSV7dWYERRDO2vlV3t2W2seq2S2mBgOvWPxd7NNq
+	 MPF7A/cnfDb8zKFz5SB1KOH+NHMTv5Qo2xM7xfqqxmcrKv9KxJ+uwAtwuL6ibe0VLB
+	 gcmnL+w7oiff0rv6YG3T1hLQgkzLIMUxWnvTV8uUaaKR5osoqQLGDqDsFlTahLvGJK
+	 yOiug3kLSAPA7HTfJkgxzOXM2vpFvs93GrdkcF5uo0xqa0kkYI1AyMUM5EGJRR7p+m
+	 IPMTBlN75+pDg==
+Date: Fri, 18 Dec 2026 09:43:53 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Nickolay Goppen <setotau@mainlining.org>
-Cc: Alex Elder <elder@kernel.org>, Andrew Lunn <andrew+netdev@lunn.ch>, 
-	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Vinod Koul <vkoul@kernel.org>, 
-	Frank Li <Frank.Li@kernel.org>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Andy Gross <agross@kernel.org>, Bjorn Andersson <andersson@kernel.org>, 
-	Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
-	Sebastian Andrzej Siewior <bigeasy@linutronix.de>, Clark Williams <clrkwllms@kernel.org>, 
-	Steven Rostedt <rostedt@goodmis.org>, netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-arm-msm@vger.kernel.org, dmaengine@vger.kernel.org, devicetree@vger.kernel.org, 
-	linux-rt-devel@lists.linux.dev, Sireesh Kodali <sireeshkodali1@gmail.com>
-Subject: Re: [PATCH v3 14/16] dt-bindings: net: qcom,ipa: add support for
- MSM8953, MSM8996 and SDM630
-Message-ID: <20261218-maroon-lyrebird-of-gaiety-cdcab9@quoll>
-References: <20261213-qcom-ipa2-support-v3-0-1f3397d83fa1@mainlining.org>
- <20261213-qcom-ipa2-support-v3-14-1f3397d83fa1@mainlining.org>
+To: Aditya Choudhury <mail@inferno0230.in>
+Cc: iommu@lists.linux.dev, "Joerg Roedel (AMD)" <joro@8bytes.org>, 
+	Abel Vesa <abelvesa@kernel.org>, Thomas Gleixner <tglx@kernel.org>, Ulf Hansson <ulfh@kernel.org>, 
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Thara Gopinath <thara.gopinath@gmail.com>, 
+	Daniel Lezcano <daniel.lezcano@kernel.org>, Neil Armstrong <neil.armstrong@linaro.org>, 
+	Wesley Cheng <quic_wcheng@quicinc.com>, linux-arm-kernel@lists.infradead.org, 
+	Manivannan Sadhasivam <mani@kernel.org>, Vinod Koul <vkoul@kernel.org>, 
+	"Rafael J. Wysocki" <rafael@kernel.org>, Bartosz Golaszewski <brgl@kernel.org>, 
+	linux-phy@lists.infradead.org, Srinivas Kandagatla <srini@kernel.org>, 
+	linux-kernel@vger.kernel.org, Amit Kucheria <amitk@kernel.org>, linux-usb@vger.kernel.org, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Zhang Rui <rui.zhang@intel.com>, 
+	Robin Murphy <robin.murphy@arm.com>, "David S. Miller" <davem@davemloft.net>, 
+	Herbert Xu <herbert@gondor.apana.org.au>, Konrad Dybcio <konradybcio@kernel.org>, 
+	Conor Dooley <conor+dt@kernel.org>, linux-mmc@vger.kernel.org, linux-pm@vger.kernel.org, 
+	linux-arm-msm@vger.kernel.org, linux-crypto@vger.kernel.org, Radu Rendec <radu@rendec.net>, 
+	Rob Herring <robh@kernel.org>, Georgi Djakov <djakov@kernel.org>, dmaengine@vger.kernel.org, 
+	Will Deacon <will@kernel.org>, Jassi Brar <jassisinghbrar@gmail.com>, 
+	Guru Das Srinagesh <linux@gurudas.dev>, Bjorn Andersson <andersson@kernel.org>, 
+	Viresh Kumar <viresh.kumar@linaro.org>, Lukasz Luba <lukasz.luba@arm.com>, devicetree@vger.kernel.org, 
+	Robert Marko <robimarko@gmail.com>, Frank Li <Frank.Li@kernel.org>
+Subject: Re: [PATCH v2 08/22] dt-bindings: thermal: qcom-tsens: document the
+ Camano Temperature Sensor
+Message-ID: <20261218-dangerous-quirky-camel-eda6d8@quoll>
+References: <20261214-sm7550-soc-id-v1-v2-0-05cf157bf454@inferno0230.in>
+ <20261214-sm7550-soc-id-v1-v2-8-05cf157bf454@inferno0230.in>
 X-Mailing-List: dmaengine@vger.kernel.org
 List-Id: <dmaengine.vger.kernel.org>
 List-Post: <mailto:dmaengine@vger.kernel.org>
@@ -69,21 +77,23 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261213-qcom-ipa2-support-v3-14-1f3397d83fa1@mainlining.org>
+In-Reply-To: <20261214-sm7550-soc-id-v1-v2-8-05cf157bf454@inferno0230.in>
 
-On Sun, Dec 13, 2026 at 10:14:25PM +0300, Nickolay Goppen wrote:
-> IPA v2.x (qcom,msm8953-ipa and qcom,sdm630-ipa are v2.6L,
-> qcom,msm8996-ipa is v2.5) differs from the GSI-based revisions: there
-> is no GSI, no SMP2P, and no GSI firmware to load.  The AP talks to the
-> BAM DMA controller (a separate qcom,bam-dma node) through
-> dmas/dma-names channels, and the IPA node has a single "ipa" interrupt
-> (the BAM DMA interrupt belongs to the bam-dma node).
+
+On Mon, 14 Dec 2026 11:06:26 +0000, Aditya Choudhury wrote:
+> Document the Temperature Sensor (TSENS) on the Camano SoC.
 > 
-> Update the schema accordingly:
+> Signed-off-by: Aditya Choudhury <mail@inferno0230.in>
+> ---
+>  Documentation/devicetree/bindings/thermal/qcom-tsens.yaml | 1 +
+>  1 file changed, 1 insertion(+)
+> 
 
-Binding gets way too complicated. You should have dedicated file for
-these devices.
+Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
 Best regards,
 Krzysztof
+
+
+
 
