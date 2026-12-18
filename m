@@ -1,93 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.174
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797617651;
-	b=aQhjCMVjQ6jPP8vzvfLCNXBknCc3RQzTadGAt51azJ/xfJxgCGAbEbyKwagJgR8rvdNF
-	 FQkaKUCMKv2My2BTJGqlffoaGYuzIZ+UfHMMEBtPoMp5z4zd2iFPH/xDwmsH180wbtkSz
-	 EP/zNheyXpB4p4g/km6q+ISAG7MXj0VZ81j64u0jvF+y2Qm8dbdAYv4bVBuVnb45Yxsa2
-	 8V30nVzpTOFRzBxbnrB/S8XAfyDMvlzR7ETfAFS9NxWhFGUZsbB1aJ91t0+fZTNv138M5
-	 6czs2ULY3uSnT2CaFltTvxxTP/rJiCwID6MOmNMEU3Ju6dvgcUnaeG4c7qAegbq9iOA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797617651;
+Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=209.85.216.53
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
+	t=1797619034;
+	b=qEYJdJRoBm1ZHlJzkixXnOMbcVzrZpQtHXH+elDzR6PKOtQRkIZNYXIfcqPgJlsSYk28
+	 Yxq4tRxtNnBL7DV3yRw1L0/3t1kMQ1B9Nvp6QVC4O8KHeaoZ4qM/3s7AAbWpyLG51M1y2
+	 5OxbKHdUhEPma7ToqDx04Kjk7B9t3ReNCMjNBoioCheiJzMrM45g99nbpdq/+7V7IpQdB
+	 sk2YaTPkqzdGmuMk1REY0AgXR8q+eO8NL4QiSi0uWmEEW+zbH98O/pnuf8YjpI6I+KLyy
+	 MVy5wyqWl+BPVpY33ALK5NwChhJQT2A3WJl7cNb7RWsiIdms84RP4rjzJ2t3V+xkMTw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797619034;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 In-Reply-To:References:Date:Message-ID:MIME-Version:Content-Type;
-	bh=EtpTMYmnhgZZlAhzn/OOkuia8hj10VCnJiyJX5MlM1w=;
-	b=Ym1msjbNwHbkYqIfoG26CXTMAd4PswkLkZk3q+NxGnrNiiH/mSW1qDMfmsnsTtbQNsyd
-	 HsFJF3A0tNimOooC1IRhzhGqHVcTamTknIpfSVuruko0Xd+X/Y3JeKNyJsdROhFKbZe7R
-	 s/Jyi0ZBq0Umr5u3xt0+MOkLPkPn5pQjSSFEdRcbz8+7g5/3MnTYWxT90fth/n/hP3237
-	 vHEvytOf/SkjKjWNUSMcmhNaYz+K4ld4RToAJkaytoTUwQrc+G7wW0mtX8s5Io1aKyfLm
-	 Q4zRS0Gg2YS8/DMtIugIq0jrqRhXyNAjPE5acG5WPTr5UiYxQhDXWJB7V+d4BDJxREA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=baylibre.com;
-	spf=pass smtp.mailfrom=baylibre.com;
-	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=f3AgerLY;
-	arc=none smtp.remote-ip=209.85.210.174
-Received: from mail-pf1-f174.google.com (mail-pf1-f174.google.com [209.85.210.174])
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=AbfOCRs3yUHwmVIuNU40tA2OyrI5Q+nQ+7YPHQ1qtHc=;
+	b=BvPQocuau4fS5tFNBH6qt+GX9kT2tkoY6MdOC4zWOaTL9ssYTgKnAhYZ7e6HvrqJMIkd
+	 ku4y3sJyOSCZYT3AP1fsT8TdWwppN4pGEZk6ODY+FmPbUuJhu0TWBTZIyyc76y+cpCqzk
+	 rrmGDApUgaGFGzHxHhcFZMt4Vea40K4jTO0BJXnJ2FY0hD1GEuZGY6vN48G9oRoQAFGJQ
+	 qs+jmQ7HPHeKiRxGL/ZT0SvRLK5FFaKdcF5uuxskgYs5SWLCP23FwpDlj4M5dMGwrvCE0
+	 snKIDU+wQ1Spr/Avm74W0lFBl4cG2CCIWhAlIiRNbutommUMj9Qm89jtqDVcsetZZfw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=rivian.com;
+	spf=pass smtp.mailfrom=rivian.com;
+	dkim=pass header.d=rivian.com header.i=@rivian.com header.a=rsa-sha256 header.s=google header.b=Zbe3FfTG;
+	arc=fail smtp.remote-ip=209.85.216.53
+Received: from mail-pj1-f53.google.com (mail-pj1-f53.google.com [209.85.216.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 529B2606A68E
-	for <dmaengine@vger.kernel.org>; Fri, 18 Dec 2026 18:14:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 529B2606A68E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B70D606A32D
+	for <dmaengine@vger.kernel.org>; Fri, 18 Dec 2026 18:37:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8B70D606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=rivian.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rivian.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=f3AgerLY
-Received: by mail-pf1-f174.google.com with SMTP id d2e1a72fcca58-8e0bcaeed37so1574733b3a.0
-        for <dmaengine@vger.kernel.org>; Fri, 18 Dec 2026 10:14:11 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=rivian.com header.i=@rivian.com header.a=rsa-sha256 header.s=google header.b=Zbe3FfTG
+Received: by mail-pj1-f53.google.com with SMTP id 98e67ed59e1d1-3b931543721so1393537a91.3
+        for <dmaengine@vger.kernel.org>; Fri, 18 Dec 2026 10:37:14 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797619034; cv=none;
+        d=google.com; s=arc-20260327;
+        b=fqDUsKxkfDyjyL60MwT7JztZbPNyZNfATyrXEW0CKMVw91COYrPXjL+eYxyxNxOWuQ
+         L5bhF9x4z26RpyHHgQWJiJ74MvcQVt9SHixVAv9IM3BJi1r0YGJT4d/ilM+f3+lemOKS
+         XwmS8P4+MQHwFyXYh+2d1qL8pPnPuVHSSgDnNozCq7WYnn6aKzYMPZggYC+jHePN0cFS
+         X86XYZRFxA/I+rvTuKzc0JA5ZzMJLI5daSQsXmwng7S3WxbYbSike5MMiGlP+ffjR0Xs
+         ZlpBiJXICp+yCZZ0Pky5FvjZz6FBQ+KUqTCLaIHoId6iT/rNomNOevoAL7jc7dQhvOuy
+         to9g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=AbfOCRs3yUHwmVIuNU40tA2OyrI5Q+nQ+7YPHQ1qtHc=;
+        fh=LrM3G6RcmBZ425pLRY8E44TM1XcCb9gU9D3viVl1X8E=;
+        b=fqMgBFfZKvtCJeFyn45rwz79hYMFOKpxT+98t8GMdR7rHg4R7cGQUvfXKYT1m4MFam
+         O92NXO8V5tVVWBtQTwAW8pQdLv34QhQ1l6e6ASChDP7YcI7Gl2VmfIG+FRTUfz3bXdon
+         X8g4JTm3mwK6l1nzRHRt/hzKHj/688BS4e5S+99BDxMCdRxom5/k1DTsUxA47U7LdMRu
+         WWSGjN6ktyBKDIc4ByflWOr7ENuxRpW/yDrWOSN2uJfL6yqxlYUanNBCK8guF0CLGyLu
+         uNj3JxRtLFgJ+k5iBuQkqtAQsNmrGDW1LGWcjMZmgRs+TCw/LmV6TA5jmzvmunGHk6QB
+         3olw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1797617651; x=1798222451; darn=vger.kernel.org;
-        h=content-type:mime-version:message-id:date:references:in-reply-to
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=EtpTMYmnhgZZlAhzn/OOkuia8hj10VCnJiyJX5MlM1w=;
-        b=f3AgerLYybRPxoeRnkAD3DBsXHJuRA2yPPPAa6aK8Ff83AmsHv/27CrJGmp3wsSkTv
-         Ul0BFiiEcgTDy6MMVsWjfJbAGBYJ5968kPstQPW/WJrzZTvqwmNp/a2/Vohp4eORmcow
-         rN25ly8H6yAB/mOjomUtSuYu9H+b836uzznlOzZnTniDnNBzubzJj/7OBz1IjPzd/RF0
-         FTEwm3VE1dT9ZJcgAvb6Miz8dTLmUFWpKQZwPUEq5g+rWx+Dd3LgNddo6RiX95eO+qHV
-         AUd9L+RTOw+GdjSgC+zF2/tTBmo1ozeOvpJTXskC1nuWOm3j+yxYDz+T9ut0ZuxLduTY
-         Qqxg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797617651; x=1798222451;
-        h=content-type:mime-version:message-id:date:references:in-reply-to
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+        d=rivian.com; s=google; t=1797619034; x=1798223834; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=EtpTMYmnhgZZlAhzn/OOkuia8hj10VCnJiyJX5MlM1w=;
-        b=nq01uk/mfPvaLGFDIEjfYHxaQXWqiWZrODXcGx0fEQoob0Zh73Lw/ldG/7xILxdLJt
-         666flGlKdL6ywfFIy5Zlp05S7wMktvPfok7uniPf5lVbzdyMRae3cB7dtDvqD0V1+e60
-         qTQsQCo6G2UDImrb5XNgCRxeNlA5mw/DgUdhKymByn9pNVKKRUfaFqg8dY8B9mvabOxr
-         4B9flLXlK/uzZH/Ow+iJ5oNHHVnpQUXy7uXus0r6qkj65gxxyd/3wElSYFBm6vk/w+yn
-         53c/MLYOH/VQWPAyC+Hk1fCiGuBKzBfD88NyE2/Z5AK3mHsYP70gz9V/MGJSBt5AGCP4
-         2jDA==
-X-Gm-Message-State: AB4q+uFMZa2ZxsG12XHdDKoB7MVVatP4gM3fS4TZjS/JUu0vkdeFDqu5
-	XukcObvkZRJ3HCGZegSr2s/0phufH+qizwsHthLVB7uKB6iOCnR/UIXWGyeFQl/9yjgFkdLNbBp
-	wPnFv
-X-Gm-Gg: AZFdTZcnMyWPI+ZcA2HulTPF5RoMaTe5Oh63ZxMb80DTb7pRA1O+eHhrSOGaF1lzdgX
-	Ggb352WDYRmkub/HegCZfak5hMvqdDXy6oBZEJGcEu6Er7NGaToeSJCe2Fm16FNc2zstnsV7UJd
-	t0QyjRDCBFDJRdRx7ywImlIk9pclij+fpPmBcYJXSvoA9n3sQ9ywk8Sp3vLMZmwznF/0LGYA4Xm
-	HxS68XSw64SUxcK1hBRuQQptYcAtL8rL6lM+ZObgmso02wsxS/emMm9GnKkyjHYMZAw5jEU1yHD
-	Tx3N5OjLsoOA/ZmqSQT+EtwwbUhxhlhCeOvlND9DUblVuUho0GzZ3SyrT2hvRPorRj7VfZsrKTi
-	5p5ILwdCT/IKtQa7MXNIMyvztZiWNSMaiGeFPh3Ets2FeUuadoPd9ot0XZbxy1eTT4fJRIhC5im
-	+t64okscYYuZ+VwB50cZF0r6bd3tLBaQUGF951mdy78CAktbQZR+UyhMaIqQjiqDq3+3btwPhWZ
-	QhaZesLDK2QHQDr98wCjTuKbHW92Yw/7NAOyVzKGThyH8vAabqvKa+AtWwj8S1vr+I3HwH656nP
-	1VYc8P8s/H0acBMlwjb125qkWLIrwO1LL4TUlfZi4zsbqsA=
-X-Received: by 2002:a17:90b:4c52:b0:3b5:3606:510d with SMTP id 98e67ed59e1d1-3b96fad0f3bmr5267690a91.4.1797617650646;
-        Fri, 18 Dec 2026 10:14:10 -0800 (PST)
-Received: from localhost ([71.212.200.170])
-        by smtp.gmail.com with UTF8SMTPSA id 98e67ed59e1d1-3b9a691f610sm612083a91.0.2026.12.18.10.14.09
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 18 Dec 2026 10:14:10 -0800 (PST)
-From: Kevin Hilman <khilman@baylibre.com>
-To: sashiko-reviews@lists.linux.dev
-Cc: dmaengine@vger.kernel.org, vkoul@kernel.org, Frank.Li@kernel.org,
- Sai Sree Kartheek Adivi <s-adivi@ti.com>
-Subject: Re: [PATCH v3] dmaengine: ti: k3-udma-v2: wait for channel teardown
- on suspend
-In-Reply-To: <sashiko-outbox-278307@kernel.org>
-References: <20261218-k3-udma-v2-suspend-teardown-v3-1-a3d50dc98c51@baylibre.com>
- <sashiko-outbox-278307@kernel.org>
-Date: Fri, 18 Dec 2026 10:14:08 -0800
-Message-ID: <7h7bh6jw27.fsf@baylibre.com>
+        bh=AbfOCRs3yUHwmVIuNU40tA2OyrI5Q+nQ+7YPHQ1qtHc=;
+        b=Zbe3FfTGODCYYoHcBvKMAY+xnfPAUEdDbr/F+nmz4NK+lvVLBncp8A2akonbficNPo
+         E8UZ2zqY+KkGnFUbwf2lPxyeBYfM3tOi07fJkp5+GIEEGWx/JYqtsuYlXtEhtEDlK6le
+         zL3vySht3SZvPTrAnJv9gLi6XZXuCKBqVcL8M3X3IKMIUhwI9Epf4XdpnqRqdvTVPac4
+         UNZDhj+9BJEbRsY+TqGIx3e29m4/IZY+GKHc51Sbspe/havSKZl9xovzt7G0OGwDPuyW
+         74wrXnHdMW47XqWr3mL1XXKiTsnrb1/wO3WBqcnUFCbMqdqqMa8JitmE4hqq8iXfQNgr
+         SeoA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797619034; x=1798223834;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=AbfOCRs3yUHwmVIuNU40tA2OyrI5Q+nQ+7YPHQ1qtHc=;
+        b=Qukg/S+Hqqp76EyudlvLDj7StzxKnO+Ze9RGUly0h72xbVPYwy4jJDAy/D9z+ukmz/
+         zNp3c4NnmffEm3UYTE7rdSAK+7odOX8TCIXlxMLKWH1tOSsczMn4Ieu4OZFLF6/CiliI
+         KBU7T7MEGvfAFziChoqrdAfBfy4puuntmECBdhXggU0i/ltdF7uF8rMrS6eZnYylpApT
+         9Aey1STec2EiigHiu7BIKwyfXD/QWtL1hk/oxvYDATLWI4g2kb7yVoQat221eeVjtcSA
+         qJJfw/9liW8c9eL9uKgN1z44nto1jPakW5LWwyoW1su9nno3q55VOZpelL2ir3fOXRIQ
+         u5zQ==
+X-Gm-Message-State: AB4q+uFtCBx5uUYbsIsW4Ab8oH2hZ/XghZUqO+v8OMACPC6wnVY21pcm
+	23wsEqCGHSLkRup58FgdNED58qI8ZfZkk3otgGof39insRRsungIUl8s5GTVnURFkj/rTNDvWmV
+	BG1OrybxVklkqdrb3jKhOB3fc6IR7CcRCNowGsyRA1Jxo0MDS7L7Q9Yq5OpD/M8BpMtOclG2scC
+	AzWQbELjiBF+v0q1+vLc5dtWE5hYl1nQ==
+X-Gm-Gg: AZFdTZeKX1erACvySI0j79m/YE37kJkX1hCO2V1Q848v3lTp1cXas9+6liD3AAcKCk+
+	uea983AiKvZXQsvFE0hqeTf0PjZFiRGnmka8Ox5XLDlQf51g6VXyiz6vqmMgnQvomUF05oZWQC9
+	H8FiooAvthwRmUCKHrgX0rC6jHuCXbGE/wBwaqgpLrrdD2CmIMekxkoreCqneLnlZZAXYa/CxwD
+	t9BMLQ/KpeYGJdP0gtrMBlF98T4CgCTtkVDZj3//yuEuK6IMUCme+rC/GUobMesRqLOwq2qpBrW
+	6hEiKKnMq7gtjikg8PBSdWwtOsTfwGoe3fUffhD44sExQVKV4xU2L0IlplRGq0PQy47FKlDarT0
+	pCr4+wW0le1TnhH+0vQQtDKVdlkOAJG6ulgTaGNnblJR1T+YTFGXDy1s5vbU=
+X-Received: by 2002:a17:90b:3944:b0:3b3:b8f1:f152 with SMTP id
+ 98e67ed59e1d1-3b98f5cd9bamr2580994a91.2.1797619033739; Fri, 18 Dec 2026
+ 10:37:13 -0800 (PST)
 X-Mailing-List: dmaengine@vger.kernel.org
 List-Id: <dmaengine.vger.kernel.org>
 List-Post: <mailto:dmaengine@vger.kernel.org>
@@ -97,30 +104,43 @@ List-Unsubscribe: <mailto:dmaengine+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:dmaengine+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+References: <20261218-dw-axi-fixes-v2-0-aab5b5ae0998@rivian.com>
+ <20261218-dw-axi-fixes-v2-2-aab5b5ae0998@rivian.com> <sashiko-outbox-276605@kernel.org>
+In-Reply-To: <sashiko-outbox-276605@kernel.org>
+From: Roland Dreier <rolanddreier@rivian.com>
+Date: Fri, 18 Dec 2026 10:37:02 -0800
+X-Gm-Features: Aa3M54qhlJ1nWMuG2JMHZz4Zcw3OOchwbnmSLnK8qQtnuToFlCSffAJR-6LNdtk
+Message-ID: <CAD1QhiR0Gb0dYwG8-eRYp=ybbJWfXi8vXi2epFLekzW5cPoDOw@mail.gmail.com>
+Subject: Re: [PATCH v2 2/3] dmaengine: dw-axi-dmac: Report failed transfers in
+ the descriptor result
+To: sashiko-reviews@lists.linux.dev
+Cc: dmaengine@vger.kernel.org, vkoul@kernel.org, Frank.Li@kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-sashiko-bot@kernel.org writes:
+On Thu, Dec 17, 2026 at 7:10=E2=80=AFPM <sashiko-bot@kernel.org> wrote:
+> - [Low] dmaengine: dw-axi-dmac: data race on vd->tx_result.result in
+>   cyclic error
 
-> Can device_free_chan_resources() start a second, unwaited teardown if the
-> channel refuses to stop during udma_synchronize()?
->
-> udma_synchronize() calls uc->ud->reset_chan(uc, false), which unconditionally
-> sets uc->state to UDMA_CHAN_IS_IDLE even if UDMA_CHAN_RT_CTL_EN remains set
-> in hardware, and udma_reset_rings() clears uc->terminated_desc.
->
-> When udma_free_chan_resources() then calls udma_terminate_all(),
-> udma_is_chan_running(uc) is still true while uc->state is no longer
-> UDMA_CHAN_IS_TERMINATING, so uc->ud->stop(uc) runs again.
+good catch, sending v3 of the series that only updates result for
+non-cyclic transfers
 
-reset_chan(uc, false) writes 0 to CHAN_RT_CTL, and udma_is_chan_running()
-only checks the EN bit there, so the channel can only still look running
-if the hardware ignored that write. udma_synchronize() already reports
-that case ("refused to stop!"), and the channel is broken however suspend
-handles it.
-
-This is the same path every client takes with dmaengine_terminate_sync()
-followed by releasing the channel, and the check added in this patch
-doesn't change it, since the state is IDLE there. So I don't plan to
-change anything for this one.
-
-Kevin
+--=20
+*CONFIDENTIALITY NOTE:*=C2=A0This electronic message (including any attachm=
+ents)=20
+may contain information that is privileged, confidential, and proprietary.=
+=20
+If you are not the intended recipient, you are hereby notified that any=20
+disclosure, copying, distribution, or use of the information contained=20
+herein (including any reliance thereon) is strictly prohibited. If you=20
+received this electronic message in error, please immediately reply to the=
+=20
+sender that you have received this communication and destroy the material=
+=20
+in its entirety, whether in electronic or hard copy format. Although Rivian=
+=20
+has taken reasonable precautions to ensure no viruses are present in this=
+=20
+email, Rivian accepts no responsibility for any loss or damage arising from=
+=20
+the use of this email or attachments.
