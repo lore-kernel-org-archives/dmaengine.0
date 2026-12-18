@@ -1,101 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.49
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797598545;
-	b=cVF82eoIy4PtEPKz/1EcMX9xfoaq7RqP8Wd3TeyCWxOvLBuMHOrzRq+drWUchAWPGveM
-	 k+UPPvojl28GcWForLDRXHVzm+B6lK2Pn9B40JxiofCwsNeMOAPYMqkkC/LOEp7l9qLYB
-	 7c6Rtfvw0+qJaHjYJNGcpKQrpi+SDWOOlob05UrRk3RuFiQjZFBBExOi5o+NGTjcfm292
-	 dsvILChWyNGwdm2wzYi/Uu74RZ38tJgveH07FBRJ8kUxwTnGuyCgK9+72qcC49QzMX+NP
-	 Sbzz98VV/4jr1rNjQJPwfi8GuXr9ctnO5Ar5FpOpywo2oF2c+NYV1hTjbX1cfSV27dw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797598545;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.175
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797598894;
+	b=VBOD3zKJfnnza8ECBkEMbA9PTsJaByM70Ewy1pinF1GRCmXJLLEmItdp7PIJnbkuZKqr
+	 Mqpy1nJDtyvK+fg32GaqeDX8lcdrc0gScPiPop046mD7wJJb2AVxY1mlAGb+wa8v9qLM7
+	 57rO8GDRelcg3FbpVZd0aPGVx1xvZfEtmHX0nAiiUr65cFVPrfQxrxE0LwzWN0zpZhXna
+	 zWdrgP5nWr8PN24QT2zOI9e+2lMlh2jP7lolD7DTlos9XXKuEtFk0IklXu8PU4nl57rpv
+	 sgkmU/Vy6GJCwWz/6sWpG+WwDNjUF1UValig7FiIXReKYjzz1TcXSti4p/tPx/ENYdA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797598894;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=D7qHtn086IJcIUf4MxqE+kC7skoC6wk//MHXX+vB7zk=;
-	b=c3yEbnzcitKfu/W8n0yDJeSvRiNtEAVmGdewZ6AHpmvjR43TzSXWBhDA+IDa6ml1t1Kt
-	 u1/gJj9Y9/7ZjY8XWfZjg8uOWQI+GtUfbVEqlQlIE5B5l5AERNS56ScNhLd4iLpQiOdFW
-	 iD0YvcbD/i/B5Ff1sgDjngA29Lkf6reRP3L/sx0pAMn+JogufteO2qCBdZVIygtLZ5rNe
-	 Edt5fRTimTPLngQf6jYNRZw2N1sGnaZyMWfSEh7JReL94HSBFzhAZ4Q2BddZBStCyKbtW
-	 v7AV40Zj2CPQAMmojekj6GGQNsj/V9rHv35jSd2rqwN3wOMB/L0hXB13+IOzRZprRyA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Date:Subject:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
+	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
+	bh=pWIJ8jbxUg5dP5NIv6X7iIHDdUwUVBGx1b3SLZ3bJFk=;
+	b=IltVjv/KhXR1rinH0yvE7hUDQEd2AHPjBIpeUfGn0wIUdDoz/h4iFMTgsvm4a6NVDOg/
+	 oPo/HjSYp68hN7asp2pZP4xebwYP1SJtUYoesuYDOAZdhLzIzkO7Ta+EMAYEyLhAt+j/q
+	 wp78tinjXnpo6Wu2EBkXp85U6Y5OLozzd+cPeOub3yBfiFl+CjJWveqAvFIaEow20RWuL
+	 90VxpqW/MiaJXq9OmY+ldpAUniq5h15POc/APqyjo6VLcRA82mkD2ZUtkuqjQNqwN0msK
+	 vDLd0INYZXNhR7c0Rs1TpsO9oUG1DEFCCE7Pe/K/D/vXsA2O+ugydV8C0fUqLwRI98w==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QZvIRZsN;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.49
-Received: from mail-oo1-f49.google.com (mail-oo1-f49.google.com [209.85.161.49])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=L15gxMnM;
+	arc=none smtp.remote-ip=74.125.82.175
+Received: from mail-dy1-f175.google.com (mail-dy1-f175.google.com [74.125.82.175])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 962EE606A6A2
-	for <dmaengine@vger.kernel.org>; Fri, 18 Dec 2026 12:55:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 962EE606A6A2
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4EB93606A6A2
+	for <dmaengine@vger.kernel.org>; Fri, 18 Dec 2026 13:01:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4EB93606A6A2
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QZvIRZsN
-Received: by mail-oo1-f49.google.com with SMTP id 006d021491bc7-721a72788bcso716599eaf.1
-        for <dmaengine@vger.kernel.org>; Fri, 18 Dec 2026 04:55:41 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797598540; cv=none;
-        d=google.com; s=arc-20260327;
-        b=hjEDfccs7vWWEMMk6zRyDLTIqvqjx/6MkVr3JvU98Q3Z6KaoW+fudTPRlFSUIolJWf
-         eWPWBoaLBPx4LceY+CeemDv3MobBipPD8gaK/I5B2eZPwEafzpC1VFFsJUwlmrgYnpa6
-         whl6g6N1ACcer7DVNt5xF1x1tBcW2ycXpMf/mzQzHGRdrjeb6ow2L9Cily/Q33SSKGrK
-         VC6xlydUYg3MjnbgkgYkMlwWJT1C6mX1JZjmTk+Xqw7QaysZ7LepeIk0KRbnaXEEf7Xv
-         /FkGYn9vlnPwdN1qQpXzYIWt9EBMyGtHvkYiEVsTTBdn08B6aSQPfEU3LGIbLZpya3pv
-         K78g==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=D7qHtn086IJcIUf4MxqE+kC7skoC6wk//MHXX+vB7zk=;
-        fh=4gXM5vbeIl36VRL/09dpmJQRXYXAQtsv61reuJm0EvE=;
-        b=DEKkGfFjuqAVTqQHPVQgxjJYw/kGk0+nmeqyKnFSj/wepRCRoGXntwxOSdafdy4ORX
-         IP3d44FId4WrFKgO1xEDbkmWlBZAUakOX2F3pUlPL00aemckb4ogqYd66TXtW+w4s4/k
-         C2/s1Pb83b1Bx7ESFgFYvAbkNhHcfwyzP1Uiz65ax6q9LER0w27HQT4ZD1d2MAlDVPH7
-         Y609jnU1QvQYBhxGl4tjGM1ELSohA87R+p6jZ7i0MFRW7WvNQ9E8g2yTKjw9ohgrQ7Jm
-         hjQ8HcUW8DflW7Zqi/qzgpHMP/l6IT/aXG7xeL0QUqH6hWrbm+UrpaJx7Xbw1pxjsJjq
-         SBIg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=L15gxMnM
+Received: by mail-dy1-f175.google.com with SMTP id 5a478bee46e88-38431138772so2278103eec.1
+        for <dmaengine@vger.kernel.org>; Fri, 18 Dec 2026 05:01:32 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797598540; x=1798203340; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=D7qHtn086IJcIUf4MxqE+kC7skoC6wk//MHXX+vB7zk=;
-        b=QZvIRZsNu1FMvUOs/N2pKHUIa97DFQ0IASuhA28dlAYlke9UtJsFYfbaAbhRZeDMqT
-         /ppqq3yF94jB+8q3VWoJMfzKbelKXePfPWiVjLIKrzwyinD1y1Bc/DpNZqaJDivYzk/Y
-         SrEeZJ9EAYMR8HtaFgyI5XJRJV/WJ/1Ta2Yazz0/Tc1nzaKX62hFjUYaDR1mOybB2UDl
-         PZQhOQzEOepP/R8x+G7dIAhauwBCBW2QSz48RlOWtMydZy5f7QiD0Be2RJrFiVU1bK4L
-         NAq4QmpoCriLe22NUk02IFxa/iXgAZc6862hRuhJp58bcA+QelnkcJZJYvGnGnUeyKfC
-         v0dA==
+        d=gmail.com; s=20260707; t=1797598891; x=1798203691; darn=vger.kernel.org;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=pWIJ8jbxUg5dP5NIv6X7iIHDdUwUVBGx1b3SLZ3bJFk=;
+        b=L15gxMnMDLKS0vRz4A3aOnarpHxpyf/AjOKIl6Na0FVOGcVv2Fep0iExOlRKRGhzie
+         YWCY3W36OagVs2k4D6vzR640IoB852CUTdcp1htX6gY5r6dkQ54C6C3jc7IcpmYF43EJ
+         mtVtmWpfyrYGXUqe2khZAGke+mQ3vS16Gjr57Mjz0hinqS7tsYSTlKRsQT867FiVnkzf
+         5j4r7V8jQaTDd6u7GjylDwFyHkmmPSkgLYgsfGe4x9hbkvZTgEScJs7DinP/a/ckDmOc
+         oBRTlY+QrWVMPRtl5/WRefL0NqoZzurS2BXvjv6ZdO/uPWZOMEQVVtn3SzTb5oGoeJr4
+         +mdQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797598540; x=1798203340;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=D7qHtn086IJcIUf4MxqE+kC7skoC6wk//MHXX+vB7zk=;
-        b=qjJVEMFm7DmTPs2N8CJq3BpfGJBrYru5l51XjuCfGhM2uMD+8uVp/kE3MmKZkvb+sS
-         KO1laTDlHtC+cAIGeJu8QNE0MvCE/0vQy9xTd6QbAk5O8cmLi3oCBOR3u0E9XtWooNI8
-         IAKgLhsINlAKYt18cdyklWPUxyEDXH6Gbcn99WmkLW5fhT8a5cbZ5XDw+gujv8pNgdUV
-         nS1jlNDYCAs84oM01nXbLckZBZ6x1o1zqPf2ZcCdKkfWFFKn6gx3DUvtCAGTucLl+tTS
-         YpQQqgNR5uWqAT4jcfjsZPe0YPyIX2sgMoUZIce8CkBqCcWYkdOkZ+TMb7T8ED0xiUoH
-         zdWw==
-X-Forwarded-Encrypted: i=1; AL+hErFQJhddjSdFa9UKEe9OFu7lGnZPAjQRFhtzkOME6yvuYKrCKqnZ9oIf1iPDZ2iIBHtBdkQ8SbH3JqI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHGNUGGvhpa9HBCmoVN4sUgzq+VZgfaWCKWnZBBAutpjgpfV2CN
-	7mNVAxEM+Wg+TaiJYSniY/wmLt31mzjRR+cIaAVyFuIdkkme7kQkenrrt+Fo7TR3gL3/8Fe5FVZ
-	ovYyVssMQAC226ZCYXymAWttQGBtDU2I=
-X-Gm-Gg: AZFdTZeKYFHCRR9WH7V/F0ighH2sgshBXPHR6gKg2qPFewX/qyupkIQcoWQ+CWwBa8O
-	sax5B72cSwrm2UUuu2/LRDnPtALIwmx2+ffRkwfanEsTWpJjn3scwYKxRpej5c5sIT6Ocwh8IAQ
-	7Ct8K11SzI7YqKvOc4CE8GHRyYrddMcObrHWIcEgplRVH0TBXmB98Miv8p/L1NKNjBe2g2gi13i
-	mDXMzrrBzu20WTOaCfi0GY4+s5P5wmCc/zOrbmjK2jJ8wOtGW+5WA4ljhVyX8Su+d61NmYoPgRm
-	40tkmzgix1iRq/R/udrSnJzJs5LOetL+grBC/XWMUkjIIPsFf7jfLJ8Wy93w0MZ0fqIdmJL9Gpm
-	tb9wi97idI9OBV82sKiszxCYf4WS13BmJ9pwulPpDgimEtZhBXPc1UNwf2KM0veaiirobOYHMNi
-	Nr1LNNRbq6dmDQBCspUZtA8Fo=
-X-Received: by 2002:a05:6820:558e:b0:71b:e304:1cd5 with SMTP id
- 006d021491bc7-725d822d480mr2669624eaf.88.1797598540465; Fri, 18 Dec 2026
- 04:55:40 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797598891; x=1798203691;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=pWIJ8jbxUg5dP5NIv6X7iIHDdUwUVBGx1b3SLZ3bJFk=;
+        b=bHWlQ46monbdsnTMbQDpamCQZC5lADib1Qb7oaclgAnnUNZo3MbzgQPoB9p2tg8s7y
+         GRUW4zhK2WJCmB3urPC84ZYrUPK9ePObT4clABxpmOvYNxX+v/cs2kALufQSaSNcbSGf
+         3ndW2jwURasooqiQRorHeMNvshjptGFf6G/pOjaTKXMs6EPGJyaOMbzAkdVb31dKT7dN
+         IOGRsbnBey9SPBSL1eigDS6xbPIAUWIg/Jm73BCydoEsiOIO2K89MS5uJq0aRYD+xOGN
+         Co9AEY/zVBmcj2UVa3A5hBNRr8mYpRhgWZzSE6Z9uuIYVGrgb+4ZQ8BqwcIVLjkbgHbr
+         3Q+w==
+X-Gm-Message-State: AB4q+uGo6MaPdsPaLsxf+ZljXqB9J41omgfg/CR/b7RHAvPRtx9m4IA4
+	XArAFjfioH5B81/nKHi95E2xrSilEVfnLEJ89GMzDR1z/zuD/BmRLW/9jcugWyDUP6g=
+X-Gm-Gg: AZFdTZfu0crjgBOhhm3wA6NEovr+ZSMAwgzPcctS1wpWrekaRshpH9L9GO6bda7ACVn
+	+Bd2gMhWBmEDjZvikYWZgiTi12+8PUGFaomiHGDsAu+pjjlHzu5rIHpo16WS0LuPe78csVCQCCz
+	KNl4BK/OZJk5hcWwvk95yErTLVTAysAZaDBcUfIlweYUe4qFL1/JZGqRjNdJlcqWhW4+Y8TVG3A
+	k6XBqRuggyTuQYomFMCrT2o1+blQnWJ7XM3UvDCyUcX/4mta9sNdW9Zk0o8K5OZXXJwwQBCcUaS
+	nEleA+P4L9DuEiskU+EUVLCyAqH6JdajlbehCWmY7xGk5Pu0EMJQIsFy9MGvwFk2Q01jPYIR2Ba
+	10EHpjdRp8FywXyJE29/3WvEBfgbRUU1gq4tERt3WEmBGalvat5G1kUBw2xQatYis5XuGzUS6bj
+	SZVbQogqQzIu80VUxqVBue0PusPRcYVa1jIbqi9jjDmKs404//U/Y2Pyy2krf8gZJ33Ue9xs0Sl
+	NSIYd4QGuoP6v9SIKkXSMfzm+CDcRDcZGaNd6vwDM3+tMA6pFjgEtLjznMeVHcsGnYYHBa8RVGW
+	bNWj7TgyIrn5v4H7d6rHhob9+Kf1vivS/2TTWtio57O9nJl3lf1SuKbImzb+zX2ROG0=
+X-Received: by 2002:a05:7300:4307:b0:375:7be3:1bbd with SMTP id 5a478bee46e88-38a84daccf7mr2312169eec.23.1797598891383;
+        Fri, 18 Dec 2026 05:01:31 -0800 (PST)
+Received: from guoguo-lecoo.lan ([2a09:bac5:55f4:2723::3e6:68])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a419f9dcesm28311151eec.12.2026.12.18.05.01.27
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 18 Dec 2026 05:01:31 -0800 (PST)
+From: Chuanhong Guo <gch981213@gmail.com>
+Date: Fri, 18 Dec 2026 21:01:15 +0800
+Subject: [PATCH v2] dmaengine: dw-axi-dmac: drop messages about missing APB
+ registers
 X-Mailing-List: dmaengine@vger.kernel.org
 List-Id: <dmaengine.vger.kernel.org>
 List-Post: <mailto:dmaengine@vger.kernel.org>
@@ -105,55 +90,75 @@ List-Unsubscribe: <mailto:dmaengine+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:dmaengine+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261216-dw-axi-dmac-apb-regs-dbg-v1-1-9810e9825856@gmail.com> <ayKCJH1hz6s4WZNJ@ashevche-desk.local>
-In-Reply-To: <ayKCJH1hz6s4WZNJ@ashevche-desk.local>
-From: Chuanhong Guo <gch981213@gmail.com>
-Date: Fri, 18 Dec 2026 20:55:28 +0800
-X-Gm-Features: Aa3M54pCXFuhRsUqeTEXgaAObfdBGNY2mDkDw_EGFzFud-Ja4vvjWzK2PjUIBBg
-Message-ID: <CAJsYDVLHeW2j=WNJVtvy4Xvg-Sa_JocatTPTs2x3CONcN9-QkQ@mail.gmail.com>
-Subject: Re: [PATCH] dmaengine: dw-axi-dmac: use dev_dbg() when apb_regs is absent
-To: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-Cc: Eugeniy Paltsev <Eugeniy.Paltsev@synopsys.com>, Vinod Koul <vkoul@kernel.org>, 
-	Frank Li <Frank.Li@kernel.org>, Sia Jee Heng <jee.heng.sia@intel.com>, dmaengine@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261218-dw-axi-dmac-apb-regs-dbg-v2-1-a1fdfacc934f@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/43NTQqDMBBA4auEWTvFpBrUlfcoLmJmjAP1h6RYi
+ 3j3Uk/Q7Vt874DEUThBow6IvEmSZYZGmUyBH90cGIWgUWByY7XRFumNbhekyXl0a4+RQ0LqAxZ
+ DToVjS57ukClYIw+yX/SjyxSMkl5L/FynTf/qH+imUWNd6ZzrypRVadswOXne/DJBd57nF3q6N
+ DXAAAAA
+X-Change-ID: 20261216-dw-axi-dmac-apb-regs-dbg-4f0d4ae6dcd3
+To: Eugeniy Paltsev <Eugeniy.Paltsev@synopsys.com>, 
+ Vinod Koul <vkoul@kernel.org>, Frank Li <Frank.Li@kernel.org>, 
+ Sia Jee Heng <jee.heng.sia@intel.com>, 
+ Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+Cc: dmaengine@vger.kernel.org, Chuanhong Guo <gch981213@gmail.com>
+X-Mailer: b4 0.14.3
 
-Hi!
+Only platforms with AXI_DMA_FLAG_HAS_APB_REGS have APB handshake
+registers. On platforms without them, such as Sophgo CV1800B and
+SG2002, dw_axi_dma_set_hw_channel() logs "apb_regs not initialized"
+on every peripheral DMA transfer. With debug logging enabled,
+dw_axi_dma_set_byte_halfword() also prints the same message.
 
-On Wed, Dec 16, 2026 at 8:20=E2=80=AFPM Andy Shevchenko
-<andriy.shevchenko@linux.intel.com> wrote:
->
-> On Wed, Dec 16, 2026 at 03:12:47PM +0800, Chuanhong Guo wrote:
-> > The APB handshake registers (chip->apb_regs) are only present on
-> > platforms with AXI_DMA_FLAG_HAS_APB_REGS (currently Intel KeemBay).
-> > However, dw_axi_dma_set_hw_channel() is called unconditionally during
-> > cyclic/slave transfer preparation and channel termination on all
-> > platforms.
-> >
-> > On platforms without apb_regs (such as Sophgo CV1800B/SG2002 and generi=
-c
-> > snps,axi-dma-1.01a implementations), this spams the kernel log with
-> > "apb_regs not initialized" errors on every peripheral DMA transfer.
-> >
-> > Downgrade the message to dev_dbg() to match dw_axi_dma_set_byte_halfwor=
-d().
->
-> This doesn't fix the issue. When ones want to debug something it will bec=
-ome
-> the even bigger issue (as debugging usually involves more messages from
-> different pieces of the kernel). I would drop the message completely.
-> If anybody really need this, they should consider dev_vdbg() or even bett=
-er
-> the trace points.
->
-> --
-> With Best Regards,
-> Andy Shevchenko
->
->
+Return silently in both helpers. The absence of these registers is
+expected, and probe already fails if the driver cannot map them on
+platforms that require them.
 
-Agreed. I'll send a v2 to drop this.
+Signed-off-by: Chuanhong Guo <gch981213@gmail.com>
+---
+Changes in v2:
+- Drop the message entirely, including the identical debug message in
+  dw_axi_dma_set_byte_halfword() (Andy Shevchenko).
+- Link to v1: https://lore.kernel.org/r/20261216-dw-axi-dmac-apb-regs-dbg-v1-1-9810e9825856@gmail.com
+---
+ drivers/dma/dw-axi-dmac/dw-axi-dmac-platform.c | 8 ++------
+ 1 file changed, 2 insertions(+), 6 deletions(-)
 
---=20
-Regards,
-Chuanhong Guo
+diff --git a/drivers/dma/dw-axi-dmac/dw-axi-dmac-platform.c b/drivers/dma/dw-axi-dmac/dw-axi-dmac-platform.c
+index 940b196b69d1..02d23abd3766 100644
+--- a/drivers/dma/dw-axi-dmac/dw-axi-dmac-platform.c
++++ b/drivers/dma/dw-axi-dmac/dw-axi-dmac-platform.c
+@@ -405,10 +405,8 @@ static void dw_axi_dma_set_byte_halfword(struct axi_dma_chan *chan, bool set)
+ 	u32 offset = DMAC_APB_BYTE_WR_CH_EN;
+ 	u32 reg_width, val;
+ 
+-	if (!chan->chip->apb_regs) {
+-		dev_dbg(chan->chip->dev, "apb_regs not initialized\n");
++	if (!chan->chip->apb_regs)
+ 		return;
+-	}
+ 
+ 	reg_width = __ffs(chan->config.dst_addr_width);
+ 	if (reg_width == DWAXIDMAC_TRANS_WIDTH_16)
+@@ -575,10 +573,8 @@ static void dw_axi_dma_set_hw_channel(struct axi_dma_chan *chan, bool set)
+ 	struct axi_dma_chip *chip = chan->chip;
+ 	unsigned long reg_value, val;
+ 
+-	if (!chip->apb_regs) {
+-		dev_err(chip->dev, "apb_regs not initialized\n");
++	if (!chip->apb_regs)
+ 		return;
+-	}
+ 
+ 	/*
+ 	 * An unused DMA channel has a default value of 0x3F.
+
+---
+base-commit: 25e3826fd0e2526f64bf8b664a2da5ea970c2ef0
+change-id: 20261216-dw-axi-dmac-apb-regs-dbg-4f0d4ae6dcd3
+
+Best regards,
+-- 
+Chuanhong Guo <gch981213@gmail.com>
+
