@@ -1,101 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.69.31
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797609543;
-	b=VDnqnEeBUmHTmp8ZKWIn+FSO8I3xRq75CvmyKXRZXlRKw4udzmodBaPvBgMLHbcC9wPW
-	 hLgP34HVBe6/noTFPmJb8ITS3U3d436l2s7fVNOvVUfSXKht58UM1dFU0GDDnFT2sVWE/
-	 OSiejE24e5q6pLz70V3WEhHqOITFi5ty+ki3+RkX8u+sSyITCx0NWKqLHrfd0iwPJFswk
-	 uEWeCd+U3kpJUCiYPJHtLMulaF5TRa8jAykM/0w0HXj/YpcBZ58gaqFHNT5yRCoz+GbAA
-	 DrUVNL98qBPU+TEuoHn/0L8Xj6/kihAYNzwMUW8ZiBJlCjj6R0hTDH1YmnlS5HNjhrA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797609543;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:Date:Subject:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
-	 X-MS-PublicTrafficType:client-request-id:request-id:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=/ZlNR7RXMu6HtoyHlqopfkrW0rLiUlLTiiIhXqn1UHQ=;
-	b=fcQQr2JzfyucQrGZeyXvf7gwX/JFTedkVEi3h9CkLjr/+uQAAX4srO7bpYA7V8yzoJv6
-	 gVcv1nBrAAY9XjzpW/tDRXOligZL/b3A1G7PRiGvk0a4TtjCiWncNTeql3LOgl2tgywkQ
-	 5zggsc4X4OkKYCKru4Or6kB4UTboNUN/wyHdkZ944D/1Gr3o9o+BgIzX4ZvFoaAGXssdP
-	 pnrmtzuouNvoOWpNnQ1nAxQ/9WSbZ/5CBpbCZD548+8iicVpOu49hwLPDfv6Dq+6dWsnY
-	 DMVTiB6nvqoB7Dpt4gERjNoLOcOC8NQ7XAqfMdxXu892JoC+C+RQ9SCGAwJ93LrNZOw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.nxp.com;
-	spf=pass smtp.mailfrom=oss.nxp.com;
-	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=l0YDTCF9;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.69.31
-Received: from AM0PR83CU005.outbound.protection.outlook.com (mail-westeuropeazon11010031.outbound.protection.outlook.com [52.101.69.31])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797610089;
+	b=3y61yQfpQlu7oFmVBjATxvO3qyzNsvUeXpk7kVNycpwZwmgckUWF5jRb1tyjkorcppU7
+	 CvovsVtYdsH5oHRaTtsFaRKoa64x1n3aN24djwwEPgj4ANjGFbuK3owPTtOmwvm/c1J3m
+	 UizxU++IBbDLI3al+osmB3gAnKEP13V5uA5e+5XQG9Z9tuynPrnmGukUV3vXf7MA3LXNV
+	 M5L4N+VJLQexz2uEL5j21qeD0ZZZIF+/ZLpV/MWagX7ko4k7xmki8uLXIOJVunhvNXKcX
+	 hmjYrjEKscHmalVw23l1Csd1vZWbktpsx0a8L/A5RcERhintvdJYQoanawTwyZ+DYAg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797610089;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=Nh28P0QfLyRiTvzQznlukE2nx9tkvE47aaETwieXrjg=;
+	b=toPFypUwpSCd7V2WdMcLolkgoFlJBpM/82131G+gXSANcDRwLMPldG6tqkfh/2LRWiq4
+	 CpvAaCV0se1xs0sA/IP9ToX5wWkafzPleU8Gq6JlOZ4wKOD4zSoXUiH4VK3JERokMamhv
+	 DtCe7zZR1Iz6T7EDq1avg/Jxwzopt3whpNWp4YtoJbNVJhNqCQI+XsIcubXjqe1A1mBo2
+	 M0jv3E/GR2QMkRT3kIFuF8ET3vg10aJENqv2ZAo8/LHvDnpLxb/7DzobomdwGjkAiWBmw
+	 mZn6kL0BH3axlYprefanouJSQ0qPNpVyQb/o5mYEVd5dw04+IqJAH6XbqAbLxYEzUbQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Tof/P3F/";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B738606A6A3;
-	Fri, 18 Dec 2026 15:58:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4B738606A6A3
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A08D1606A683;
+	Fri, 18 Dec 2026 16:08:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=l0YDTCF9
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=IMm4++lAIhB2Hp69jZRarIQenjU6FhTejVvG2bATVMMp6to9lu9bUY4DwbMSj/tBpXlp03lM8Ljrn+wYDvyczYeyTYtZK9S2pDyf4PWBGxAdQzTcMe0GECu5W4iult0VSNLr8p8mVgH8KvwZb19H4Il7pHixMxz7VHKOnfqDKJDvFGZzkXbcE5OAjT7DNv8PrO2oj2NcKKKhNfpctoTcyPX1p97U0k6TJCEwjFR+rt8mIbJ/8xZscTRZyMPcZWmri27mJq2nldbso6OLZj35Euwt34ea9V95L1FZJRgeEqQd1tybEGwwG2tGjucQzuv9kU76AHoRX5ZnTCq3rptcFw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=/ZlNR7RXMu6HtoyHlqopfkrW0rLiUlLTiiIhXqn1UHQ=;
- b=rliaUro6cvdwNR/6v7xVOQpbsKcoD+PqWUBI3/K8F6oqCLFfyYCRvbs1xRhARG4eTsDRiTB1x+0q8w1Z9qwvO56suEbp4y+Oa1Y7Mii8d6ATAZd7/QQGmzwRySiOKH8myINDo4+iI6Bu3HYvslBsQKfYOqJOEFeC8amWguNwyuY0qJ8SyOTbPhWUFeFuGwmiPdW7LRKMsBtAjDZYHzr65xgb/aCsZRlb82+ixPUKvjHmCbfV/M2eiJQwdnBpqr7JPUn4rfWuwe3wDdeTVHlrMGmpSQev+3pThsFGi+VgH6sk7nzHEAMRjiAVNDe16OT5k9wpSFJ5TD3bbIc3x43JUQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
- dkim=pass header.d=oss.nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
- s=selector1-NXP1-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=/ZlNR7RXMu6HtoyHlqopfkrW0rLiUlLTiiIhXqn1UHQ=;
- b=l0YDTCF9aYJt2nWunmb2wYML59d8c7g6FIS/0naFZzL1Kab5Pv6L3/2syuEY3NAm6BLRUCUSoAdMNMpAR6fWzT5P49dHKDKaDOv3inlqfixHwBSV7M1LTcDEXJTb04VlIUfCxCFw8tKSefyMdekfkIjphT6f/yP3+SchdEkspOGhmoPa09hJi+12MKovVF7foA+YDjZBkDhRgNYQQlBvSmrMTeTXAIZY2G0/lrjGHlCXeDc4bUJqG5RoUeGkHIAZDq5k5Zx8rwIgEazotVZDVUYc2eBxtI0QHgfCvVl8KywohlsapIHTys7TjfqU1fz3pe2H8cjxSLdcu/Z41qTYMw==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oss.nxp.com;
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
- by DUZPR04MB9947.eurprd04.prod.outlook.com with HTTP via P2P; Fri, 18 Dec
- 2026 15:58:51 +0000
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0709.014; Fri, 18 Dec 2026
- 15:58:51 +0000
-From: Frank.Li@oss.nxp.com
-Date: Fri, 18 Dec 2026 10:58:23 -0500
-Subject: [PATCH v2 4/4] dmaengine: remove struct dma_chan::dev
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261218-clean_dma_chan_dev-v2-4-a34e6cb3656e@nxp.com>
-References: <20261218-clean_dma_chan_dev-v2-0-a34e6cb3656e@nxp.com>
-In-Reply-To: <20261218-clean_dma_chan_dev-v2-0-a34e6cb3656e@nxp.com>
-To: Matt Porter <mporter@kernel.crashing.org>, 
- Alexandre Bounine <alex.bou9@gmail.com>, Jon Mason <jdmason@kudzu.us>, 
- Dave Jiang <dave.jiang@intel.com>, Allen Hubbe <allenbh@gmail.com>, 
- Vinod Koul <vkoul@kernel.org>, Frank Li <Frank.Li@kernel.org>
-Cc: linux-kernel@vger.kernel.org, ntb@lists.linux.dev, 
- dmaengine@vger.kernel.org, imx@lists.linux.dev, Frank Li <Frank.Li@nxp.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797609505; l=991;
- i=Frank.Li@nxp.com; s=20240130; h=from:subject:message-id;
- bh=HK0NrNLDqx2NyQ71OMoPsljXLDU95gK4F0d2WmGf0zU=;
- b=fVCU8gVYdRsXuwbxKf7aLIXZ5QpRwFtzmP5bxHZcLVp9VKCiQ0nC2OXenIHi3oSr0t9/BYAMz
- d5Emv31iOYuCko63fVGBDKNhxmu8mJvuBhY2tEcTxoLefUx71yNwASf
-X-Developer-Key: i=Frank.Li@nxp.com; a=ed25519;
- pk=I0L1sDUfPxpAkRvPKy7MdauTuSENRq+DnA+G4qcS94Q=
-X-ClientProxiedBy: PH8P220CA0034.NAMP220.PROD.OUTLOOK.COM
- (2603:10b6:510:348::17) To MI3PR04MB12438.eurprd04.prod.outlook.com
- (2603:10a6:290:76::14)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Tof/P3F/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 81C1C1F008B5;
+	Fri, 18 Dec 2026 16:08:03 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797610089;
+	bh=Nh28P0QfLyRiTvzQznlukE2nx9tkvE47aaETwieXrjg=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=Tof/P3F/qLSQJ3Fc2iO7zGuOW+F4vA9+KJO2HLOvR80V60aSSrg8KhTkwmLF81Wli
+	 9FNWOwFg1x/RU6zNCGbX0iMn/kTQzuBQ4/ugrYdJL6yHKDNMLQCD1Ltw4zpK61o2cL
+	 mhD+rxBDxYomyRdO8WpUBLcLTFXha9EaaH5wFO+xpBzGaUixMkWuDgFE2UJ4VjwCPA
+	 RG04Bs3sKCOyUVCpyd33dckDIooWx0bPz9Q9gpGIqebQnmX71BmXuBt0e6k0df+eKe
+	 KBsKC5PLmIrd5uxPHbhKJF2ZMmWHwEG+zUskUiAfF4545SZGhA/ua+SV8FedyJG8/o
+	 SdmEwqn4ocm8A==
+Date: Fri, 18 Dec 2026 16:07:58 +0000
+From: Jonathan Cameron <jic23@kernel.org>
+To: Nathan Lynch via B4 Relay <devnull+nathan.lynch.amd.com@kernel.org>
+Cc: nathan.lynch@amd.com, Vinod Koul <vkoul@kernel.org>, Frank Li
+ <Frank.Li@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>, David Rientjes
+ <rientjes@google.com>, John.Kariuki@amd.com, Kinsey Ho
+ <kinseyho@google.com>, Mario Limonciello <mario.limonciello@amd.com>,
+ PradeepVineshReddy.Kodamati@amd.com, Shivank Garg <shivankg@amd.com>,
+ Stephen Bates <Stephen.Bates@amd.com>, Tycho Andersen <tycho@kernel.org>,
+ Wei Huang <wei.huang2@amd.com>, Wei Xu <weixugc@google.com>,
+ dmaengine@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-pci@vger.kernel.org
+Subject: Re: [PATCH v4 12/25] dmaengine: sdxi: Add client context allocation
+ API
+Message-ID: <20261218160758.5456b52a@jic23-hlaptop>
+In-Reply-To: <20261103-sdxi-base-v4-12-3668ccc7aab8@amd.com>
+References: <20261103-sdxi-base-v4-0-3668ccc7aab8@amd.com>
+	<20261103-sdxi-base-v4-12-3668ccc7aab8@amd.com>
+X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
 X-Mailing-List: dmaengine@vger.kernel.org
 List-Id: <dmaengine.vger.kernel.org>
 List-Post: <mailto:dmaengine@vger.kernel.org>
@@ -105,111 +68,152 @@ List-Unsubscribe: <mailto:dmaengine+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:dmaengine+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|DUZPR04MB9947:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: 6ee35573-a699-4a21-a16e-95092d09a783
-request-id: ba624709-d6ab-4de6-f2f5-08df5d1fcf87
-X-MS-Office365-Filtering-Correlation-Id: ba624709-d6ab-4de6-f2f5-08df5d1fcf87
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|19092799006|23010399003|1800799024|366016|376014|7416014|11063799006|56012099006|6133799003|18002099003|22082099003|261021135927099003|261026130827099003|261022113327099003|261028144727099003|261022105027099003|261022075727099003|261022115727099003|261021123027099003|261021121427099003|261026140227099003|261009223027099003|261102123227099003|261026121527099003|261021130227099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	iM7JEMPQtOadMMFrA5wVpnqDOoyM12KxlGkiJFI8TrTkxIs+wW3cMBTzphFhIaf5/ZwYUl/7h83XW9rLzJSF+upvzjLOqFzX7q8uz0Di+srQBIWnM8VJUF2mD34G9B7tHIQFvdFvHn6QG91qLxrbwX9R2RD0MYkMSibrEcLN7yX2an758q+lwF2BPWZrOKqcYzxgM24RKyXvqs01cjmDZfHIYo+Bf2Gjt2OChoKoseMDOGJRIa5TUyTVhg1EI739TUMvH7MWtO5KM5gNEHc3nC6/TyoCArUi290gvMXDFPHR6pBo3m0Txar05juwfuLdydFqqp+WpGzn9uvw3g08VQ7HsbC5A9PApf8xqD+yIyYj/vN3uyQosGxYdB+qkTBZP9oLYyCEQlEIrLcnn1iZs+33UykKaHg3XAfPVXWimbFSJTCbhADWkpimhfyE0JK6iGWkIvs/U4ihkJIW798I/A9cQzPlSXsu7UeOGCunMDJe93RmOkBTHZV9H4CEYyJjvMviLBzwNQJqYqikUXy+HegeIBkpY5L/YL1aPGGji9uRKiCbJm+ZMTEYIDnQmIf5AmaNfBwKGbSjiGXTbAwoL7j1uAkkxNrelJXwepiWLQh3KVP/3dpR/EbgLIUaJo9Z6rMCxWSmGHOnq55DnNwSi7W2OKWwZ0zBYjzPKaUYdMM=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(19092799006)(23010399003)(1800799024)(366016)(376014)(7416014)(11063799006)(56012099006)(6133799003)(18002099003)(22082099003)(261021135927099003)(261026130827099003)(261022113327099003)(261028144727099003)(261022105027099003)(261022075727099003)(261022115727099003)(261021123027099003)(261021121427099003)(261026140227099003)(261009223027099003)(261102123227099003)(261026121527099003)(261021130227099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?azFEL05VeFNVNVAraHJUWnRsam5HZGRyRXlTTTd5YnJTYUZESEsyeGhEOE55?=
- =?utf-8?B?T1ZzMDJiV3ZOdkhVSWEwaUdpM2x0Q0Z6NGpEMkhVVFRZckVMN2h3SDA5SVF0?=
- =?utf-8?B?K0FETG8xM25mazl4cksyTk9UaWU1REFUMlZGL2VsS0kvOEpET2tVa2UzM24x?=
- =?utf-8?B?V0xDcFpoaGNvUFVUU1NtbW40U3FTNWpsdlRUT25xTzFYUGNEMjUxVHp4MkVH?=
- =?utf-8?B?YlJwQTUzd2prV3dYNnJhZmVJRmkxWVovMlRiTGNGZ1M4dGE2MHM1OGhqZFY3?=
- =?utf-8?B?NHo5eTdjbm1yZW1tSVlKREdpUk45WktWTmZpa0lJdnJ0czR6NDBjUlA2OW9C?=
- =?utf-8?B?a1ByZlk1RTlRTzNPdmhSSWNiTlQxekZORStNOXBYektsalcyNGJoakZ5V0tw?=
- =?utf-8?B?S29SQWV3MWNQUlJBUG1KQUgxZ3FOdmR5V2hTaHdlZkRqOXpJRVdwUERNK3Uz?=
- =?utf-8?B?NVZlSDNjWmNzWFE1ZHdLZEF5eDJtYlhJcGpNVk9mSnVUSmdSYkUrV051Y2x6?=
- =?utf-8?B?anRQbENKejFrV2JEak05Q1IvZWhvUHVlb2pFclUyTGhjblBpVVFpbmRyamtB?=
- =?utf-8?B?OHZ4bGg4ODJVSkdWemNPS25lT1VLV0hsMU9Qc044VGt0THIzVmdKa2lzd0Yv?=
- =?utf-8?B?TDdPN1BNOVgrUUpvWGsxTkZpemJsOWRDYjhRUVQ5VWgwSzBjVVRxSCttMHJP?=
- =?utf-8?B?ZnR2Y3hhd0VyczRzTTh2VlBtcXQ3WkFDQWQwai8wR3IvQTN6NmllNkVXVThW?=
- =?utf-8?B?VXB0UXBNc3dmLzA1eCtVYjJPbjhPQ2dFRkwrZ3Z4dlVzTVlyOUZnWjVHbVc3?=
- =?utf-8?B?aU50U1VXN2xmRXZBL2h4emxXRlVJU1F3MW9JK1U1OURmQXhpWExzOHBkYzU0?=
- =?utf-8?B?NEZmTzRhQWJxZWZJMU5XM0pJUEVSVkM5NG43SGhQOXo2R1RnanBtNzhqVnpH?=
- =?utf-8?B?RFVVd1cvZUsxQzVMYnRRYllHMTJJN1BsbnNoNzlsWldDcGZ1NlU0YzVna1VP?=
- =?utf-8?B?T1F5dFRDKzJSb0l1aG0yQ25RV0wveEJqZTJIcis1aUJ6RmhrU3ZGRXhvNnRO?=
- =?utf-8?B?Vmpac3FzTGVBNnNJeFloQjVBT29ObHY0NGxVQVZwcUxxTTdFNEhGaGZlc3p0?=
- =?utf-8?B?VjNvRGlwNXA0SWFJSnh0S1c5OCsya1NqRW5DeUYyeWFOV0tWNERHcTNRQThH?=
- =?utf-8?B?ZTFwZWR0UXFkUU16MHVKUGprU0VJZ0ZkazVUQjFQODNuWXZhOFBKREE2dnZo?=
- =?utf-8?B?MzlnT3VvaU4wN1kzeXBsWlZvQjhLK0R0ZlhCRFBneEpyQXBRbEkzTzBSRmtI?=
- =?utf-8?B?S0gzVSszOVNxNDdKM2NaMlhnVU9RYTZnMlpSVjlKT1RzSHpobnNxNzhrKzNZ?=
- =?utf-8?B?QW5FMlNQR3pHQy9YUVhGS1lKQXJCN0wrOFJUVjl4L3hkVm51NGJ5ZzhOTWV2?=
- =?utf-8?B?ZWdQWnlIQzlKbWpPQmY5WjRkeGhxUklkdlRoMjVvcUxDdVkzRTdUM3Z0S0pL?=
- =?utf-8?B?VVNwa3pMTzUyVkhpTURYMzFJdjNtUXU4cUJ2NGJVblRXY0U2ejdWVGRsb0tz?=
- =?utf-8?B?M09iU0tNVW9ITldRTUlURCt1eklVZDBHSnBLMUdGcURoVmtKcUl3b3VqNDcv?=
- =?utf-8?B?RXBHQlVaYUtEdG0ybFo4NS9UaEhrL2Zra3hid1NhUXo3NjlDcENmWkduclRJ?=
- =?utf-8?B?NTFtbUZlNHRGWC9UQzN6M1VoNlBrMkhyeDl4SHlLbEp0aVY2UjFTaCs5Qnl2?=
- =?utf-8?B?WkJqQXlleGJGbzFaaFNNNXRPYktGRS8xM0IrQlFrekhVN2ZDK09URnVENmpM?=
- =?utf-8?B?UlN1K0VrNVdxTDdLd1o0cnZJOXorMDVsVEMvay9jaEwvVHZVazllOUhHVW5K?=
- =?utf-8?B?ZUluL3MzM2FOUzQxSUw0bzdjdEJrS1lMaXc5cDRqMEcrOFF2NkxRRElLcEtH?=
- =?utf-8?B?bDF2R280WTk3UUdBSG0wTEo3ZTdWYVdKcEJCR0MxVXpCd3ZzMXZtaE5lV2ND?=
- =?utf-8?B?alhFc0dYbi9SK1QvbXpyNytNcThtRHlvVVFQREUvSXdkVjhRcnVxMXE2cjlt?=
- =?utf-8?B?SVRyaUVRbkV3VVhPaHFyaHZRQkV6V2UwZVhPT1VCTndjZlkzdHJudDNyNnU1?=
- =?utf-8?B?SloyTGh0dGZOelZkTGRjenVrUFpzSk5EWWd1TEtrSW5sWnZDclRCQk1hTm41?=
- =?utf-8?B?OEtOdVVHOThDRzEvQVhjd1pJd1MvdzVQMk1wd29rVVNqMllYYXo3VUdvTVdN?=
- =?utf-8?B?SkhzcHlreUFPQWx5akxIaUhvTC8xRjBYL0l6K21iR3dyRVkxYkdhaDJ6OFRC?=
- =?utf-8?B?c2p6aEkxZlMxcDYzT0NQTGFCelVVY2NJN2dhRGoxMlVPRGNmNmdxOG1rMkhw?=
- =?utf-8?Q?HDm5aSwHTQOBycVH88FiEHx7S7jRCFrVEzsp3?=
-X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: ba624709-d6ab-4de6-f2f5-08df5d1fcf87
-X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 18 Dec 2026 15:58:51.7724
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 3eQfJInc5XHQHIJVJuiTRD6jfx6HCflSFak50+E6Zij1KfVGW2EBDqklxbKdcLMoJ9MrM839Ji3LSHA1Mst65HV684td/AhqGf1giJsZuxAsqCLEXBU8H1pUGEEUbSKY
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DUZPR04MB9947
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-From: Frank Li <Frank.Li@nxp.com>
+On Tue, 03 Nov 2026 20:49:53 -0600
+Nathan Lynch via B4 Relay <devnull+nathan.lynch.amd.com@kernel.org> wrote:
 
-Since commit 6ad1b49cc30d ("dmaengine: add union chan_dev for
-dma_chan::dev for clarity"), 'dev' is being renamed to 'chan_dev', but
-code outside drivers/dma still uses 'dev'.
+> From: Nathan Lynch <nathan.lynch@amd.com>
+> 
+> Allocate and publish client contexts, track their IDs in a per-device
+> xarray, and release them during device teardown.
+> 
+> Signed-off-by: Nathan Lynch <nathan.lynch@amd.com>
 
-After finial user of dma_chan::dev change to use APIs. 'dma_chan::dev'
-be removed now.
+For me the lifetime handling in here is a bit too clever and falls on the
+side of complexity that outweighs the advantages.
 
-Signed-off-by: Frank Li <Frank.Li@nxp.com>
----
-Pass allyesconfig
----
- include/linux/dmaengine.h | 10 ++--------
- 1 file changed, 2 insertions(+), 8 deletions(-)
+> ---
+>  drivers/dma/sdxi/context.c | 95 ++++++++++++++++++++++++++++++++++++++++++++++
+>  drivers/dma/sdxi/context.h | 12 ++++++
+>  drivers/dma/sdxi/device.c  |  4 ++
+>  drivers/dma/sdxi/sdxi.h    |  2 +
+>  4 files changed, 113 insertions(+)
+> 
+> diff --git a/drivers/dma/sdxi/context.c b/drivers/dma/sdxi/context.c
+> index ebce30dc462a..f52479ecf96a 100644
+> --- a/drivers/dma/sdxi/context.c
+> +++ b/drivers/dma/sdxi/context.c
+> @@ -44,6 +44,10 @@ static void sdxi_free_cxt(struct sdxi_cxt *cxt)
+>  {
+>  	struct sdxi_dev *sdxi = cxt->sdxi;
+>  
+> +	/* Release the id if this is a client context. */
+> +	if (cxt->id)
+> +		WARN_ON(xa_erase(&sdxi->client_cxts, cxt->id) != cxt);
+> +
+>  	if (cxt->cxt_ctl)
+>  		dma_pool_free(sdxi->cxt_ctl_pool, cxt->cxt_ctl,
+>  			      cxt->cxt_ctl_dma);
+> @@ -248,3 +252,94 @@ int sdxi_admin_cxt_init(struct sdxi_dev *sdxi)
+>  
+>  	return devm_add_action_or_reset(sdxi->dev, free_admin_cxt, sdxi);
+>  }
+> +
+> +/*
+> + * Temporary owner for context id until it can be assigned to a
+> + * context object; enables scope-based cleanup.
+> + */
+> +struct sdxi_cxt_id {
+> +	struct sdxi_dev *sdxi;
+> +	u16 index;
+> +};
+> +
+> +static void sdxi_cxt_id_dtor(const struct sdxi_cxt_id *cxt_id)
+> +{
+> +	if (cxt_id->index == 0)
+> +		return;
+> +	WARN_ON(xa_erase(&cxt_id->sdxi->client_cxts, cxt_id->index) != NULL);
+> +}
+> +
+> +static struct sdxi_cxt_id sdxi_cxt_id_ctor(struct sdxi_dev *sdxi)
+> +{
+> +	struct xa_limit limit = XA_LIMIT(1, sdxi->max_cxtid);
+> +	u32 index;
+> +
+> +	return (struct sdxi_cxt_id) {
+> +		.sdxi = sdxi,
+> +		.index = xa_alloc(&sdxi->client_cxts, &index, NULL,
+> +				  limit, GFP_KERNEL) ? 0 : (u16)index,
+> +	};
+> +}
+> +
+> +DEFINE_CLASS(sdxi_cxt_id, struct sdxi_cxt_id, sdxi_cxt_id_dtor(&_T),
+> +	     sdxi_cxt_id_ctor(sdxi), struct sdxi_dev *sdxi)
+> +
+> +static bool sdxi_cxt_id_valid(const struct sdxi_cxt_id *cxt_id)
+> +{
+> +	return cxt_id->index > 0;
+> +}
+> +
+> +/*
+> + * Transfer the reserved ID to the context and store its pointer in client_cxts.
+> + * sdxi_free_cxt() releases the ID.
+> + */
+> +static void sdxi_cxt_id_assign(struct sdxi_cxt *cxt, struct sdxi_cxt_id *cxt_id)
+> +{
+> +	/* We reserved the space in the constructor so this should not fail. */
+> +	WARN_ON(xa_store(&cxt_id->sdxi->client_cxts,
+> +			 cxt_id->index, cxt, GFP_KERNEL));
+> +	cxt->id = cxt_id->index;
+> +	cxt_id->index = 0;
+> +}
+> +
+> +/*
+> + * Allocate a context for in-kernel use. Starting the context is the
+> + * caller's responsibility.
+> + */
+> +struct sdxi_cxt *sdxi_cxt_new(struct sdxi_dev *sdxi)
+> +{
+> +	/*
+> +	 * Ensure an ID is available before allocating memory for the
+> +	 * context and its control structures.
+> +	 */
+> +	CLASS(sdxi_cxt_id, id)(sdxi);
+> +	if (!sdxi_cxt_id_valid(&id))
+> +		return NULL;
+> +
+> +	struct sdxi_cxt *cxt __free(sdxi_cxt) = sdxi_alloc_cxt(sdxi);
+> +	if (!cxt)
+> +		return NULL;
+> +
+> +	sdxi_cxt_id_assign(cxt, &id);
+The use of cleanup.h in here is fairly nice, but here is where ownership
+of id shifts, yet...
+> +
+> +	cxt->sq->doorbell = sdxi->dbs + cxt->id * sdxi->db_stride;
+> +
+> +	if (sdxi_publish_cxt(cxt))
 
-diff --git a/include/linux/dmaengine.h b/include/linux/dmaengine.h
-index 805668fbe4376..6de2a196c38ef 100644
---- a/include/linux/dmaengine.h
-+++ b/include/linux/dmaengine.h
-@@ -352,14 +352,8 @@ struct dma_chan {
- 
- 	/* sysfs */
- 	int chan_id;
--	union {
--		struct dma_chan_dev *chan_dev;
--		/*
--		 * Use chan_dev; dev will be removed once all users are
--		 * converted.
--		 */
--		struct dma_chan_dev *dev;
--	};
-+	struct dma_chan_dev *chan_dev;
-+
- 	const char *name;
- #ifdef CONFIG_DEBUG_FS
- 	char *dbg_client_name;
+here you are relying on the class that is still open to tidy it up.
+That seems somewhat messy from an ownership point of view.
+You then rely on effectively marking the class structure as dead
+by setting cxt->index = 0.  Not buggy but also somewhat confusing.
 
--- 
-2.43.0
+I'd either stop using CLASS() and hence manually free in the one
+error path or swap allocation and id allocation. That is move the
+sdxi_alloc_cxt() above the CLASS. Will do a bit of pointless allocation
+and freeing in the corner case of no ids left so not ideal.
 
+
+> +		return NULL;
+> +
+> +	return_ptr(cxt);
+> +}
+> +
+> +/*
+> + * Release all tracked client contexts during device teardown. Hardware access
+> + * to client resources must have ceased before release.
+> + */
+> +void sdxi_client_cxts_exit(struct sdxi_dev *sdxi)
+> +{
+> +	struct sdxi_cxt *cxt;
+> +	unsigned long index;
+> +
+> +	xa_for_each(&sdxi->client_cxts, index, cxt)
+> +		sdxi_free_cxt(cxt);
+> +	xa_destroy(&sdxi->client_cxts);
+> +}
+
+>
