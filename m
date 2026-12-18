@@ -1,61 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797614566;
-	b=0I3vhu0wwqzamLvY0X7dUc3O21Ilv6IJLxa5pcL+xO2kjplMbOAOtrlbTCbBCOoVKoky
-	 /7lTJ3Fuli72sUHUi/mo+e7cs+5jXxTGtPLRJBGuW+yWrz1vetyz+NJFCwfajA7GnfmYr
-	 OzrQGPnaHH/P+tToPPOSL773Dl8KNsZ009/beMmtXMWV/dGRPXIXoZv8OXOyqgQnPG1vd
-	 OO9j+KCw4wfYbS0EMc3w4chk1m5mDxdqccFDcTIrYMbqvRVMbe7jFldxiv6c2K+hUBRa2
-	 PqwX9VNYIY+FTZbQ2YdMNWA1zRyLeL+lW4cFkcyCsFH4EncP5EhIDAO6CIFtLhSQHFQ==
+	t=1797615231;
+	b=ATWtA5mgDHgqZIRE2Ar6rjhUuv//bbS3oYlZxOQ6CQFRP4IcGiOBANOBgL7TWloRfYp8
+	 5JyVq6a8AStVi0yowBIJDjxwYc/BMpg74OJVUvYNMBf/5O/vi9irm3YNvBgB/e2FObLPk
+	 d9xd7TrLvJfu47GgRPHt4MgPSWPu2un25rOaI0VRH0vl5/oQi/SdKgMXK0+MELks+rbBY
+	 isNde8C6aXOwhxVQ3Et5d0h5cSwQxminNRI9aBZT3cEcgt85/sFcay185jqYhzpuke2SY
+	 G+hr6Ma0y1RkSaSaKAWkz2Ntd6Lszo6jTpD1RJhkWPjb7MieMRiXM4EZDlTpl0N5T1A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797614566;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=7lnOGguq9EgialwageUXjlAct8Uwt8IGYCIU6/C2Ay4=;
-	b=le7KK0VU8lrYjjNgIeA72fYHXeqoV8KOdbOAo+dTVF565yaQOkgjOC5Xkx6QEwyXtbM6
-	 HtgmmK/sBUG03ITPQEigTfRj+Dd3WDM+ETp898lA8R8WlknF/tt/4Yb1xAwp8ayCffhm9
-	 pxcXlefiourtr2acVnzhm8wyfZKADi2U4SbJ8Ovafh+GqWtA2dNzcT4n1NHdRaX0leTO2
-	 nlRmjql65BmRdM9hR5bMRhBHF+5f64hncWmsHc0mQzewDVr4Gz23iHyn3c53yRKTz5NND
-	 ZtHDyNqcR2dC/YJmiEiogpYWjBmSD416p5L9hvsTgvAFJqTFljdFue4b4lOSKT1S3xw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797615231;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=/3esGOy3/YMiHm2Nyv6LHQQ883q+lxeBS0zDgaotu4w=;
+	b=ZC5jscP+BQFgozVXBx6NUTtDFYHhCcuFG1Wdqzyc3uXY5Gl0v9hfh9U15xlBAggY4WFA
+	 3ulobh/Mtl3WI0JYosVeJPGS/o2OGgqMvE6A1Njkvd0XBBv8Ghalu4bfboDgUvufE9xF+
+	 45nJ7G/KkTTGyrCcMsfeGzJ+Kk6kJVDGUxNv//JKrBItPknNqxIrcdvBtaS58cTM2qNt+
+	 5G+4LIES/50TbpBAX2If+zhvmUoa5Cbd6W/6kqzSj/rJMjCWrv6v8uac4evICasXIibna
+	 AdZlFpIbHewblm/7Wr6BunWychiWYBc4MNsG8KRX1u3VRzEUd5fekTjKcgzJhX+HtSQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="orfr/vqb";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DvOlZjGs;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86B1E606A32D;
-	Fri, 18 Dec 2026 17:22:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1CB47606A32D
+	for <dmaengine@vger.kernel.org>; Fri, 18 Dec 2026 17:33:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=orfr/vqb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8C9CC1F000DB;
-	Fri, 18 Dec 2026 17:22:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DvOlZjGs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7B9B51F000DA;
+	Fri, 18 Dec 2026 17:33:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797614566;
-	bh=7lnOGguq9EgialwageUXjlAct8Uwt8IGYCIU6/C2Ay4=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=orfr/vqbZ9g3Nrli2ugoNB9SrvL6tJvnEN4Ud3VNdiMg6ohrCYk1Hd60eqoIJKuPB
-	 FXGYpfTjHbWfv64XlXhPNvWqjstqQxFM05BuECifkNtkQE5rEyB1Vcw7OtbCpy7mDe
-	 jeIQAT0n+dP0FDPQomDxuFqtyUw4n3cQ5yMKSS6FOL+FWLyuUcNF5lv7mqapu7SqLk
-	 xHVGbyGLS+oJlDrcgmeOfeHa9hbPvPFu3k6IBp21ZK/4/zzjYFNxPDFQobH2WgsF3x
-	 vY83KKvSAjxX8MLWkZhT4wZzNEk9PEE4Kg5d7G/bz/Svplsr77CBfyejU9ZVtMhbSz
-	 plZapF3/mMVeg==
-Date: Fri, 18 Dec 2026 17:22:34 +0000
-From: Jonathan Cameron <jic23@kernel.org>
-To: Wei Huang <wei.huang2@amd.com>
-Cc: <dmaengine@vger.kernel.org>, <vkoul@kernel.org>, <Frank.Li@kernel.org>,
- <shuah@kernel.org>, <nathan.lynch@amd.com>, <mario.limonciello@amd.com>,
- <Stephen.Bates@amd.com>, <tycho@kernel.org>,
- <suravee.suthikulpanit@amd.com>, <rientjes@google.com>,
- <John.Kariuki@amd.com>, <weixugc@google.com>, <bhelgaas@google.com>,
- <Shyam.Iyer@dell.com>, <linux-kernel@vger.kernel.org>,
- <linux-kselftest@vger.kernel.org>, <linux-pci@vger.kernel.org>
-Subject: Re: [PATCH v1 09/44] dmaengine: sdxi: handle hardware error logs
-Message-ID: <20261218172234.1bf7fabe@jic23-hlaptop>
-In-Reply-To: <20261119202321.1734355-10-wei.huang2@amd.com>
-References: <20261119202321.1734355-1-wei.huang2@amd.com>
-	<20261119202321.1734355-10-wei.huang2@amd.com>
-X-Mailer: Claws Mail 4.4.1 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	s=k20260515; t=1797615230;
+	bh=/3esGOy3/YMiHm2Nyv6LHQQ883q+lxeBS0zDgaotu4w=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=DvOlZjGseAhN0RC7IPRlTvD0QJ6/I0EIqvMsHEvOmOxlovzPzDQ3QZdlerWuNXvFZ
+	 KHcOp94UycijjC6vm0i3GkYRkor8bSh/UWS3JNlGH/Ue7sFtE/beiUTQBdOjEtbrRD
+	 1p4h/fq0ITv9wGTp5bO9huhTuHRfPPgSRDdYM/dZQ1953ajt47SbKAC0EKDKnT+akY
+	 CA2oh7ynnWL4DedRx+XbY+N7HhxyA7LS2zLmLFSgMPFZl6wK8Lihbx8rAE9hInrtvY
+	 /CezM0Hq/PnuFqXMuNMJguUJgaePQjnK1P2cNDSd8CP2yHC56uIxJSm1RNByvBZh65
+	 vu6wi8cncptAg==
+Message-ID: <sashiko-outbox-278307@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3] dmaengine: ti: k3-udma-v2: wait for channel teardown
+ on suspend
+Reply-To: sashiko-reviews@lists.linux.dev
+To: =?utf-8?b?S2V2aW4gSGlsbWFuIChUSSk=?= <khilman@baylibre.com>
+Cc: dmaengine@vger.kernel.org, vkoul@kernel.org, Frank.Li@kernel.org
+In-Reply-To: <20261218-k3-udma-v2-suspend-teardown-v3-1-a3d50dc98c51@baylibre.com>
+References: <20261218-k3-udma-v2-suspend-teardown-v3-1-a3d50dc98c51@baylibre.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: dmaengine@vger.kernel.org
 List-Id: <dmaengine.vger.kernel.org>
 List-Post: <mailto:dmaengine@vger.kernel.org>
@@ -65,106 +60,62 @@ List-Unsubscribe: <mailto:dmaengine+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:dmaengine+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Date: Fri, 18 Dec 2026 17:33:50 +0000
 
-On Thu, 19 Nov 2026 14:22:45 -0600
-Wei Huang <wei.huang2@amd.com> wrote:
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] dmaengine: ti: udma_v2_pm_suspend() restarts teardown when
+  stop fails
+--
 
-> Configure the architected error log on vector zero, decode entries
-> with the packing API, and report hardware failures from a threaded
-> interrupt.
-> 
-> Co-developed-by: Nathan Lynch <nathan.lynch@amd.com>
-> Signed-off-by: Nathan Lynch <nathan.lynch@amd.com>
-> Signed-off-by: Wei Huang <wei.huang2@amd.com>
+commit 2651087be792ac49f138a32e4ff1306bc0c80a17
+Author: Kevin Hilman (TI) <khilman@baylibre.com>
 
-A comment inline on the devm_ handling of the irq. Doesn't look like
-an appropriate use of that infrastructure.
+dmaengine: ti: k3-udma-v2: wait for channel teardown on suspend
 
-> diff --git a/drivers/dma/sdxi/error.c b/drivers/dma/sdxi/error.c
-> new file mode 100644
-> index 000000000000..561e88d81f41
-> --- /dev/null
-> +++ b/drivers/dma/sdxi/error.c
+This commit terminates and synchronizes in-use DMA channels during suspend
+before freeing their resources, and updates udma_terminate_all() to avoid
+stopping a channel again while its teardown is already in progress.
 
+> diff --git a/drivers/dma/ti/k3-udma-v2.c b/drivers/dma/ti/k3-udma-v2.c
+> index ec604e9db8f4f..14995e59e720c 100644
+> --- a/drivers/dma/ti/k3-udma-v2.c
+> +++ b/drivers/dma/ti/k3-udma-v2.c
+> @@ -1533,6 +1533,13 @@ static int __maybe_unused udma_v2_pm_suspend(struc=
+t device *dev)
+>  			       sizeof(struct udma_chan_config));
+>  			dev_dbg(dev, "Suspending channel %s\n",
+>  				dma_chan_name(chan));
+> +			/*
+> +			 * Wait for the teardown to complete before freeing the
+> +			 * channel, so its completion cannot reach the ring after
+> +			 * the ring and its interrupt are released.
+> +			 */
+> +			udma_terminate_all(chan);
+> +			udma_synchronize(chan);
+>  			ud->ddev.device_free_chan_resources(chan);
+>  		}
+>  	}
 
-> +int sdxi_error_init(struct sdxi_dev *sdxi)
-> +{
-> +	unsigned int size_order;
-> +	u64 reg;
-> +	int ret;
-> +
-> +	sdxi_write64(sdxi, SDXI_MMIO_ERR_CFG, 0);
-> +	sdxi_write64(sdxi, SDXI_MMIO_ERR_STS,
-> +		     SDXI_MMIO_ERR_STS_STS_BIT |
-> +		     SDXI_MMIO_ERR_STS_OVF_BIT |
-> +		     SDXI_MMIO_ERR_STS_ERR_BIT);
-> +
-> +	sdxi->err_log = dmam_alloc_coherent(sdxi->dev, SDXI_ERRLOG_SIZE,
-> +					    &sdxi->err_log_dma, GFP_KERNEL);
-> +	if (!sdxi->err_log)
-> +		return -ENOMEM;
-> +	memset(sdxi->err_log, 0, SDXI_ERRLOG_SIZE);
+[Severity: Medium]
+Can device_free_chan_resources() start a second, unwaited teardown if the
+channel refuses to stop during udma_synchronize()?
 
-Similar to previous.  Shouldn't need zeroing again on remotely modern kernel.
+udma_synchronize() calls uc->ud->reset_chan(uc, false), which unconditional=
+ly
+sets uc->state to UDMA_CHAN_IS_IDLE even if UDMA_CHAN_RT_CTL_EN remains set
+in hardware, and udma_reset_rings() clears uc->terminated_desc.
 
-> +
-> +	sdxi->error_irq = sdxi->bus_ops->get_irq(sdxi, SDXI_ERROR_VECTOR);
-> +	if (sdxi->error_irq < 0)
-> +		return sdxi->error_irq;
-> +
-> +	ret = devm_request_threaded_irq(sdxi->dev, sdxi->error_irq, NULL,
-> +					sdxi_error_irq_thread,
-> +					IRQF_TRIGGER_NONE, "sdxi-error", sdxi);
+When udma_free_chan_resources() then calls udma_terminate_all(),
+udma_is_chan_running(uc) is still true while uc->state is no longer
+UDMA_CHAN_IS_TERMINATING, so uc->ud->stop(uc) runs again.
 
-See below. If you are going to do manual cleanup, then devm is inappropriate.
+Because uc->terminated_desc is already NULL, udma_free_chan_resources() ski=
+ps
+its reset_chan() and udma_reset_rings() cleanup and proceeds straight to
+free_irq() and ring deallocation with the new teardown in flight, which can
+still leave a latched ring interrupt across suspend and resume.
 
-> +	if (ret)
-> +		return ret;
-> +
-> +	sdxi_write64(sdxi, SDXI_MMIO_ERR_WRT, 0);
-> +	sdxi_write64(sdxi, SDXI_MMIO_ERR_RD, 0);
-> +
-> +	reg = sdxi_read64(sdxi, SDXI_MMIO_ERR_CTL);
-> +	FIELD_MODIFY(SDXI_MMIO_ERR_CTL_EN, &reg, 1);
-> +	sdxi_write64(sdxi, SDXI_MMIO_ERR_CTL, reg);
-> +
-> +	size_order = ilog2(SDXI_ERRLOG_SIZE) - ilog2(SZ_4K);
-> +	reg = FIELD_PREP(SDXI_MMIO_ERR_CFG_PTR,
-> +			 sdxi->err_log_dma >> ilog2(SZ_4K)) |
-> +	      FIELD_PREP(SDXI_MMIO_ERR_CFG_SZ, size_order) |
-> +	      SDXI_MMIO_ERR_CFG_EN;
-> +	sdxi_write64(sdxi, SDXI_MMIO_ERR_CFG, reg);
-> +
-> +	return 0;
-> +}
-> +
-> +void sdxi_error_exit(struct sdxi_dev *sdxi)
-> +{
-> +	u64 reg;
-> +
-> +	if (!sdxi->err_log)
-> +		return;
-> +
-> +	sdxi_write64(sdxi, SDXI_MMIO_ERR_CFG, 0);
-> +
-> +	reg = sdxi_read64(sdxi, SDXI_MMIO_ERR_CTL);
-> +	FIELD_MODIFY(SDXI_MMIO_ERR_CTL_EN, &reg, 0);
-> +	sdxi_write64(sdxi, SDXI_MMIO_ERR_CTL, reg);
-> +
-> +	if (sdxi->error_irq >= 0)
-> +		devm_free_irq(sdxi->dev, sdxi->error_irq, sdxi);
-
-Manual devm_free_irq() calls almost always indicate devm should not
-have been used in the first place.  Or a nasty ordering problem
-that needs fixing.  So why this one?
-
-The only time I'd expect to see this is when we fail to probe
-some feature that is optional and succeed the probe anyway.
-
-> +
-> +	sdxi->error_irq = -1;
-> +	sdxi->err_log = NULL;
-> +	sdxi->err_log_dma = 0;
-> +}
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218-k3-udma-v2=
+-suspend-teardown-v3-1-a3d50dc98c51@baylibre.com?part=3D1
