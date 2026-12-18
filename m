@@ -1,72 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797598070;
-	b=CR0eP89ULPF6zhZmd/AKIiB1JXsTvTTIjb9ViDfBpgtpsnGZXVwyW+S6+FZ6ilWwpfwu
-	 s94QyxB6vbIdv2x/g7PuWLrUglZWiJzekfuX6JAZOMLzKYcwTr9TLlXh5N1XnjtRBXQu9
-	 plxX3WOb6fxAZRne/kwNxtXBFGQlv30VICPEvPf9UdWb6TIxQeCR7+iqcITdOd7MzlUqP
-	 pzZuGeJpwj4i5zRr0Mk/XeBNDsfv3fbyGrSOBEqJiKI+4O6K4cb7gap9jQ8ELivM4sztG
-	 7zrDGP6HRzzmP95gSJZw2EUdTOECi5WrGk1Otugwodn5HuN3QFQR3D7IoQ1dYR3lwYQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797598070;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=qCftkFlYCK09D84ewOKWa/8sl0l4ECW+ZPUBR2QEW9s=;
-	b=xnG69QW/jEj9kSLSRocUjV3Q/H0HjI+8j/SnPhC02N0PyC+uuwVmh4/iXtXbO2IHP/hn
-	 La20pkEG7uGDg3sQU7Qd5v/5BKz/0km7ZcEiWefgL+Z2oiI7fXhmIV/iyvaLonwVfyroy
-	 DjKSZ4yopkNb7XRNlqGuGgPBusTdhYXKvvECFqGxQQxL+i7u8Y4sjtrvcZB+rvPoFMlcC
-	 Z+SG/Nr53CyGs4EvrrA4zH49sWLho2M6MZ0qT8crc7DBeoeQzBTpvOa5Ui/mQlOvr8a4p
-	 fhBwZ9oVJfHeypoR88o/vBTt6+X3TZjqjfMzvaMOoei4ac4ln7KRj/YUsOUrTa9Slpg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l28t5oaL;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.49
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797598545;
+	b=cVF82eoIy4PtEPKz/1EcMX9xfoaq7RqP8Wd3TeyCWxOvLBuMHOrzRq+drWUchAWPGveM
+	 k+UPPvojl28GcWForLDRXHVzm+B6lK2Pn9B40JxiofCwsNeMOAPYMqkkC/LOEp7l9qLYB
+	 7c6Rtfvw0+qJaHjYJNGcpKQrpi+SDWOOlob05UrRk3RuFiQjZFBBExOi5o+NGTjcfm292
+	 dsvILChWyNGwdm2wzYi/Uu74RZ38tJgveH07FBRJ8kUxwTnGuyCgK9+72qcC49QzMX+NP
+	 Sbzz98VV/4jr1rNjQJPwfi8GuXr9ctnO5Ar5FpOpywo2oF2c+NYV1hTjbX1cfSV27dw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797598545;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=D7qHtn086IJcIUf4MxqE+kC7skoC6wk//MHXX+vB7zk=;
+	b=c3yEbnzcitKfu/W8n0yDJeSvRiNtEAVmGdewZ6AHpmvjR43TzSXWBhDA+IDa6ml1t1Kt
+	 u1/gJj9Y9/7ZjY8XWfZjg8uOWQI+GtUfbVEqlQlIE5B5l5AERNS56ScNhLd4iLpQiOdFW
+	 iD0YvcbD/i/B5Ff1sgDjngA29Lkf6reRP3L/sx0pAMn+JogufteO2qCBdZVIygtLZ5rNe
+	 Edt5fRTimTPLngQf6jYNRZw2N1sGnaZyMWfSEh7JReL94HSBFzhAZ4Q2BddZBStCyKbtW
+	 v7AV40Zj2CPQAMmojekj6GGQNsj/V9rHv35jSd2rqwN3wOMB/L0hXB13+IOzRZprRyA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QZvIRZsN;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.49
+Received: from mail-oo1-f49.google.com (mail-oo1-f49.google.com [209.85.161.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5028606A6A2;
-	Fri, 18 Dec 2026 12:47:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 962EE606A6A2
+	for <dmaengine@vger.kernel.org>; Fri, 18 Dec 2026 12:55:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 962EE606A6A2
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l28t5oaL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D0AB61F000D9;
-	Fri, 18 Dec 2026 12:47:48 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797598070;
-	bh=qCftkFlYCK09D84ewOKWa/8sl0l4ECW+ZPUBR2QEW9s=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=l28t5oaLmG9CosSUrihqy5f2H1KkMibYhnFzcODOlzG8uaGAIzVKjeh5Dre1Y0sc8
-	 wDBfQZazs81kfTnjLqRJxDKbMfrMGQuZQCO2nhxFyGo6pDBxPjzMbFVIukB8PFQ0Gm
-	 NHVjlo47yxv9aNt97d2Bu5rOw5XlRgvVfoHMCZxP6PqKcFgY6Epg9vqhkOkEe8YvSg
-	 IYVftm/2UZ4kpv83cr3y/HiZmKUuOSeEq57gQbMST+fd1iAyvmUYC344NkRlMj/epW
-	 zYsLQuANo9IsJ7P3DxL+LSMhjlYjx/hX9TTEzsOCmgoLCjZcAC6K9lamJue2IyFnFH
-	 NqnT6BWrtUfQQ==
-Message-ID: <sashiko-outbox-277665@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 23/23] arm64: dts: qcom: Add OnePlus Nord CE 4
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Aditya Choudhury" <mail@inferno0230.in>, "Bjorn Andersson" <andersson@kernel.org>, "Konrad
- Dybcio" <konradybcio@kernel.org>, "Abel Vesa" <abelvesa@kernel.org>, "Vinod
- Koul" <vkoul@kernel.org>, "Neil Armstrong" <neil.armstrong@linaro.org>, "Manivannan
- Sadhasivam" <mani@kernel.org>, "Rob Herring" <robh@kernel.org>, "Krzysztof
- Kozlowski" <krzk+dt@kernel.org>, "Conor Dooley" <conor+dt@kernel.org>, "Thomas
- Gleixner" <tglx@kernel.org>, "Radu Rendec" <radu@rendec.net>, "Will Deacon" <will@kernel.org>, "Robin
- Murphy" <robin.murphy@arm.com>, =?utf-8?b?Sm9lcmcgUm9lZGVsIChBTUQp?= <joro@8bytes.org>, "Jassi
- Brar" <jassisinghbrar@gmail.com>, "Srinivas Kandagatla" <srini@kernel.org>, "Amit
- Kucheria" <amitk@kernel.org>, "Thara Gopinath" <thara.gopinath@gmail.com>, "Rafael
- J. Wysocki" <rafael@kernel.org>, "Daniel Lezcano" <daniel.lezcano@kernel.org>, "Zhang
- Rui" <rui.zhang@intel.com>, "Lukasz Luba" <lukasz.luba@arm.com>, "Herbert
- Xu" <herbert@gondor.apana.org.au>, "David S. Miller" <davem@davemloft.net>, "Robert
- Marko" <robimarko@gmail.com>, "Guru Das Srinagesh" <linux@gurudas.dev>, "Viresh
- Kumar" <viresh.kumar@linaro.org>, "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>, "Wesley
- Cheng" <quic_wcheng@quicinc.com>, "Frank Li" <Frank.Li@kernel.org>, "Bartosz
- Golaszewski" <brgl@kernel.org>, "Krzysztof Kozlowski" <krzk@kernel.org>, "Georgi
- Djakov" <djakov@kernel.org>, "Ulf Hansson" <ulfh@kernel.org>
-Cc: linux-phy@lists.infradead.org, devicetree@vger.kernel.org, linux-crypto@vger.kernel.org, linux-usb@vger.kernel.org, dmaengine@vger.kernel.org, olteanv@gmail.com
-In-Reply-To: <20261218-sm7550-soc-id-v1-v3-23-33971f121835@inferno0230.in>
-References: <20261218-sm7550-soc-id-v1-v3-0-33971f121835@inferno0230.in>
- <20261218-sm7550-soc-id-v1-v3-23-33971f121835@inferno0230.in>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QZvIRZsN
+Received: by mail-oo1-f49.google.com with SMTP id 006d021491bc7-721a72788bcso716599eaf.1
+        for <dmaengine@vger.kernel.org>; Fri, 18 Dec 2026 04:55:41 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797598540; cv=none;
+        d=google.com; s=arc-20260327;
+        b=hjEDfccs7vWWEMMk6zRyDLTIqvqjx/6MkVr3JvU98Q3Z6KaoW+fudTPRlFSUIolJWf
+         eWPWBoaLBPx4LceY+CeemDv3MobBipPD8gaK/I5B2eZPwEafzpC1VFFsJUwlmrgYnpa6
+         whl6g6N1ACcer7DVNt5xF1x1tBcW2ycXpMf/mzQzHGRdrjeb6ow2L9Cily/Q33SSKGrK
+         VC6xlydUYg3MjnbgkgYkMlwWJT1C6mX1JZjmTk+Xqw7QaysZ7LepeIk0KRbnaXEEf7Xv
+         /FkGYn9vlnPwdN1qQpXzYIWt9EBMyGtHvkYiEVsTTBdn08B6aSQPfEU3LGIbLZpya3pv
+         K78g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=D7qHtn086IJcIUf4MxqE+kC7skoC6wk//MHXX+vB7zk=;
+        fh=4gXM5vbeIl36VRL/09dpmJQRXYXAQtsv61reuJm0EvE=;
+        b=DEKkGfFjuqAVTqQHPVQgxjJYw/kGk0+nmeqyKnFSj/wepRCRoGXntwxOSdafdy4ORX
+         IP3d44FId4WrFKgO1xEDbkmWlBZAUakOX2F3pUlPL00aemckb4ogqYd66TXtW+w4s4/k
+         C2/s1Pb83b1Bx7ESFgFYvAbkNhHcfwyzP1Uiz65ax6q9LER0w27HQT4ZD1d2MAlDVPH7
+         Y609jnU1QvQYBhxGl4tjGM1ELSohA87R+p6jZ7i0MFRW7WvNQ9E8g2yTKjw9ohgrQ7Jm
+         hjQ8HcUW8DflW7Zqi/qzgpHMP/l6IT/aXG7xeL0QUqH6hWrbm+UrpaJx7Xbw1pxjsJjq
+         SBIg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797598540; x=1798203340; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=D7qHtn086IJcIUf4MxqE+kC7skoC6wk//MHXX+vB7zk=;
+        b=QZvIRZsNu1FMvUOs/N2pKHUIa97DFQ0IASuhA28dlAYlke9UtJsFYfbaAbhRZeDMqT
+         /ppqq3yF94jB+8q3VWoJMfzKbelKXePfPWiVjLIKrzwyinD1y1Bc/DpNZqaJDivYzk/Y
+         SrEeZJ9EAYMR8HtaFgyI5XJRJV/WJ/1Ta2Yazz0/Tc1nzaKX62hFjUYaDR1mOybB2UDl
+         PZQhOQzEOepP/R8x+G7dIAhauwBCBW2QSz48RlOWtMydZy5f7QiD0Be2RJrFiVU1bK4L
+         NAq4QmpoCriLe22NUk02IFxa/iXgAZc6862hRuhJp58bcA+QelnkcJZJYvGnGnUeyKfC
+         v0dA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797598540; x=1798203340;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=D7qHtn086IJcIUf4MxqE+kC7skoC6wk//MHXX+vB7zk=;
+        b=qjJVEMFm7DmTPs2N8CJq3BpfGJBrYru5l51XjuCfGhM2uMD+8uVp/kE3MmKZkvb+sS
+         KO1laTDlHtC+cAIGeJu8QNE0MvCE/0vQy9xTd6QbAk5O8cmLi3oCBOR3u0E9XtWooNI8
+         IAKgLhsINlAKYt18cdyklWPUxyEDXH6Gbcn99WmkLW5fhT8a5cbZ5XDw+gujv8pNgdUV
+         nS1jlNDYCAs84oM01nXbLckZBZ6x1o1zqPf2ZcCdKkfWFFKn6gx3DUvtCAGTucLl+tTS
+         YpQQqgNR5uWqAT4jcfjsZPe0YPyIX2sgMoUZIce8CkBqCcWYkdOkZ+TMb7T8ED0xiUoH
+         zdWw==
+X-Forwarded-Encrypted: i=1; AL+hErFQJhddjSdFa9UKEe9OFu7lGnZPAjQRFhtzkOME6yvuYKrCKqnZ9oIf1iPDZ2iIBHtBdkQ8SbH3JqI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHGNUGGvhpa9HBCmoVN4sUgzq+VZgfaWCKWnZBBAutpjgpfV2CN
+	7mNVAxEM+Wg+TaiJYSniY/wmLt31mzjRR+cIaAVyFuIdkkme7kQkenrrt+Fo7TR3gL3/8Fe5FVZ
+	ovYyVssMQAC226ZCYXymAWttQGBtDU2I=
+X-Gm-Gg: AZFdTZeKYFHCRR9WH7V/F0ighH2sgshBXPHR6gKg2qPFewX/qyupkIQcoWQ+CWwBa8O
+	sax5B72cSwrm2UUuu2/LRDnPtALIwmx2+ffRkwfanEsTWpJjn3scwYKxRpej5c5sIT6Ocwh8IAQ
+	7Ct8K11SzI7YqKvOc4CE8GHRyYrddMcObrHWIcEgplRVH0TBXmB98Miv8p/L1NKNjBe2g2gi13i
+	mDXMzrrBzu20WTOaCfi0GY4+s5P5wmCc/zOrbmjK2jJ8wOtGW+5WA4ljhVyX8Su+d61NmYoPgRm
+	40tkmzgix1iRq/R/udrSnJzJs5LOetL+grBC/XWMUkjIIPsFf7jfLJ8Wy93w0MZ0fqIdmJL9Gpm
+	tb9wi97idI9OBV82sKiszxCYf4WS13BmJ9pwulPpDgimEtZhBXPc1UNwf2KM0veaiirobOYHMNi
+	Nr1LNNRbq6dmDQBCspUZtA8Fo=
+X-Received: by 2002:a05:6820:558e:b0:71b:e304:1cd5 with SMTP id
+ 006d021491bc7-725d822d480mr2669624eaf.88.1797598540465; Fri, 18 Dec 2026
+ 04:55:40 -0800 (PST)
 X-Mailing-List: dmaengine@vger.kernel.org
 List-Id: <dmaengine.vger.kernel.org>
 List-Post: <mailto:dmaengine@vger.kernel.org>
@@ -76,123 +105,55 @@ List-Unsubscribe: <mailto:dmaengine+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:dmaengine+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 12:47:48 +0000
+References: <20261216-dw-axi-dmac-apb-regs-dbg-v1-1-9810e9825856@gmail.com> <ayKCJH1hz6s4WZNJ@ashevche-desk.local>
+In-Reply-To: <ayKCJH1hz6s4WZNJ@ashevche-desk.local>
+From: Chuanhong Guo <gch981213@gmail.com>
+Date: Fri, 18 Dec 2026 20:55:28 +0800
+X-Gm-Features: Aa3M54pCXFuhRsUqeTEXgaAObfdBGNY2mDkDw_EGFzFud-Ja4vvjWzK2PjUIBBg
+Message-ID: <CAJsYDVLHeW2j=WNJVtvy4Xvg-Sa_JocatTPTs2x3CONcN9-QkQ@mail.gmail.com>
+Subject: Re: [PATCH] dmaengine: dw-axi-dmac: use dev_dbg() when apb_regs is absent
+To: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+Cc: Eugeniy Paltsev <Eugeniy.Paltsev@synopsys.com>, Vinod Koul <vkoul@kernel.org>, 
+	Frank Li <Frank.Li@kernel.org>, Sia Jee Heng <jee.heng.sia@intel.com>, dmaengine@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [Medium] arm64: dts: qcom: PM8010 vdd-l5-supply below vreg_l5m_2p8
-  output
-- [Medium] arm64: dts: qcom: PM7550 vdd-l1-supply max below vreg_l1b max
-- [Medium] arm64: dts: qcom: PM8550VS NLDO supplies wired to vph_pwr
---
+Hi!
 
-commit 4ecd9f9cead312049d63f87e5a95a0945314466f
-Author: Aditya Choudhury <mail@inferno0230.in>
+On Wed, Dec 16, 2026 at 8:20=E2=80=AFPM Andy Shevchenko
+<andriy.shevchenko@linux.intel.com> wrote:
+>
+> On Wed, Dec 16, 2026 at 03:12:47PM +0800, Chuanhong Guo wrote:
+> > The APB handshake registers (chip->apb_regs) are only present on
+> > platforms with AXI_DMA_FLAG_HAS_APB_REGS (currently Intel KeemBay).
+> > However, dw_axi_dma_set_hw_channel() is called unconditionally during
+> > cyclic/slave transfer preparation and channel termination on all
+> > platforms.
+> >
+> > On platforms without apb_regs (such as Sophgo CV1800B/SG2002 and generi=
+c
+> > snps,axi-dma-1.01a implementations), this spams the kernel log with
+> > "apb_regs not initialized" errors on every peripheral DMA transfer.
+> >
+> > Downgrade the message to dev_dbg() to match dw_axi_dma_set_byte_halfwor=
+d().
+>
+> This doesn't fix the issue. When ones want to debug something it will bec=
+ome
+> the even bigger issue (as debugging usually involves more messages from
+> different pieces of the kernel). I would drop the message completely.
+> If anybody really need this, they should consider dev_vdbg() or even bett=
+er
+> the trace points.
+>
+> --
+> With Best Regards,
+> Andy Shevchenko
+>
+>
 
-arm64: dts: qcom: Add OnePlus Nord CE 4
-
-This commit adds initial devicetree support for the OnePlus Nord CE 4
-smartphone based on the Qualcomm Camano (SM7550) SoC.
-
-> diff --git a/arch/arm64/boot/dts/qcom/camano-oneplus-benz.dts b/arch/arm6=
-4/boot/dts/qcom/camano-oneplus-benz.dts
-> new file mode 100644
-> index 0000000000000..5ba788967bf8a
-> --- /dev/null
-> +++ b/arch/arm64/boot/dts/qcom/camano-oneplus-benz.dts
-
-[ ... ]
-
-> +&apps_rsc {
-> +	regulators-0 {
-> +		compatible =3D "qcom,pm7550-rpmh-regulators";
-
-[ ... ]
-
-> +		vdd-l1-supply =3D <&vreg_s3b_0p88>;
-
-[ ... ]
-
-> +		vreg_l1b: ldo1 {
-> +			regulator-name =3D "vreg_l1b";
-> +			regulator-min-microvolt =3D <880000>;
-> +			regulator-max-microvolt =3D <1200000>;
-> +			regulator-initial-mode =3D <RPMH_REGULATOR_MODE_HPM>;
-> +		};
-
-[Severity: Medium]
-Should vdd-l1-supply point to a higher-voltage rail, or is vreg_l1b's
-1.20V upper bound too high?
-
-vreg_s3b_0p88 is capped at 1.04V, and PM7550 ldo1 is a pmic5_nldo515
-linear step-down regulator that cannot output 1.20V from it.  If ldo1 is
-physically fed by vreg_s2b_1p25 or vreg_s1b_1p8, enabling vreg_l1b will
-vote on the wrong parent rail and risk brownout.
-
-[ ... ]
-
-> +	regulators-1 {
-> +		compatible =3D "qcom,pm8550vs-rpmh-regulators";
-> +		vdd-s1-supply =3D <&vph_pwr>;
-> +
-> +		vdd-s3-supply =3D <&vph_pwr>;
-> +		vdd-s4-supply =3D <&vph_pwr>;
-> +		vdd-s6-supply =3D <&vph_pwr>;
-> +		vdd-l1-supply =3D <&vph_pwr>;
-> +		qcom,pmic-id =3D "c";
-
-[ ... ]
-
-> +	regulators-2 {
-> +		compatible =3D "qcom,pm8550vs-rpmh-regulators";
-> +		vdd-s1-supply =3D <&vph_pwr>;
-> +
-> +		vdd-s3-supply =3D <&vph_pwr>;
-> +		vdd-s6-supply =3D <&vph_pwr>;
-> +		vdd-l1-supply =3D <&vph_pwr>;
-> +		vdd-l2-supply =3D <&vph_pwr>;
-> +		vdd-l3-supply =3D <&vph_pwr>;
-> +		qcom,pmic-id =3D "d";
-
-[Severity: Medium]
-Are PM8550VS ldo1, ldo2, and ldo3 really supplied directly by vph_pwr
-rather than low-voltage SMPS rails?
-
-PM8550VS ldo1-ldo3 are low-voltage pmic5_nldo515 NMOS LDOs, supplied by
-SMPS rails on other PM8550VS boards.  Because ufs_mem_hc actively uses
-vreg_l2d as vccq-supply, pointing vdd-l2-supply to always-on vph_pwr
-skips enable votes on the real upstream SMPS and risks UFS VCCQ brownout.
-
-[ ... ]
-
-> +	regulators-4 {
-> +		compatible =3D "qcom,pm8010-rpmh-regulators";
-> +		vdd-l1-l2-supply =3D <&vreg_s1b_1p8>;
-> +
-> +		vdd-l3-l4-supply =3D <&vreg_bob1>;
-> +		vdd-l5-supply =3D <&vreg_s1b_1p8>;
-> +		vdd-l6-supply =3D <&vreg_bob1>;
-> +		vdd-l7-supply =3D <&vreg_bob1>;
-> +		qcom,pmic-id =3D "m";
-
-[ ... ]
-
-> +		vreg_l5m_2p8: ldo5 {
-> +			regulator-name =3D "vreg_l5m_2p8";
-> +			regulator-min-microvolt =3D <2700000>;
-> +			regulator-max-microvolt =3D <2900000>;
-> +			regulator-initial-mode =3D <RPMH_REGULATOR_MODE_HPM>;
-> +		};
-
-[Severity: Medium]
-Should vdd-l5-supply reference a higher rail such as vreg_bob1, or does
-vreg_l5m_2p8 have an incorrect voltage range?
-
-vreg_s1b_1p8 is capped at 2.04V, while vreg_l5m_2p8 requests 2.70V-2.90V.
-PM8010 ldo5 is a pmic5_pldo502 linear step-down regulator that cannot
-boost a 1.80V-2.04V input, and voting on the wrong parent risks brownout
-if the real parent rail has no other active consumers.
+Agreed. I'll send a v2 to drop this.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218-sm7550-soc=
--id-v1-v3-0-33971f121835@inferno0230.in?part=3D23
+Regards,
+Chuanhong Guo
