@@ -1,57 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797563405;
-	b=Kh9tESh6z/bHCsLFGvFN+tBKSQABJTZN+Zy820xCmwVkbiGFkyJyUJPXmJSyhfM0HJTA
-	 /1o+LULacTB1O1L4bsDPp/zyNA433Vcq0MX5Lv3Sz2vcHXQjaJ0eEOqHqi/sDlzH2vCXp
-	 QMTSuIh5fQnU1lK5kDpijbpFLdIfMvVZkx3wKvWZ8JKJcqKcYLA8vBVfBxbIuvFUVuU+p
-	 2mmb0IKome8cUc/52IXgveLfTCU84cAnVog5/KJAxW6SpDeIpqEPbyxHR+PRVz6F5+3Lu
-	 h0slQpgF4tvhHsGnIXKczwSGyJNROrtc8iGNlikIa77+Cr39s/nNp26pn3HVKjbpscg==
+	t=1797575028;
+	b=KbgUFeDZjyJkQGxnLr+eYHtvqnnz/Kwm3mxLWbcdL11ATHKMwyWCTpzXKTB1cb/AEn76
+	 V1CG+lEUuD5W1+N3pGEZAga67ffw7CHiZgzcVIsUdLL8Tfgs1bWHjNLglbUbOjYTNiXCh
+	 91BN0TAHJ2n/U61A/+inFkN8ubtOYHnNT1obIsufHin3Zz5OSgKT4dLzVgQA/WHbZgSU2
+	 EH288iDYEpxLeSKdrmPcDIWdSwKvchlyTZMBOxbXV4Hvo9omvhi40MenBRZuBdLeHNCMQ
+	 Es7qMPcGSmOqkVSnUCmf77QjhMvemKDX5qvNlyPGcxku9C6WoVzSAW0vz8YbmGpde6g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797563405;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=aHLD4RKlXPLPNstki37S4/YWvKhpE6Kslc9CzJ4ad5k=;
-	b=xXWPJI3J5XKUPz1p7d5D5bSn9R3gjcbS73B+Mjmp4nciNYBS+W3odv6emp8gcnyga0Jb
-	 y83OcbWWcf7l5mGyjlFi0bDVp7EUmCQp9wLVI8ihAQoq4iI3PkaDa67fP/Yy9vFuwRoc3
-	 +EdtMA9+BYFoFLsmtfdyShhIkEFfijlM+1dMSJhS8NEZArUJLmyYlADIC2ffSxr80KonW
-	 bXzplQonhl0bGZriUJn/T0ryVOH4/rRVEY5CDSkGPWib3EH1fGu7LDNFKwbd60/i4ItvV
-	 3DzR+u+7Bq1wy63r1PDvrkZd7Q65RdrvBiJALJNh/t86UrMFPPYx4W2ERF2Ulywbr9w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797575028;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=+zP0Ep0Pl1raf9k2302UtHHkg1SMNBAj1qSkBfSHM/U=;
+	b=uZyF9wn+VRYW87O9P20pHS8M9vEJMl4wLoErV4eX1MihS0irWC0KriUMrS7Gu7KDdzOP
+	 4cBM1FAbwXuxl5JlKg9jBIyU4tYq0ljoui2Uh8S0oeCeyJqrLGve9JLBBRqh7cfxcUHLJ
+	 0YM8f3yJIsrdd26+KCGYxm5yHCHEkge7iuRnwO4sOu2gVveEzBy5QseSaSt0Ow6PgWfz0
+	 zu+pp/RKEUHlKZoyTGN1gLe/QDVkGA/RWvTn92/tWn0J1lH4kgncXG3NF3Iy8uWC1hGEe
+	 9GLFD+KjwoJr82UTwN+v+TtWAgouRmpN+bNMbxmJzL0enmf9IxxQEfKPAQXChxdD1NA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="lEVhN/Gl";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SdH9QfmW;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C549F606A31D
-	for <dmaengine@vger.kernel.org>; Fri, 18 Dec 2026 03:10:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B10F5606A32C;
+	Fri, 18 Dec 2026 06:23:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lEVhN/Gl
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3B48F1F000D9;
-	Fri, 18 Dec 2026 03:10:05 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SdH9QfmW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2F58D1F000D9;
+	Fri, 18 Dec 2026 06:23:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797563405;
-	bh=aHLD4RKlXPLPNstki37S4/YWvKhpE6Kslc9CzJ4ad5k=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=lEVhN/GlTDBsN70KEUaNJL+yndkPS3nlss8Z2OrgHtcbcwHOimoPPk9h+rTy0O1iE
-	 V8u1qcC1QqN5vMD2dAxiniQ0PDz+1svn+UkgKWS6yqIV8XXAN6UCwzmV0mWNpLntXF
-	 gvuJgKfq/WrjEp6q8KHX1CdwksBdFwB/yp2F39YG0KQqRK9m/8a43iK9n6gcEb+MxJ
-	 /ev4qFmA6jjMmAKmzOGT8k9j/NNzcOJoVCOH+xlIWqAgPvYj+9Rf19eoSPWymQ7Va0
-	 DGCh7ZKabGtO4EDTkh6ivCgwy4Io3n53TSZP37uXTWT4VjRcbSOJtfnA6ZR2psOedR
-	 UfgCayUOhp5UA==
-Message-ID: <sashiko-outbox-276605@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v2 2/3] dmaengine: dw-axi-dmac: Report failed transfers
- in the descriptor result
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Roland Dreier" <rolanddreier@rivian.com>
-Cc: dmaengine@vger.kernel.org, vkoul@kernel.org, Frank.Li@kernel.org
-In-Reply-To: <20261218-dw-axi-fixes-v2-2-aab5b5ae0998@rivian.com>
-References: <20261218-dw-axi-fixes-v2-0-aab5b5ae0998@rivian.com>
- <20261218-dw-axi-fixes-v2-2-aab5b5ae0998@rivian.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	s=k20260515; t=1797575028;
+	bh=+zP0Ep0Pl1raf9k2302UtHHkg1SMNBAj1qSkBfSHM/U=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=SdH9QfmW5VI6mNjt4e3CrzYlax3S+QkKiPz69mDmcVtkmS+qhFgGoG0sSdu5St0Zk
+	 p9UPvd7UjH8xstPHiCIMCVzHJ4tiK+9lAVwdHy5jhXiyZ5VB6at5u19orVA9W2i9eJ
+	 MCdZ3BIkljblu5ZS7zbz4aR3wP/f0sc2zHA+4jg0Pu97dpx+ptlwxrBrtcvk3QHDXZ
+	 jgxJY/XX40yQQFAf7cnZ7GcqfH0hOUlFL1wR9cj37PO/eB4GeFsenA2dwdzuYsXob6
+	 7VEWv72l0OLHRGMO2c5xKgDisZw7hSmjA5rDaAI19+L0pfRnAUNcLGA8XNFMdpLG74
+	 t5HD0sM7lA1Tg==
+Date: Fri, 18 Dec 2026 07:23:44 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Nickolay Goppen <setotau@mainlining.org>
+Cc: Alex Elder <elder@kernel.org>, Andrew Lunn <andrew+netdev@lunn.ch>, 
+	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Vinod Koul <vkoul@kernel.org>, 
+	Frank Li <Frank.Li@kernel.org>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Andy Gross <agross@kernel.org>, Bjorn Andersson <andersson@kernel.org>, 
+	Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
+	Sebastian Andrzej Siewior <bigeasy@linutronix.de>, Clark Williams <clrkwllms@kernel.org>, 
+	Steven Rostedt <rostedt@goodmis.org>, netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	linux-arm-msm@vger.kernel.org, dmaengine@vger.kernel.org, devicetree@vger.kernel.org, 
+	linux-rt-devel@lists.linux.dev, Sireesh Kodali <sireeshkodali1@gmail.com>
+Subject: Re: [PATCH v3 14/16] dt-bindings: net: qcom,ipa: add support for
+ MSM8953, MSM8996 and SDM630
+Message-ID: <20261218-maroon-lyrebird-of-gaiety-cdcab9@quoll>
+References: <20261213-qcom-ipa2-support-v3-0-1f3397d83fa1@mainlining.org>
+ <20261213-qcom-ipa2-support-v3-14-1f3397d83fa1@mainlining.org>
 X-Mailing-List: dmaengine@vger.kernel.org
 List-Id: <dmaengine.vger.kernel.org>
 List-Post: <mailto:dmaengine@vger.kernel.org>
@@ -61,82 +67,23 @@ List-Unsubscribe: <mailto:dmaengine+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:dmaengine+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 03:10:04 +0000
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261213-qcom-ipa2-support-v3-14-1f3397d83fa1@mainlining.org>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] dmaengine: dw-axi-dmac: data race on vd->tx_result.result in
-  cyclic error
---
+On Sun, Dec 13, 2026 at 10:14:25PM +0300, Nickolay Goppen wrote:
+> IPA v2.x (qcom,msm8953-ipa and qcom,sdm630-ipa are v2.6L,
+> qcom,msm8996-ipa is v2.5) differs from the GSI-based revisions: there
+> is no GSI, no SMP2P, and no GSI firmware to load.  The AP talks to the
+> BAM DMA controller (a separate qcom,bam-dma node) through
+> dmas/dma-names channels, and the IPA node has a single "ipa" interrupt
+> (the BAM DMA interrupt belongs to the bam-dma node).
+> 
+> Update the schema accordingly:
 
-commit 599d0bc84e904374e5af19a39b94e37120cbef3b
-Author: Roland Dreier <rolanddreier@rivian.com>
+Binding gets way too complicated. You should have dedicated file for
+these devices.
 
-dmaengine: dw-axi-dmac: Report failed transfers in the descriptor result
+Best regards,
+Krzysztof
 
-This commit updates axi_chan_handle_err() to populate vd->tx_result.result
-based on the channel error status bits before completing the failed
-descriptor.
-
-> diff --git a/drivers/dma/dw-axi-dmac/dw-axi-dmac-platform.c b/drivers/dma=
-/dw-axi-dmac/dw-axi-dmac-platform.c
-> index 0b27ad4798af2..1ca0a9e472487 100644
-> --- a/drivers/dma/dw-axi-dmac/dw-axi-dmac-platform.c
-> +++ b/drivers/dma/dw-axi-dmac/dw-axi-dmac-platform.c
-> @@ -1083,6 +1083,13 @@ static noinline void axi_chan_handle_err(struct ax=
-i_dma_chan *chan, u32 status)
->  		axi_chan_name(chan), vd->tx.cookie, status);
->  	axi_chan_list_dump_lli(chan, vd_to_axi_desc(vd));
-> =20
-> +	if (status & (DWAXIDMAC_IRQ_SRC_DEC_ERR | DWAXIDMAC_IRQ_SRC_SLV_ERR))
-> +		vd->tx_result.result =3D DMA_TRANS_READ_FAILED;
-> +	else if (status & (DWAXIDMAC_IRQ_DST_DEC_ERR | DWAXIDMAC_IRQ_DST_SLV_ER=
-R))
-> +		vd->tx_result.result =3D DMA_TRANS_WRITE_FAILED;
-> +	else
-> +		vd->tx_result.result =3D DMA_TRANS_ABORTED;
-> +
->  	vchan_cookie_complete(vd);
-> =20
->  	/* Try to restart the controller */
-
-[Severity: Low]
-Can writing vd->tx_result.result here race with vchan_complete() during a
-cyclic transfer?
-
-During cyclic operation, axi_chan_block_xfer_complete() calls
-vchan_cyclic_callback(vd) and re-enables the channel for the next period
-while vd remains on chan->vc.desc_issued.  vchan_complete() drops vc->lock
-before passing &vd->tx_result directly to cb->callback_result().
-
-CPU0                             CPU1
-axi_chan_block_xfer_complete()
-  lock(&vc->lock)
-  vchan_cyclic_callback(vd)
-  axi_chan_enable(chan)
-  unlock(&vc->lock)
-                                 vchan_complete()
-                                   lock(&vc->lock)
-                                   vd =3D vc->cyclic
-                                   vc->cyclic =3D NULL
-                                   unlock(&vc->lock)
-axi_chan_handle_err()
-  lock(&vc->lock)
-  vd =3D vchan_next_desc(...)
-  vd->tx_result.result =3D ...
-                                   dmaengine_desc_callback_invoke()
-                                     cb->callback_result(..., &vd->tx_resul=
-t)
-                                       <-- data race on vd->tx_result.result
-
-If a DMA error occurs in the next period while the prior period's callback
-runs on another CPU, axi_chan_handle_err() writes vd->tx_result.result
-concurrently with the unlocked read in callback_result().  The completed
-period's callback can also observe the subsequent period's error status.
-
-Copying vd->tx_result into a local variable under vc->lock in
-vchan_complete() before invoking the callback would avoid the race.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261218-dw-axi-fix=
-es-v2-0-aab5b5ae0998@rivian.com?part=3D2
