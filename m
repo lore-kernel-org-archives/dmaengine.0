@@ -1,68 +1,71 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=140.207.15.114
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797679997;
-	b=NaL+6/9WrlK+RtPR+wUa09c/O0VE5zpsmEZQ2CRDFby04hLGaVsnxPWgyjpiPkFnRSB0
-	 kPNXN28U2I7xKS3dMcTjVyujSiR6pubfeu8hVKJHLPtJ5VmbyGj+pZEq5rIuaPezOKPIG
-	 GhTF5zLxqDWEzReWVms+6vFEUJ21H74OyNG67ACyyG+W+6VNg9PcJpziDsi8NjtmGnpf0
-	 NdbfTNsS1dw1gdceUwpT3k+Q+sXsyp4m7DbNmv3VNhIfoQHiGcZRMWvTtrshViuMbVa1O
-	 E8wdHyRerEwdoRtrT8GMR8YznFZbhJQ0XEt2vqLeVecH3bgz9d+tNl+Zo7VhP0eHYkA==
+	t=1797680008;
+	b=PdD7wg4c6OFxSvdA+zeQNUuy9meVK9eVzs4asyotI3B+lCYm3wZcQGKbaU9TqO7nJVia
+	 YYAWyb1fombrF4rWTlY7LvwJyBeQgy2uROwM0JFQHrM3HFnf6RrkKyCu83HY+8gUwJCY6
+	 TBVlMHcFjjSbO6OROEGthEUEprbZr6KW6uq8bjwj53QhwcmZmf4PhsddRSCSZiv3L1kKZ
+	 xr+48EmEIbnwOuIyCHX8cm6PgyWxBo76LVCKK+3/1iQ2H1GNf37sm/K3HidCPTQPHxJFK
+	 akjvs0DDYYa2Z5gsEaMpCRGrDy3zQVajM3UiIYHsV/64c0edE85GXlPMlsiStSPcoqw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797679997;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797680008;
 	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=Oigxdl01dYkh6llpjN1Ko7sAc8WdWuMsMOJGz3Im9Mk=;
-	b=cdEM42bSOgQDp9vIsp/8lJW7ID8PQIFtRS5WxIs9yZ891QoNymwgZyldYEpMxcqw0oST
-	 AWd8Mep7sEcGJSlg5VQiSrpK3mF8tEneLiiDM0DN+DtJqQ8B73oaRsErPjLpRCQjTBrBG
-	 yvkZUPuPbdMGip0Nl6UbX8i2gbooEj0TjXUavwhAMJeqNTz71AiosKAqx7hkJ1giR2rUL
-	 41cktUDOzAdasScOXB4al82Ha2O50rwU0RU03KOzvMGq7Drn/zSCcTtnCzkOsUJCGeSLc
-	 0TpQ7dBqnHy/t98z/7+G9mKVvbs5hEceW7ZLCXWMzajvwEfWL911YFz+9jGkdxolJFA==
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=T7T/5km8GBK/00Eqqorf8WKGAaR4yz8ycn3oMlcDPw0=;
+	b=fqkN6zBX6khvTJ64WQAqGYBjs5l5qbMaxRnqL1ONMuqaHkG+zY6ogbQ3FgUhjvt+MJHM
+	 dkvbIakMh/w4Ysf6RiX1ByfB+etAwJ6ugcMEFFp1++3cmjyDM1qvP/ZDAPrPeI9HG/W/j
+	 dCJXydIUvh4JBWV13ZgYY1H8+XdZv5ddcII5xth61ODMgRSuy0FkJCfbiwcgnWBIINz+F
+	 FtoHHssCNSvs0qxveLpxMTr0auQYGaRSLddoA2KTKa1reR/5aeH7c9sBZCxz0l7kqxPFf
+	 3UjLMoavRsaXWAV5LxBN2yrvM3OPY2v6mZw8ZXyP5tqApguc4Ddqu3p22jC5nymGL5Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=cixtech.com;
 	spf=pass smtp.mailfrom=cixtech.com;
-	dkim=pass header.d=cixtech.com header.i=@cixtech.com header.a=rsa-sha256 header.s=smtp-int header.b=XQI5Aihg;
+	dkim=pass header.d=cixtech.com header.i=@cixtech.com header.a=rsa-sha256 header.s=smtp-int header.b=iqJdSHSN;
 	arc=none smtp.remote-ip=140.207.15.114
 Received: from smtp.cixtech.com (smtp.cixtech.com [140.207.15.114])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 751A9606A337;
-	Sat, 19 Dec 2026 11:33:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 751A9606A337
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A791606A32F;
+	Sat, 19 Dec 2026 11:33:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0A791606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cixtech.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cixtech.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=cixtech.com header.i=@cixtech.com header.a=rsa-sha256 header.s=smtp-int header.b=XQI5Aihg
+	dkim=pass (2048-bit key) header.d=cixtech.com header.i=@cixtech.com header.a=rsa-sha256 header.s=smtp-int header.b=iqJdSHSN
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=cixtech.com;
-	s=smtp-int; t=1797680115;
-	bh=Oigxdl01dYkh6llpjN1Ko7sAc8WdWuMsMOJGz3Im9Mk=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=XQI5AihgvagrIeN7U9kzT73e+dtVhLrOHgs++37p/N1KQHTQIp0x66MnnqI8b7p0J
-	 1hIH4/IMVFy8spFA9uoiCpdncqKW3NbeF9L809ZV3V4xHYov4VNS6wZkcng8xakct7
-	 Ss6yEFsVV9fXlddmffUSrSUqFV1RAOGUVjCh5SEfypqZlmx1N30RnfEXnROiND/xRU
-	 TuaKaGA5w2BHONXe8xjqJYddqZQp58h7+0hUI/UkeMuj1xcaHYUGAYNU/OXyGNTR5i
-	 ZWxjYUpm5xaMwbNduuN9RMwb+l3KVQ3SPX82hPA4EqBWJmqtm+BjRcCl9maGKk/Fed
-	 /g57jtVIM+giw==
+	s=smtp-int; t=1797680124;
+	bh=T7T/5km8GBK/00Eqqorf8WKGAaR4yz8ycn3oMlcDPw0=;
+	h=From:To:Cc:Subject:Date:From;
+	b=iqJdSHSNG69KxkaOrVCRma/Fp18Nv0YmC5jQRH+d48KpO4cKkk0yxLXHi23Wlu/yz
+	 eN5oy2pZCJZFXsEpJq8IeFWcWRG6352dj377PJY5wxEoSBNLYDM39lgNxrJUuyApYJ
+	 wa1u7WTQZLAMKgRTI1ROVY2L647C1E9IBkus9dxB+FqFS46c7O7FJTcyCzsXhIVdk3
+	 UE2/guXhHSOtW1vndWdpmZuoY471sddY2FDPgWOGKRmEyDVWekk6+3TJYiddBmndp1
+	 l+bUIc3peJ8mAXdRVHr/iX2wfqFTO6dzMgfsyB6kYML6/PK4KarteKnpm1xSV6Msjb
+	 hVh+do0rCY6PQ==
 From: Jelly Jia <Jelly.Jia@cixtech.com>
 To: vkoul@kernel.org,
 	Frank.Li@kernel.org,
 	robh@kernel.org,
 	krzk+dt@kernel.org,
 	conor+dt@kernel.org,
-	robin.murphy@arm.com
+	robin.murphy@arm.com,
+	sboyd@kernel.org,
+	bmasney+clk@redhat.com,
+	jbrunet+clk@baylibre.com,
+	tglx@kernel.org
 Cc: devicetree@vger.kernel.org,
 	cix-kernel-upstream@cixtech.com,
 	dmaengine@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
-	jelly.jia@cixtech.com,
-	joakim.zhang@cixtech.com
-Subject: [PATCH v9 15/15] dmaengine: arm-dma350: Support integration clocks and resets
-Date: Sat, 19 Dec 2026 19:31:12 +0800
-Message-ID: <20261219113112.2900649-16-Jelly.Jia@cixtech.com>
+	Jelly.Jia@cixtech.com,
+	linux-clk@vger.kernel.org,
+	joakim.zhang@cixtech.com,
+	radu@rendec.net
+Subject: [PATCH v6 0/6] soc: cix: Add the Sky1 AUDSS DMA-350 interrupt path
+Date: Sat, 19 Dec 2026 19:33:13 +0800
+Message-ID: <20261219113319.2901444-1-Jelly.Jia@cixtech.com>
 X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261219113112.2900649-1-Jelly.Jia@cixtech.com>
-References: <20261219113112.2900649-1-Jelly.Jia@cixtech.com>
 X-Mailing-List: dmaengine@vger.kernel.org
 List-Id: <dmaengine.vger.kernel.org>
 List-Post: <mailto:dmaengine@vger.kernel.org>
@@ -74,68 +77,89 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-DMA-350 integrations may gate the controller with a clock or hold it in
-reset. Enable an optional clock and deassert an optional reset before
-accessing the controller registers.
+Hello,
 
-Use the deasserted reset helper rather than requesting a reset pulse.
-This also supports reset controllers that only implement assert and
-deassert operations.
+This series adds the CIX Sky1 AUDSS DMA-350 interrupt path through the
+audio subsystem CRU and restricts DMA channel registration using the
+optional dma-channel-mask property. No audio client drivers are added.
 
-Both resources remain optional, so existing integrations without them
-are unchanged.
+It depends on the companion v9 series, "dmaengine: arm-dma350: Add slave
+support and Sky1 integration". Apply that series first.
 
-Reviewed-by: Frank Li <Frank.Li@nxp.com>
-Signed-off-by: Jelly Jia <Jelly.Jia@cixtech.com>
----
- drivers/dma/arm-dma350.c | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
+The CRU gates eight DMA channel inputs onto a shared GIC interrupt.
+Implement the irqchip as an auxiliary driver under drivers/irqchip/,
+following the existing reset auxiliary device pattern. It shares the
+parent regmap and the same CRU DT node; no new hardware node is needed.
+The existing reset driver is unchanged.
 
-diff --git a/drivers/dma/arm-dma350.c b/drivers/dma/arm-dma350.c
-index 8df3b84bafeaae9e05099181534d9272e234b505..421685818d486927bf022505f0460443092b41e9 100644
---- a/drivers/dma/arm-dma350.c
-+++ b/drivers/dma/arm-dma350.c
-@@ -8,6 +8,7 @@
- #include <linux/byteorder/generic.h>
- #include <linux/cache.h>
- #include <linux/cleanup.h>
-+#include <linux/clk.h>
- #include <linux/dma-mapping.h>
- #include <linux/dmaengine.h>
- #include <linux/dmapool.h>
-@@ -19,6 +20,7 @@
- #include <linux/of_dma.h>
- #include <linux/overflow.h>
- #include <linux/platform_device.h>
-+#include <linux/reset.h>
- #include <linux/scatterlist.h>
- #include <linux/slab.h>
- #include <linux/sort.h>
-@@ -1267,12 +1269,24 @@ static void d350_free_chan_resources(struct dma_chan *chan)
- static int d350_probe(struct platform_device *pdev)
- {
- 	struct device *dev = &pdev->dev;
-+	struct reset_control *reset;
-+	struct clk *clk;
- 	struct d350 *dmac;
- 	void __iomem *base;
- 	u32 reg;
- 	int ret, nchan, dw, aw, r, p;
- 	bool coherent, memset;
- 
-+	clk = devm_clk_get_optional_enabled(dev, NULL);
-+	if (IS_ERR(clk))
-+		return dev_err_probe(dev, PTR_ERR(clk),
-+				     "failed to enable clock\n");
-+
-+	reset = devm_reset_control_get_optional_exclusive_deasserted(dev, NULL);
-+	if (IS_ERR(reset))
-+		return dev_err_probe(dev, PTR_ERR(reset),
-+				     "failed to deassert reset\n");
-+
- 	base = devm_platform_ioremap_resource(pdev, 0);
- 	if (IS_ERR(base))
- 		return PTR_ERR(base);
+INFO_AP_IRQC contains per-channel interrupt enables, not pending status.
+Dispatch enabled children and let their DMA handlers check the actual
+status. Level flow handling with IRQ_IS_POLLED retains masking for
+disabled and oneshot-threaded children without spurious-IRQ accounting
+for the expected IRQ_NONE returns.
+
+The parent interrupt uses a regular non-threaded IRQ handler, allowing
+disable_irq() and free_irq() to synchronize with an in-flight handler.
+The domain's init callback sets the IRQ child as its PM device and
+requests the parent IRQ before publication. Its PM callbacks quiesce the
+parent IRQ around parent CRU power transitions, with noirq ordering for
+system sleep. Shared clock, reset and register context remain with the
+CRU driver. On removal, the domain's exit callback frees the parent IRQ
+before disposing child mappings, then the core removes the domain.
+
+Changes since v5:
+- Replace the removable chained handler with a regular IRQF_NO_THREAD
+  parent action, requested from the domain init callback after the child
+  domain is ready but before it is published. Failed requests never
+  expose the domain to consumers.
+- Use normal IRQ-core handler tracking for suspend and teardown.
+  The domain exit callback completes free_irq() before disposing child
+  mappings, retaining the unpowered teardown protection.
+- Drop chained-handler and IRQ_DISABLE_UNLAZY bookkeeping.
+- Clarify the gate-enable register and retain the requested-child module
+  references without claiming they protect all mapping lifetimes.
+- Apply Thomas's struct alignment and one-line unmask formatting.
+- Collect Brian's Reviewed-by on the unchanged two CLK patches.
+
+Previous version:
+https://lore.kernel.org/all/20261120053529.371923-1-Jelly.Jia@cixtech.com/
+
+Jelly Jia (6):
+  dt-bindings: soc: cix: Describe the Sky1 AUDSS DMA IRQ controller
+  irqchip: Add the Sky1 AUDSS auxiliary interrupt controller
+  clk: cix: Preserve Sky1 AUDSS interrupt and reset context
+  clk: cix: Register the Sky1 AUDSS IRQ auxiliary device
+  dt-bindings: dma: arm,dma-350: Document dma-channel-mask
+  dmaengine: arm-dma350: Honour dma-channel-mask
+
+ .../devicetree/bindings/dma/arm,dma-350.yaml  |   3 +
+ .../bindings/soc/cix/cix,sky1-audss-cru.yaml  |  31 +-
+ MAINTAINERS                                   |   1 +
+ drivers/clk/cix/clk-sky1-audss.c              |  49 ++-
+ drivers/dma/arm-dma350.c                      |  16 +-
+ drivers/irqchip/Kconfig                       |  16 +
+ drivers/irqchip/Makefile                      |   1 +
+ drivers/irqchip/irq-sky1-audss.c              | 281 ++++++++++++++++++
+ 8 files changed, 389 insertions(+), 9 deletions(-)
+ create mode 100644 drivers/irqchip/irq-sky1-audss.c
+
+
+base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
+prerequisite-patch-id: d19a15bf5a6aed8ab078eab07594dbdfd81bbcaf
+prerequisite-patch-id: aad1bc3c30a4825048143a3e0395e696201548e9
+prerequisite-patch-id: 2e9d1a314d10e25bcd4e2285b36471200a9f17e6
+prerequisite-patch-id: cf5b4f0b15f7e217ded422fa78c169653004d70b
+prerequisite-patch-id: 605f858ce360c5ed803d86313418bf51ea1c412a
+prerequisite-patch-id: f9f40872b004a62f7df69607a1e27f0c2400c9f9
+prerequisite-patch-id: 16f5ca5be725c58b33a32c7d79f9620dfbc9fb1b
+prerequisite-patch-id: 35a131120417085bead01cd84fe7ef2830057b63
+prerequisite-patch-id: f966319777627fd51add1c4383b174c472b3c18d
+prerequisite-patch-id: 7fad1a8ed3e6ea6c8d36f87f40ad673838c64900
+prerequisite-patch-id: 573e6337b7f73118f81d5e594d55613331e97e97
+prerequisite-patch-id: a3ef2f6535d9a5bb48895b8568a6c736a1d25efa
+prerequisite-patch-id: dc25252b6e71a166c0e5a802a380bb4edf1bb757
+prerequisite-patch-id: 62385082b538a0f354f44a70c2c251771238e047
+prerequisite-patch-id: 446cb4e8d81df316f1a752fdb34dc1feb5ea7768
 -- 
 2.54.0
 
