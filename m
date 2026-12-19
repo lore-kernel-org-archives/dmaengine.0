@@ -1,74 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=140.207.15.114
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797680053;
-	b=FHzqLjwOCw6VhZFZfCapO6ErKCBWQs70BdjtT2+fyWvds6rfqDkq01WE2Nu6Q1OT9Ojx
-	 19IqZK/ajfnw8G8ZOqcIdjhAdM7AQX/sQ0LUStaDwhVQtQOp1wxv2VTkF84m1xMT7Uw9H
-	 bzyefXyF6tS3Y9Y2WP5rtY5u1hXDixAqBFThfG+GMMvc5T3XbWCxZKtNMQK1o1DlYbOjC
-	 oK4sUnsYbfwxtQW9wyoWvt6byEPQnssD0fLdXgun8vRnCwsCkYHmSW36RLfySy9DZg4z+
-	 eiB5TpH9WJlC80Z527TKZw/evew9TaQFf4S5bcc49DN9w7uZ59tHwJPBb0PgWt+BLDQ==
+	t=1797680497;
+	b=V2SGiD5LQD4H57Va7US065x01AS9lq1hhUKikeOGowq0Nd4CYOJogA9TVgSGioC9S6Nh
+	 z8CxDTl54VcbX13V6RF50uiKEq4QNj11rntz83p24QPd0GSqFjDXhFbMcVjlBO0LH0GuL
+	 3Nr+crgLZFM9rs19I62BPGo7wKQLp+oL0A9oHdYNnXVHycner31ahqL6bzsVvuIqXpxFp
+	 OjCrO1QMnttzqspaMZ5JM5c71lbBRYbQKYN7nUc2TFTaS4DaLzPFKFOUN1nh7mIQzLX2C
+	 39D+DEcg5BS2k2CEaAZKGCFCliOabAJq01kVqensJ3Jwvf7w/y9fxd2zXPtI/WkGbaA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797680053;
-	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=HYrLsSIufTknCe6lbde5oKqoF8irm+zzOxIb5UpHB5U=;
-	b=3LJCzm2PijSFX/0peAsVljxyZs9CHSgoNr1j5AonBL4DG9EpYXklW/PZp/mfR6nED3H+
-	 R/QrSOrFLud3TcjOenzNaR4ydDqDLE4ec6FpO8n2omPZkeQWD46RJimTZx/IKtb0pgx05
-	 xmomrpDlqbYzJz9vPzNS1Qbs464r4EpTCWZJDLqi2Ub2e/NMIuj73p2FjcIGWrDe7DKqw
-	 X98wE+CvXKPhIQo+/M7OgGVHYdsVryrrEg2xDew3qnK162KDI3I3ZRA8xaEdNIWs7oZVa
-	 C2VUOitvpvUT0W6CInmuwm4Q3R4nT/THOAqDdro/E9hMe50TbxkxP4FGen42lk9Wmbw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797680497;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=S+5GiuC4WV6I+TJdOSj24xcyuNNCLi0NOGWYhu1WB4M=;
+	b=JCDYLGj3p9hWFvyHQQ2aqcD7RV8cdcYfn9PPaafTSH9rVViRRaT/EwI5JDwLckfSns3X
+	 dKqtR/Rd/Gt9JKq6CHJ233F5qMvY52UfQ8BK2pYqyanoU+pCSsXYbCQACpTaVxInT9NkO
+	 eKJkZm04nMWzZWaVbcI0s0qPIk+ygxMZRSi26gpJqVWqKSMY/kng2RDyOdaR/RU3W5yep
+	 fyo3K9FhSDsf9yDg7CdpjRFnJZ2Mhq81xNJdV/ortACoMTdEoUrCHsPLOuAxcRseIZgT9
+	 XmYgu1qbtGvTcvM+5sj4zRToAaaAFc2RfCLi2cUP4gQFhapaQrEuRIWbT+bu4xXypTg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cixtech.com;
-	spf=pass smtp.mailfrom=cixtech.com;
-	dkim=pass header.d=cixtech.com header.i=@cixtech.com header.a=rsa-sha256 header.s=smtp-int header.b=Kph0zzjw;
-	arc=none smtp.remote-ip=140.207.15.114
-Received: from smtp.cixtech.com (smtp.cixtech.com [140.207.15.114])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DhIcK7sj;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5806606A332;
-	Sat, 19 Dec 2026 11:34:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D5806606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cixtech.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cixtech.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F7AC606A32F;
+	Sat, 19 Dec 2026 11:41:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=cixtech.com header.i=@cixtech.com header.a=rsa-sha256 header.s=smtp-int header.b=Kph0zzjw
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=cixtech.com;
-	s=smtp-int; t=1797680165;
-	bh=HYrLsSIufTknCe6lbde5oKqoF8irm+zzOxIb5UpHB5U=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=Kph0zzjw9T+3zhORBKaHWy82kv64PQgJ1G0SZx5D/B7CKnLfJKmT5tyxwNKNmGJ/l
-	 rIEMWP4o5Wougkv1caYZkJ81GDXiQSAChrMJUk43fWOtOqPVtFtrbGm3FkdAxmTJwg
-	 RqIUFasn/Y2dHz5jkpaBURjF9CW/uc5tAN1jm2tOYydhuroZkiEPXhYpgiGsz18BBz
-	 A+ULdjqr4eXs/zezCtDhSc9GWy6E1PNzRDq9MoLsd1aj52sgsyuaofvoFhDiJySNlh
-	 3Q3dp3V70nqp85AZsngAlB6t9yPxsYcoit2RvolwppyMhq+9145Cji//aa3MsHIyow
-	 L0fjv0L9k1DmA==
-From: Jelly Jia <Jelly.Jia@cixtech.com>
-To: vkoul@kernel.org,
-	Frank.Li@kernel.org,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	robin.murphy@arm.com,
-	sboyd@kernel.org,
-	bmasney+clk@redhat.com,
-	jbrunet+clk@baylibre.com,
-	tglx@kernel.org
-Cc: devicetree@vger.kernel.org,
-	cix-kernel-upstream@cixtech.com,
-	dmaengine@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	Jelly.Jia@cixtech.com,
-	linux-clk@vger.kernel.org,
-	joakim.zhang@cixtech.com,
-	radu@rendec.net
-Subject: [PATCH v6 5/6] dt-bindings: dma: arm,dma-350: Document dma-channel-mask
-Date: Sat, 19 Dec 2026 19:33:18 +0800
-Message-ID: <20261219113319.2901444-6-Jelly.Jia@cixtech.com>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261219113319.2901444-1-Jelly.Jia@cixtech.com>
-References: <20261219113319.2901444-1-Jelly.Jia@cixtech.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DhIcK7sj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9D5661F000DA;
+	Sat, 19 Dec 2026 11:41:36 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797680497;
+	bh=S+5GiuC4WV6I+TJdOSj24xcyuNNCLi0NOGWYhu1WB4M=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=DhIcK7sjD8sxpbvynMNX1/VmmDItPWKHV8ji1Za2BjN91/CjWTgOnNAa0IzUNINix
+	 MRKpBQhGJLf9R/6gK20L2hwNGTzYk28B8bCWsLMV1S22YEBYwOxCr6Xf4Mr58XfmOz
+	 zmGd8g/xcos3TeOZCvqZMGPTPGsZO00/NdZd4+MfgB+rvQ4gKNKLaDo4KyN4ng0Vzd
+	 7e32ORnhFfFHlT+KM0kpeY9gRQxxUhq0u7ow1708bxNkZCK8J901aExDOWMw4rhs4C
+	 nbDrqjSOpzq6ZGuh7nBfRoILCqNPwYiaYXsj6RwhOCTUXcJ3zGi96lcQwGzSfmJ+sy
+	 5x9qPo1Db1AbA==
+Message-ID: <sashiko-outbox-279406@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v9 01/15] dmaengine: arm-dma350: Use managed device
+ registration
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Jelly Jia" <Jelly.Jia@cixtech.com>
+Cc: devicetree@vger.kernel.org, dmaengine@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, vkoul@kernel.org, Frank.Li@kernel.org
+In-Reply-To: <20261219113112.2900649-2-Jelly.Jia@cixtech.com>
+References: <20261219113112.2900649-1-Jelly.Jia@cixtech.com>
+ <20261219113112.2900649-2-Jelly.Jia@cixtech.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: dmaengine@vger.kernel.org
 List-Id: <dmaengine.vger.kernel.org>
 List-Post: <mailto:dmaengine@vger.kernel.org>
@@ -78,35 +61,50 @@ List-Unsubscribe: <mailto:dmaengine+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:dmaengine+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Sat, 19 Dec 2026 11:41:36 +0000
 
-Some DMA-350 integrations reserve channels for firmware or another
-processor. Allow the standard dma-channel-mask property so firmware can
-describe which channels Linux may use.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Low] dmaengine: arm-dma350: dead platform_set_drvdata() left in
+  d350_probe()
+--
 
-DMA-350 implements at most eight channels, so one 32-bit cell is enough;
-limit the property to a single cell.
+commit 443446a68bf636c432a9cba84dbafe1b186c35d7
+Author: Jelly Jia <Jelly.Jia@cixtech.com>
 
-Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-Signed-off-by: Jelly Jia <Jelly.Jia@cixtech.com>
----
- Documentation/devicetree/bindings/dma/arm,dma-350.yaml | 3 +++
- 1 file changed, 3 insertions(+)
+dmaengine: arm-dma350: Use managed device registration
 
-diff --git a/Documentation/devicetree/bindings/dma/arm,dma-350.yaml b/Documentation/devicetree/bindings/dma/arm,dma-350.yaml
-index eab3b31aeba7bd7ba62eecde47ddf916d4927d1e..59f3b59b47f5c262b565c6ad376e01e1d7de0527 100644
---- a/Documentation/devicetree/bindings/dma/arm,dma-350.yaml
-+++ b/Documentation/devicetree/bindings/dma/arm,dma-350.yaml
-@@ -47,6 +47,9 @@ properties:
-     description:
-       Optional reset line, where the integration exposes one.
- 
-+  dma-channel-mask:
-+    maxItems: 1
-+
- required:
-   - compatible
-   - reg
--- 
-2.54.0
+This commit switches arm-dma350 to dmaenginem_async_device_register() and
+drops the explicit d350_remove() callback.
 
+> diff --git a/drivers/dma/arm-dma350.c b/drivers/dma/arm-dma350.c
+> index 52f5242ea3327..ef305a61de362 100644
+> --- a/drivers/dma/arm-dma350.c
+> +++ b/drivers/dma/arm-dma350.c
+> @@ -634,20 +634,13 @@ static int d350_probe(struct platform_device *pdev)
+> =20
+>  	platform_set_drvdata(pdev, dmac);
+> =20
+> -	ret =3D dma_async_device_register(&dmac->dma);
+> +	ret =3D dmaenginem_async_device_register(&dmac->dma);
+>  	if (ret)
+>  		return dev_err_probe(dev, ret, "Failed to register DMA device\n");
+> =20
+>  	return 0;
+>  }
+> =20
+> -static void d350_remove(struct platform_device *pdev)
+> -{
+> -	struct d350 *dmac =3D platform_get_drvdata(pdev);
+> -
+> -	dma_async_device_unregister(&dmac->dma);
+> -}
+
+[Severity: Low]
+Can platform_set_drvdata(pdev, dmac) be removed from d350_probe() as well?
+d350_remove() was the only caller of platform_get_drvdata(), so the stored
+driver data is now unused.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261219113112.2900=
+649-1-Jelly.Jia@cixtech.com?part=3D1
