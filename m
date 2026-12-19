@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=140.207.15.114
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797679985;
-	b=NHSLS7mAGAe3QQ2zyXzr6JJmsQhnn1A6wIJ7uTYGqbUSmOPQ5FJab4BDhyLJkksGVPmZ
-	 ajCcB5tdWOunx04o/ktkkS939NlsjlvxTXuvxlr+spcNIOhRHZgwkVus4vPHG5v+6YnV/
-	 d4KLYErOKUXfq8QlK4lkzWzbkySnuk2gWNpQ6CKxfigS+vShN9yDe4EADLI5eUFfsW27S
-	 gESRkYJiX8AA98NjurX4VjRWnWGkU/HA0qtj/4AbxhXeMc/tdGL7EGL6FdR0yVqpM0kFP
-	 ZLeoxb8AU159u+GsUiJ8ckz10y7pHJn3AH9vE1rx/kIb7ifv6VuL8rwxed+jlaA7+lA==
+	t=1797679990;
+	b=yecIZNeiHY74WTZ3Qu36NZSR5GDIhLGLlOdk/2zNoFzubXaY0KSy6KQUI5PtxNmq1XIm
+	 XflLC/FST3FHy2CkCgqeqy6EiZ6DqWc1GR4mCKGcgu0+e3V1Xqhf0T4sob/01oEWMVknT
+	 0J3nRHWst5nmbVD2Lis1jeGHfMCUNmX3tV5eDuuIdfRMrU37uXCSBv9oCTrwu2G4rO+0Q
+	 0168wdY7NkgUrRZ/jpPI0QuCC66KbO/6aophobthIDqx6TOe81lEze9yhWOC8Ynaf4p0s
+	 bh4k9+DHQj94BM95Ek2CcH54YAAmxIhO0SRpwmDQhXwO6wBfFAtsEJYibVpz+0yz7qA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797679985;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797679990;
 	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=0FZEZjweeoQh/WzdaKZc5vp9hh71fywwHY47T+gfrx0=;
-	b=V0W/SKGk2gqw2germE6ari0K0UJvuGwx0BMStPS5r55uaDc9tj9Uxvur9Gd0xuIdp61C
-	 uShuMep/Shadg6d/Y2MKj2NLqfwz/yDQdpd2gbo5ujvVFZZsAT13xJfNMk/KbI51aJBAG
-	 0b43f6PmoL1QyeoLNNMNR/Y15lnR76Cz66Im3AiPLXvrrDcTe8pBliykvY/qV7aA7iCIS
-	 hNkDl/Xkr/GiuTBwEPEgAmGD7GXMgdpnQA2pC8FoRaIF/sbmwlpLTcPZjy16dbcRE7V8G
-	 6bofJovZp0aaLO+KLMvMVu0H+LcRyThGV/F+Cu53I2MFVCOBDJNtX8QT9q+9A0wJb1w==
+	bh=c226Tb8ifiTBADnxt81QTD66QiMtZn5bALlvkvSCx/8=;
+	b=UoHk2E1Dd4nLwq+gEMKWQ/PUS+rI+zpiUJ/xfDAak6F4uPwnCZc/C/0YUmB4IOgfOUHm
+	 aSXKbQh/DHl3zn3Z87Xf8XT7nY/3FY/9Qb+/JanBvf9rq3GMgYKEjLXeFoAFiOp1AHb7a
+	 QRj9OPvMfs89oAWl6pBdKn1Bf9KqHhVkb4j2sJncdVC8aAj7w20x35WJySFqbbiB6isOm
+	 0u9ZU0nq7VILnTgwWUMLktI6iZau9evlBZqQjXSoiFWR016NDp3aZkGnJyk7S3qR+gPYZ
+	 cDdAMzCnerPgGRoDjAdFTY/F0XkL4P2Ra8sok/AxwiDECbockeIoP64INWvVTXuIv1Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=cixtech.com;
 	spf=pass smtp.mailfrom=cixtech.com;
-	dkim=pass header.d=cixtech.com header.i=@cixtech.com header.a=rsa-sha256 header.s=smtp-int header.b=cjX7UMVT;
+	dkim=pass header.d=cixtech.com header.i=@cixtech.com header.a=rsa-sha256 header.s=smtp-int header.b="BcU46s/G";
 	arc=none smtp.remote-ip=140.207.15.114
 Received: from smtp.cixtech.com (smtp.cixtech.com [140.207.15.114])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5C54606A32F;
-	Sat, 19 Dec 2026 11:33:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A5C54606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48E29606A339;
+	Sat, 19 Dec 2026 11:33:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 48E29606A339
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cixtech.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cixtech.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=cixtech.com header.i=@cixtech.com header.a=rsa-sha256 header.s=smtp-int header.b=cjX7UMVT
+	dkim=pass (2048-bit key) header.d=cixtech.com header.i=@cixtech.com header.a=rsa-sha256 header.s=smtp-int header.b=BcU46s/G
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=cixtech.com;
-	s=smtp-int; t=1797680102;
-	bh=0FZEZjweeoQh/WzdaKZc5vp9hh71fywwHY47T+gfrx0=;
+	s=smtp-int; t=1797680108;
+	bh=c226Tb8ifiTBADnxt81QTD66QiMtZn5bALlvkvSCx/8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=cjX7UMVTk0o3UWiTANd10rT7ZcafXhP6GP7nMXycwnlJeF8rjSZaIGHJbiYY4hCiB
-	 gRjAz/xtnth53z6x55554hKhmF7Kar+ydpobC5fZ615EKSkE9DJL106lRIQW9RGoI5
-	 AuP7wLlbjMVb+FkZ/l2u39bV1f1drHDl7qlGjyu+GTh4q9VNhIU5rht6qhT6NVs8HI
-	 1RdWHLtTZA5TriuUpvKMhCNonusYJepu9ZnlgSdKUWcVGQrooAWpMfSgGiVf2R3mu+
-	 HtEaoIbxcf7+D5sUPlUhnWw2L5zYdAEIXHc7ckPjGhzVVYNdLqCohV3wK7AAhuz/f7
-	 oYvxbatCblnVw==
+	b=BcU46s/GEbRxCSml54awHqnn2YhTkJ/UDRQfDMiShBrYgw0wMgeo64uFCIm8cR07t
+	 3Jgyle6M0jiPvMwgSlPh/MCg9uYjIwQET6VpRSKtX/+uaSr7dO6HHL73DTBcdfE1vs
+	 MQOAYHzzbzxTCJZ9FDIvMqAXuAuBJHKEewvmr/bM7cZ9z9E3MxhwqNE1b4ldvDbpHy
+	 SsasBItRC5EZrcHCjSkO0Tm/EiHytqet5ZiMfF+hmQX/zAbpPMv/KBHv3xUdBrZLEQ
+	 Ess5FxJyMX8fSzh+sqwbBQcfp75kAuqonIrjk878DQw2SR/C9E0UOUqC3hWZ2TYgXf
+	 7Wge2aIusYTJw==
 From: Jelly Jia <Jelly.Jia@cixtech.com>
 To: vkoul@kernel.org,
 	Frank.Li@kernel.org,
@@ -57,9 +57,9 @@ Cc: devicetree@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	jelly.jia@cixtech.com,
 	joakim.zhang@cixtech.com
-Subject: [PATCH v9 13/15] dmaengine: arm-dma350: Add cyclic transfers
-Date: Sat, 19 Dec 2026 19:31:10 +0800
-Message-ID: <20261219113112.2900649-14-Jelly.Jia@cixtech.com>
+Subject: [PATCH v9 14/15] dt-bindings: dma: arm,dma-350: Describe the CIX Sky1 integration
+Date: Sat, 19 Dec 2026 19:31:11 +0800
+Message-ID: <20261219113112.2900649-15-Jelly.Jia@cixtech.com>
 X-Mailer: git-send-email 2.54.0
 In-Reply-To: <20261219113112.2900649-1-Jelly.Jia@cixtech.com>
 References: <20261219113112.2900649-1-Jelly.Jia@cixtech.com>
@@ -74,203 +74,77 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Build a bounded coherent peripheral command ring and retain its endpoint
-mapping until release. Honor DMA_PREP_INTERRUPT for period notifications.
+DMA-350 integrations may gate the controller with a bus clock or hold it
+in reset. Describe these standard resources on the DMA controller node.
 
-Derive the ring position from the incrementing memory-side address, not
-from independently reloaded link and size registers or interrupt counts.
-Require a continuous buffer and its one-past end in one 4 GiB window,
-disable register reload and REGCLEAR, and reload sizes for each period.
-Read a single address word and handle the end-pointer-to-base boundary
-explicitly without a cached-residue fallback.
+Add the CIX Sky1 compatible with an arm,dma-350 fallback. Sky1 requires
+a bus clock for both its FCH and AUDSS instances, while only the AUDSS
+instance provides a reset. Require clocks for the Sky1 compatible and
+keep resets optional.
 
-Keep hardware chaining active during position queries and leave error
-reporting and descriptor lifetime separate from position calculation.
+Both resources remain optional for the generic compatible alone, so
+existing device trees remain valid.
 
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Reviewed-by: Frank Li <Frank.Li@nxp.com>
 Signed-off-by: Jelly Jia <Jelly.Jia@cixtech.com>
 ---
- drivers/dma/arm-dma350.c | 119 +++++++++++++++++++++++++++++++++------
- 1 file changed, 103 insertions(+), 16 deletions(-)
+ .../devicetree/bindings/dma/arm,dma-350.yaml  | 30 ++++++++++++++++---
+ 1 file changed, 26 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/dma/arm-dma350.c b/drivers/dma/arm-dma350.c
-index 4927f31fa4657d49d4be5c0aec47addcaf664b68..8df3b84bafeaae9e05099181534d9272e234b505 100644
---- a/drivers/dma/arm-dma350.c
-+++ b/drivers/dma/arm-dma350.c
-@@ -261,6 +261,8 @@ struct d350_desc {
- 	size_t ncmds;
- 	size_t bytes;
- 	u8 tsz;
-+	dma_addr_t buf_addr;
-+	bool cyclic;
- 	struct d350_hw_cmd cmds[] __counted_by(ncmds);
- };
+diff --git a/Documentation/devicetree/bindings/dma/arm,dma-350.yaml b/Documentation/devicetree/bindings/dma/arm,dma-350.yaml
+index 429f682f15d812632543f74d02a77b2a4a10d5c6..eab3b31aeba7bd7ba62eecde47ddf916d4927d1e 100644
+--- a/Documentation/devicetree/bindings/dma/arm,dma-350.yaml
++++ b/Documentation/devicetree/bindings/dma/arm,dma-350.yaml
+@@ -9,12 +9,13 @@ title: Arm CoreLink DMA-350 Controller
+ maintainers:
+   - Robin Murphy <robin.murphy@arm.com>
  
-@@ -702,6 +704,65 @@ d350_prep_slave_sg(struct dma_chan *dchan, struct scatterlist *sgl,
- 	return NULL;
- }
- 
-+static struct dma_async_tx_descriptor *
-+d350_prep_dma_cyclic(struct dma_chan *dchan, dma_addr_t buf_addr,
-+		     size_t buf_len, size_t period_len,
-+		     enum dma_transfer_direction direction, unsigned long flags)
-+{
-+	struct d350_chan *dch = to_d350_chan(dchan);
-+	struct d350_desc setup = { .direction = direction };
-+	struct d350_desc *desc;
-+	enum dma_slave_buswidth width;
-+	enum ch_ctrl_donetype donetype;
-+	dma_addr_t dev_dma_addr;
-+	dma_addr_t end;
-+	size_t periods;
-+	size_t period;
-+	u32 maxburst;
-+
-+	if (!buf_len || !period_len || buf_len % period_len ||
-+	    buf_len > U32_MAX || !is_slave_direction(direction))
-+		return NULL;
-+	periods = buf_len / period_len;
-+	if (periods > D350_MAX_CMDS ||
-+	    check_add_overflow(buf_addr, (dma_addr_t)buf_len, &end) ||
-+	    upper_32_bits(buf_addr) != upper_32_bits(end))
-+		return NULL;
-+	if (d350_slave_params(dch, &setup, &dev_dma_addr, &width, &maxburst))
-+		return NULL;
-+	if (!IS_ALIGNED(buf_addr | dev_dma_addr | period_len, width))
-+		goto err_unmap;
-+
-+	desc = d350_alloc_desc(dch, periods, true);
-+	if (!desc)
-+		goto err_unmap;
-+	desc->direction = direction;
-+	desc->config = setup.config;
-+	desc->dev_addr = setup.dev_addr;
-+	desc->mapped = true;
-+	desc->bytes = buf_len;
-+	desc->cyclic = true;
-+	desc->buf_addr = buf_addr;
-+	donetype = flags & DMA_PREP_INTERRUPT ?
-+		CH_CTRL_DONETYPE_CMD : CH_CTRL_DONETYPE_NONE;
-+
-+	for (period = 0; period < periods; period++) {
-+		dma_addr_t mem = buf_addr + period * period_len;
-+		dma_addr_t next = desc->cmds[(period + 1) % periods].dma;
-+
-+		d350_fill_slave_cmd(dch, desc, desc->cmds[period].cmd, mem,
-+				    dev_dma_addr, period_len, true, next,
-+				    direction, width, maxburst, donetype);
-+	}
-+	desc->slave = *desc->cmds[0].cmd;
-+
-+	return vchan_tx_prep(&dch->vc, &desc->vd, flags);
-+
-+err_unmap:
-+	d350_unmap_peripheral(dch, &setup);
-+	return NULL;
-+}
-+
- static struct dma_async_tx_descriptor *d350_prep_memcpy(struct dma_chan *chan,
- 		dma_addr_t dest, dma_addr_t src, size_t len, unsigned long flags)
- {
-@@ -934,8 +995,24 @@ static u32 d350_desc_bytes(struct d350_desc *desc)
- 	return desc->bytes;
- }
- 
-+static bool d350_get_cyclic_residue(struct d350_chan *dch, u32 *residue)
-+{
-+	struct d350_desc *desc = dch->desc;
-+	u32 reg = desc->direction == DMA_MEM_TO_DEV ? CH_SRCADDR : CH_DESADDR;
-+	u32 offset;
-+
-+	/* Preparation keeps the whole buffer, including its end, in one window. */
-+	offset = readl(dch->base + reg) - lower_32_bits(desc->buf_addr);
-+	if (offset > desc->bytes)
-+		return false;
-+	*residue = desc->bytes - offset;
-+	return true;
-+}
-+
- static bool d350_get_active_residue(struct d350_chan *dch, u32 *residue)
- {
-+	if (dch->desc->cyclic)
-+		return d350_get_cyclic_residue(dch, residue);
- 	if (dch->desc->ncmds)
- 		return d350_get_sg_residue(dch, residue);
- 
-@@ -1090,7 +1167,7 @@ static irqreturn_t d350_irq(int irq, void *data)
- 	struct d350_chan *dch = data;
- 	struct virt_dma_desc *vd;
- 	struct d350_desc *desc;
--	u32 residue;
-+	u32 residue = 0;
- 	u32 ch_status;
- 	u32 irq_status;
- 	u32 errinfo = 0;
-@@ -1121,26 +1198,34 @@ static irqreturn_t d350_irq(int irq, void *data)
- 
- 	vd = &desc->vd;
- 	if (irq_status & CH_STAT_INTR_ERR) {
--		if (errinfo & (CH_ERRINFO_AXIRDPOISERR | CH_ERRINFO_AXIRDRESPERR))
--			vd->tx_result.result = DMA_TRANS_READ_FAILED;
--		else if (errinfo & CH_ERRINFO_AXIWRRESPERR)
--			vd->tx_result.result = DMA_TRANS_WRITE_FAILED;
--		else
--			vd->tx_result.result = DMA_TRANS_ABORTED;
+-allOf:
+-  - $ref: dma-controller.yaml#
 -
--		/* Fault state has no guaranteed precise residue. */
-+		/* Fault/forced-writeback state has no guaranteed precise residue. */
- 		residue = d350_desc_bytes(desc);
--		vd->tx_result.residue = residue;
-+		if (!desc->cyclic) {
-+			if (errinfo & (CH_ERRINFO_AXIRDPOISERR | CH_ERRINFO_AXIRDRESPERR))
-+				vd->tx_result.result = DMA_TRANS_READ_FAILED;
-+			else if (errinfo & CH_ERRINFO_AXIWRRESPERR)
-+				vd->tx_result.result = DMA_TRANS_WRITE_FAILED;
-+			else
-+				vd->tx_result.result = DMA_TRANS_ABORTED;
-+			vd->tx_result.residue = residue;
-+		}
- 		dch->status = DMA_ERROR;
- 		dch->residue = residue;
- 		dch->desc = NULL;
--		vchan_cookie_complete(vd);
-+		if (desc->cyclic)
-+			vchan_terminate_vdesc(vd);
-+		else
-+			vchan_cookie_complete(vd);
- 	} else {
--		dch->status = DMA_COMPLETE;
--		dch->residue = 0;
--		dch->desc = NULL;
--		vchan_cookie_complete(vd);
--		d350_start_next(dch);
-+		if (desc->cyclic) {
-+			vchan_cyclic_callback(vd);
-+		} else {
-+			dch->status = DMA_COMPLETE;
-+			dch->residue = 0;
-+			dch->desc = NULL;
-+			vchan_cookie_complete(vd);
-+			d350_start_next(dch);
-+		}
- 	}
+ properties:
+   compatible:
+-    const: arm,dma-350
++    oneOf:
++      - const: arm,dma-350
++      - items:
++          - const: cix,sky1-dma350
++          - const: arm,dma-350
  
- 	return IRQ_HANDLED;
-@@ -1234,6 +1319,7 @@ static int d350_probe(struct platform_device *pdev)
- 	dma_cap_set(DMA_MEMCPY, dmac->dma.cap_mask);
- 	dmac->dma.device_prep_dma_memcpy = d350_prep_memcpy;
- 	dmac->dma.device_prep_slave_sg = d350_prep_slave_sg;
-+	dmac->dma.device_prep_dma_cyclic = d350_prep_dma_cyclic;
- 	dmac->dma.device_pause = d350_pause;
- 	dmac->dma.device_resume = d350_resume;
- 	dmac->dma.device_terminate_all = d350_terminate_all;
-@@ -1294,6 +1380,7 @@ static int d350_probe(struct platform_device *pdev)
+   reg:
+     items:
+@@ -36,9 +37,30 @@ properties:
+     const: 1
+     description: The cell is the trigger input number
  
- 		if (d350_slave_supported(dch)) {
- 			dma_cap_set(DMA_SLAVE, dmac->dma.cap_mask);
-+			dma_cap_set(DMA_CYCLIC, dmac->dma.cap_mask);
- 			dmac->dma.directions |= BIT(DMA_MEM_TO_DEV) |
- 						BIT(DMA_DEV_TO_MEM);
- 		}
++  clocks:
++    maxItems: 1
++    description:
++      Bus clock, where the integration gates the controller clock.
++
++  resets:
++    maxItems: 1
++    description:
++      Optional reset line, where the integration exposes one.
++
+ required:
+   - compatible
+   - reg
+   - interrupts
+ 
++allOf:
++  - $ref: dma-controller.yaml#
++  - if:
++      properties:
++        compatible:
++          contains:
++            const: cix,sky1-dma350
++    then:
++      required:
++        - clocks
++
+ unevaluatedProperties: false
 -- 
 2.54.0
 
