@@ -1,55 +1,54 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797680932;
-	b=WxmiCtL6eAUPimi4bvUCPU1rnl6HMIGM7sJ5RrasuimUtc8HX8esz4NjyMFW0sYeHbB+
-	 2ccn3kxLeW6dgaHET4KI24fSPn0dapLhPXD7YKHoHme2rMwrJ3nRsDkj/mnl8ldnLOmvW
-	 sP5YDE/K62JiikoxoqAD0A6xy50BbD0zJSP9FG/GHrPrSsxzvECrD9XDv+JqsD4bZE1sZ
-	 XS1ZnifWeA2bIss1hSQ56j7XQ0H6jxcnsdMckUr44VNNbw6hcHd89xmw0X1/unBYtOK6t
-	 vdig5kpoztLE+kdFqyxURymPpcflfrltKq/GSl1FHCDD9mt9sEruRnVutJr+8jemeAA==
+	t=1797680949;
+	b=4DUajLtT8TR3MdkZZ42TDH8rqYFs4JbbUWxtWi45K8wQxjSJezkY/dVI4c0QRZ0jULAB
+	 NhnMT/jkhQUOPm4IDVP23x1m18NwSM4I88QIi+pMobfndiFdMzTZjceZSu7cVnizTWr2+
+	 8yvmH0WMOFnueUnTO/jOYTdsMRbIts8CTVXHCJTMurbRrtyUtP7vfExf/n+wMzdgleO9P
+	 XrOJBPH2248VE8zXppfvJqpoe1Z4gaBkgssGMG8iyiJoLiKDiQKK1UdfYYM8ZLQjdBRGA
+	 jUxxD4JoqS+ccsHgmld1gx7Wi9CUtJeOzxMkWn+klUVyVUL+hNhO9hrLWpGssXpR6Bw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797680932;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797680949;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=SM8uEKqtgBGJf1Gm5iCnQaTLLmaRqTb5x4fTShAMoV4=;
-	b=u/FNtr8OelMtPRC51Y5f8JT/zVT31ET5Ufa7Peny0DWTI6xKMChBlFHm9pK8sN9njtxr
-	 PQAUwuRi7LmxNnd+j/HvQR99W1EwW0GyZha6JJkub0FsR5WOzOTbpmJ/t13rMMJ+I3ecP
-	 Tp5Jm2nvl/vRhUuOkh1xFpSjCHsaShHEhP3HLep1+kZdoGBcfKTBk9y9X0hdBhGqemeqr
-	 SRLwckYjif74jcP5bNFh1BiWTPiovSMS2F7Mt+6GH37uobcTy2R9YPouxuLLEVqxxIPWg
-	 sCUMldcKnigM9hBN3dDtLrCnjIseVr1J6UVNLo7BBbWmjSLh/vFi/TyX7FlZT1zFI6w==
+	bh=B+ukHQP0u8VnVxtIPXpWP/OatNW7nuXGe5PU0TdHWfI=;
+	b=KCiyLASK7MvrHpyr/mNHR6N1P6Pn4YJjCUK1P35rnEK6ONNP/nkbolVdLpPh7DeQJWlk
+	 P63nfttNOfGib5J7GcKX2ZqJ7yak29r2E6pBtdbH5cJYrfqZu93qQbt5MUp3A93FM9T7G
+	 ao3oB8Qv1j6KuXf86/D3BWdw+7ckWUjLfSU6ZsWpK+eLlxSDgReiKJMnBAPUc5PF4T72J
+	 aIuRVvgACdj2WX5sC57AK6qOUKblviwYuXpo0mK+MJ86ffl01gS8cW2dQuguFuUEsBMJZ
+	 UoQ/xPy61KB7ZN220/QxIpdG/eoDt/M8y495lrMhvO7U9898bBSCU2pbcXVMNgnZGBg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WYacGF53;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YJ5cUhD8;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C52C606A32F;
-	Sat, 19 Dec 2026 11:48:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44A12606A336;
+	Sat, 19 Dec 2026 11:49:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WYacGF53
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5A24E1F000D9;
-	Sat, 19 Dec 2026 11:48:47 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YJ5cUhD8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 98EE61F000D9;
+	Sat, 19 Dec 2026 11:49:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797680932;
-	bh=SM8uEKqtgBGJf1Gm5iCnQaTLLmaRqTb5x4fTShAMoV4=;
+	s=k20260515; t=1797680948;
+	bh=B+ukHQP0u8VnVxtIPXpWP/OatNW7nuXGe5PU0TdHWfI=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=WYacGF5312EWakLUczScwVx9uJaxni5tDUTQa1mPT79JV+/z1mjM0jpxQ1L/8X+Yp
-	 3QX+Rbnm2godbyomb0fK0jFdTSQB3V4cHJgu8utPeGGFwSHpjMAIss1fy5YwJGGdUi
-	 4dD7nhD2OSDI3JItKD/TBJs6qQFyGNw8eI2FWFibwP6NCSk+TfFJalJB4a4fGs0nkb
-	 YlY8PHb1Ktl1FxdVosyXqGfH74EV3YGGtMEvp+0SQcfo1ZL2LIXAgSjGo9xRJn0Gp2
-	 TrMnrwOD9wSJBqZpHugpkjPiWGPrZg8qvo2JpxhaALulUtUbLcctffxZOj7rWFTgHR
-	 /zJk8Yd3XKBmQ==
-Message-ID: <sashiko-outbox-279418@kernel.org>
+	b=YJ5cUhD82Lo14aXl8v90L9PraKG8ihvR/B+lEsrjxKKVd/6ve6fU2tAPeNObX5NvD
+	 KDCEnqTLcJG+MMcYBSYcahN7KIy//EN6E6JBhbmGgxScF0odm+52bvaFbdJSuqydNN
+	 0fo808AukQFRT+G0Anx4BByY6fqODhcN5BkBNg8qzdvQ1n43bx/TRsbBTPhZtbTQN7
+	 baLhfqLxQl9EBloMxCVQJ5UxxwS6FXxTD+v95lVFBHCUbsF5/nTU0QgTwoqKXQI7v2
+	 jPrvrPY+C9JHCi9S8CxwrUTvqryNDwuWvByx33mcRNm2iAq/0SoDJ0voZZ3nTJocgB
+	 Neruh9/A1YrQA==
+Message-ID: <sashiko-outbox-279420@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v9 05/15] dmaengine: arm-dma350: Serialize IRQ and
- termination state
+Subject: Re: [PATCH v9 13/15] dmaengine: arm-dma350: Add cyclic transfers
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Jelly Jia" <Jelly.Jia@cixtech.com>
 Cc: devicetree@vger.kernel.org, dmaengine@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, vkoul@kernel.org, Frank.Li@kernel.org
-In-Reply-To: <20261219113112.2900649-6-Jelly.Jia@cixtech.com>
+In-Reply-To: <20261219113112.2900649-14-Jelly.Jia@cixtech.com>
 References: <20261219113112.2900649-1-Jelly.Jia@cixtech.com>
- <20261219113112.2900649-6-Jelly.Jia@cixtech.com>
+ <20261219113112.2900649-14-Jelly.Jia@cixtech.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: dmaengine@vger.kernel.org
@@ -61,155 +60,78 @@ List-Unsubscribe: <mailto:dmaengine+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:dmaengine+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 19 Dec 2026 11:48:46 +0000
+Date: Sat, 19 Dec 2026 11:49:08 +0000
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issues to consider:
-- [High] dmaengine: arm-dma350: d350_wait_for_stop() deadlocks
-  dma_list_mutex
-- [High] dmaengine: arm-dma350: d350_synchronize() deadlocks paused
-  channel release
-- [Medium] dmaengine: arm-dma350: stale CH_STATUS bits survive
-  d350_synchronize()
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [High] dmaengine: arm-dma350: d350_prep_dma_cyclic() rejects top-down
+  IOMMU buffers
 --
 
-commit fe1e538ccada6dc18e1d07f3013b1770747930d7
+commit a110f38722ba9fdcea5da2635903d8312134becf
 Author: Jelly Jia <Jelly.Jia@cixtech.com>
 
-dmaengine: arm-dma350: Serialize IRQ and termination state
+dmaengine: arm-dma350: Add cyclic transfers
 
-This commit serializes IRQ status sampling and descriptor handling under
-the channel lock, preserves error status until termination, and waits for
-hardware stop and IRQ synchronization during synchronous termination and
-channel resource release.
+This commit adds cyclic slave DMA transfer support to the Arm DMA-350
+driver, using a coherent command ring and deriving residue from the
+memory-side address register.
 
 > diff --git a/drivers/dma/arm-dma350.c b/drivers/dma/arm-dma350.c
-> index 78253460d2419..4c9ddfe0ddfe5 100644
+> index 4927f31fa4657..8df3b84bafeaa 100644
 > --- a/drivers/dma/arm-dma350.c
 > +++ b/drivers/dma/arm-dma350.c
 
 [ ... ]
 
-> @@ -360,10 +364,37 @@ static int d350_terminate_all(struct dma_chan *chan)
->  	return 0;
+> @@ -702,6 +704,65 @@ d350_prep_slave_sg(struct dma_chan *dchan, struct sc=
+atterlist *sgl,
+>  	return NULL;
 >  }
 > =20
-> +static void d350_wait_for_stop(struct d350_chan *dch)
+> +static struct dma_async_tx_descriptor *
+> +d350_prep_dma_cyclic(struct dma_chan *dchan, dma_addr_t buf_addr,
+> +		     size_t buf_len, size_t period_len,
+> +		     enum dma_transfer_direction direction, unsigned long flags)
 > +{
-> +	u32 cmd;
-> +	int ret;
+> +	struct d350_chan *dch =3D to_d350_chan(dchan);
+> +	struct d350_desc setup =3D { .direction =3D direction };
+> +	struct d350_desc *desc;
+> +	enum dma_slave_buswidth width;
+> +	enum ch_ctrl_donetype donetype;
+> +	dma_addr_t dev_dma_addr;
+> +	dma_addr_t end;
+> +	size_t periods;
+> +	size_t period;
+> +	u32 maxburst;
 > +
-> +	/*
-> +	 * STOPCMD can read as zero when a stop request is ignored. ENABLECMD
-> +	 * must also be clear before old descriptors and mappings can be freed.
-> +	 * The initial timeout only triggers a warning; keep waiting rather than
-> +	 * returning while hardware may still access those resources.
-> +	 */
-> +	ret =3D readl_poll_timeout(dch->base + CH_CMD, cmd,
-> +				 !(cmd & (CH_CMD_ENABLE | CH_CMD_STOP)),
-> +				 10, D350_STOP_TIMEOUT_US);
-> +	if (ret) {
-> +		dev_warn(dch->vc.chan.device->dev,
-> +			 "channel %d stop delayed (CMD=3D%#x); waiting for hardware\n",
-> +			 dch->vc.chan.chan_id, cmd);
-> +		readl_poll_timeout(dch->base + CH_CMD, cmd,
-> +				   !(cmd & (CH_CMD_ENABLE | CH_CMD_STOP)),
-> +				   1000, 0);
-> +	}
-> +}
+> +	if (!buf_len || !period_len || buf_len % period_len ||
+> +	    buf_len > U32_MAX || !is_slave_direction(direction))
+> +		return NULL;
+> +	periods =3D buf_len / period_len;
+> +	if (periods > D350_MAX_CMDS ||
+> +	    check_add_overflow(buf_addr, (dma_addr_t)buf_len, &end) ||
+> +	    upper_32_bits(buf_addr) !=3D upper_32_bits(end))
+> +		return NULL;
 
 [Severity: High]
-Can this unbounded wait deadlock the global dma_list_mutex?
+Can this check reject valid top-down IOMMU allocations for cyclic buffers?
 
-Both d350_synchronize() and d350_free_chan_resources() call
-d350_wait_for_stop(), and both are invoked from dma_release_channel() and
-dmaengine_put() via dma_chan_put() while holding dma_list_mutex.
+d350_probe() sets the DMA mask to DMA_BIT_MASK(aw), and
+iommu_dma_alloc_iova() allocates coherent buffers top-down from that
+limit.  The first power-of-2 ring buffer allocated behind an IOMMU lands at
+(1ULL << aw) - buf_len, so buf_addr + buf_len reaches 1ULL << aw.
 
-If an unresponsive channel never clears CH_CMD_ENABLE or CH_CMD_STOP,
-readl_poll_timeout() with timeout_us =3D 0 sleeps indefinitely in
-uninterruptible state.  That does not just block the single channel: it
-wedges dma_list_mutex across the entire dmaengine subsystem, blocking all
-channel requests, releases, and controller registrations, while leaving
-the channel IRQ, descriptors, and module references unreleased and waking
-at 1-4 kHz forever.
+Even though the entire buffer lies within one 4 GiB window, either
+check_add_overflow() (for 32-bit dma_addr_t with aw=3D32) or the
+upper_32_bits() mismatch rejects it, causing cyclic DMA setup (such as
+ALSA PCM) to fail on IOMMU-backed hardware.
 
-> =20
->  static void d350_synchronize(struct dma_chan *chan)
->  {
->  	struct d350_chan *dch =3D to_d350_chan(chan);
-> =20
-> +	/* Wait for hardware before synchronizing IRQs and callbacks. */
-> +	d350_wait_for_stop(dch);
-
-[Severity: High]
-Does calling d350_wait_for_stop() here deadlock on healthy hardware when a
-paused channel is released?
-
-dma_chan_put() runs dmaengine_synchronize() before
-device_free_chan_resources():
-
-drivers/dma/dmaengine.c:dma_chan_put() {
-    ...
-	if (!chan->client_count && chan->device->device_free_chan_resources) {
-		/* Make sure all operations have completed */
-		dmaengine_synchronize(chan);
-		chan->device->device_free_chan_resources(chan);
-	}
-    ...
-}
-
-d350_pause() leaves CH_CMD_ENABLE asserted in hardware.  If a client
-releases a paused channel via dma_release_channel() without calling
-dmaengine_terminate_*() first, d350_synchronize() waits forever for
-CH_CMD_ENABLE to clear under dma_list_mutex before
-d350_free_chan_resources() can ever reach d350_terminate_all() to write
-CH_CMD_STOP.
-
-> +	synchronize_irq(dch->irq);
->  	vchan_synchronize(&dch->vc);
->  }
-
-[Severity: Medium]
-Can stale CH_STAT_DONE or CH_STAT_ERR bits survive d350_synchronize() and
-be misattributed to the next transfer?
-
-Unlike d350_free_chan_resources(), d350_synchronize() does not clear
-CH_STAT_DONE | CH_STAT_ERR after d350_wait_for_stop() and before
-synchronize_irq().  Because __synchronize_hardirq() only waits for
-in-progress or active handlers and not interrupts still pending at the
-irqchip, a transfer that completes or faults just before CH_CMD_STOP takes
-effect can leave a pending IRQ behind:
-
-CPU0                                CPU1
-d350_terminate_all()
-  writel_relaxed(CH_CMD_STOP, ...)
-  dch->desc =3D NULL
-                                    (local IRQs masked; transfer A
-                                     completes, CH_STAT_DONE latched,
-                                     IRQ pending at irqchip)
-d350_synchronize()
-  d350_wait_for_stop()
-  synchronize_irq()
-    (IRQ pending, not active)
-d350_issue_pending()
-  d350_start_next()
-    dch->desc =3D desc_B
-    writel(CH_CMD_ENABLE, ...)
-                                    (local IRQs unmasked)
-                                    d350_irq()
-                                      sees stale CH_STAT_INTR_DONE
-                                      vchan_cookie_complete(desc_B)
-                                        <-- premature completion
-
-When the delayed interrupt runs after a new transfer is started,
-d350_irq() attributes the stale status to desc_B, either completing it
-while DMA is still in flight (leading to DMA buffer use-after-free and
-memory corruption) or failing it with DMA_ERROR.
-
-Clearing CH_STAT_DONE | CH_STAT_ERR under dch->vc.lock (when !dch->desc)
-after d350_wait_for_stop() and before synchronize_irq() would prevent
-stale status from surviving synchronous termination.
+This restriction is unnecessary because d350_get_cyclic_residue() uses
+unsigned 32-bit subtraction and d350_fill_slave_cmd() reloads both
+address words per period.  Checking check_add_overflow(buf_addr,
+(dma_addr_t)(buf_len - 1), &end) prevents dma_addr_t wraparound.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261219113112.2900=
-649-1-Jelly.Jia@cixtech.com?part=3D5
+649-1-Jelly.Jia@cixtech.com?part=3D13
