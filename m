@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797665980;
-	b=aDCsmaqPOii0mXY+xGdQInXalnuA7p2fmbrcRg1QO/q3N4mnGP51lSBSsYFrSSjZTaud
-	 eCzEx/R+sWpPVnm23VRvYX9B3jwT9jsrOkNbzRtvcbGwZKACH5l9XKYXtR+otAs6xdHs6
-	 H9fksQogq3nmft2lv7O2mRaFwTzjHD5il6XND/BROY+Jzt7evKeEQCgpYWndtNr5os0oR
-	 KPvirHLpyAwI05etkAA0eXpIxlKgx9yyThVrUS7QrQvmEqrGdHEzVTfplrNZtcSxZJ2ps
-	 NuyRaO1CVPv8tIky7PlVC9q9B1qnKwUm/0YYduFatVfOXL2/SnPY0qNArixvSwc6cvg==
+	t=1797666033;
+	b=EI7uOI/aKoqtLg6U2w3pzyV0MiUMldg/Nnbz3fNBFgSECISf6zirwOlmUmTFYc0ZAgm4
+	 6s5CqtCZ7pf/eEIVOqAOCEk1RG6zGgsopGxTbLFI+Y3IhPGmFGciTW+fftDbHS00hs1h2
+	 EdqHyW4ln0KHIErdrZfOJNFqsE+2U43t1gt1XzxPktgNJCkjlbEU6v9ogBsk8vWp1G5VO
+	 yqxcD+UWTDGmWshs12DVkRoz6NVT5WW1ZCQ/9RKzSGv3IlwbaY+tEGT+tGo2UTND/CrUg
+	 bOzebDczec5eFAt6ZvHsmpMYkUYLKE+UgApJhudExhMTRJdNZ/sQBfEKhA5TvOWJ4MA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797665980;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797666033;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=SgxXnRwHPriry/RZBkrY01bdXMqkN0Z2iaxgXVcp0bo=;
-	b=HsH++80ve+RIZepBvT2tUTT5vQbclnZWHiA0Bu0Sj3c7sZ6OHBv2IlYqvhiNFiNjXoa3
-	 6oshIMBDaeec68e9DMGwaAcOX50K+E7rQdIaesntiQMPhOWsvri80Rhrs/EtZ5j7RK95o
-	 z3uyd7C6vPPwgKxpqXH+u/z/jCingh2oQ9AHPNdsQXaFQOn18E4gsmKGTFFs6mvx3ejmf
-	 Tu1odWSK1e7vHIYyuQkwAWeOxaMThGG03X+a/2KJCUygEozOtMSDPpUWp7WJMbbVGXAQ5
-	 Jqcjn/+iRFOliNrQyJ55aG4XDcLpy9Qgv5UecLKvcHPoGjj5rCA2kVhbY/i6YgnxJ3w==
+	bh=jizpmxKNnJ9gINoLQHe2RQWy3JEM2I88U/AmEsbJJx8=;
+	b=aCfP4FNkIaGL2Vz5xzj4e2/n0ShMPh34UGoBo6euuZYfLVYyqDx3cAUormrJ0KIeG3h3
+	 i9RN+9jeNNMfC0HGETm7wLbHwijhFqeUwxrZx6EWT/DO1sgRLxTX36nvpIAUaSwAfG62h
+	 ZgZjn7Z3BcH4OVh/9/khIVQ2z1zfTu2j1Z+Qx+tIWouJ3GeP/yyBliO5C/sle9KuhW+Nz
+	 Ywi5VM3i3NoP+qdpq8xNVfVXlEY8JNeeuUduSm5b3s5wjzSYQoXKc5WlvSKCmsBZHVQSy
+	 zjXo4Ky4geDboPGrlbfhTVzkxy4V2VOE2GHcDXyvVlA0fNOHZrkxTBd/ddYkNpQeWXQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DBoYRxcN;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZgnHsQwg;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75432606A331;
-	Sat, 19 Dec 2026 07:39:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A1B6606A32F;
+	Sat, 19 Dec 2026 07:40:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DBoYRxcN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0AFB91F000DA;
-	Sat, 19 Dec 2026 07:39:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZgnHsQwg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B15DC1F000D9;
+	Sat, 19 Dec 2026 07:40:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797665980;
-	bh=SgxXnRwHPriry/RZBkrY01bdXMqkN0Z2iaxgXVcp0bo=;
+	s=k20260515; t=1797666032;
+	bh=jizpmxKNnJ9gINoLQHe2RQWy3JEM2I88U/AmEsbJJx8=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=DBoYRxcNB8j8jYQOQgOmsJetTMA1deMjEzzsXmpR6zMzjzTGrVKq26JdSpFOETt2Q
-	 gAAljuvkZmkXYZdUfKjE8P7VeZqxP1Bn3gXbE3JGbRZLcSQ8rhBW7szvBqkgVO5ren
-	 SuGE1MaoBhotMf+z0mbk9H7K4XEf4xp1YpFYn2cS8Pt/YVcQdyfoXG2Qfdvk3DHK6W
-	 t0LDlRBZTqBcqoTASRRyNrphdKj6alyPfru6EPyQTnVDzyfPrMuwSE4qElPBJAv/Ux
-	 F9UYDolSR9zuO1DMa92cOGMiaEj9EzkLFvD9GbvHk8mQf/s73tgkees0FRWdU/9EAb
-	 gT5svczZmXfkw==
-Message-ID: <sashiko-outbox-279192@kernel.org>
+	b=ZgnHsQwgya3aaKf99MHhsRLuGnB3b2bAwiSTJbHcv2YPR4ZWprUsAnDw2SRSVWVV0
+	 sHMV130EhZ+3LM/MtYNTYMiXwe49iYp+dJp3YaGlLpvPnqj2vY3Ez851FCA+4KGW6h
+	 k6sEryqmwqcFftJ5qGa8UfbCzfad4kxFtHmflXbyJwFg1WmQSSJaVbL5EC0MoVjLvu
+	 I5BrJJBkTuyY+N/QHgTARSe+zTnqN6V5PLXwpO3bhr0ZuwLaP+jL0KQyMT3rxmXtGt
+	 IC12ETJYoL6esT2F0HcIkD0HNftrGaR/uvWrOxmRqPM9KmCpXQWyYyWrcYpHFMp/hO
+	 ewkhcqhoLMFMg==
+Message-ID: <sashiko-outbox-279193@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v5 7/8] dmaengine: sun4i: retire interrupt state before
- channel reuse
+Subject: Re: [PATCH v5 8/8] dmaengine: sun4i: limit IRQ redispatch to
+ channels needing service
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "James Hilliard" <james.hilliard1@gmail.com>
 Cc: dmaengine@vger.kernel.org, linux-sunxi@lists.linux.dev, vkoul@kernel.org, Frank.Li@kernel.org
-In-Reply-To: <20261219-submit-sun4i-dma-callback-lifetime-v1-v5-7-7f67d9962409@gmail.com>
+In-Reply-To: <20261219-submit-sun4i-dma-callback-lifetime-v1-v5-8-7f67d9962409@gmail.com>
 References: <20261219-submit-sun4i-dma-callback-lifetime-v1-v5-0-7f67d9962409@gmail.com>
- <20261219-submit-sun4i-dma-callback-lifetime-v1-v5-7-7f67d9962409@gmail.com>
+ <20261219-submit-sun4i-dma-callback-lifetime-v1-v5-8-7f67d9962409@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: dmaengine@vger.kernel.org
@@ -61,132 +61,83 @@ List-Unsubscribe: <mailto:dmaengine+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:dmaengine+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sat, 19 Dec 2026 07:39:39 +0000
+Date: Sat, 19 Dec 2026 07:40:32 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] dmaengine: sun4i: spurious half-IRQ cyclic callback in
-  sun4i_dma_interrupt()
+- [Medium] dmaengine: sun4i: sun4i_dma_terminate_all() strands waiting
+  vchans per pool
 --
 
-commit 3f78455eb76f5e87a6d7ff02f78f20863d9a2ded
+commit 9b07507213a908904bc319b7a1c72288e6df98ec
 Author: James Hilliard <james.hilliard1@gmail.com>
 
-dmaengine: sun4i: retire interrupt state before channel reuse
+dmaengine: sun4i: limit IRQ redispatch to channels needing service
 
-This commit reworks interrupt acknowledgment and physical channel retirement
-in the sun4i DMA driver so that channels are masked, cleared, and flushed
-before reuse, and rechecks pending bits under the owning virtual channel
-lock.
+This commit records virtual channels that fail to claim a physical channel
+in per-pool waiting bitmaps, and changes sun4i_dma_interrupt() to dispatch
+only those waiters and the owners of completed channels instead of scanning
+all 78 virtual channels.
 
 > diff --git a/drivers/dma/sun4i-dma.c b/drivers/dma/sun4i-dma.c
-> index 8363ecd04ba8e..911d6e6fd315c 100644
+> index 911d6e6fd315c..cd88668b517d5 100644
 > --- a/drivers/dma/sun4i-dma.c
 > +++ b/drivers/dma/sun4i-dma.c
 
 [ ... ]
 
-> @@ -1130,37 +1113,40 @@ static void sun4i_dma_issue_pending(struct dma_ch=
-an *chan)
->  static irqreturn_t sun4i_dma_interrupt(int irq, void *dev_id)
->  {
->  	struct sun4i_dma_dev *priv =3D dev_id;
-> +	void __iomem *pending =3D priv->base + SUN4I_DMA_IRQ_PENDING_STATUS_REG;
-> +	void __iomem *enable =3D priv->base + SUN4I_DMA_IRQ_ENABLE_REG;
->  	struct sun4i_dma_pchan *pchans =3D priv->pchans, *pchan;
->  	struct sun4i_dma_vchan *vchan;
->  	struct sun4i_dma_contract *contract;
->  	struct sun4i_dma_promise *promise;
-> -	unsigned long pendirq, irqs, disableirqs;
-> -	int bit, i, free_room, allow_mitigation =3D 1;
-> +	unsigned long pendirq, end_irqs;
-> +	int bit, i, allow_mitigation =3D 1;
+> @@ -369,8 +376,30 @@ static void release_pchans(struct sun4i_dma_dev *pri=
+v, unsigned long end_irqs)
+>  	/* Flush the whole batch before making any channel available. */
+>  	readl(priv->base + SUN4I_DMA_IRQ_PENDING_STATUS_REG);
 > =20
-> -	pendirq =3D readl_relaxed(priv->base + SUN4I_DMA_IRQ_PENDING_STATUS_REG=
-);
-> +	/* Disabled status bits are cleared when their channel is next armed. */
-> +	pendirq =3D readl_relaxed(pending) & readl_relaxed(enable);
-> =20
->  handle_pending:
-> +	end_irqs =3D 0;
-> =20
-> -	disableirqs =3D 0;
-> -	free_room =3D 0;
-> -
-> -	for_each_set_bit(bit, &pendirq, 32) {
-> +	for_each_set_bit(bit, &pendirq, 2 * priv->cfg->dma_nr_max_channels) {
->  		pchan =3D &pchans[bit >> 1];
->  		vchan =3D READ_ONCE(pchan->vchan);
->  		if (!vchan) /* a terminated channel may still interrupt */
->  			continue;
-> =20
->  		spin_lock(&vchan->vc.lock);
-> -		if (vchan->pchan !=3D pchan || !vchan->processing) {
-> +		/* The channel may have been reused since pendirq was sampled. */
-> +		if (vchan->pchan !=3D pchan || !vchan->processing ||
-> +		    !(readl_relaxed(pending) & BIT(bit))) {
->  			spin_unlock(&vchan->vc.lock);
->  			continue;
->  		}
->  		contract =3D vchan->contract;
-> +		/* Non-cyclic ends are acknowledged during channel retirement. */
-> +		if (!(bit & 1) || contract->is_cyclic)
-> +			writel_relaxed(BIT(bit), pending);
+> +	/* Only IRQ completion dispatches work. Failed retries queue again. */
+> +	if (retry) {
+> +		bitmap_zero(retry, SUN4I_DMA_NR_MAX_VCHANS);
+> +		if (end_irqs & normal_irqs) {
+> +			bitmap_or(retry, retry, priv->waiting[0],
+> +				  SUN4I_DMA_NR_MAX_VCHANS);
+> +			bitmap_zero(priv->waiting[0],
+> +				    SUN4I_DMA_NR_MAX_VCHANS);
+> +		}
+> +		if (end_irqs & ~normal_irqs) {
+> +			bitmap_or(retry, retry, priv->waiting[1],
+> +				  SUN4I_DMA_NR_MAX_VCHANS);
+> +			bitmap_zero(priv->waiting[1],
+> +				    SUN4I_DMA_NR_MAX_VCHANS);
+> +		}
+> +	}
 
 [ ... ]
 
->  		} else {
-> -			/* Half done interrupt */
-> +			/* Non-cyclic transfers leave half interrupts disabled. */
->  			if (contract->is_cyclic)
->  				vchan_cyclic_callback(&contract->vd);
-> -			else
-> -				disableirqs |=3D BIT(bit);
->  		}
->  		spin_unlock(&vchan->vc.lock);
+> @@ -983,7 +1012,8 @@ static int sun4i_dma_terminate_all(struct dma_chan *=
+chan)
+>  			writel(0, pchan->base + SUN4I_DDMA_CFG_REG);
+>  		else
+>  			writel(0, pchan->base + SUN4I_NDMA_CFG_REG);
+> -		release_pchans(priv, SUN4I_DMA_IRQ_END(pchan - priv->pchans));
+> +		release_pchans(priv, SUN4I_DMA_IRQ_END(pchan - priv->pchans),
+> +			       NULL);
 >  	}
 
 [Severity: Medium]
-Can this fire a spurious vchan_cyclic_callback() on a reused NDMA channel
-whose cyclic contract has use_half_int cleared?
+Can passing NULL for retry here strand a waiting virtual channel in
+priv->waiting[]?
 
-In sun4i_dma_prep_dma_cyclic(), a normal DMA cyclic transfer with
-period_len > SUN4I_NDMA_MAX_SEG_SIZE / 2 sets contract->is_cyclic =3D 1 whi=
-le
-leaving contract->use_half_int =3D 0, so find_and_use_pchan() leaves its
-half-transfer interrupt disabled.  Because the controller still latches
-masked half-transfer status bits in SUN4I_DMA_IRQ_PENDING_STATUS_REG and
-pendirq is sampled without holding priv->lock, a half-transfer bit from an
-earlier owner can be misattributed after reuse:
+When all physical channels in one pool are busy, a virtual channel that
+fails find_and_use_pchan() is recorded in priv->waiting[pool].  If an active
+channel in that pool is then stopped via sun4i_dma_terminate_all(), the
+physical channel is freed without waking any waiters.
 
-CPU0                                CPU1
-sun4i_dma_interrupt()
-  pendirq =3D pending & enable
-  (half bit set for vchanA)
-                                    sun4i_dma_terminate_all(vchanA)
-                                      release_pchans()
-                                    __execute_vchan_pending(vchanB)
-                                      find_and_use_pchan(..., half=3D0)
-                                      (vchanB passes midpoint;
-                                       pending half bit latches)
-  vchan =3D READ_ONCE(pchan->vchan)
-  spin_lock(&vchanB->vc.lock)
-  pending & BIT(bit) is still set
-  if (contract->is_cyclic)
-    vchan_cyclic_callback()  <-- premature half-period callback
+If the remaining busy channels in that pool are cyclic, they reuse their
+physical channels without setting end_irqs, so that pool never retires.
+Previously, any non-cyclic completion in the other pool scanned all 78
+vchans and rescued the waiter; this regression leaves the transfer stalled.
 
-Because the reuse check only re-reads the raw pending register and the
-even-bit branch tests contract->is_cyclic instead of contract->use_half_int,
-vchanB receives a premature callback halfway through a single-period
-transfer, corrupting period accounting for clients such as ALSA PCM.  Also,
-the comment "Non-cyclic transfers leave half interrupts disabled." is
-inaccurate because these large-period NDMA cyclic transfers leave them
-disabled as well.
-
-Rejecting even bits when !contract->use_half_int under vchan->vc.lock (and
-testing contract->use_half_int in the half-transfer branch) would close
-this race.
+Could sun4i_dma_terminate_all() snapshot the released pool's waiters into a
+local retry bitmap (excluding the terminated vchan) and dispatch them with
+__execute_vchan_pending() after dropping vchan->vc.lock?
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261219-submit-sun=
-4i-dma-callback-lifetime-v1-v5-0-7f67d9962409@gmail.com?part=3D7
+4i-dma-callback-lifetime-v1-v5-0-7f67d9962409@gmail.com?part=3D8
