@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=140.207.15.114
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797679990;
-	b=yecIZNeiHY74WTZ3Qu36NZSR5GDIhLGLlOdk/2zNoFzubXaY0KSy6KQUI5PtxNmq1XIm
-	 XflLC/FST3FHy2CkCgqeqy6EiZ6DqWc1GR4mCKGcgu0+e3V1Xqhf0T4sob/01oEWMVknT
-	 0J3nRHWst5nmbVD2Lis1jeGHfMCUNmX3tV5eDuuIdfRMrU37uXCSBv9oCTrwu2G4rO+0Q
-	 0168wdY7NkgUrRZ/jpPI0QuCC66KbO/6aophobthIDqx6TOe81lEze9yhWOC8Ynaf4p0s
-	 bh4k9+DHQj94BM95Ek2CcH54YAAmxIhO0SRpwmDQhXwO6wBfFAtsEJYibVpz+0yz7qA==
+	t=1797679997;
+	b=NaL+6/9WrlK+RtPR+wUa09c/O0VE5zpsmEZQ2CRDFby04hLGaVsnxPWgyjpiPkFnRSB0
+	 kPNXN28U2I7xKS3dMcTjVyujSiR6pubfeu8hVKJHLPtJ5VmbyGj+pZEq5rIuaPezOKPIG
+	 GhTF5zLxqDWEzReWVms+6vFEUJ21H74OyNG67ACyyG+W+6VNg9PcJpziDsi8NjtmGnpf0
+	 NdbfTNsS1dw1gdceUwpT3k+Q+sXsyp4m7DbNmv3VNhIfoQHiGcZRMWvTtrshViuMbVa1O
+	 E8wdHyRerEwdoRtrT8GMR8YznFZbhJQ0XEt2vqLeVecH3bgz9d+tNl+Zo7VhP0eHYkA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797679990;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797679997;
 	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=c226Tb8ifiTBADnxt81QTD66QiMtZn5bALlvkvSCx/8=;
-	b=UoHk2E1Dd4nLwq+gEMKWQ/PUS+rI+zpiUJ/xfDAak6F4uPwnCZc/C/0YUmB4IOgfOUHm
-	 aSXKbQh/DHl3zn3Z87Xf8XT7nY/3FY/9Qb+/JanBvf9rq3GMgYKEjLXeFoAFiOp1AHb7a
-	 QRj9OPvMfs89oAWl6pBdKn1Bf9KqHhVkb4j2sJncdVC8aAj7w20x35WJySFqbbiB6isOm
-	 0u9ZU0nq7VILnTgwWUMLktI6iZau9evlBZqQjXSoiFWR016NDp3aZkGnJyk7S3qR+gPYZ
-	 cDdAMzCnerPgGRoDjAdFTY/F0XkL4P2Ra8sok/AxwiDECbockeIoP64INWvVTXuIv1Q==
+	bh=Oigxdl01dYkh6llpjN1Ko7sAc8WdWuMsMOJGz3Im9Mk=;
+	b=cdEM42bSOgQDp9vIsp/8lJW7ID8PQIFtRS5WxIs9yZ891QoNymwgZyldYEpMxcqw0oST
+	 AWd8Mep7sEcGJSlg5VQiSrpK3mF8tEneLiiDM0DN+DtJqQ8B73oaRsErPjLpRCQjTBrBG
+	 yvkZUPuPbdMGip0Nl6UbX8i2gbooEj0TjXUavwhAMJeqNTz71AiosKAqx7hkJ1giR2rUL
+	 41cktUDOzAdasScOXB4al82Ha2O50rwU0RU03KOzvMGq7Drn/zSCcTtnCzkOsUJCGeSLc
+	 0TpQ7dBqnHy/t98z/7+G9mKVvbs5hEceW7ZLCXWMzajvwEfWL911YFz+9jGkdxolJFA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=cixtech.com;
 	spf=pass smtp.mailfrom=cixtech.com;
-	dkim=pass header.d=cixtech.com header.i=@cixtech.com header.a=rsa-sha256 header.s=smtp-int header.b="BcU46s/G";
+	dkim=pass header.d=cixtech.com header.i=@cixtech.com header.a=rsa-sha256 header.s=smtp-int header.b=XQI5Aihg;
 	arc=none smtp.remote-ip=140.207.15.114
 Received: from smtp.cixtech.com (smtp.cixtech.com [140.207.15.114])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48E29606A339;
-	Sat, 19 Dec 2026 11:33:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 48E29606A339
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 751A9606A337;
+	Sat, 19 Dec 2026 11:33:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 751A9606A337
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cixtech.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cixtech.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=cixtech.com header.i=@cixtech.com header.a=rsa-sha256 header.s=smtp-int header.b=BcU46s/G
+	dkim=pass (2048-bit key) header.d=cixtech.com header.i=@cixtech.com header.a=rsa-sha256 header.s=smtp-int header.b=XQI5Aihg
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=cixtech.com;
-	s=smtp-int; t=1797680108;
-	bh=c226Tb8ifiTBADnxt81QTD66QiMtZn5bALlvkvSCx/8=;
+	s=smtp-int; t=1797680115;
+	bh=Oigxdl01dYkh6llpjN1Ko7sAc8WdWuMsMOJGz3Im9Mk=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=BcU46s/GEbRxCSml54awHqnn2YhTkJ/UDRQfDMiShBrYgw0wMgeo64uFCIm8cR07t
-	 3Jgyle6M0jiPvMwgSlPh/MCg9uYjIwQET6VpRSKtX/+uaSr7dO6HHL73DTBcdfE1vs
-	 MQOAYHzzbzxTCJZ9FDIvMqAXuAuBJHKEewvmr/bM7cZ9z9E3MxhwqNE1b4ldvDbpHy
-	 SsasBItRC5EZrcHCjSkO0Tm/EiHytqet5ZiMfF+hmQX/zAbpPMv/KBHv3xUdBrZLEQ
-	 Ess5FxJyMX8fSzh+sqwbBQcfp75kAuqonIrjk878DQw2SR/C9E0UOUqC3hWZ2TYgXf
-	 7Wge2aIusYTJw==
+	b=XQI5AihgvagrIeN7U9kzT73e+dtVhLrOHgs++37p/N1KQHTQIp0x66MnnqI8b7p0J
+	 1hIH4/IMVFy8spFA9uoiCpdncqKW3NbeF9L809ZV3V4xHYov4VNS6wZkcng8xakct7
+	 Ss6yEFsVV9fXlddmffUSrSUqFV1RAOGUVjCh5SEfypqZlmx1N30RnfEXnROiND/xRU
+	 TuaKaGA5w2BHONXe8xjqJYddqZQp58h7+0hUI/UkeMuj1xcaHYUGAYNU/OXyGNTR5i
+	 ZWxjYUpm5xaMwbNduuN9RMwb+l3KVQ3SPX82hPA4EqBWJmqtm+BjRcCl9maGKk/Fed
+	 /g57jtVIM+giw==
 From: Jelly Jia <Jelly.Jia@cixtech.com>
 To: vkoul@kernel.org,
 	Frank.Li@kernel.org,
@@ -57,9 +57,9 @@ Cc: devicetree@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	jelly.jia@cixtech.com,
 	joakim.zhang@cixtech.com
-Subject: [PATCH v9 14/15] dt-bindings: dma: arm,dma-350: Describe the CIX Sky1 integration
-Date: Sat, 19 Dec 2026 19:31:11 +0800
-Message-ID: <20261219113112.2900649-15-Jelly.Jia@cixtech.com>
+Subject: [PATCH v9 15/15] dmaengine: arm-dma350: Support integration clocks and resets
+Date: Sat, 19 Dec 2026 19:31:12 +0800
+Message-ID: <20261219113112.2900649-16-Jelly.Jia@cixtech.com>
 X-Mailer: git-send-email 2.54.0
 In-Reply-To: <20261219113112.2900649-1-Jelly.Jia@cixtech.com>
 References: <20261219113112.2900649-1-Jelly.Jia@cixtech.com>
@@ -74,77 +74,68 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-DMA-350 integrations may gate the controller with a bus clock or hold it
-in reset. Describe these standard resources on the DMA controller node.
+DMA-350 integrations may gate the controller with a clock or hold it in
+reset. Enable an optional clock and deassert an optional reset before
+accessing the controller registers.
 
-Add the CIX Sky1 compatible with an arm,dma-350 fallback. Sky1 requires
-a bus clock for both its FCH and AUDSS instances, while only the AUDSS
-instance provides a reset. Require clocks for the Sky1 compatible and
-keep resets optional.
+Use the deasserted reset helper rather than requesting a reset pulse.
+This also supports reset controllers that only implement assert and
+deassert operations.
 
-Both resources remain optional for the generic compatible alone, so
-existing device trees remain valid.
+Both resources remain optional, so existing integrations without them
+are unchanged.
 
-Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 Reviewed-by: Frank Li <Frank.Li@nxp.com>
 Signed-off-by: Jelly Jia <Jelly.Jia@cixtech.com>
 ---
- .../devicetree/bindings/dma/arm,dma-350.yaml  | 30 ++++++++++++++++---
- 1 file changed, 26 insertions(+), 4 deletions(-)
+ drivers/dma/arm-dma350.c | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
 
-diff --git a/Documentation/devicetree/bindings/dma/arm,dma-350.yaml b/Documentation/devicetree/bindings/dma/arm,dma-350.yaml
-index 429f682f15d812632543f74d02a77b2a4a10d5c6..eab3b31aeba7bd7ba62eecde47ddf916d4927d1e 100644
---- a/Documentation/devicetree/bindings/dma/arm,dma-350.yaml
-+++ b/Documentation/devicetree/bindings/dma/arm,dma-350.yaml
-@@ -9,12 +9,13 @@ title: Arm CoreLink DMA-350 Controller
- maintainers:
-   - Robin Murphy <robin.murphy@arm.com>
+diff --git a/drivers/dma/arm-dma350.c b/drivers/dma/arm-dma350.c
+index 8df3b84bafeaae9e05099181534d9272e234b505..421685818d486927bf022505f0460443092b41e9 100644
+--- a/drivers/dma/arm-dma350.c
++++ b/drivers/dma/arm-dma350.c
+@@ -8,6 +8,7 @@
+ #include <linux/byteorder/generic.h>
+ #include <linux/cache.h>
+ #include <linux/cleanup.h>
++#include <linux/clk.h>
+ #include <linux/dma-mapping.h>
+ #include <linux/dmaengine.h>
+ #include <linux/dmapool.h>
+@@ -19,6 +20,7 @@
+ #include <linux/of_dma.h>
+ #include <linux/overflow.h>
+ #include <linux/platform_device.h>
++#include <linux/reset.h>
+ #include <linux/scatterlist.h>
+ #include <linux/slab.h>
+ #include <linux/sort.h>
+@@ -1267,12 +1269,24 @@ static void d350_free_chan_resources(struct dma_chan *chan)
+ static int d350_probe(struct platform_device *pdev)
+ {
+ 	struct device *dev = &pdev->dev;
++	struct reset_control *reset;
++	struct clk *clk;
+ 	struct d350 *dmac;
+ 	void __iomem *base;
+ 	u32 reg;
+ 	int ret, nchan, dw, aw, r, p;
+ 	bool coherent, memset;
  
--allOf:
--  - $ref: dma-controller.yaml#
--
- properties:
-   compatible:
--    const: arm,dma-350
-+    oneOf:
-+      - const: arm,dma-350
-+      - items:
-+          - const: cix,sky1-dma350
-+          - const: arm,dma-350
- 
-   reg:
-     items:
-@@ -36,9 +37,30 @@ properties:
-     const: 1
-     description: The cell is the trigger input number
- 
-+  clocks:
-+    maxItems: 1
-+    description:
-+      Bus clock, where the integration gates the controller clock.
++	clk = devm_clk_get_optional_enabled(dev, NULL);
++	if (IS_ERR(clk))
++		return dev_err_probe(dev, PTR_ERR(clk),
++				     "failed to enable clock\n");
 +
-+  resets:
-+    maxItems: 1
-+    description:
-+      Optional reset line, where the integration exposes one.
++	reset = devm_reset_control_get_optional_exclusive_deasserted(dev, NULL);
++	if (IS_ERR(reset))
++		return dev_err_probe(dev, PTR_ERR(reset),
++				     "failed to deassert reset\n");
 +
- required:
-   - compatible
-   - reg
-   - interrupts
- 
-+allOf:
-+  - $ref: dma-controller.yaml#
-+  - if:
-+      properties:
-+        compatible:
-+          contains:
-+            const: cix,sky1-dma350
-+    then:
-+      required:
-+        - clocks
-+
- unevaluatedProperties: false
+ 	base = devm_platform_ioremap_resource(pdev, 0);
+ 	if (IS_ERR(base))
+ 		return PTR_ERR(base);
 -- 
 2.54.0
 
