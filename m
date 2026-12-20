@@ -1,61 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797774166;
-	b=gdlq1v6Vj0wMPbcKTqcKBK+gcI+NQXBcKlV8pE6WcSjfKJDhlc/7jNAPr/Enc9LkpsaF
-	 riOlyYK7uvhV6HcInNAMzyh71zFMjbfzjN84GQsxnUnGsoHzkclZ0ELkbXkhIufcUhcGC
-	 rZ0C9aSLJIQOQHDnIuj9NE0+x+BdbqFx93YHBalNbn+5rEWHkX/lpBSicNw9JBM0vQx3b
-	 uxUOUmw7+j7CZ/Eta3Mc2yJ0taR8AOuoR2vL9/mKaDZKkx9ZisXAaocxWgbUNN+0KIcYl
-	 I5Kh7ojzM30PJTjdnZFYkg3H4pabMlE7MbEfiS8YFOS43IsdP+IwSHYU0cLE1PXdaYQ==
+	t=1797775072;
+	b=UPrA+nFFV6vabXMA2IdRuA/Ay/axd6X9UOlYgQFvQ8rNhubpa1g53fPmeslQrlk9FPhL
+	 4V0X3mN7jImhsTaL8q1vqa/WqICD9JH1xJPUqgqmVcUBuLdJkxbeB+53YTG2t7JhsZAuv
+	 gjZeika4ocydKumcRdgU9Wy/qsftYbcmlpZVDW6p15krkQgiA7NOHVVbn9rhxo9hHNZm9
+	 4Qpbssh2OrE/skm2pF9y/7COjW35g2FY7bHISPOf0SoF6nqzjzM+9TlzP6dvxkDJQ0+gE
+	 Ao1DlHEnTxcK8i7Ap+01g2hgyzDFaKYlP489ebiVMIz8dY0OqgQu99lEuoSr4E6gXbw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797774166;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
-	 X-HM-Spam-Status:DKIM-Signature;
-	bh=ZPOnazBGM1moM5qRP0vWuGhs/8S0X0zCPKG/mrja5/4=;
-	b=kIxtvgbcjRjGxdTb02Gyholnhr+M7Zmef5dEz0hR7uhN2IIt0NWn3uVoxSXvQBod9W0D
-	 Lm2mq6Qug6+Y30Hb2QOnFhdUOCoJDPyhP1LMPgGVwPon2Z8guUPKAMhU6CpjKpqUrCmla
-	 bLQlkZ0P/CxT366QJCVzhgKG5LACB6ZutagbsjikZSYyn2yU5khi2Wnbznrfhc4NHljbs
-	 P9P0FEp+NC2Wsrzm86B6nYjmiP31q+6sJ4GqiJMHigwbIhW5egCDz4XeqKeh8hr/ekiED
-	 xBm7RD0j3Ovj8OHHIiZIktzCPC0qIa7nAsJ5PWqLG3Bqorz+KGA92ap1s+mgv2Efz0w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797775072;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=26TOVNtjyarWivgZY9e27Wf13r7oMoT10wlwiM9O6zQ=;
+	b=wthA4if0KM19QTR9UpLxhU4J18Pn8YWhOAHOII9U1rbB8/uUUUGI94gDWCRSMyAl9DC0
+	 5NJsxYeHO0+UcJmSKYtNAi7iCrFi1XSkmpmiIBfOL6376bBsBZfFcL4vLgHvwSCmr5TkG
+	 32au6Ombn92RsPKok2VBv6IUQG2XFRlHodlqrWKlVujDcgQ1BkPpvwAeFjVTit6MkamXV
+	 hzhW1eQfULUfFpYi0IPuDuWZJmE18KjAgw9MXRRm9WhuY99suf8riAl+0v35+Eaz1ZwHd
+	 dmU2lSfUVR+Q7KOhNNLjIkIAHqj0zc+UTiq/o+sbPGYGPqRtcBXDLUalscHhsvTNhCg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=seu.edu.cn;
-	spf=pass smtp.mailfrom=seu.edu.cn;
-	dkim=pass header.d=seu.edu.cn header.i=@seu.edu.cn header.a=rsa-sha256 header.s=default header.b=UTw6dAam;
-	arc=none smtp.remote-ip=101.71.155.101
-Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QdwhIzfT;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CCCEE606A33C;
-	Sun, 20 Dec 2026 13:42:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CCCEE606A33C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=seu.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=seu.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F7C1606A31A
+	for <dmaengine@vger.kernel.org>; Sun, 20 Dec 2026 13:57:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=seu.edu.cn header.i=@seu.edu.cn header.a=rsa-sha256 header.s=default header.b=UTw6dAam
-Received: from PC-202605011814.localdomain (unknown [222.191.246.242])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 71925bbe4;
-	Sun, 20 Dec 2026 21:42:40 +0800 (GMT+08:00)
-From: Runyu Xiao <runyu.xiao@seu.edu.cn>
-To: Vinod Koul <vkoul@kernel.org>,
-	Sascha Hauer <s.hauer@pengutronix.de>
-Cc: Frank Li <Frank.Li@kernel.org>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Fabio Estevam <festevam@gmail.com>,
-	Shawn Guo <shawnguo@kernel.org>,
-	Lucas Stach <l.stach@pengutronix.de>,
-	Robin Gong <yibin.gong@nxp.com>,
-	dmaengine@vger.kernel.org,
-	imx@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	Runyu Xiao <runyu.xiao@seu.edu.cn>,
-	Jianhao Xu <jianhao.xu@seu.edu.cn>,
-	stable@vger.kernel.org
-Subject: [PATCH] dmaengine: imx-sdma: Protect sdmac->terminated with vc.lock
-Date: Sun, 20 Dec 2026 22:42:40 +0900
-Message-Id: <20261220134240.4173463-1-runyu.xiao@seu.edu.cn>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QdwhIzfT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 13BFF1F000D9;
+	Sun, 20 Dec 2026 13:57:52 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797775072;
+	bh=26TOVNtjyarWivgZY9e27Wf13r7oMoT10wlwiM9O6zQ=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=QdwhIzfT3ES6W6dN+w/y6fJqK//5lvTWUrvy2IfXK9oIaoeHjPUgqiwigq0qQrykk
+	 iw4UvSwCaSQ9CYXWDgqcZwMVxHoEsisY/e3pjpGbuF2HXSGUrrpfhqmRB9I+ThgJI7
+	 Hvt0drikrm0cbOZusmeLE4hx6MrTnWcUraHd3mD2YjAQI0hWgsIuNF9G40TGFbQTp2
+	 GU0GyRUADHX9hXFbMXk/12eOkrSVkZ4kZqjErwL4DAZwooe1ujlZgegW5sjxxZmVGc
+	 +CkKqDs0bEA3nEiip49Xq00jCLEbh6441IgRs2UxrmcgFN8O99zD5o5YM54wEWfqg+
+	 KrqShNCDHbwRA==
+Message-ID: <sashiko-outbox-280407@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] dmaengine: txx9dmac: Protect dc->free_list in
+ txx9dmac_terminate_all()
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Runyu Xiao" <runyu.xiao@seu.edu.cn>
+Cc: dmaengine@vger.kernel.org, vkoul@kernel.org, Frank.Li@kernel.org
+In-Reply-To: <20261220134236.4173393-1-runyu.xiao@seu.edu.cn>
+References: <20261220134236.4173393-1-runyu.xiao@seu.edu.cn>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: dmaengine@vger.kernel.org
 List-Id: <dmaengine.vger.kernel.org>
 List-Post: <mailto:dmaengine@vger.kernel.org>
@@ -65,70 +60,81 @@ List-Unsubscribe: <mailto:dmaengine+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:dmaengine+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa293b0b21803a1kunmb588bb82b4d85
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDGUsYVk1KGEgaTBgfS09IQ1YeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlJSUlVSkJKVUlPTVVJT0lZV1kWGg8SFR0UWUFZT0tIVUpLSE
-	pPSExVSktLVUpCS0tZBg++
-DKIM-Signature: a=rsa-sha256;
-	b=UTw6dAam5prl1i+WaPTl9y9vTdIyo1d+tdtdwqYiYXAhYQCbnewH3ayK418LOWA1GuVT/0rq1eheu5Ergzn3Ekiz0R3v9MRrUMzqopB1+pounr69TNLSrEitcRXZuHgIFGITEenL+RR3CL4mGSgMnW1W3rxReALzIAf/DI/CqO8=; s=default; c=relaxed/relaxed; d=seu.edu.cn; v=1;
-	bh=ZPOnazBGM1moM5qRP0vWuGhs/8S0X0zCPKG/mrja5/4=;
-	h=date:mime-version:subject:message-id:from;
+Date: Sun, 20 Dec 2026 13:57:51 +0000
 
-sdma_terminate_all() holds sdmac->vc.lock while splicing descriptors
-into the persistent sdmac->terminated list and scheduling
-terminate_worker. However, sdma_channel_terminate_work() passes
-&sdmac->terminated directly to vchan_dma_desc_free_list() without
-holding sdmac->vc.lock. If another sdma_terminate_all() runs
-concurrently while the worker is freeing descriptors, both paths mutate
-sdmac->terminated simultaneously and can corrupt the list.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [Medium] dmaengine: txx9dmac: txx9dmac_terminate_all() completes
+  cookies before unmap
+- [Low] dmaengine: txx9dmac: txx9dmac_terminate_all() runs deps before
+  callback
+--
 
-Splice sdmac->terminated onto a local list under sdmac->vc.lock before
-freeing the descriptors outside the lock.
+commit 0377196ba9d578d62144d80728a46ab1686b7b99
+Author: Runyu Xiao <runyu.xiao@seu.edu.cn>
 
-This issue was found by a static analysis tool and validated by manual
-code inspection (not reproduced at runtime; no i.MX SDMA hardware was
-available). An LLM assisted with this patch.
+dmaengine: txx9dmac: Protect dc->free_list in txx9dmac_terminate_all()
 
-Compile-tested only (ARCH=arm64 defconfig W=1 build of
-drivers/dma/imx-sdma.o with Clang 21.1.8, zero warnings).
+This commit moves dma_cookie_complete() under dc->lock in
+txx9dmac_terminate_all() and replaces txx9dmac_descriptor_complete()
+with an unlocked cleanup loop that returns descriptors to dc->free_list
+via txx9dmac_desc_put().
 
-Fixes: 4e2b10be1f4f ("dmaengine: imx-sdma: add terminated list for freed descriptor in worker")
-Cc: stable@vger.kernel.org
-Signed-off-by: Runyu Xiao <runyu.xiao@seu.edu.cn>
----
- drivers/dma/imx-sdma.c | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+> diff --git a/drivers/dma/txx9dmac.c b/drivers/dma/txx9dmac.c
+> index 04de7f7ef31d8..56a2a01ecd623 100644
+> --- a/drivers/dma/txx9dmac.c
+> +++ b/drivers/dma/txx9dmac.c
+> @@ -904,11 +904,23 @@ static int txx9dmac_terminate_all(struct dma_chan *=
+chan)
+>  	list_splice_init(&dc->queue, &list);
+>  	list_splice_init(&dc->active_list, &list);
+> =20
+> +	list_for_each_entry(desc, &list, desc_node)
+> +		dma_cookie_complete(&desc->txd);
+> +
+>  	spin_unlock_bh(&dc->lock);
+> =20
+>  	/* Flush all pending and queued descriptors */
+> -	list_for_each_entry_safe(desc, _desc, &list, desc_node)
+> -		txx9dmac_descriptor_complete(dc, desc);
+> +	list_for_each_entry_safe(desc, _desc, &list, desc_node) {
+> +		struct dmaengine_desc_callback cb;
+> +		struct dma_async_tx_descriptor *txd =3D &desc->txd;
+> +
+> +		list_del(&desc->desc_node);
+> +		dmaengine_desc_get_callback(txd, &cb);
+> +		dma_descriptor_unmap(txd);
 
-diff --git a/drivers/dma/imx-sdma.c b/drivers/dma/imx-sdma.c
-index 749f1fe779075..304a2a484bc16 100644
---- a/drivers/dma/imx-sdma.c
-+++ b/drivers/dma/imx-sdma.c
-@@ -1187,6 +1187,9 @@ static void sdma_channel_terminate_work(struct work_struct *work)
- {
- 	struct sdma_channel *sdmac = container_of(work, struct sdma_channel,
- 						  terminate_worker);
-+	unsigned long flags;
-+	LIST_HEAD(head);
-+
- 	/*
- 	 * According to NXP R&D team a delay of one BD SDMA cost time
- 	 * (maximum is 1ms) should be added after disable of the channel
-@@ -1195,7 +1198,11 @@ static void sdma_channel_terminate_work(struct work_struct *work)
- 	 */
- 	usleep_range(1000, 2000);
- 
--	vchan_dma_desc_free_list(&sdmac->vc, &sdmac->terminated);
-+	spin_lock_irqsave(&sdmac->vc.lock, flags);
-+	list_splice_tail_init(&sdmac->terminated, &head);
-+	spin_unlock_irqrestore(&sdmac->vc.lock, flags);
-+
-+	vchan_dma_desc_free_list(&sdmac->vc, &head);
- }
- 
- static int sdma_terminate_all(struct dma_chan *chan)
--- 
-2.34.1
+[Severity: Medium]
+Can calling dma_cookie_complete() for every descriptor before
+dma_descriptor_unmap() expose stale cached data to callers polling
+txx9dmac_tx_status()?
 
+txx9dmac_tx_status() checks dma_cookie_status() without dc->lock and
+returns DMA_COMPLETE as soon as chan->completed_cookie advances.  On
+DMA_NONCOHERENT TXx9 platforms, dma_descriptor_unmap() performs the
+cache invalidation that dmaengine requires before dma_cookie_complete().
+
+After spin_unlock_bh(), a preempting task or an earlier descriptor's
+callback polling a later descriptor can see DMA_COMPLETE and read stale
+data before dma_unmap_page() runs.
+
+Calling dma_descriptor_unmap() before dma_cookie_complete() avoids this,
+as dmaengine_unmap_put() is atomic and does not take dc->lock.
+
+> +		dma_run_dependencies(txd);
+> +		txx9dmac_desc_put(dc, desc);
+> +		dmaengine_desc_callback_invoke(&cb, NULL);
+
+[Severity: Low]
+Should dmaengine_desc_callback_invoke() run before
+dma_run_dependencies(), matching txx9dmac_descriptor_complete()?
+
+Previously txx9dmac_terminate_all() invoked the descriptor's callback
+before submitting dependent transactions.  Reversing this lets dependent
+work from clients like raid5 (ops_run_compute5()) run and complete
+before the parent's callback updates state.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261220134236.4173=
+393-1-runyu.xiao@seu.edu.cn?part=3D1
