@@ -1,55 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797776550;
-	b=F9pLVhM5lfSYbBmpv5pjVZvxkGoycU2THWG0Vn4XuIoW/TnA7Wd42rlrig9EhEQYSQzX
-	 zGQfju6GyyhduvVJwhSCohdT5SVJ16z0VPWT54Onbo/sbf8cISQ3VE3cU75p5zg30aG5n
-	 UHN7DJjur+gxd5Wd4h+DZcP6YvkI05AzzPJPfLEDgadlsmV4AWkR6avvnQBE4fFRl9OBY
-	 cLKlhE0F2xt0uW8KNIxQLmRUh7NHG+eRQYTqeOB4KD1mebWJdRaBFBx45c0uVRM7cn3zN
-	 OupYvux3dwtwTG69JJu4HBr25p88HbacyXdqprJu2RMghIOJ+a8qJlWW2OpQVIi+kmg==
+	t=1797782762;
+	b=XHX6G6nBfOO+klZk1KSUqjosrjNJJM8CaQqsQNmaccjLibPH/dGjuLBnTpLf9JQ5xM6c
+	 C93eQt2clxE2iforxFDRC/1BIb+Z/b2HezyNYNuhyfryDkc7tfeJ7gOXUTUk6bqDy2DN4
+	 3rkx4S63IfJKyXjbc+NsX6JdBf9ZCXjJIxAvX0832+EUCER6vqIkNKirXWeE7qVnuBcwI
+	 vSZAdj13plhnurh3HDizgFX/4i4L88j1iFBbUIa0PUZ9NDd0tZ5tVAQr/07sUt/0CtJOs
+	 DIf7qlZ7bNr5nhLVW2Hi4eOXAfEd6dCKEgMKu1iDC8DMDGo0EowEtFbuKZkD8DSF7eQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797776550;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
-	 X-HM-Spam-Status:DKIM-Signature;
-	bh=ziYG6MHD0YesUqa14RI77/tGdLJRCgHFEAxxo9/SqIQ=;
-	b=XniOItaZlKO/yqMJzHKYYPArnk/YHunlFwKYuLV4inQs2Qhk7+6ua6Mw/AqbDvoWhSwB
-	 5mvN44Ckx2vDogq2W8FU3jWusi53L7sKw+MFCzUMoyMnGdHbhQdGJRMI75NAv7EhoTZPD
-	 l0u8sHYiMISGNRz+4N/Q6nXzZfO/jOQ1/mskhVyxawAlsd11TQlaT4q/UAkrcCmiVL7Fj
-	 Pqr7bPUjRVn58PQbiMgVmrTu+Ixiq2BOQr/Z7WvhmPALMUJ3uVIXFi1mqFia7y4TGE8K0
-	 c/JdwHo5yotfL5BjExDz/X+3Rft6HaamRV0dg10Ez6Foo/fFaCo14UZTccocDflkYoQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797782762;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=9AMNTkYYsoq6QxRlHgPy2e295xrxAOc1jPnSZ7dxB2g=;
+	b=OEIHICFLHPA/n2r13wOaImB3T4fMyZXYZxKKyG//pBoOhL2QKeCWQs9SHIap8GrdRcBX
+	 9dtNdMrs9CeKY0tRJ6U9hL0igHXVuh9UNRDEHCcDPEnmcyaaDSudC4JIr7LOg4Ncl/3X/
+	 6G3zh7ap/4BLOI1chA8ZbIlxWBFqHjvAF0NyMbcgNgG7Ws2ktatd3YM2GNpCRQ6tg5g9B
+	 TVNBBXobYRk5NBEdlPuZfahDSQPI+SLmJAr654TDBu12UQee2AB6xvTlD0RDP32B3Z4So
+	 QAkncaDVwy0buX76dSVpnOvP1DImfumMLrwci1K0GutGoHCe2JSeGqwemauVOsmcGuw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=seu.edu.cn;
-	spf=pass smtp.mailfrom=seu.edu.cn;
-	dkim=pass header.d=seu.edu.cn header.i=@seu.edu.cn header.a=rsa-sha256 header.s=default header.b=XxTqjzKx;
-	arc=none smtp.remote-ip=45.254.49.197
-Received: from mail-m49197.qiye.163.com (mail-m49197.qiye.163.com [45.254.49.197])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="phP3/4iC";
+	arc=none smtp.remote-ip=209.85.128.47
+Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C1DC606A325;
-	Sun, 20 Dec 2026 14:22:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8C1DC606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=seu.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=seu.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5EE74606A334
+	for <dmaengine@vger.kernel.org>; Sun, 20 Dec 2026 16:06:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5EE74606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=seu.edu.cn header.i=@seu.edu.cn header.a=rsa-sha256 header.s=default header.b=XxTqjzKx
-Received: from PC-202605011814.localdomain (unknown [222.191.246.242])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 7192aad22;
-	Sun, 20 Dec 2026 22:22:26 +0800 (GMT+08:00)
-From: Runyu Xiao <runyu.xiao@seu.edu.cn>
-To: Vinod Koul <vkoul@kernel.org>
-Cc: Frank Li <Frank.Li@kernel.org>,
-	Atsushi Nemoto <anemo@mba.ocn.ne.jp>,
-	Dan Williams <djbw@kernel.org>,
-	dmaengine@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Runyu Xiao <runyu.xiao@seu.edu.cn>,
-	Jianhao Xu <jianhao.xu@seu.edu.cn>,
-	stable@vger.kernel.org
-Subject: [PATCH v2] dmaengine: txx9dmac: Protect dc->free_list in txx9dmac_terminate_all()
-Date: Sun, 20 Dec 2026 23:22:26 +0900
-Message-Id: <20261220142226.4193379-1-runyu.xiao@seu.edu.cn>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=phP3/4iC
+Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bd8323bf3fso3311525e9.2
+        for <dmaengine@vger.kernel.org>; Sun, 20 Dec 2026 08:06:02 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797782761; x=1798387561; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=9AMNTkYYsoq6QxRlHgPy2e295xrxAOc1jPnSZ7dxB2g=;
+        b=phP3/4iC9UYsbUMdCN62c88ZeeqG2303fFsU3HcIbwFxFFlgmRN4tfyR55cgWGzE+w
+         EUmYEhXQTaNmP4UhOMZtn3BRZwXCPw2qwkveVMIq0goaPYMDAg1By9bTvha4EtPhUTaw
+         Pm4n3GJdt7qTBsCijKSDwpKKjvuvzYTAEcwa/N+D+reWUUeim3AS0ioJpTw0+krGmwJJ
+         24spHgSidh1g0fYn0F9FQhzG8qiTPyoeHalW0LGZFle3YFPyVGB5RYeFnLX63yn9AOAg
+         KLharW0WSthbrnYB9YDcO1UH/jP3WfMaUbZ0vzJGu8TLsz/7NPdU+/cAVuM5tnIfypsP
+         xsuw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797782761; x=1798387561;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=9AMNTkYYsoq6QxRlHgPy2e295xrxAOc1jPnSZ7dxB2g=;
+        b=Jr/KzqHIcz3acQoVB2iapm1Vhy6tnc5aHsNqQ+rdYgzpMllS06WUxm2T/7sFg1Bknk
+         nBEIjNZvOZhaoYynBUNMD6vaIIEay0KdTFbU/x2Jek1Fj+deZXlN9fRCjg2DCu+m7WB/
+         5JI1NS0MQ5jcF2HmCqQj6/x2dPGLGeDnE4NCTeM7vNlkFu0Nul4K5smrvwCEICzz3d0Y
+         0hX+bUkaD5v9Mgb95cciB9hD277jp+aCi1h3zE7gT58kenvxpPrUM8XB0rXveDYMIiH4
+         O8Bc6k0pMiyZJU6NXD4i184Vn5hDOPNFk9vdWp5EJLOeKPwdyS2F5ebo1EsLrzaNd/AM
+         bcig==
+X-Forwarded-Encrypted: i=1; AL+hErGTnigoPRDNvVGoAJyZClU0TbVPOyTR9PCLlceCUVGvfwHCDp0XxgT3SsIPk94gZSa+DhyG+fRpCK4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHLUmHDfLSXot0YUIS/bRg4psbsJVWS/WTpHPYtD4VStw8vnGad
+	DcAbD+XbVOxvb2hInM150MADvSfYaNDoVPLbejK7wE7GB1OQmHBGwTlT
+X-Gm-Gg: AZFdTZconRHkRSoqcEapPjfvnI3/XOqsewrQHXc5g3wvLuPBGB3RXeVRLZEhRrTFSby
+	7ZksDkvpAUsqleEiHqvWJSDsb7JhtfoGQb1/kLOy/ZNsc1jAjpteCtkVJCeX8OHZwoeoLUVwdja
+	rbHP0gMvtJ/WUukhD3FZURwW+U7k44Z0q/b5NWi5SL8Sv5f5wFix8PPbfkRoY31W54sQ3Dhe3VE
+	LljgRJ7y7wZvkxRkLq0PQ4bXNuvVfaj/YnuPcMh+cS6GQLD9vqkUcapWJoUceERiA+CW/2NEaUg
+	OVT4pAo+qn0OhmRL8RNNbiCuM7tb7oQgwWSfbHTndYyvyllpSXc5uXp43WQozz5UGn68aKWoCie
+	b+l6x3OvUqyoDWdtLfEv3dNeXoRvtbxZvbA+da2B5L/5rOHlOGad3a0lIUW0R8yM9J86g+rinrO
+	FVyqD/7bwekKsPS13OHIbaxkP+rWKMITuvpw1Z4wmAsMUs3cK1bq98gSmh4AH2f4qkwpO+mn5Ie
+	iXdnAl2przZZS6MDTzUeKIHctu30Yiytl5YF3/adFcSvN+oOctbU5NlGlsQz6KB9zkWUttMnxmE
+	6TT7i6cTxP9GBcKkUBJvropQnahI9Ea34kqqVKpX6q5NqrhR1tO+AYUzieqy+XFI///krb2QZJV
+	GDCkEgG0oG91JfpEPR7ztVKY3VWYXu3nLqEo=
+X-Received: by 2002:adf:e007:0:20b0:4ef:88e1:cea2 with SMTP id ffacd0b85a97d-4ef88e1cf96mr3491307f8f.2.1797782760441;
+        Sun, 20 Dec 2026 08:06:00 -0800 (PST)
+Received: from ?IPV6:2a02:2f04:a001:5e00:f306:cb5a:d9d2:5de3? ([2a02:2f04:a001:5e00:f306:cb5a:d9d2:5de3])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eee1cd03dasm10251208f8f.55.2026.12.20.08.05.57
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sun, 20 Dec 2026 08:05:59 -0800 (PST)
+Message-ID: <82057631-d47a-4d65-bcc3-08049c8b1d3a@gmail.com>
+Date: Sun, 20 Dec 2026 18:05:56 +0200
 X-Mailing-List: dmaengine@vger.kernel.org
 List-Id: <dmaengine.vger.kernel.org>
 List-Post: <mailto:dmaengine@vger.kernel.org>
@@ -59,90 +93,85 @@ List-Unsubscribe: <mailto:dmaengine+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:dmaengine+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa293d51b4503a1kunme41f1cb2b690a
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDSUJOVkMdQkNLQxkYTxhITVYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlJSUlVSkJKVUlPTVVJT0lZV1kWGg8SFR0UWUFZT0tIVUpLSE
-	pPSExVSktLVUpCS0tZBg++
-DKIM-Signature: a=rsa-sha256;
-	b=XxTqjzKxl3W9eg85QPA/KDBt28sjEUGvV2yrTkEWnwX4EX5GAlSI0WwLdKjNiiAlWGZRQ/OXEi7NRFLyJ+XMqT6AfTIGw2LAHpC6+KwolWtj5m02a/FuA2p79gPdUJuBLYTry8JCGCHHk5RrhyYZo8INopLpl+XvKh4B+3ZGrs4=; s=default; c=relaxed/relaxed; d=seu.edu.cn; v=1;
-	bh=ziYG6MHD0YesUqa14RI77/tGdLJRCgHFEAxxo9/SqIQ=;
-	h=date:mime-version:subject:message-id:from;
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 00/23] arm64: dts: qcom: Add initial support for Camano
+ and the OnePlus Nord CE 4
+To: Aditya Choudhury <mail@inferno0230.in>,
+ Bjorn Andersson <andersson@kernel.org>,
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
+ Vinod Koul <vkoul@kernel.org>, Neil Armstrong <neil.armstrong@linaro.org>,
+ Manivannan Sadhasivam <mani@kernel.org>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Thomas Gleixner <tglx@kernel.org>,
+ Radu Rendec <radu@rendec.net>, Will Deacon <will@kernel.org>,
+ Robin Murphy <robin.murphy@arm.com>, "Joerg Roedel (AMD)" <joro@8bytes.org>,
+ Jassi Brar <jassisinghbrar@gmail.com>, Srinivas Kandagatla
+ <srini@kernel.org>, Amit Kucheria <amitk@kernel.org>,
+ Thara Gopinath <thara.gopinath@gmail.com>,
+ "Rafael J. Wysocki" <rafael@kernel.org>,
+ Daniel Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>,
+ Lukasz Luba <lukasz.luba@arm.com>, Herbert Xu <herbert@gondor.apana.org.au>,
+ "David S. Miller" <davem@davemloft.net>, Robert Marko <robimarko@gmail.com>,
+ Guru Das Srinagesh <linux@gurudas.dev>,
+ Viresh Kumar <viresh.kumar@linaro.org>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ Wesley Cheng <quic_wcheng@quicinc.com>, Frank Li <Frank.Li@kernel.org>,
+ Bartosz Golaszewski <brgl@kernel.org>, Krzysztof Kozlowski
+ <krzk@kernel.org>, Georgi Djakov <djakov@kernel.org>,
+ Ulf Hansson <ulfh@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, linux-phy@lists.infradead.org,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, iommu@lists.linux.dev,
+ linux-pm@vger.kernel.org, linux-crypto@vger.kernel.org,
+ linux-usb@vger.kernel.org, dmaengine@vger.kernel.org,
+ linux-mmc@vger.kernel.org,
+ Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
+ Abel Vesa <abel.vesa@oss.qualcomm.com>,
+ Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+References: <20261218-sm7550-soc-id-v1-v3-0-33971f121835@inferno0230.in>
+Content-Language: en-US
+From: Andrei-Lucian Bogza <andreilucianbogza@gmail.com>
+In-Reply-To: <20261218-sm7550-soc-id-v1-v3-0-33971f121835@inferno0230.in>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-In txx9dmac_terminate_all(), dc->lock is released before looping over
-the spliced descriptor list and calling txx9dmac_descriptor_complete(),
-which modifies chan->completed_cookie and splices descriptors back onto
-dc->free_list without holding dc->lock. This races with concurrent
-txx9dmac_desc_get(), txx9dmac_desc_put(), and tasklet descriptor
-completion.
+Hi Aditya,
 
-Holding dc->lock across txx9dmac_descriptor_complete() would risk a
-recursive spinlock deadlock if a client completion callback or
-dma_run_dependencies() submits a transfer or queries channel status on
-the same channel. Instead, unmap each descriptor and complete its
-cookie under dc->lock before unlocking (so cache invalidation precedes
-advancing completed_cookie on non-coherent TXx9 platforms), then for
-each detached descriptor invoke the completion callback and
-dma_run_dependencies() outside dc->lock before returning the descriptor
-to dc->free_list via txx9dmac_desc_put().
+I tested v3 on a second SM7550 phone, the Motorola Edge 50 Pro, with a
+board file on top of camano.dtsi (not posted yet) and your clk v2,
+pinctrl v4, rpmhpd, interconnect v2, remoteproc v2 and UFS binding v3
+series, on next-20261210.
 
-This issue was found by a static analysis tool and validated by manual
-code inspection (not reproduced at runtime; no TXx9 hardware was
-available). An LLM assisted with this patch.
+It boots to a full userspace from UFS. GCC, RPMh clocks, TCSR, TLMM, PDC,
+SMMU, IPCC, AOSS, SPMI, SCM, GPI DMA, both BWMONs, cpufreq-hw and both
+TSENS blocks probe, all eight CPUs come up, USB 2.0 works in peripheral
+mode, the four remoteprocs boot, and suspend to RAM with an RTC wake-up
+after 30 s resumes cleanly. I did not test perf, QCE or ICE.
 
-Compile-tested only (ARCH=mips 64-bit rbtx49xx_defconfig +
-CONFIG_TXX9_DMAC W=1 build of drivers/dma/txx9dmac.o with Clang 21.1.8,
-zero warnings).
+Tested-by: Andrei-Lucian Bogza <andreilucianbogza@gmail.com> # Motorola Edge 50 Pro
 
-Fixes: ea76f0b37592 ("DMA: TXx9 Soc DMA Controller driver")
-Cc: stable@vger.kernel.org
-Signed-off-by: Runyu Xiao <runyu.xiao@seu.edu.cn>
----
-Changes in v2:
-- Call dma_descriptor_unmap() before dma_cookie_complete() under
-  dc->lock so cache invalidation completes before completed_cookie
-  advances on non-coherent TXx9 platforms.
-- Preserve the original callback-before-dependencies order by invoking
-  dmaengine_desc_callback_invoke() before dma_run_dependencies() and
-  txx9dmac_desc_put().
-- Link to v1: https://lore.kernel.org/all/20261220134236.4173393-1-runyu.xiao@seu.edu.cn/
+Two things I ran into on this phone. Neither is a bug on the OnePlus:
 
- drivers/dma/txx9dmac.c | 17 +++++++++++++++--
- 1 file changed, 15 insertions(+), 2 deletions(-)
+1. Node labels. The Motorola bootloader applies a Gunyah device tree
+   overlay at boot that targets the labels "firmware" and "arch_timer",
+   and it refuses to start the kernel if they are missing. camano.dtsi
+   has both nodes without a label. Could you add them?
 
-diff --git a/drivers/dma/txx9dmac.c b/drivers/dma/txx9dmac.c
-index 04de7f7ef31d8..d6e160f7958d8 100644
---- a/drivers/dma/txx9dmac.c
-+++ b/drivers/dma/txx9dmac.c
-@@ -904,11 +904,24 @@ static int txx9dmac_terminate_all(struct dma_chan *chan)
- 	list_splice_init(&dc->queue, &list);
- 	list_splice_init(&dc->active_list, &list);
- 
-+	list_for_each_entry(desc, &list, desc_node) {
-+		dma_descriptor_unmap(&desc->txd);
-+		dma_cookie_complete(&desc->txd);
-+	}
-+
- 	spin_unlock_bh(&dc->lock);
- 
- 	/* Flush all pending and queued descriptors */
--	list_for_each_entry_safe(desc, _desc, &list, desc_node)
--		txx9dmac_descriptor_complete(dc, desc);
-+	list_for_each_entry_safe(desc, _desc, &list, desc_node) {
-+		struct dmaengine_desc_callback cb;
-+		struct dma_async_tx_descriptor *txd = &desc->txd;
-+
-+		list_del(&desc->desc_node);
-+		dmaengine_desc_get_callback(txd, &cb);
-+		dmaengine_desc_callback_invoke(&cb, NULL);
-+		dma_run_dependencies(txd);
-+		txx9dmac_desc_put(dc, desc);
-+	}
- 
- 	return 0;
- }
--- 
-2.34.1
+	firmware: firmware {
+	arch_timer: timer {
 
+   The overlay also expects the SCM node to be named "qcom_scm"; I keep
+   that part in my board file.
+
+2. Reserved memory. The stock Motorola memory map differs from
+   camano.dtsi in three places:
+     - ADSP: 0x2400000 in size on Motorola, 0x2900000 in camano.dtsi
+     - camera: at 0x9e600000 on Motorola, 0xa1b00000 in camano.dtsi
+     - rmtfs: allocated dynamically on Motorola, fixed at 0xd4a80000 in
+       camano.dtsi
+   I override adsp_mem from the board file and that works, so nothing
+   needs to change for me. I mention it because these three look like
+   vendor choices rather than SoC properties.
+
+The test setup and this report were prepared with the help of an AI
+coding assistant (Claude); the results are from the device.
