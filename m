@@ -1,56 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797763204;
-	b=xvApQ4+Dz+caz/jwt9ElgElrIwejQueH6aB4xRj6cKkDRZ2zzYZVmLa83XxJPazOLZQh
-	 XoVlCV2TcoTwh5WmU9+q/nOku911mKi39teguO+JurK41NkI1y0eIBo+47prpK25bGrZe
-	 PxEv0ffEMxoEnjNX6E1mKKY2gcI7fxGp5fkoLp+Iv5lnZvwo8/FY+3LWPShhupNhXq7Xv
-	 QBNCcd9njMQnvsFOlquKauQcEOpD5eNUxEe4NxFYpBJGGhpj4yaB5qhH3pE/XNeFmL/bE
-	 6TztzYuSPcoCP1IW2jTJS2amr8bm7PjGCo1t8f7vv0tQGzwSl0EJm5cDQrxKT3Ls5+A==
+	t=1797769281;
+	b=pkYmiVoVxZ49JCUd8FRVvq8B7OOlYFWPAuqb7k2aVtEkI0l6gXabyvqSQa7wNj5ky+Ka
+	 iIPDrmKh5VVDnVGxUnX+ChUxOVtiD6oaljX5EL+8o+3PRHqMnOdm8VPPMrNN3hC4T0hfw
+	 gFM3JuIW9oqidhzcrltzk+tpP+uypctEfFHM3MJ31lFvYW6t0nn9FhTK2cVqNWVvQWZTD
+	 +NkWG/Fko7bvWoBm/ns3nhLrtoSmQYSn03G5nBCu+tCW+NKuPno5pq8aVOl+RqK+gqvnP
+	 iH0zxZRQPIPA6Gv7cZRCI0Jkk9hZXUxqbUlrrkS+qXzgSqnKwErufzDm28V+5jvltLw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797763204;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=FjHmCVjXjFHmsozlbpf+WGcF0e2TqJmiyEYgvV23Xtc=;
-	b=pe7HpUdKmB7hiCm802PzvB0xME4IN4rvLFgswi9vzWZb5TTOqYsy1sHL3iK/x3ovrmur
-	 9RVLqp4WcboScrfiryVVgvo+/ILUYX+kMH30HgHEkECrgbm88ahPqLShUUEuj909lZgWg
-	 FsPUdZLBJPCaG2eRxd/tvz2eOqoVtcBuZIb4HEqYkBT6bHBYygaGUG/6zkutUDJU4+rmo
-	 zCS5Xw7hZv/dEhuzTp9QV1nZoNEKoY+37ZrT53VGeKLpIrQebHBTHSu5+z5qOhwDJvLyn
-	 V+Gc0+du6ovHMMvyoKpLE2mkhbvwH9vi3nJpu/95VDDyoPMuvYAvmJc9+TzD6eRQEGw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797769281;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=8DFpTT0LUZQtq0Yp2U68ckK3PixVGc4q/VFDmJYVNAU=;
+	b=qUjP9RsCAmPLrZk4z/E5AwUxn+tXJSYuspG23BP9ywjub2iwNneGdnAjD/mCsOCl5DXB
+	 ktgbZnmB/FolgxmwfMUGd1VpmPlJsiptgg4D1B9uPY10sUrsbxslYui/NiTGRwVXOcpYo
+	 lRYO1LkLF3pbR30xFdLm7woh/qS3MMU1pK/qHoA7JH1nRgPchI1V8ywJ6NUn9lPn+n36D
+	 1y3/mlOf7Vk1/47sXWN8HFK1mvSaJX7jHRHgMIFQDZGnYkoR+nJVroWmayiG2Kl7YuBBI
+	 x1rNxF2PY6g81d3dVo7h6ina0rHu9BtoEg7LhdnhgrLyULW0ubFe0cwuYt4kNEIDnHw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eC9UkTep;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jrpZaRaC;
+	arc=none smtp.remote-ip=209.85.222.54
+Received: from mail-ua1-f54.google.com (mail-ua1-f54.google.com [209.85.222.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B127A606A325
-	for <dmaengine@vger.kernel.org>; Sun, 20 Dec 2026 10:40:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B93DC606A325
+	for <dmaengine@vger.kernel.org>; Sun, 20 Dec 2026 12:21:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B93DC606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eC9UkTep
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3E0791F000D9;
-	Sun, 20 Dec 2026 10:40:04 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797763204;
-	bh=FjHmCVjXjFHmsozlbpf+WGcF0e2TqJmiyEYgvV23Xtc=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=eC9UkTepJAILjfj+KxKqXfjlv7njd6fyYIIlYL7fz5TE/CCRdaelp2pF0Or7ixvwK
-	 CGdjvYKToc86/QY0i6Gz18QgJPOpX3fvJVZf8pA97rm6saRWHJwEgFjCqpDIF4EWN/
-	 fkDXGDOQePPOQ5iZY9Dv9llnCJhYhjSL29QF6xRbjniMwciPMCMwCbvzhuHByvSwQP
-	 m7Yx8wkrYXSpUO4Y7P7oSn+qscw3MoxFxb62+lOyJao+3hw7yIIa2lXGoWEiJopg3w
-	 D4+5d0Uh196FQzu0Dl5jZl57yvmjPmWRgtLJnebDKWr7GiVim6LtSHuze8f61WEi+c
-	 Gq6+6C8evkVYw==
-Message-ID: <sashiko-outbox-280269@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] dmaengine: qcom: gpi: Avoid devm_request_irq() in
- IRQ/tasklet context
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Runyu Xiao" <runyu.xiao@seu.edu.cn>
-Cc: dmaengine@vger.kernel.org, vkoul@kernel.org, Frank.Li@kernel.org
-In-Reply-To: <20261220102716.4083259-1-runyu.xiao@seu.edu.cn>
-References: <20261220102716.4083259-1-runyu.xiao@seu.edu.cn>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jrpZaRaC
+Received: by mail-ua1-f54.google.com with SMTP id a1e0cc1a2514c-996eeadfbeaso2130272241.3
+        for <dmaengine@vger.kernel.org>; Sun, 20 Dec 2026 04:21:20 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797769280; x=1798374080; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=8DFpTT0LUZQtq0Yp2U68ckK3PixVGc4q/VFDmJYVNAU=;
+        b=jrpZaRaCpRrK7/ircMP8Iy2ichiRPsvcn/7T83qJWD4M14j5yHNOhVI6XdONuR8HWQ
+         0Q4lrZadpFwgy2C+G13eDGERv+y3l0lwL/9/CEVh51JUv+p/Gzrcm2rjuAee/iVTALM/
+         IkgwHEX7VglUHQZ5hA42FdCuRakomLiItjuosutHICUmjr7xGgZxknm2EULyn4qb+jYW
+         KcG6IyjY9o/3QAb9ubkCccv8ijFhR6AXd+GBMLRuJmhjHaZNoYvjcMJS90MdwI02GPJ/
+         4KLmen0XsyCXNcdbT2zGL1rE54S994U72zSiPSGkMSr5x+9+UTUor3eVw/ESAD9o6mpP
+         DbXg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797769280; x=1798374080;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=8DFpTT0LUZQtq0Yp2U68ckK3PixVGc4q/VFDmJYVNAU=;
+        b=ioeMFK11X/OCXKZ8pOsTVUbiyf9rh3C+fDBODDq3yksCuV4kCV3+hXoPSpMZqQ8O/i
+         r6Jlug9nXDv2dv7IaWVstshO/R+oPv4l5UPKOeF+lqeP01WGYyr27T6cR6mWTJ5f/0aC
+         bNipYVzTxLLUi0Rn7pjN5hNxwSGPXxF6t4dg7R4zK0yf41JtNQa/zuamB2hs8025SGd2
+         b23vv09Iz0v0PSYMNEtRjIpkjxXKCHv0Uv/6ltIzsj8MbinidA9gse03H4M7QY6aKz3o
+         ESSp7YOG+TXFMfkZnxlRMZn1ZnFDx+0l+pmrHV7X3qJUUDePHgD/I/L0IT15vCtOMFPB
+         j2zg==
+X-Gm-Message-State: AB4q+uErK9o/KbTNkz2jqWTabEGu00F00AKc6lYnu47R+vd78H9X7nnS
+	lGFipTTHxFTS3t96vx2XwMnyrkhEql1o08EXRe/mAY7p3Cidug5QDOmu
+X-Gm-Gg: AZFdTZdlmWljRvUSIqIdIxBg/GPqg5jRS/lyuPAQ4O48EDio9GKG/nuKOwlFAO1jJw3
+	7VNCIkdzOObBk0EpDM82XLJ2vv7Uhwy/bJ9kFDWNPiTdOwCXpAyuQKWZ4DJF+vd5nPmlGljPD4K
+	nchL/fE6/5UOtKw6wtzq8zoB4Cm/Xl0NcB6/qQNcMsFug+qOkT2dg8J1swDH3sMSAPQ5e4NVnLJ
+	lRqlzg+7Sg0ZyDSwUP8vbSaTppsjLkbMs4a0Ct1ZzaXTcAW8CaKoU/l1Amw/fDJV94UFi1yw6FA
+	isxWEDtNPS7aVAUF3NirBkSURnkl49cxbUNFrpsxTBwT+VsdPFahjnDphkO89C7/z6xAMZLmUR7
+	NPUizIMvduUVpUI62oWSfKGhg+JD6TwprWkekC7ajySt1nGhTOStfAZLHSqsLqExSl4M+fZW9/o
+	Hev/fH3zyAns8mjBjc96+sqCzgiYSb4HF8Q5ZmNeTsdM0FkpP1nT09FrA3thMBdXPzw7NDY5ksg
+	X9hwm1FIXapAeST1LR2PbnQEgkHpysbeohmAwFqMmCd9yhDLPIJgN68JUIHTRSoKc2O6x6AYHST
+	fDyrU/oU380D0wxgjj8iDJ8TGlb0vl8MAJRYD0td5ZsHLxmtLVv1Tu+7ANwPwCHd9i1Yp9mvWln
+	WXwC1gfz6/lezgLCdrFOLUxfA7V5GEDeKcZftyjETiGd7Z+vyBJIC0bm6Pvqh/50cqI1FSo3d8C
+	p9v/EiZdSpByRgBVnEEdNVQA==
+X-Received: by 2002:a05:6102:5805:b0:7dd:7f71:ac83 with SMTP id ada2fe7eead31-7dd9093088bmr1159543137.27.1797769279677;
+        Sun, 20 Dec 2026 04:21:19 -0800 (PST)
+Received: from instance-20261220-120427.us-east1-b.c.kerneles-bugger-518311.internal (31.152.196.104.bc.googleusercontent.com. [104.196.152.31])
+        by smtp.gmail.com with ESMTPSA id ada2fe7eead31-7dd9087b5d9sm1243108137.4.2026.12.20.04.21.19
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 20 Dec 2026 04:21:19 -0800 (PST)
+From: David Maximiliano Hermitte <davemadmaxxx@gmail.com>
+To: kelvin.cao@microchip.com,
+	logang@deltatee.com,
+	vkoul@kernel.org
+Cc: dmaengine@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	David Maximiliano Hermitte <davemadmaxxx@gmail.com>
+Subject: [PATCH v2] dmaengine: switchtec_dma: check ioremap() and put device on error
+Date: Sun, 20 Dec 2026 12:21:06 +0000
+Message-ID: <20261220122106.4009-1-davemadmaxxx@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: dmaengine@vger.kernel.org
 List-Id: <dmaengine.vger.kernel.org>
 List-Post: <mailto:dmaengine@vger.kernel.org>
@@ -60,184 +97,51 @@ List-Unsubscribe: <mailto:dmaengine+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:dmaengine+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Sun, 20 Dec 2026 10:40:03 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [High] dmaengine: qcom: gpi: CNTXT_INTSET=3D0 sets MSI mode instead of
-  masking IRQs
-- [Medium] dmaengine: qcom: gpi: early IRQ in gpi_config_interrupts()
-  desyncs IRQ mask
-- [Low] dmaengine: qcom: gpi: missing MMIO readback flush in
-  gpi_config_interrupts()
-- [Low] dmaengine: qcom: gpi: gpi_config_interrupts() mixes sleeping and
-  atomic paths
---
+Fix two error-handling bugs in switchtec_dma_create():
 
-commit fd7c98a3ca301be295396c0ede90330f7de0b381
-Author: Runyu Xiao <runyu.xiao@seu.edu.cn>
+1. The return value of ioremap() for swdma_dev->bar is not checked for
+   NULL before dereferencing it in readw(). Return -ENOMEM and free
+   swdma_dev if ioremap() fails.
+2. dma->dev takes a reference via get_device(&pdev->dev), which is
+   normally dropped in switchtec_dma_release(). If
+   dma_async_device_register() fails, switchtec_dma_release() is never
+   called and err_chans_release_exit leaks the device reference. Call
+   put_device(&pdev->dev) in the error path.
 
-dmaengine: qcom: gpi: Avoid devm_request_irq() in IRQ/tasklet context
+Fixes: d9587042b50f ("dmaengine: switchtec-dma: Introduce Switchtec DMA engine skeleton")
+Signed-off-by: David Maximiliano Hermitte <davemadmaxxx@gmail.com>
+---
+Changes in v2:
+- Add Fixes tag (suggested by Sashiko AI review).
 
-This commit reorders gpi_config_interrupts() so the MASK_IEOB_SETTINGS
-branch returns early without calling devm_request_irq().  In the default
-initialization path, it writes 0 to GPII_n_CNTXT_INTSET before requesting
-the IRQ, initializes gpii->cntxt_type_irq_msk and gpii->configured_irq
-before programming the masks, and writes 1 to GPII_n_CNTXT_INTSET last.
+Found by static analysis; compile-tested only.
 
-> diff --git a/drivers/dma/qcom/gpi.c b/drivers/dma/qcom/gpi.c
-> index 8232ec71e97d0..8354e03dd766d 100644
-> --- a/drivers/dma/qcom/gpi.c
-> +++ b/drivers/dma/qcom/gpi.c
-> @@ -613,17 +613,6 @@ static int gpi_config_interrupts(struct gpii *gpii, =
-enum gpii_irq_settings setti
+ drivers/dma/switchtec_dma.c | 5 +++++
+ 1 file changed, 5 insertions(+), 0 deletions(-)
 
-[ ... ]
-
->  	if (settings =3D=3D MASK_IEOB_SETTINGS) {
->  		/*
->  		 * GPII only uses one EV ring per gpii so we can globally
-> @@ -635,35 +624,49 @@ static int gpi_config_interrupts(struct gpii *gpii,=
- enum gpii_irq_settings setti
->  			gpii->cntxt_type_irq_msk &=3D ~(GPII_n_CNTXT_TYPE_IRQ_MSK_IEOB);
->  		gpi_update_reg(gpii, GPII_n_CNTXT_TYPE_IRQ_MSK_OFFS(gpii->gpii_id),
->  			       GPII_n_CNTXT_TYPE_IRQ_MSK_BMSK, gpii->cntxt_type_irq_msk);
-
-[ ... ]
-
-> +		return 0;
-> +	}
-
-[Severity: Low]
-Now that the MASK_IEOB_SETTINGS branch returns early, it shares no code with
-the default initialization path.  The atomic callers gpi_process_ieob() and
-gpi_ev_tasklet() ignore the return value, while gpi_ch_init() passes a dummy
-mask argument of 0 just to reach the sleeping devm_request_irq() path.
-Splitting MASK_IEOB_SETTINGS into a dedicated void helper would remove the
-unused arguments and the atomic-to-sleeping call-graph edge.
-
-> +
-> +	gpi_update_reg(gpii, GPII_n_CNTXT_INTSET_OFFS(gpii->gpii_id),
-> +		       GPII_n_CNTXT_INTSET_BMSK, 0);
-> +	gpii->cntxt_type_irq_msk =3D enable;
-> +
-> +	if (!gpii->configured_irq) {
-> +		ret =3D devm_request_irq(gpii->gpi_dev->dev, gpii->irq,
-> +				       gpi_handle_irq, IRQF_TRIGGER_HIGH,
-> +				       "gpi-dma", gpii);
-> +		if (ret < 0) {
-> +			dev_err(gpii->gpi_dev->dev, "error request irq:%d ret:%d\n",
-> +				gpii->irq, ret);
-> +			return ret;
-> +		}
-> +		gpii->configured_irq =3D true;
->  	}
-
-[Severity: Low]
-Does gpi_update_reg() guarantee the hardware write reaches the GPII
-peripheral before devm_request_irq() unmasks the GIC line?
-
-gpi_update_reg() uses writel_relaxed(), which is a posted write on ARM64
-Device-nGnRE mappings.  Even once the interrupt masks are cleared before
-devm_request_irq(), an MMIO readback from the GPII register is needed to
-flush the write before unmasking the IRQ at the GIC.
-
-In addition, when gpii->configured_irq is already true and devm_request_irq=
-()
-is skipped, no wmb() orders gpii->cntxt_type_irq_msk =3D enable before the
-subsequent writel_relaxed() mask writes.
-
-> =20
-> -	gpii->configured_irq =3D true;
-> +	gpi_update_reg(gpii, GPII_n_CNTXT_TYPE_IRQ_MSK_OFFS(gpii->gpii_id),
-> +		       GPII_n_CNTXT_TYPE_IRQ_MSK_BMSK, enable);
-
-[Severity: Medium]
-Can an early IEOB interrupt right after devm_request_irq() desynchronize
-gpii->cntxt_type_irq_msk from hardware and schedule gpi_ev_tasklet() before
-the event ring is initialized?
-
-gpi_ch_init() sets gpii->pm_state to PREPARE_HARDWARE (making
-REG_ACCESS_VALID true) and drops pm_lock before calling
-gpi_config_interrupts() and gpi_alloc_ev_chan().  Because devm_request_irq()
-is called without IRQF_NO_AUTOEN or prior masking:
-
-CPU0                              CPU1 (<hardirq>)
-gpi_ch_init()
-  pm_state =3D PREPARE_HARDWARE
-  gpi_config_interrupts()
-    cntxt_type_irq_msk =3D enable
-    devm_request_irq()
-                                  gpi_handle_irq()
-                                    gpi_process_ieob()
-                                      gpi_config_interrupts(..., 0)
-                                        cntxt_type_irq_msk &=3D ~IEOB
-                                        write TYPE_IRQ_MSK (IEOB=3D0)
-                                      tasklet_hi_schedule(&ev_task)
-    write TYPE_IRQ_MSK =3D enable   <-- re-enables IEOB in hardware
-
-Writing the constant enable clobbers the IEOB mask cleared by
-gpi_process_ieob(), leaving gpii->cntxt_type_irq_msk with IEOB cleared while
-hardware has IEOB enabled, and lets gpi_ev_tasklet() run before
-gpi_alloc_ev_chan() configures the event ring.
-
-> +	gpi_update_reg(gpii, GPII_n_CNTXT_SRC_IEOB_IRQ_MSK_OFFS(gpii->gpii_id),
-> +		       GPII_n_CNTXT_SRC_IEOB_IRQ_MSK_BMSK,
-> +		       GPII_n_CNTXT_SRC_IEOB_IRQ_MSK_BMSK);
-> +	gpi_update_reg(gpii, GPII_n_CNTXT_SRC_CH_IRQ_MSK_OFFS(gpii->gpii_id),
-> +		       GPII_n_CNTXT_SRC_CH_IRQ_MSK_BMSK,
-> +		       GPII_n_CNTXT_SRC_CH_IRQ_MSK_BMSK);
-> +	gpi_update_reg(gpii, GPII_n_CNTXT_SRC_EV_CH_IRQ_MSK_OFFS(gpii->gpii_id),
-> +		       GPII_n_CNTXT_SRC_EV_CH_IRQ_MSK_BMSK,
-> +		       GPII_n_CNTXT_SRC_EV_CH_IRQ_MSK_BMSK);
-> +	gpi_update_reg(gpii, GPII_n_CNTXT_GLOB_IRQ_EN_OFFS(gpii->gpii_id),
-> +		       GPII_n_CNTXT_GPII_IRQ_EN_BMSK,
-> +		       GPII_n_CNTXT_GPII_IRQ_EN_BMSK);
-> +	gpi_update_reg(gpii, GPII_n_CNTXT_GPII_IRQ_EN_OFFS(gpii->gpii_id),
-> +		       GPII_n_CNTXT_GPII_IRQ_EN_BMSK, GPII_n_CNTXT_GPII_IRQ_EN_BMSK);
-> +	gpi_update_reg(gpii, GPII_n_CNTXT_MSI_BASE_LSB_OFFS(gpii->gpii_id), U32=
-_MAX, 0);
-> +	gpi_update_reg(gpii, GPII_n_CNTXT_MSI_BASE_MSB_OFFS(gpii->gpii_id), U32=
-_MAX, 0);
-> +	gpi_update_reg(gpii, GPII_n_CNTXT_SCRATCH_0_OFFS(gpii->gpii_id), U32_MA=
-X, 0);
-> +	gpi_update_reg(gpii, GPII_n_CNTXT_SCRATCH_1_OFFS(gpii->gpii_id), U32_MA=
-X, 0);
-> +	gpi_update_reg(gpii, GPII_n_ERROR_LOG_OFFS(gpii->gpii_id), U32_MAX, 0);
-> +	gpi_update_reg(gpii, GPII_n_CNTXT_INTSET_OFFS(gpii->gpii_id),
-> +		       GPII_n_CNTXT_INTSET_BMSK, 1);
-
-[Severity: High]
-Does writing 0 to GPII_n_CNTXT_INTSET_OFFS actually disable interrupts, or
-does it switch the controller to MSI mode?
-
-GPII_n_CNTXT_INTSET_OFFS is the interrupt type register, where bit 0 selects
-wired IRQ (1) versus MSI (0), as in the sibling GSI driver for the same
-hardware block:
-
-drivers/net/ipa/gsi.c:gsi_irq_setup() {
-    ...
-	/* Writing 1 indicates IRQ interrupts; 0 would be MSI */
-	reg =3D gsi_reg(gsi, CNTXT_INTSET);
-	iowrite32(reg_bit(reg, INTYPE), gsi->virt + reg_offset(reg));
-
-	/* Disable all interrupt types */
-	gsi_irq_type_update(gsi, 0);
-    ...
-}
-
-Writing 0 leaves GPII_n_CNTXT_TYPE_IRQ_MSK_OFFS and the source masks unmask=
-ed
-across devm_request_irq(), then unmasks all interrupt registers while in MSI
-mode before MSI_BASE_LSB/MSB are zeroed and wired IRQ mode is restored.  An
-interrupt firing in that window can trigger stray MSI DMA writes to stale or
-address-0 targets or be lost.
-
-Zeroing MSI_BASE, setting INTSET to 1, and clearing TYPE_IRQ_MSK and the
-source masks before devm_request_irq() (or passing IRQF_NO_AUTOEN) would ke=
-ep
-interrupts quiesced across registration.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261220102716.4083=
-259-1-runyu.xiao@seu.edu.cn?part=3D1
+diff --git a/drivers/dma/switchtec_dma.c b/drivers/dma/switchtec_dma.c
+--- a/drivers/dma/switchtec_dma.c
++++ b/drivers/dma/switchtec_dma.c
+@@ -1262,6 +1262,10 @@
+ 
+ 	swdma_dev->bar = ioremap(pci_resource_start(pdev, 0),
+ 				 pci_resource_len(pdev, 0));
++	if (!swdma_dev->bar) {
++		kfree(swdma_dev);
++		return -ENOMEM;
++	}
+ 
+ 	RCU_INIT_POINTER(swdma_dev->pdev, pdev);
+ 
+@@ -1330,6 +1334,7 @@
+ 	return 0;
+ 
+ err_chans_release_exit:
++	put_device(&pdev->dev);
+ 	switchtec_dma_chans_disable(pdev, swdma_dev);
+ 	switchtec_dma_chans_release(pdev, swdma_dev);
+ 	switchtec_dma_chans_free(swdma_dev);
+-- 
+2.43.0
