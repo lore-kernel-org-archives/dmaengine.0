@@ -1,57 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873227;
-	b=r3vCU2MoslBgVD0XWe7bJ3WVPowr0UWWWPHWlro73cWAtBkLDKCCjSuCfSxPZy3F701P
-	 97J0Zf1OQILPGt+li1Z9KeSym5N4pUaG/js+Pi7BfNqY+ajnLitRjWDWzsCFg890Gipfg
-	 labl38l1/IJv1EuDzdyXL6QK8qttSwVd/Szau/A6pH7Xyl4np+D7Vhu/RR6ovftEGumTY
-	 y9iajHRf88hQmiYCyZIU0NIUMWDxxeQ3k9VtJseB6XV0uu+OCTQhpZjBcXggaHIa43+4v
-	 8EnE8LhYAVo0kDeHlgK0Io03GNLFnVwyZHUWmLdHGdW7FaZmgyBvhkkU89y9XjzYkeg==
+	t=1797873373;
+	b=sJui7dUJ3XmKKRLUVeUJW3KY6yHFrAiK+YDaXyeHPJL84WbNNaLbTPS+/JTjvzfgN5ix
+	 34yZABKDkc/5Kr1FR9vdWREmIZZ/E0/5fx+5k+SHW8+q8skh6q5h/0xfX5Y+Bqj6u3dLG
+	 ixDnRuheis5cl34IyjQPslIBBYwl2h5GuQCI/OCDnmbVcsKfZ9VA3Jd7WlwH7LlikybVv
+	 3SRZ7Twf3nidvdRc0V6DCjajs3XB9FGDDMyumWe//Orj0qKQqPU3TtFvUauNP2mJLYrD3
+	 yBeaDVomu7YQcvCmuxFQdK9ylxCobQn/+fzk/iFC3CVyILZtt/1JSfSIcgwaZw6jr+g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873227;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873373;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=F/UYd5RrGScd0qsVRGgcyAdvixtDoE7hLuikI7go/Kc=;
-	b=PpimdrJLKQn6DGXos1+1wVod8+DaaKN1p/F1mn52KWTm6B9LswqN8M5SbDeCv6tFuEev
-	 Z/f6GFuT9EJFnzDp79eYtUIkuXtk6V8XK6ikQyv9lskqZB1JnYrO3xrJprKBw72+a+o2L
-	 G6rQ+9uLTXjIu6SG213BPGgkyEb07eWChWi07l7CyQQHLEG8cr+msIjoidY8OKvNHAmEl
-	 w5IwkoU/RGeix+msLU+F227SuLCRvUcb/Rn6aXWIbvtMuU1x3jalBzZX7pESDiRp8MFdJ
-	 p8a3IE1U412syA+76cqkxSEi5dXbC4mgyrALyqBpTvFMbMe9ROwyVbJewHXderGcrDg==
+	bh=VuVtBhdqVt+K5WEXsDL2kyEtfW0Ku4ngaWkU52nBWmU=;
+	b=tGXehRCE0Q7L6W5XksaHqqEcSyELHZx5iMAvGDK6/N7oVupWXNPYlZTRNdMJHdqQRAgI
+	 uSebbGYzN+XkAGLnTlEimUBQSDGqB4GuQfu8owXTWGAg+em3jzJb8MBmG/L122Toj5Dgj
+	 rmvYStaSCmXaeepiETwP/+Fmj0NWsqB2rumISHD1wUWBJBwtEA9HFXj1ZAZsy+/TvHPWy
+	 ODwVAPUgcGwamAwrVNu92z5VakoQ8EffhXDeDf88Lo8BWn6Bg3IqY6YcAUnQBcBvCXv4Q
+	 tAhxjH5mTNkhZjwUv8EdPPh+rJ8tzVlaBSPBur/gDV9fitqmVwoItPQ67XZN2MKvVSg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WQpOhmt2;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZD1ybroa;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3940A606A6AD;
-	Mon, 21 Dec 2026 17:13:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 297C1606CB91;
+	Mon, 21 Dec 2026 17:16:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WQpOhmt2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BE4E81F000DB;
-	Mon, 21 Dec 2026 17:13:45 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZD1ybroa
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F06611F000D9;
+	Mon, 21 Dec 2026 17:16:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873226;
-	bh=F/UYd5RrGScd0qsVRGgcyAdvixtDoE7hLuikI7go/Kc=;
+	s=k20260515; t=1797873372;
+	bh=VuVtBhdqVt+K5WEXsDL2kyEtfW0Ku4ngaWkU52nBWmU=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=WQpOhmt2pS2DDbMJ+m5hhRMB7UaG3Afc67KgIXzm61qLer+zczOGLmq3jaXs/+BGD
-	 HEt8mbtHg0umc6KXrKSXS/kEYXecu1x185KC5s6bagJM3mdav3Sm7ncuJyP6k+a/tV
-	 aHkSBSLkso31d2xQ4OO5Q0z1LGP5MSFpVokRPTO0xVS/3wIC0O6KMIgV7ANu4ByHZ/
-	 8ELG4NnC1OEL+lh9jSr32ImCZ+tDkwITKPy+YN9wuql0S0/la+8sI0ihWlQgOMANYB
-	 vZ2sbpqfEbY1oUYUL4ERy2lHBpfqH0ec84oN5Oexg7FaqBtuxoLzLJ+P2N00zab7k5
-	 qWjrjMpFwvnbQ==
+	b=ZD1ybroaCXIwMhGXjLZr+PI5Q1yuofSTyfTtxo1F6HkGzTKatar0u/h32/VYt3kS6
+	 dnvF7lRZuCmgmSpVwf1jXEBT8KhXvwLXnxaqNnSaMtmUd7ETMOU6+ar0tfM02rlpGE
+	 EisQy76gMkJWIz/Av2dmHeVgnHHZ7WjT3F2z4ffVeg+r/SYsDc+tLFrhpNxzKAcG5f
+	 8U9/JT1MWQq3wvwXCz6S79dwuX0ix3dZpnwMQdMOuVbxPqIJl5dVuqiTMa3hBvyhAm
+	 ZtLpNT1+YyhLooIzzPqi8gzQHMn0Moi6Pu0IYzdqvxZs9alK3GbgJA2v/RDZ3n6gGy
+	 zE4UVDUVDIcsQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Rosen Penev <rosenp@gmail.com>,
+Cc: Logan Gunthorpe <logang@deltatee.com>,
+	Sashiko <sashiko-bot@kernel.org>,
 	Frank Li <Frank.Li@nxp.com>,
 	Vinod Koul <vkoul@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
 	dmaengine@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] dmaengine: bestcomm: gen_bd: fix out-of-bounds access in PSC parameter lookup
-Date: Mon, 21 Dec 2026 11:48:52 -0500
-Message-ID: <20261221171316.1184659-17-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3] dmaengine: switchtec-dma: fix use-after-free of swdma_dev in remove()
+Date: Mon, 21 Dec 2026 11:50:11 -0500
+Message-ID: <20261221171316.1184659-96-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -70,301 +71,304 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Rosen Penev <rosenp@gmail.com>
+From: Logan Gunthorpe <logang@deltatee.com>
 
-[ Upstream commit a8d1f582fae8231bd0cf66164ef140cd410382d4 ]
+[ Upstream commit 9f744689c49defa61238836829202d1473da2ea5 ]
 
-The bcom_psc_params[] array has 6 entries (indices 0-5), but
-bcom_psc_gen_bd_rx_init() checked against MPC52xx_PSC_MAXNUM which can
-be 12 when CONFIG_PPC_MPC512x is set, allowing indices 6-11 to pass
-and read past the array. The tx init function had no bounds check at
-all.
+dma_async_device_unregister() can drop the last reference on dma_dev
+and free swdma_dev synchronously via switchtec_dma_release(), but
+switchtec_dma_remove() then uses swdma_dev->bar for iounmap().
 
-A malformed device tree with a large cell-index could therefore trigger
-an out-of-bounds read. The garbage initiator and ipr values would then
-be used for MMIO writes via out_8(&bcom_eng->regs->ipr[...], ...),
-potentially causing out-of-bounds MMIO accesses.
+Cache bar in a local variable before the unregister call.
 
-Assisted-by: LLM
-Signed-off-by: Rosen Penev <rosenp@gmail.com>
+Reported-by: Sashiko <sashiko-bot@kernel.org>
+Link: https://lore.kernel.org/dmaengine/20260717223431.625EE1F000E9@smtp.kernel.org
 Reviewed-by: Frank Li <Frank.Li@nxp.com>
-Link: https://patch.msgid.link/20260915072608.57887-1-rosenp@gmail.com
+Signed-off-by: Logan Gunthorpe <logang@deltatee.com>
+Link: https://patch.msgid.link/20260902062153.31048-8-logang@deltatee.com
 Signed-off-by: Vinod Koul <vkoul@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `a8d1f582fae82` to the checked-out Linux v7.3.6 tree**
-(`1a0388846138e`). Its MPC5200 audio probe calls both BestComm helpers
-with the same device-tree index before checking either result. The patch
-makes both helpers reject an invalid index before reading the six-entry
-table. It applies cleanly, cross-compiles for PowerPC, and passed a
-boundary test for both helpers.
+**Backport `9f744689c49de` to the checked-out Linux v7.3.6 tree.** When
+unregister drops the last DMA-device reference, the release callback
+frees `swdma_dev` before `switchtec_dma_remove()` reads its BAR pointer.
+Saving that pointer while the object is still alive fixes the invalid
+read and preserves the PCI cleanup order. The patch applies cleanly, the
+patched driver object builds, and a focused callback test passed. [Local
+removal path](/home/sasha/linux-cve/drivers/dma/switchtec_dma.c:1368) ·
+[Local release callback](/home/sasha/linux-
+cve/drivers/dma/switchtec_dma.c:1228)
 
-### Phase 1 — Commit message
+### Phase 1 · Commit message
 
-- **1.1 Record:** `dmaengine: bestcomm: gen_bd` · `fix` · bound the
-  receive and transmit PSC parameter lookups.
-- **1.2 Record:** The complete trailers are `Assisted-by: LLM`, `Signed-
-  off-by: Rosen Penev <rosenp@gmail.com>`, `Reviewed-by: Frank Li
-  <Frank.Li@nxp.com>`, the `Link` below, and `Signed-off-by: Vinod Koul
-  <vkoul@kernel.org>`. There is no `Fixes`, `Reported-by`, `Tested-by`,
-  `Acked-by`, or stable `Cc` trailer. [Original submission](https://patc
-  h.msgid.link/20260915072608.57887-1-rosenp@gmail.com)
-- **1.3 Record:** The author identifies two defects. RX uses a platform
-  limit that can exceed the table length. TX reads the table without
-  checking the index. The message describes a possible invalid MMIO
-  write and gives no observed crash, trace, or affected release.
-- **1.4 Record:** This is an explicit bounds fix. The diff directly
-  addresses both reads described in the message.
+- **1.1 Record:** Subsystem `dmaengine: switchtec-dma`. Action `fix`.
+  The stated intent is to prevent a use-after-free during PCI driver
+  removal.
+- **1.2 Record:** The complete trailers, in order, are `Reported-by:
+  Sashiko <sashiko-bot@kernel.org>`, the report `Link`, `Reviewed-by:
+  Frank Li <Frank.Li@nxp.com>`, `Signed-off-by: Logan Gunthorpe
+  <logang@deltatee.com>`, the submission `Link`, and `Signed-off-by:
+  Vinod Koul <vkoul@kernel.org>`. There is no `Fixes`, `Tested-by`,
+  `Acked-by`, or stable `Cc` trailer. [Report link](https://lore.kernel.
+  org/dmaengine/20260717223431.625EE1F000E9@smtp.kernel.org) ·
+  [Submission link](https://patch.msgid.link/20260902062153.31048-8-
+  logang@deltatee.com)
+- **1.3 Record:** The message identifies both the last-reference release
+  and the subsequent read of `swdma_dev->bar` for `iounmap()`. It gives
+  no affected version, crash trace, or observed user symptom.
+- **1.4 Record:** The fix is explicit. Its significance is that
+  evaluating the argument to `iounmap()` already reads freed memory,
+  even if the old pointer value happens to survive.
 
-### Phase 2 — Diff
+### Phase 2 · Diff
 
-- **2.1 Record:** One file, `drivers/dma/bestcomm/gen_bd.c`, with four
-  lines added and one removed across two initialization helpers.
-- **2.2 Record:** In `bcom_psc_gen_bd_rx_init()`, the rejection
-  threshold changes from `MPC52xx_PSC_MAXNUM` to
-  `ARRAY_SIZE(bcom_psc_params)`. In `bcom_psc_gen_bd_tx_init()`, the
-  same check now precedes the first lookup. Both return `NULL` on
-  rejection. [Local helper definitions](/home/sasha/linux-
-  cve/drivers/dma/bestcomm/gen_bd.c:315)
-- **2.3 Record:** The table has entries 0–5. With `CONFIG_PPC_MPC512x`,
-  the old RX limit is 12, so it admits 6–11. TX lacks a guard in either
-  configuration. Both reset routines subsequently use the retrieved
-  initiator to index the 32-byte `ipr` register array. An invalid MMIO
-  write is therefore possible if initialization reaches that write and
-  the retrieved initiator is out of range. [Platform
-  limit](/home/sasha/linux-
-  cve/arch/powerpc/include/asm/mpc52xx_psc.h:27) · [Register
-  definition](/home/sasha/linux-
-  cve/arch/powerpc/include/asm/mpc52xx.h:92)
-- **2.4 Record:** The checks precede task allocation and use the
-  caller’s existing failure convention. The valid path retains the same
-  lookup and arguments. Regression risk is low.
+- **2.1 Record:** One file, `drivers/dma/switchtec_dma.c`, two
+  insertions and one deletion. Both hunks modify
+  `switchtec_dma_remove()`.
+- **2.2 Record:** The first hunk saves `swdma_dev->bar` at function
+  entry. The second passes that saved value to `iounmap()` after
+  unregister. Both affect normal removal of a bound device.
+- **2.3 Record:** This is an object-lifetime bug. The DMA device is
+  embedded in `swdma_dev`. Its release callback frees that allocation.
+  The BAR mapping was obtained separately with `ioremap()`, and the
+  release callback does not unmap it. [Object layout](/home/sasha/linux-
+  cve/drivers/dma/switchtec_dma.c:173) · [Release and mapping
+  setup](/home/sasha/linux-cve/drivers/dma/switchtec_dma.c:1228)
+- **2.4 Record:** The driver assigns the BAR field once. Capturing it
+  earlier preserves the mapping address and leaves channel shutdown, IRQ
+  cleanup, unmapping, region release, and PCI disable in their original
+  order. Regression risk is very low.
 
-### Phase 3 — Git history
+### Phase 3 · Git history
 
-- **3.1 Record:** Blame identifies `7ba6d6dc8d58` as introducing the
-  six-entry table, RX check, and unchecked TX lookup in v2.6.27. The RX
-  limit first widened in v2.6.34 through `e9cb0a49247e`. Both commits
-  are ancestors of this checkout.
-- **3.2 Record:** There is no `Fixes` trailer to follow. The two origins
-  above were independently verified against adjacent release tags.
-- **3.3 Record:** Local file history shows the driver move, an SPDX
-  edit, and `adec566b05288`, which changed descriptor clearing to
-  `memset_io()`. None corrected the PSC lookups.
-- **3.4 Record:** Rosen Penev has other DMA contributions, including
-  BestComm changes. Local `MAINTAINERS` lists Vinod Koul as the DMA
-  maintainer and Frank Li as reviewer. [Maintainer
-  entry](/home/sasha/linux-cve/MAINTAINERS:7700)
-- **3.5 Record:** Two nearby upstream commits, `152fd3f4a2456` and
-  `1ff9bed1b5547`, split the table declaration and made the generic init
-  helpers static, respectively. Neither is a prerequisite. The bounds
-  patch applied and compiled against the local definitions without
-  either cleanup.
+- **3.1 Record:** `git blame` attributes both the unregister-then-read
+  sequence and `kfree(swdma_dev)` to Kelvin Cao’s `d9587042b50f6`, which
+  introduced the driver skeleton. Ancestry checks place it after v7.0
+  and in v7.1-rc1. **v7.1 was the first release with the bug.**
+- **3.2 Record:** There is no `Fixes` trailer to follow. Inspection of
+  `d9587042b50f6` independently confirmed that it installed the release
+  callback and introduced the faulty ordering. That commit is an
+  ancestor of local `HEAD`.
+- **3.3 Record:** Local file history includes fixes for descriptor
+  double-free, channel-resource leakage, and registration-failure
+  cleanup (`8cba9a0fb1627`, `40c59812a3193`, `01b4ef445a756`). The
+  removal callback still reads the field after unregister.
+- **3.4 Record:** Logan Gunthorpe is a listed Switchtec DMA maintainer
+  alongside Kelvin Cao. His path-limited history includes the related
+  Switchtec fixes and DMA work on PLX and IOAT. [Switchtec
+  maintainers](/home/sasha/linux-cve/MAINTAINERS:26432)
+- **3.5 Record:** The patch is independently applicable. For example,
+  the local `switchtec_dma_chans_release()` still returns `int`, while
+  an earlier series patch makes it `void`. The candidate does not use
+  that return value, and it applies and compiles without that change.
 
-### Phase 4 — Mailing-list evidence
+### Phase 4 · Mailing-list evidence
 
-- **4.1 Record:** `b4 dig` matched v4 by patch ID. Its revision search
-  found v2–v4, and a subject search recovered v1. Frank Li requested
-  that v2’s changes be split, then specifically questioned v3’s omission
-  of the TX check. V4 restored that check and received his review. An
-  automated v4 comment flagged the placement of the pre-existing `struct
-  psc;` declaration. The reviewed thread contains no NAK or stable
-  nomination.
-  [v1](https://patch.msgid.link/20260530030152.49759-1-rosenp@gmail.com)
-  · [v2 review](https://lore.kernel.org/r/aqQncwl99bTdW3av@SMW015318/) ·
-  [v3 review](https://lore.kernel.org/r/aqga2QY7UyRQuold@SMW015318/) ·
-  [v4 thread](https://lore.kernel.org/r/20260915072608.57887-1-
-  rosenp@gmail.com/)
-- **4.2 Record:** `b4 dig -w` identified Koul, Li, `dmaengine`, and
-  `linux-kernel` among the recipients. Li supplied the review and Koul
-  confirmed mainline application.
-- **4.3 Record:** The commit link leads to the patch submission.
-  Searches found patch discussion but no independent incident report,
-  hardware test result, or affected-user count.
-- **4.4 Record:** The maintainer’s reply identifies the patch as 1/1.
-  The earlier revisions are alternatives to the final patch, with no
-  companion patch required.
-- **4.5 Record:** Searches by stable list ID, stable recipient, subject,
-  and table name found no stable-specific discussion. This did not
-  affect the recommendation.
+- **4.1 Record:** `b4 dig` matched the patch ID to **v6 07/10**. The
+  archived submissions show this particular fix first appeared in v2.
+  Its three changed lines are identical in v2 through v6. Frank Li
+  reviewed v3. The v6 cover letter identifies two *other* patches
+  dropped after review. I found no objection to caching the BAR or later
+  revision of this fix. [Frank Li’s
+  review](https://lore.kernel.org/dmaengine/amfMSVyuqhV4KKgv@lizhi-
+  Precision-Tower-5810/) · [v6 cover letter](https://lore.kernel.org/dma
+  engine/20260902062153.31048-1-logang@deltatee.com/)
+- **4.2 Record:** `b4 dig -w` confirmed the recipients included Vinod
+  Koul, Frank Li, Kelvin Cao, and the DMAengine, PCI, and Linux kernel
+  lists. Local `MAINTAINERS` identifies Koul as the DMAengine maintainer
+  and Li as a reviewer. [DMAengine maintainers](/home/sasha/linux-
+  cve/MAINTAINERS:7700)
+- **4.3 Record:** The original July 17 message was a Sashiko automated
+  code review. It rated the pre-existing teardown issue **High** and
+  identified the synchronous free and subsequent BAR access. It supplied
+  no sanitizer trace or hardware failure report. The affected-user count
+  is unknown. [Original report](https://lore.kernel.org/dmaengine/202607
+  17223431.625EE1F000E9@smtp.kernel.org)
+- **4.4 Record:** The ten-patch v6 series also addressed descriptor
+  handling, registration failures, and other drivers. The v6 reply to
+  this patch raised separate pre-existing concerns. None of the reviewed
+  messages identified a prerequisite for the BAR fix. [Series and review
+  discussion](https://lore-kernel.gnuweeb.org/linux-
+  pci/20260902062833.A931C1F000E9%40smtp.kernel.org/T/)
+- **4.5 Record:** Searching the stable archive for `swdma_dev` found no
+  candidate-specific technical objection or reviewer nomination in the
+  returned material.
 
-### Phase 5 — Code semantics
+### Phase 5 · Code semantics
 
-- **5.1 Record:** The only modified functions are
-  `bcom_psc_gen_bd_rx_init()` and `bcom_psc_gen_bd_tx_init()`.
-- **5.2 Record:** A checkout-wide C-source search found one direct
-  caller of each, `mpc5200_audio_dma_create()`. It calls RX, then TX,
-  then tests both task pointers. **An RX rejection alone cannot protect
-  TX.** [Call sequence and error handling](/home/sasha/linux-
-  cve/sound/soc/fsl/mpc5200_dma.c:353)
-- **5.3 Record:** Each wrapper passes its table values to the
-  corresponding generic initializer. That initializer allocates a task,
-  saves the initiator and priority, and calls reset. Both resets use the
-  saved values in `out_8()`. [RX write](/home/sasha/linux-
-  cve/drivers/dma/bestcomm/gen_bd.c:151) · [TX write](/home/sasha/linux-
-  cve/drivers/dma/bestcomm/gen_bd.c:235)
-- **5.4 Record:** The MPC5200 I²S and AC’97 platform probes both call
-  `mpc5200_audio_dma_create()`. It checks the presence and length of
-  `cell-index`, reads its value, and passes it to both helpers without a
-  range check. With the patch, an invalid index reaches the caller’s
-  existing `-ENODEV` path. This establishes device-probe reachability.
-  No ordinary unprivileged userspace trigger was verified. [Property
-  handling](/home/sasha/linux-cve/sound/soc/fsl/mpc5200_dma.c:337) ·
-  [I²S probe](/home/sasha/linux-cve/sound/soc/fsl/mpc5200_psc_i2s.c:171)
-  · [AC’97 probe](/home/sasha/linux-
-  cve/sound/soc/fsl/mpc5200_psc_ac97.c:269)
-- **5.5 Record:** RX and TX account for all accesses indexed by
-  `psc_num` in this table. Nearby BestComm FEC and ATA register writes
-  use fixed initiator constants.
+- **5.1 Record:** `switchtec_dma_remove()` is the only modified
+  function.
+- **5.2 Record:** It is the `.remove` callback of
+  `switchtec_dma_pci_driver`. The PCI core invokes it through
+  `pci_device_remove()` during detach. [Driver
+  registration](/home/sasha/linux-cve/drivers/dma/switchtec_dma.c:1457)
+  · [PCI callback dispatch](/home/sasha/linux-cve/drivers/pci/pci-
+  driver.c:521)
+- **5.3 Record:** `dma_async_device_unregister()` calls
+  `dma_device_put()`. Its `kref_put()` calls `dma_device_release()`
+  synchronously when the count reaches zero. The core then invokes
+  `switchtec_dma_release()`, which frees `swdma_dev`. The next driver
+  statement reads the freed object. This sequence requires no competing
+  thread. [DMA unregister](/home/sasha/linux-
+  cve/drivers/dma/dmaengine.c:1320) · [DMA release and
+  put](/home/sasha/linux-cve/drivers/dma/dmaengine.c:425) · [Last-
+  reference callback](/home/sasha/linux-cve/include/linux/kref.h:62)
+- **5.4 Record:** Both PCI device removal and administrative driver
+  unbind reach the callback. The sysfs `unbind` attribute is root-owned
+  and mode `0200` by default. I verified no ordinary unprivileged
+  trigger. [PCI device stop](/home/sasha/linux-
+  cve/drivers/pci/remove.c:20) · [Driver unbind](/home/sasha/linux-
+  cve/drivers/base/bus.c:235)
+- **5.5 Record:** The other `iounmap(swdma_dev->bar)` in this driver is
+  in creation-error cleanup and precedes `kfree(swdma_dev)`. The
+  neighboring PLX DMA removal path uses only `pdev` after DMA
+  unregister. [Switchtec error cleanup](/home/sasha/linux-
+  cve/drivers/dma/switchtec_dma.c:1326) · [PLX
+  teardown](/home/sasha/linux-cve/drivers/dma/plx_dma.c:609)
 
-### Phase 6 — Local applicability
+### Phase 6 · Applicability to this checkout
 
-- **6.1 Record:** `git describe HEAD` returned `v7.3.6`, and the
-  Makefile confirms 7.3.6. Both faulty lookups are present in its
-  source.
-- **6.2 Record:** `git apply --check --verbose` accepted the exact
-  upstream diff. Both hunks matched four lines earlier in the local
-  file. No edit or prerequisite was needed.
-- **6.3 Record:** Inspection of the current helpers, the caller, and
-  path-limited history found no equivalent guard.
+- **6.1 Record:** `git describe --exact-match HEAD` returned `v7.3.6`,
+  commit `1a0388846138e`. The Makefile independently reports 7.3.6. The
+  faulty read is present at line 1383. [Local source](/home/sasha/linux-
+  cve/drivers/dma/switchtec_dma.c:1381)
+- **6.2 Record:** `git apply --check --verbose` accepted both upstream
+  hunks at a 12-line offset. I applied the patch without edits to a
+  temporary copy of the file from `HEAD` and compiled `switchtec_dma.o`
+  against the checkout’s prepared x86-64 build. The checkout’s `.config`
+  has this optional driver disabled, so I built the object explicitly.
+- **6.3 Record:** File history and the current removal body show no
+  equivalent fix. The related channel-cleanup changes still leave the
+  BAR load after the potentially final put.
 
-### Phase 7 — Subsystem
+### Phase 7 · Subsystem context
 
-- **7.1 Record:** **PERIPHERAL.** The affected code is the Freescale
-  MPC5200 BestComm DMA driver, reached here through PSC audio. Both
-  audio configurations select `PPC_BESTCOMM_GEN_BD`. [Audio
-  Kconfig](/home/sasha/linux-cve/sound/soc/fsl/Kconfig:227) · [BestComm
-  Kconfig](/home/sasha/linux-cve/drivers/dma/bestcomm/Kconfig:6)
-- **7.2 Record:** The last 20 local BestComm changes show intermittent
-  maintenance. The most recent change to `gen_bd.c` in this checkout was
-  the unrelated 2021 descriptor-clearing fix.
+- **7.1 Record:** **PERIPHERAL** under the requested classification.
+  This is the driver for DMA functions on supported Switchtec PCIe
+  switches. The patch changes no generic DMAengine code. [Driver
+  Kconfig](/home/sasha/linux-cve/drivers/dma/Kconfig:590)
+- **7.2 Record:** The local `drivers/dma/` history shows active
+  maintenance. Its latest 20 entries include teardown, validation, and
+  error-handling fixes. The Switchtec-specific history independently
+  dates this bug to driver introduction.
 
-### Phase 8 — Impact and risk
+### Phase 8 · Impact and risk
 
-- **8.1 Record:** The verified population is systems probing MPC5200
-  BestComm PSC audio. The RX mismatch additionally requires
-  `CONFIG_PPC_MPC512x`; the TX defect is independent of that option.
-- **8.2 Record:** The trigger is an out-of-range firmware-supplied PSC
-  index during device probe. The call sequence requires no race. Its
-  frequency in deployed device trees is unknown.
-- **8.3 Record:** **HIGH** for the affected probe path. The out-of-
-  bounds table read follows directly from the code. An unintended MMIO
-  write is a conditional consequence. No hardware corruption or system
-  crash was verified.
-- **8.4 Record:** The benefit is eliminating a reachable memory-safety
-  fault before hardware initialization. The risk is low because both
-  checks derive from the actual table length, preserve valid ports, and
-  use error handling the caller already implements.
+- **8.1 Record:** The affected population is systems with
+  `CONFIG_SWITCHTEC_DMA` built in or loaded and a matching PCI function
+  bound to the driver.
+- **8.2 Record:** The trigger is device teardown when unregister drops
+  the last reference. An idle bound device can meet that condition.
+  Registration initializes the reference count to one, and this driver
+  sets `DMA_PRIVATE`, so registration skips automatic public-channel
+  references. Frequency in deployed systems is unknown. [DMA
+  registration](/home/sasha/linux-cve/drivers/dma/dmaengine.c:1245)
+- **8.3 Record:** **HIGH** severity. The verified failure is a kernel
+  heap use-after-free while obtaining the address to unmap. A particular
+  crash, incorrect unmap, or security outcome was not established.
+- **8.4 Record:** **High benefit for affected systems, very low
+  regression risk.** The patch removes a reachable invalid read with one
+  local pointer and preserves teardown order. A test of the patched
+  callback confirmed that `iounmap()` received the original address both
+  when mock unregister retained the BAR field and when it cleared it.
 
-### Phase 9 — Synthesis
+### Phase 9 · Stable decision
 
-- **9.1 Record:** Evidence for backporting includes the verified probe
-  path, both defects in local source, subsystem review, clean
-  application, a PowerPC cross-build, and passing boundary tests. The
-  limiting factors are the platform-specific exposure and lack of a
-  documented field incident. Hardware behavior after an erroneous MMIO
-  access remains unverified.
-- **9.2 Record:** The six requested criteria were checked against the
-  local rules. [Stable kernel rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:9)
+- **9.1 Record:** Evidence for backporting includes the verified last-
+  reference path, the bug’s presence in v7.3.6, subsystem review, clean
+  application, successful compilation, and passing callback test. The
+  scope of impact is limited to matching hardware during teardown.
+  Physical-device behavior and field incidence remain unverified.
+- **9.2 Record:** Applying the requested criteria to this checkout
+  yields the following results. [Local stable rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:7)
 
 | Criterion | Result | Evidence |
 |---|---|---|
-| Obviously correct and tested | PASS | Both patched wrappers passed
-valid- and invalid-index checks. Driver and callers cross-compiled for
-PowerPC. |
-| Fixes a real bug affecting users | PASS | Both audio probes pass a
-firmware value to the unchecked TX lookup. |
-| Important issue | PASS | Out-of-bounds read feeding hardware register
-programming. |
-| Small and contained | PASS | One file, two helpers, +4/−1 lines. |
-| No new feature or API | PASS | Existing signatures and `NULL` failure
-convention are preserved. |
-| Applies to this tree | PASS | Exact upstream diff passed the forward
-applicability check. |
+| Obviously correct and tested | PASS | The BAR is captured while its
+owner is live. The object build and both mock callback cases passed.
+Hardware teardown was not tested. |
+| Fixes a real bug | PASS | The local final-reference callback frees the
+object before its field is read. |
+| Important issue | PASS | Reachable kernel heap use-after-free during
+device removal. |
+| Small and contained | PASS | Two insertions, one deletion, one
+function. |
+| No new feature or API | PASS | Adds one local variable. |
+| Applies to this tree | PASS | Both upstream hunks applied without
+edits and the patched object compiled. |
 
-- **9.3 Record:** No exception category is needed. This qualifies as a
-  driver correctness fix.
-- **9.4 Record:** The standalone patch is suitable for the checked-out
-  v7.3.6 tree.
+- **9.3 Record:** No exception category is needed. This is a driver
+  memory-safety fix.
+- **9.4 Record:** Backport the upstream change as written to this tree.
 
 ### Verification
 
 | Phase | Actions and results |
 |---|---|
-| 1 | Checked `git describe HEAD`, the Makefile, and `git show -s
---format=fuller` for the candidate. These established the target,
-subject, body, author, committer, and trailers. The matching project
-directory had no memory index. |
-| 2 | Inspected the upstream diff and numstat, local table, both
-wrappers, both resets, and the PowerPC register and limit definitions.
-Verified the line counts, both guard changes, and conditional MMIO
-consequence. |
-| 3 | Ran line-limited blame on the wrappers, table, and platform limit.
-Checked ancestry against HEAD and adjacent release tags. Read path-
-limited file and author histories, the nearby diffs, and `MAINTAINERS`.
-|
-| 4 | Ran `b4 dig` in lookup, revision, recipient, and mbox modes. Read
-the archived revisions and replies and searched for related reports and
-stable-list messages. Direct web fetches failed. b4 recovered the
-archive evidence, including after initializing its configuration for the
-supplemental searches. |
-| 5 | Semcode was unavailable. Used `git grep` and direct source
-inspection to verify callers, probe ordering, property handling, error
-propagation, reset operations, and sibling driver patterns. |
-| 6 | Checked the upstream diff with `git apply --check --verbose`,
-applied it without fuzz to a disposable source copy, and checked local
-history for an equivalent change. |
-| 7 | Inspected the BestComm and audio Kconfig entries, Makefiles, and
-the last 20 path-limited BestComm commits. |
-| 8 | Cross-compiled the patched driver, shared DMA caller, and both
-audio probe objects. After correcting the initial test configuration,
-verified that `PPC_MPC52xx`, `PPC_MPC512x`, both audio drivers, and
-`PPC_BESTCOMM_GEN_BD` were enabled together. A separate host test using
-the patched wrapper bodies and stubbed hardware callees verified correct
-forwarding for all six valid IDs and rejection of all eight invalid test
-cases before delegation. |
-| 9 | Compared the evidence with the local stable rules. Removed the
-disposable build and test files and verified the reviewed driver files
-were unchanged. Initial sandbox launches had failed from temporary inode
-exhaustion; the checks subsequently completed. |
-
-**Unverified:** No physical-board run, field-incident count, observed
-hardware corruption, or unprivileged trigger was established. The
-decision rests on the verified out-of-bounds lookup in the local probe
-path.
+| 1 | Read the full commit with `git show -s`. Verified subject, body,
+author, and all trailers against the supplied candidate. |
+| 2 | Checked `git show --numstat`, both diff hunks, the embedded DMA
+device, BAR assignment, release callback, and unmap sites. Confirmed the
+sole behavioral change is when the address is read. |
+| 3 | Used line-limited `git blame`, inspected `d9587042b50f6`, checked
+ancestry against release tags and `HEAD`, and read file- and author-
+limited history. The older local `master` search returned no match. The
+path-limited `origin/master` history identified the upstream commit. |
+| 4 | Ran `b4 dig`, `-a`, and `-w`. The first lookup printed the
+matching URL before timeout. The `-a` attempts timed out, and direct
+archive pages returned access or fetch errors. `-w` completed. Recovered
+the v6 thread as an mbox and used archive queries to verify the original
+report, individual v2–v6 diffs, Frank Li’s review, and the stable-list
+search. |
+| 5 | Semcode was unavailable. Used `git grep`, `rg`, and source reads
+to trace PCI detach, DMA reference handling, synchronous release, and
+both drivers’ teardown paths. Checked default sysfs ownership and
+permissions. |
+| 6 | Checked the exact release tag, Makefile, local file history, and
+current source. Ran the apply check, applied the candidate to a
+temporary copy of `HEAD`, and built an x86-64 ELF driver object.
+Verified the tracked driver file remained identical to `HEAD`. |
+| 7 | Read both relevant `MAINTAINERS` entries, driver Kconfig and
+Makefile selection, PCI registration, and the latest 20 path-limited DMA
+subsystem commits. |
+| 8 | Checked initial reference ownership and `DMA_PRIVATE` handling.
+Ran the extracted patched callback against two mock unregister
+behaviors. Both assertions on BAR identity and cleanup order passed. |
+| 9 | Compared the verified findings with the checked-out stable rules.
+**Unverified:** physical-device teardown, field failure rate, and any
+observed crash or exploit. The decision rests on the local lifetime
+violation. |
 
 **YES**
 
- drivers/dma/bestcomm/gen_bd.c | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ drivers/dma/switchtec_dma.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/dma/bestcomm/gen_bd.c b/drivers/dma/bestcomm/gen_bd.c
-index 61b5746e1a972..7bbe9cd7b39ce 100644
---- a/drivers/dma/bestcomm/gen_bd.c
-+++ b/drivers/dma/bestcomm/gen_bd.c
-@@ -321,7 +321,7 @@ static const struct bcom_psc_params bcom_psc_params[] = {
- struct bcom_task * bcom_psc_gen_bd_rx_init(unsigned psc_num, int queue_len,
- 					   phys_addr_t fifo, int maxbufsize)
+diff --git a/drivers/dma/switchtec_dma.c b/drivers/dma/switchtec_dma.c
+index fecbc6cee7c49..f037a4f59670e 100644
+--- a/drivers/dma/switchtec_dma.c
++++ b/drivers/dma/switchtec_dma.c
+@@ -1370,6 +1370,7 @@ static int switchtec_dma_probe(struct pci_dev *pdev,
+ static void switchtec_dma_remove(struct pci_dev *pdev)
  {
--	if (psc_num >= MPC52xx_PSC_MAXNUM)
-+	if (psc_num >= ARRAY_SIZE(bcom_psc_params))
- 		return NULL;
+ 	struct switchtec_dma_dev *swdma_dev = pci_get_drvdata(pdev);
++	void __iomem *bar = swdma_dev->bar;
  
- 	return bcom_gen_bd_rx_init(queue_len, fifo,
-@@ -342,6 +342,9 @@ EXPORT_SYMBOL_GPL(bcom_psc_gen_bd_rx_init);
- struct bcom_task *
- bcom_psc_gen_bd_tx_init(unsigned psc_num, int queue_len, phys_addr_t fifo)
- {
-+	if (psc_num >= ARRAY_SIZE(bcom_psc_params))
-+		return NULL;
-+
- 	struct psc;
- 	return bcom_gen_bd_tx_init(queue_len, fifo,
- 				   bcom_psc_params[psc_num].tx_initiator,
+ 	switchtec_dma_chans_release(pdev, swdma_dev);
+ 
+@@ -1382,7 +1383,7 @@ static void switchtec_dma_remove(struct pci_dev *pdev)
+ 
+ 	dma_async_device_unregister(&swdma_dev->dma_dev);
+ 
+-	iounmap(swdma_dev->bar);
++	iounmap(bar);
+ 	pci_release_mem_regions(pdev);
+ 	pci_disable_device(pdev);
+ }
 -- 
 2.53.0
 
