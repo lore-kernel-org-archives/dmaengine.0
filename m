@@ -1,59 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875033;
-	b=uDMHwg07tIRpnd4oaGE6fTgFO6y3VP6Ku7s6zhzKTd/NXgeryndcUSo51hayjcVByH7y
-	 rbxpFosHgl0d1X4tuNeCaHf1fa0aWTyl/NSyxe6uFkKEPySIBWvdXit1c4hbD41P53sRj
-	 ZkpazlgDpuEMRBEW5yfUOaf0T0d0gnMq+P4FvhqTyWlw1Xx7BOB+OmQQZOhPNrWkPJuZB
-	 d5p0ih1ha887o9fVmlnVujhkLSA7UKGiHia/LB5tpezbX1m5tFLMBzUDUh2/+xPzqSdbm
-	 cz/dAGM6wSdcB9tkoqYzWQyrgrKDK6KnZcwdmCn86vtxFDxJX/dhB10Ot2JmWIlNEVw==
+	t=1797875104;
+	b=gP4dMCIQdR0cDYIkLjHl6YvsQS3nPTEwMIvCV26/lmCic43qC8oAmy3x3sux5p05LZ70
+	 1A54jgLBGFWHc50OVs5LuFLq9zeTjnuGGok5nECOsUvRMOCqSF0iPWQOj22iEBsSiAeiQ
+	 SGGPX+KEpCkAdYda3u3a946DM0fIDUv7xbF36v1WNTzdrexQLHcv3xe9XoSLUikWw7rnr
+	 HlxxKy7opAQ1j8LsMmtewuEfygk8ds6TNssdhoYbgyKAo/6c2/aEc3snUuq4aTfDY68Oz
+	 c9EviutYcXBA20nD0NE8+FUaZg0nFoAmLoSZqM2amW9J3+6tM+f0d3IVb/4nWizt+Qw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875033;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875104;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=Km3N6aySCWtAe0G4KHlKivsHlGUO8c8ChELyyCGDzuA=;
-	b=VGHKSUYuBLCTuUySTVRh5TCQWt17yhp1Z5bAxyo1FHmqI8UCobR/qRINOa2okX8WE16e
-	 BXO1kPSJTmSwXarrsa1OgTlsl1fpe/8WY1MWu0Ebuwk3mjv0s9cEbGBH9QXhnNobowMIz
-	 30XC3hkCRBPFmzd8WLJuilVHnhz9DVm0ik/qWDgUpBaJhmfg0pFhsTCSiUenJUrJXDm/c
-	 8g4gIlzzO7W+c1v1Se2NMTtZCx3e+UfNEaUz2og/nkOX3S7WPgti06NJ7LYNT3t29Y+CT
-	 xmrkUCHD2r891TADLQfMVkpowH63+SxdUnPF2wWlxMWa/XHEW+K0S+l7V5m3JWRLjBg==
+	bh=ilr9pxDRvXncEya6IqxLaARmENm61M5VUVIkOSzlMtw=;
+	b=M5VEVMIUJU2dF2C+T9cWeQofwAejMRhqE5GJceeSSu4M0HfDHx0mbcnhfRkwSTrjRN1h
+	 wtvoxNlMHjmIDxdvw2GQtVM2ATf3oW8yMlS7kH5FGbHlqRC9Jjwe1fpQ8YMtnV8zQuSGY
+	 n80S0XwOOluj6lLApj9sL5ACr+tFIiGjhPZ4jG5LlC1cc3a4RgL8wNsE+13A48wA8iKNm
+	 OVWeoxx5Y6DSD8BdrMsGuD8zezvhLQMHqDA6rWTKWbBmrN10Agbcsq9DA78gYQnZ1JW0y
+	 smXbRnRuyMypJFDKnPg+HGt7vK8Hh8E6iE8kcc2BZJ1zDX6Ee8gLeaLT7vMk3nSfs/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oTl13pWF;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="WU1ftt/v";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A71E360C8A94;
-	Mon, 21 Dec 2026 17:43:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40E2860CC0B1;
+	Mon, 21 Dec 2026 17:45:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oTl13pWF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6592F1F000D9;
-	Mon, 21 Dec 2026 17:43:52 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WU1ftt/v
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 334041F000E8;
+	Mon, 21 Dec 2026 17:45:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875033;
-	bh=Km3N6aySCWtAe0G4KHlKivsHlGUO8c8ChELyyCGDzuA=;
+	s=k20260515; t=1797875104;
+	bh=ilr9pxDRvXncEya6IqxLaARmENm61M5VUVIkOSzlMtw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=oTl13pWFH+6JtK+K26sdYScrd5VD7eM93lA4wK6yYbwM7jabe5790kCEtqLZIs4H1
-	 ehVfc8UbVgMLlE98TTjCwbl1ghwkI9RkR+4jACj5DCZLiolV6e9C06cH/DxDDGMyVe
-	 GiC2wj9yRae/x9C24Dw2xVgwDAuzvZcoEKJ7CggMih5JxKFs6z9xgTGodH3VMBLUiO
-	 CCAJRO0+Nra0OtxjOvtTL6kVjjaBz0hDEPQuT0PfH2dWRIDwwYpEfbTfqulWM59P+1
-	 Y/1G2OkYeMLEaJdfCChgiHkbrROOEXepZ4ZpPYuQig1F2d6b7tcYNnWcX7JJKbsm7Z
-	 3yl8Ux6uojIOw==
+	b=WU1ftt/vM74Zu9oeoc/TXU2QrbAe/ANEX9CbdkseCU241MCEaZUqW1QO7zAmSFuOk
+	 ZtoCxfH39FH6Let09DwPSN77xU6KY0MGpk0um6F21XM1b2ng4Ln844jL6kcFrn5TZa
+	 D+JkpKc0UGBeXT+hackfRJrwtjMcI1QtZXvgDF4rvVbAJj2JiAcNlxeToDZNU/fKEI
+	 UxHzNVBkBMJwLMWSGppV5LzLAhIUAcBgM2GjpE+NHV04HOkNjnibO8lAzzZlEeoDbX
+	 //t9lpc7BO7nWFjvFnC+8OUrn9opveVzWsQTosE3yOilha4YnydL0Y0zoYzTLNG+uU
+	 UzshHAWNpGcgA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Golla Nagendra <nagendra.golla@amd.com>,
+Cc: Rosen Penev <rosenp@gmail.com>,
 	Frank Li <Frank.Li@nxp.com>,
 	Vinod Koul <vkoul@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
-	michal.simek@xilinx.com,
 	dmaengine@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.1] dmaengine: zynqmp_dma: Reject zero-length memcpy transfers
-Date: Mon, 21 Dec 2026 12:05:18 -0500
-Message-ID: <20261221171316.1184659-1003-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.6] dmaengine: bestcomm: use devm_platform_get_and_ioremap_resource() to simplify code
+Date: Mon, 21 Dec 2026 12:05:58 -0500
+Message-ID: <20261221171316.1184659-1043-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -72,310 +70,398 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Golla Nagendra <nagendra.golla@amd.com>
+From: Rosen Penev <rosenp@gmail.com>
 
-[ Upstream commit cc38c812cb819257d37bfc28de613ce8fced3ca7 ]
+[ Upstream commit 0a8dda0a15d3926422d286567f945a05328a4ac6 ]
 
-Zero-length prep_memcpy() needlessly consumed a descriptor slot. Reject
-zero-length memcpy at prep time and document the behaviour.
+Replace the open-coded resource lookup, request_mem_region, ioremap and
+the manual iounmap/release_mem_region cleanup in probe/remove with the
+managed devm_platform_get_and_ioremap_resource() helper. This removes the
+now-unused error-unmap/release paths and simplifies probing.
 
-Signed-off-by: Golla Nagendra <nagendra.golla@amd.com>
+Fix a resource size mismatch between allocating and freeing where
+request_mem_region() and release_mem_region() hopefully use the same size
+but is not guarenteed.
+
+Signed-off-by: Rosen Penev <rosenp@gmail.com>
 Reviewed-by: Frank Li <Frank.Li@nxp.com>
-Link: https://patch.msgid.link/20260814045616.1661199-8-nagendra.golla@amd.com
+Link: https://patch.msgid.link/20260915072853.58587-1-rosenp@gmail.com
 Signed-off-by: Vinod Koul <vkoul@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `cc38c812cb819` to the checked-out v7.3.6 tree.** A zero-byte
-copy reserves zero descriptors but removes one from the channel’s free
-list. When the driver recycles that descriptor, it increments
-`desc_free_cnt`, leaving the count one higher than the number of
-available entries. A later transfer can therefore pass the capacity
-check when the pool cannot satisfy it. The patch prevents that mismatch
-before the driver touches the pool. [Preparation](/home/sasha/linux-
-cve/drivers/dma/xilinx/zynqmp_dma.c:855) · [Descriptor
-removal](/home/sasha/linux-cve/drivers/dma/xilinx/zynqmp_dma.c:418) ·
-[Recycling](/home/sasha/linux-cve/drivers/dma/xilinx/zynqmp_dma.c:442)
+**Backport `0a8dda0a15d3` to the checked-out Linux 7.3.6 tree.** Four
+in-tree MPC5200 hardware descriptions reserve `0x80` bytes for BestComm.
+The driver tries to release `0x84` bytes on removal and on two probe
+failure paths. The kernel requires an exact range match, so the
+reservation survives cleanup and a subsequent probe fails with `-EBUSY`.
+I verified the size on a PowerPC build, tested the release behavior with
+a synthetic resource, and compile-tested the backport. [Local
+driver](/home/sasha/linux-cve/drivers/dma/bestcomm/bestcomm.c:413) ·
+[Resource release implementation](/home/sasha/linux-
+cve/kernel/resource.c:1409)
 
-## Phase 1 — Commit message
+### Phase 1 — Commit message
 
-| Step | Record: finding |
+| Step | Record: |
 |---|---|
-| 1.1 Subject | Subsystem `dmaengine: zynqmp_dma`. Action **Reject**.
-Decline zero-length memcpy requests during descriptor preparation. |
-| 1.2 Tags | `Signed-off-by: Golla Nagendra <nagendra.golla@amd.com>` ·
-`Reviewed-by: Frank Li <Frank.Li@nxp.com>` · `Link: https://patch.msgid.
-link/20260814045616.1661199-8-nagendra.golla@amd.com` · `Signed-off-by:
-Vinod Koul <vkoul@kernel.org>`. No `Fixes`, `Reported-by`, `Tested-by`,
-`Acked-by`, or stable `Cc` trailer. |
-| 1.3 Body | The author reports that a zero-byte request consumes a
-descriptor slot and proposes returning `NULL` at preparation time. The
-message gives no affected version, crash trace, reproducer, or field
-report. |
-| 1.4 Hidden fix | The understated consequence is incorrect pool
-accounting. The reservation, removal, and recycling code establish it
-independently of the commit message. |
+| 1.1 Subject | Subsystem `dmaengine: bestcomm`. Action verb `use`. The
+stated intent is to simplify probe and removal with
+`devm_platform_get_and_ioremap_resource()`. |
+| 1.2 Tags | `Signed-off-by: Rosen Penev <rosenp@gmail.com>`, `Reviewed-
+by: Frank Li <Frank.Li@nxp.com>`, `Link:
+https://patch.msgid.link/20260915072853.58587-1-rosenp@gmail.com`,
+`Signed-off-by: Vinod Koul <vkoul@kernel.org>`. These are all the
+trailers. |
+| 1.3 Body | The author identifies different sources for the reservation
+and release lengths. The message gives no affected version, field
+report, stack trace, or reproduction. The local code establishes the
+failed-release and reprobe consequences. |
+| 1.4 Hidden fix | The simplification also repairs a resource leak. The
+mismatch described as possible in the message is present in the checked-
+out board descriptions. |
 
-## Phase 2 — Diff analysis
+### Phase 2 — Diff and mechanism
 
-| Step | Record: finding |
+| Step | Record: |
 |---|---|
-| 2.1 Inventory | One file, `drivers/dma/xilinx/zynqmp_dma.c`,
-**+5/−1**. Only `zynqmp_dma_prep_memcpy()` and its kernel-doc change. |
-| 2.2 Hunks | The documentation hunk specifies that zero length returns
-`NULL`. The executable hunk returns before calculating `desc_cnt` or
-acquiring the channel lock. Previously the `do … while` loop always
-executed its first iteration. |
-| 2.3 Mechanism | `DIV_ROUND_UP(0, ZYNQMP_DMA_MAX_TRANS_LEN)` yields
-zero. Preparation subtracts zero, then removes one descriptor. Recycling
-credits one. The inflated count matters because
-`zynqmp_dma_get_descriptor()` uses `list_first_entry()`, whose
-documented precondition is a nonempty list. [List
-API](/home/sasha/linux-cve/include/linux/list.h:651) |
-| 2.4 Quality | The guard addresses the discrepancy at its source. It
-adds no lock or allocation and changes only the zero-length case. The
-compatibility question was whether clients use an empty copy as a fence.
-The author explicitly ruled out that intended use in this driver.
-[Author’s reply](https://lkml.rescloud.iu.edu/hypermail/linux/kernel/260
-8.0/13220.html) |
+| 2.1 Inventory | One file, `drivers/dma/bestcomm/bestcomm.c`, with 10
+additions and 35 deletions. The modified functions are
+`mpc52xx_bcom_probe()` and `mpc52xx_bcom_remove()`. |
+| 2.2 Hunks | **1.** Drops the unused OF address header. **2.** Obtains,
+reserves, and maps memory resource 0 before taking the OF node reference
+or initializing SRAM. **3.** Stores the returned mapping and physical
+base, replacing the manual acquisition block, and redirects engine-init
+failure to the existing cleanup. **4.** Deletes the manual probe-error
+unmap and release. **5.** Deletes the manual remove-time unmap and
+release. |
+| 2.3 Mechanism | **MMIO reservation leak.** `__release_region()`
+compares both endpoints. Releasing 132 bytes cannot remove the 128-byte
+reservation. It emits `Trying to free nonexistent resource` and leaves
+the range busy. The managed helper reserves the DT length and records
+that same start and length for release. [Resource
+manager](/home/sasha/linux-cve/kernel/resource.c:1409) · [Managed
+reservation](/home/sasha/linux-cve/kernel/resource.c:1759) |
+| 2.4 Quality and risk | The substantive changes are earlier acquisition
+and a 128-byte mapping on the checked boards. BestComm’s register
+accesses fit that range. Lite5200 resume does access the final
+`PTDDebug` word at offset `0x80`, but obtains its own mapping of the
+larger register block. Engine shutdown still runs while the driver
+mapping is valid. [Register layout](/home/sasha/linux-
+cve/arch/powerpc/include/asm/mpc52xx.h:77) · [Suspend
+mapping](/home/sasha/linux-
+cve/arch/powerpc/platforms/52xx/lite5200_pm.c:71) |
 
-## Phase 3 — Git history
+### Phase 3 — Git history
 
-| Step | Record: finding |
+| Step | Record: |
 |---|---|
-| 3.1 Blame | `b0cc417c1637`, the original driver addition, introduced
-the reservation arithmetic, unconditional first iteration, and recycle
-increment. Ancestry checks place it after v4.7, in v4.8-rc1 and v4.8,
-and in local `HEAD`. |
-| 3.2 Introducing change | There is no `Fixes` trailer to follow. I
-inspected the blame-identified introduction directly. Its length check
-rejected only oversized requests, so zero length took the affected path
-from the start. |
-| 3.3 Related history | `82474dade7f4` later removed the upper-length
-check. Recent local changes address PM rollback, allocation failure, and
-probe/remove cleanup. None fixes the zero-length accounting. |
-| 3.4 Author | Golla Nagendra is a returning contributor to this driver.
-Local history includes the runtime-PM/removal fix `516ba2d8b7aa`.
-`MAINTAINERS` lists Vinod Koul as DMAengine maintainer and Frank Li as
-reviewer. [DMAengine entry](/home/sasha/linux-cve/MAINTAINERS:7700) |
-| 3.5 Dependencies | The candidate introduces no symbol and uses only
-the existing `len` argument and `NULL` return convention. Its two hunks
-apply directly to local `HEAD` without another series patch. |
+| 3.1 Blame | The original driver, `2f9ea1bde0d1`, used `sizeof` on both
+sides. **`b5961f86802a` introduced the mismatch** by changing only the
+request to `resource_size()`. Its message explains that the structure
+has an extra undocumented field. Ancestry places the change after v3.8,
+in v3.9-rc1, and in local `HEAD`. |
+| 3.2 Fixes tag | No `Fixes:` trailer. Blame and the introducing diff
+independently identify `b5961f86802a`. |
+| 3.3 File history | Local history includes allocator conversions and
+platform remove-callback changes. The one source difference between
+local `HEAD` and the candidate’s parent is an error-path `bcom_eng =
+NULL` added by `140ebb6d10559`. |
+| 3.4 Author | Path-limited history shows Rosen Penev is a repeat DMA
+contributor, including BestComm ATA and `gen_bd` changes. The local
+maintainer file lists Vinod Koul as DMA maintainer and Frank Li as
+reviewer. [MAINTAINERS](/home/sasha/linux-cve/MAINTAINERS:7700) |
+| 3.5 Prerequisites | The platform helper and its devres implementation
+exist locally. The pointer reset is an independent fix. The MMIO change
+builds and applies through a three-way merge without importing it. |
 
-## Phase 4 — Mailing-list research
+### Phase 4 — Mailing-list investigation
 
-| Step | Record: finding |
+| Step | Record: |
 |---|---|
-| 4.1 Submission and review | `b4 dig` matched by patch ID. The change
-was v1 **5/6** on August 6 and v2 **7/8** on August 14. The v2
-submission records no change to this patch. Frank Li asked about barrier
-semantics in v1 and gave `Reviewed-by` on v2. An automated v1 reply
-flagged issues it classified as pre-existing. I found no NAK or stable
-nomination for this guard in the retrieved discussion. [v2 submission](h
-ttps://patch.msgid.link/20260814045616.1661199-8-nagendra.golla@amd.com)
-· [v1 discussion](https://lkml.rescloud.iu.edu/hypermail/linux/kernel/26
-08.0/13220.html) · [v2
-review](https://lore.kernel.org/r/an9MSn71FMR1Y8q_@SMW015318) |
-| 4.2 Recipients | `b4 dig -w` and the original headers identify Vinod
-Koul, Frank Li, and Michal Simek as direct recipients. The DMAengine,
-Linux ARM kernel, and Linux kernel lists were copied, along with AMD
-recipients. |
-| 4.3 Bug report | The commit link leads to the patch submission. The
-retrieved discussion contains the author’s explanation of expected
-caller behavior. It supplies no user count, sanitizer report, or
-observed crash attributable to this issue. |
-| 4.4 Series | The other v2 patches cover allocation and probe error
-paths, comments, whitespace, DMA coherency detection, and register
-definitions. The clean local application and build verify that patch 7
-stands alone. [Series
-discussion](https://lists.infradead.org/pipermail/linux-arm-
-kernel/2026-September/1168245.html) |
-| 4.5 Stable list | I found no independent stable-specific request or
-objection. Direct archive access returned HTTP errors, so exhaustive
-stable-list coverage remains **unverified**. |
+| 4.1 Submission and revisions | `b4 dig` matched v5 by patch ID. `-a`
+found two postings under the final subject. Searching the earlier
+subject located v1–v3; the September 9 posting identifies itself as v4
+in its changelog. Vinod requested a rebase when that posting failed to
+apply. Frank reviewed v5, and the maintainer’s reply identifies the
+exact upstream commit. No outstanding objection appeared in the v5
+thread. [Earlier review]‌(https://lore.kernel.org/all/20260909232623.893
+21-1-rosenp@gmail.com/T/) · [v5 thread](https://lore.kernel.org/all/2026
+0915072853.58587-1-rosenp@gmail.com/T/) |
+| 4.2 Reviewers | `b4 dig -w` identified Rosen Penev, Vinod Koul, Frank
+Li, `dmaengine@vger.kernel.org`, and `linux-kernel@vger.kernel.org`.
+Frank supplied the review trailer. |
+| 4.3 Bug report | The commit link leads to the patch. Earlier
+correspondence discussed the size mismatch. I found no independent
+hardware failure report, affected-user count, or hardware test result.
+[Early discussion](https://lore.kernel.org/all/20260823044900.11466-1-
+rosenp@gmail.com/T/) |
+| 4.4 Series | An earlier proposal bundled IRQ handling. Frank requested
+that it be split out. The final submission is one patch and changes no
+IRQ handling. [Original proposal and review](https://lore.kernel.org/all
+/20260817004500.59251-1-rosenp@gmail.com/T/) |
+| 4.5 Stable discussion | The stable-list search found discussions about
+BestComm engine-pointer publication and SRAM allocation. I found no
+nomination or objection specific to this MMIO mismatch in the results or
+review threads. |
 
-## Phase 5 — Code semantics
+### Phase 5 — Code semantics and reachability
 
-| Step | Record: finding |
+| Step | Record: |
 |---|---|
-| 5.1 Function | `zynqmp_dma_prep_memcpy()` is the sole modified
-function. |
-| 5.2 Callers | `zynqmp_dma_probe()` installs it as
-`device_prep_dma_memcpy`. The generic wrapper forwards `len` unchanged.
-`async_memcpy()` and the `dmatest` worker also invoke the device
-callback directly. [Registration](/home/sasha/linux-
-cve/drivers/dma/xilinx/zynqmp_dma.c:1102) · [Wrapper](/home/sasha/linux-
-cve/include/linux/dmaengine.h:1216) · [Async client](/home/sasha/linux-
-cve/crypto/async_tx/async_memcpy.c:61) · [Test
-client](/home/sasha/linux-cve/drivers/dma/dmatest.c:795) |
-| 5.3 Callees | Preparation removes a software descriptor, configures
-the source and destination hardware descriptors, marks the end of the
-chain, and returns the async descriptor. Completion cleanup calls
-`zynqmp_dma_free_descriptor()`, which returns the entry and increments
-the count. [Preparation loop](/home/sasha/linux-
-cve/drivers/dma/xilinx/zynqmp_dma.c:866) · [Completion
-cleanup](/home/sasha/linux-cve/drivers/dma/xilinx/zynqmp_dma.c:625) |
-| 5.4 Reachability | A kernel DMAengine client can pass zero through the
-wrapper to this driver. The inspected `dmatest` length logic produces a
-positive length, so ordinary `dmatest` coverage does not establish
-coverage of this case. I did not verify an unprivileged userspace
-trigger. [Length selection](/home/sasha/linux-
-cve/drivers/dma/dmatest.c:708) |
-| 5.5 Similar code | The sibling Xilinx CDMA memcpy implementation
-already returns `NULL` for zero length before descriptor allocation.
-DesignWare DMA does likewise. [Xilinx CDMA](/home/sasha/linux-
-cve/drivers/dma/xilinx/xilinx_dma.c:2223) · [DesignWare
-DMA](/home/sasha/linux-cve/drivers/dma/dw/core.c:559) |
+| 5.1 Functions | The diff changes the platform probe and remove
+callbacks. `bcom_engine_cleanup()` appears as hunk context. |
+| 5.2 Callers | `mpc52xx_bcom_of_platform_driver` registers both
+callbacks. The platform bus invokes them through `platform_probe()` and
+`platform_remove()` during binding and detachment. [Driver
+registration](/home/sasha/linux-cve/drivers/dma/bestcomm/bestcomm.c:487)
+· [Platform dispatch](/home/sasha/linux-
+cve/drivers/base/platform.c:1481) |
+| 5.3 Callees | Probe initializes SRAM and the engine. Engine SRAM
+allocation can return `-ENOMEM` after register reservation. Remove stops
+the tasks and cleans up SRAM. The driver core releases managed resources
+after remove and during failed-probe cleanup. [Engine
+initialization](/home/sasha/linux-
+cve/drivers/dma/bestcomm/bestcomm.c:274) · [Driver-core
+cleanup](/home/sasha/linux-cve/drivers/base/dd.c:594) |
+| 5.4 Reachability | MPC52xx platform population creates the OF device
+and translates its `reg` property into a platform resource.
+Administrative sysfs unbind/rebind reaches the callbacks.
+`CONFIG_DEBUG_TEST_DRIVER_REMOVE` also performs probe/remove/probe
+automatically when enabled. [Platform population](/home/sasha/linux-
+cve/arch/powerpc/platforms/52xx/mpc52xx_common.c:99) · [OF
+resources](/home/sasha/linux-cve/drivers/of/platform.c:97) · [Driver-
+core reprobe](/home/sasha/linux-cve/drivers/base/dd.c:740) |
+| 5.5 Similar code | The sibling SRAM allocator already releases the
+requested DT length on both its error and normal cleanup paths. The two
+mismatched releases are in the BestComm register handling. [SRAM
+resource handling](/home/sasha/linux-cve/drivers/dma/bestcomm/sram.c:67)
+|
 
-## Phase 6 — Local applicability
+### Phase 6 — Applicability to this checkout
 
-| Step | Record: finding |
+| Step | Record: |
 |---|---|
-| 6.1 Bug present | `git describe HEAD` returned **v7.3.6**, at
-`1a0388846138`. The local callback contains the original zero-
-reservation, one-removal path. |
-| 6.2 Application | `git apply --check --verbose` passed. I applied the
-exact diff to a temporary copy of the local source and built the patched
-driver object against the checkout’s configured v7.3.6 headers. No
-adjustment was required. |
-| 6.3 Equivalent fix | Path-limited history and inspection of the
-current callback, allocator, and recycler found no equivalent
-correction. |
+| 6.1 Local bug | `git describe HEAD` returned **v7.3.6**, at
+`1a0388846138`; the Makefile agrees. The driver contains both faulty
+releases. `charon.dts`, `lite5200.dts`, `tqm5200.dts`, and
+`mpc5200b.dtsi` each specify `reg = <0x1200 0x80>`. PowerPC compile-time
+assertions confirmed `sizeof(struct mpc52xx_sdma) == 0x84` and
+`offsetof(…, PTDDebug) == 0x80`. [MPC5200B device
+tree](/home/sasha/linux-cve/arch/powerpc/boot/dts/mpc5200b.dtsi:168) |
+| 6.2 Backport difficulty | **Minor context difference.** Default `git
+apply --check` failed on the absent pointer-reset line. `git apply -C2`
+and an independent three-way file merge produced the same backport. I
+compared that result with upstream and compiled it using
+`mpc5200_defconfig`. |
+| 6.3 Existing fixes | The local driver still requests the DT length and
+releases the structure length at both sites. File history and direct
+inspection found no equivalent fix. |
 
-## Phase 7 — Subsystem context
+### Phase 7 — Subsystem context
 
-| Step | Record: finding |
+| Step | Record: |
 |---|---|
-| 7.1 Criticality | **PERIPHERAL**, in the requested classification. The
-change is confined to one DMAengine provider. Its local device matches
-are `xlnx,zynqmp-dma-1.0` and `amd,versal2-dma-1.0`. [Device
-matches](/home/sasha/linux-cve/drivers/dma/xilinx/zynqmp_dma.c:1192) |
-| 7.2 Activity | The latest 20 commits under `drivers/dma/xilinx/` show
-ongoing descriptor, PM, and error-handling work. Blame establishes that
-this particular defect predates those changes. |
+| 7.1 Criticality | **PERIPHERAL** in kernel-wide scope, but important
+on MPC5200. Its on-chip FEC Ethernet driver depends on BestComm and
+acquires both RX and TX DMA tasks during probe. [BestComm
+Kconfig](/home/sasha/linux-cve/drivers/dma/bestcomm/Kconfig:6) · [FEC
+probe](/home/sasha/linux-
+cve/drivers/net/ethernet/freescale/fec_mpc52xx.c:872) |
+| 7.2 Activity | The latest 20 path-limited commits show active
+maintenance across DMA. Local BestComm history is comparatively sparse,
+and its register-release expressions survived the intervening changes. |
 
-## Phase 8 — Impact and risk
+### Phase 8 — Impact and risk
 
-| Step | Record: finding |
+| Step | Record: |
 |---|---|
-| 8.1 Affected population | Clients of this hardware-specific provider
-when `CONFIG_XILINX_ZYNQMP_DMA` is enabled and the driver is bound.
-[Kconfig](/home/sasha/linux-cve/drivers/dma/Kconfig:720) |
-| 8.2 Trigger | A DMA client requests preparation of a zero-byte copy.
-The accounting discrepancy requires no race. Production frequency and
-unprivileged reachability are unverified. |
-| 8.3 Severity | **HIGH potential driver impact.** The count mismatch
-follows directly from the code. Under descriptor pressure, the driver
-can accept a reservation that the free list cannot satisfy and violate
-the list accessor’s precondition. An actual kernel crash or data loss
-was not observed in this review. |
-| 8.4 Trade-off | **Favorable.** The benefit is preserving correct
-descriptor accounting for subsequent transfers on the channel.
-Regression risk is low because the guard acts before any pool operation,
-and the reviewed driver contract excludes zero-byte fence semantics. |
+| 8.1 Population | Platform- and configuration-specific.
+`CONFIG_PPC_BESTCOMM` depends on `PPC_MPC52xx`, and the in-tree
+`mpc5200_defconfig` enables it. |
+| 8.2 Trigger | Driver removal, a failed register mapping after
+successful reservation, or engine initialization failure after mapping.
+On the verified DT sizes, the mismatch is deterministic once cleanup is
+reached. The sysfs bind/unbind attributes have mode `0200`. I verified
+no ordinary unprivileged trigger. [Sysfs handlers](/home/sasha/linux-
+cve/drivers/base/bus.c:235) |
+| 8.3 Severity | **HIGH for device availability.** A subsequent probe
+encounters its own stale reservation and returns `-EBUSY`, preventing
+BestComm from coming back. The evidence establishes loss of the DMA
+engine on reprobe. |
+| 8.4 Trade-off | **High benefit on affected systems, low regression
+risk.** The change restores recovery after a failed bind or detach. The
+earlier acquisition and shorter mapping are confined to this driver, and
+the only identified user of the trailing register has a separate
+mapping. |
 
-## Phase 9 — Stable decision
+### Phase 9 — Synthesis and stable criteria
 
-**9.1 Record:** The decisive evidence is the mismatch in v7.3.6, the
-allocator’s reliance on an accurate count, and a cleanly applicable
-guard. The limits are hardware-specific scope, unknown field frequency,
-and lack of a target-hardware run. The verdict does not depend on a
-presumed crash or security exposure.
+| Step | Record: |
+|---|---|
+| 9.1 Evidence | **For:** concrete board sizes, exact-match release
+semantics, blocked reprobe, a reviewed single-file fix, a passing
+resource test, and a successful target build. **Against:** platform-
+limited impact, changed acquisition order and mapping length, and a
+minor patch-context difference. **Unresolved:** hardware runtime
+behavior and field incidence. |
+| 9.2 Stable checklist | **1. Correct and tested — PASS.** Target
+compile, layout assertions, and synthetic release test passed. **2. Real
+bug — PASS.** Shipped DT descriptions disagree with the release length.
+**3. Important issue — PASS.** A leaked reservation blocks driver
+recovery. **4. Small and contained — PASS.** One file, +10/−35. **5. No
+new feature or API — PASS.** Uses an existing helper. **6. Applicable
+locally — PASS.** Verified three-way result and compiled it. [Local
+stable rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
+rules.rst:10) |
+| 9.3 Exception | No exception is needed. This qualifies as a functional
+resource-management fix. |
+| 9.4 Decision basis | The deciding evidence is that Linux 7.3.6
+demonstrably retains the busy range and has all the code needed to
+release it correctly. |
 
-**9.2 Record:** I applied the six requested criteria against the local
-stable rules. [Stable kernel rules](/home/sasha/linux-
-cve/Documentation/process/stable-kernel-rules.rst:9)
+### Verification
 
-| Criterion | Result | Evidence |
-|---|---|---|
-| Obviously correct and tested | PASS | The patched object built. An
-isolated test of the patched callback passed zero-length, positive-
-length, and insufficient-capacity cases using mocked helpers. |
-| Fixes a real bug | PASS | One descriptor is removed against a
-reservation of zero. Recycling overstates availability. |
-| Important issue | PASS | The inaccurate count defeats the capacity
-check protecting a fixed descriptor pool. |
-| Small and contained | PASS | One callback and its comment, +5/−1. |
-| No new feature or API | PASS | Uses the existing preparation-failure
-return value. |
-| Applies to the local tree | PASS | The exact diff applied and the
-patched object compiled. |
-
-**9.3 Record:** No exception is needed. This is a driver correctness
-fix.
-
-**9.4 Record:** Backport the candidate as written to the checked-out
-tree.
-
-## Verification
-
-- **Phase 1.** Located the exact subject in path-limited upstream
-  history and read the full commit message and trailers. The candidate
-  is `cc38c812cb819257d37bfc28de613ce8fced3ca7`.
-- **Phase 2.** Compared the before/after blobs and checked the commit’s
-  numstat. Read preparation, free-list removal, recycling, and the
-  documented `list_first_entry()` precondition.
-- **Phase 3.** Ran line-limited blame, inspected the original driver and
-  `82474dade7f4`, checked introduction ancestry against v4.7, v4.8-rc1,
-  v4.8, and `HEAD`, and searched file- and author-limited history.
-- **Phase 4.** Ran `b4 dig -c`, `-a`, `-w`, and `-m`. Direct web and
-  mbox retrieval encountered HTTP 403/503 errors. A subsequent archive
-  query recovered 39 series messages, including the author’s v1 reply
-  and Frank Li’s v2 review. Checked the relevant messages for test
-  reports, objections, and nominations. Stable-list and web searches
-  yielded no verified stable-specific discussion.
-- **Phase 5.** Semcode was unavailable. Source searches and function-
-  body inspection verified callback registration, client dispatch,
-  `dmatest` length selection, completion cleanup, and the sibling-driver
-  guards.
-- **Phase 6.** Verified the tag and Makefile version, compared local
-  code with the candidate’s parent, searched local history for
-  equivalent fixes, and ran the clean-apply check. The patched temporary
-  source compiled to an x86-64 driver object. The tracked driver file
-  remained clean.
-- **Phase 7.** Checked `MAINTAINERS`, Kconfig, the driver Makefile,
-  device matches, and the latest 20 Xilinx DMA directory commits.
-- **Phase 8.** Ran the patched callback with mocked pool and hardware
-  helpers. A zero-byte request returned `NULL` with both empty and
-  available pools, without locking, fetching a descriptor, or changing
-  the count. One-byte, two-descriptor, and insufficient-capacity checks
-  also passed.
-- **Phase 9.** Compared the verified findings with
-  `Documentation/process/stable-kernel-rules.rst`. Target-hardware
-  behavior, a field incident, production frequency, and an unprivileged
-  trigger remain **unverified**.
+- **Phase 1:** Read the upstream Git object, full message, author, and
+  trailers. Matched it to the supplied diff and confirmed upstream
+  ancestry.
+- **Phase 2:** Inspected all five hunks and `--numstat`. Traced request,
+  map, release, and busy-conflict handling through
+  `drivers/base/platform.c`, `lib/devres.c`, `include/linux/ioport.h`,
+  and `kernel/resource.c`.
+- **Phase 3:** Ran line-limited blame, inspected the original driver and
+  `b5961f86802a`, checked release-tag and `HEAD` ancestry, and compared
+  local and upstream file histories. Author searches and `MAINTAINERS`
+  established contributor and reviewer roles.
+- **Phase 4:** Ran `b4 dig -c`, `-a`, `-w`, and `b4 mbox`. Direct web
+  fetches were inaccessible or returned HTTP 403. b4 retrieved the
+  review threads. After correcting an archive-client initialization
+  error, the earlier-subject and stable-list searches succeeded. Two
+  narrower bug-report queries returned HTTP 404, so the absence of a
+  field report remains unverified.
+- **Phase 5:** No semcode tool was available. Traced callbacks, OF
+  resource creation, devres cleanup, debug reprobe, sysfs permissions,
+  sibling SRAM releases, and the independent Lite5200 suspend mapping
+  directly in source.
+- **Phase 6:** Checked the tag, Makefile, four DT declarations, both
+  release sites, and patch applicability. Compared the three-way merge
+  byte-for-byte with the tested backport. Two partial build snapshots
+  lacked build-system inputs. The completed snapshot produced a 32-bit
+  big-endian PowerPC object and passed both layout assertions. The
+  checkout’s driver file had no working-tree changes.
+- **Phase 7:** Checked the driver and FEC Kconfig entries, MPC5200
+  defconfig, FEC probe, and the latest 20 path-limited commits for DMA
+  and BestComm.
+- **Phase 8:** Ran the checkout’s `__release_region()` and
+  `devm_region_release()` in an isolated host test with a synthetic
+  128-byte busy resource. The 132-byte release warned and retained it.
+  The managed callback released it. The `-EBUSY` consequence was
+  verified separately in the kernel request path.
+- **Phase 9:** Checked the result against the local stable rules.
+  **Unverified:** execution on physical MPC5200 hardware, including
+  suspend/resume, and the number of affected installations.
 
 **YES**
 
- drivers/dma/xilinx/zynqmp_dma.c | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ drivers/dma/bestcomm/bestcomm.c | 45 ++++++++-------------------------
+ 1 file changed, 10 insertions(+), 35 deletions(-)
 
-diff --git a/drivers/dma/xilinx/zynqmp_dma.c b/drivers/dma/xilinx/zynqmp_dma.c
-index 41620facab31d..c703b83f945d5 100644
---- a/drivers/dma/xilinx/zynqmp_dma.c
-+++ b/drivers/dma/xilinx/zynqmp_dma.c
-@@ -836,7 +836,8 @@ static void zynqmp_dma_synchronize(struct dma_chan *dchan)
-  * @len: Transfer length
-  * @flags: transfer ack flags
-  *
-- * Return: Async transaction descriptor on success and NULL on failure
-+ * Return: Async transaction descriptor on success and NULL on failure or
-+ *	   zero length transfer
-  */
- static struct dma_async_tx_descriptor *zynqmp_dma_prep_memcpy(
- 				struct dma_chan *dchan, dma_addr_t dma_dst,
-@@ -851,6 +852,9 @@ static struct dma_async_tx_descriptor *zynqmp_dma_prep_memcpy(
+diff --git a/drivers/dma/bestcomm/bestcomm.c b/drivers/dma/bestcomm/bestcomm.c
+index 432b43520ddc9..44ff4a42376b1 100644
+--- a/drivers/dma/bestcomm/bestcomm.c
++++ b/drivers/dma/bestcomm/bestcomm.c
+@@ -13,7 +13,6 @@
+ #include <linux/kernel.h>
+ #include <linux/slab.h>
+ #include <linux/of.h>
+-#include <linux/of_address.h>
+ #include <linux/of_irq.h>
+ #include <linux/platform_device.h>
+ #include <asm/io.h>
+@@ -365,13 +364,19 @@ bcom_engine_cleanup(void)
+ static int mpc52xx_bcom_probe(struct platform_device *op)
+ {
+ 	struct device_node *ofn_sram;
+-	struct resource res_bcom;
++	struct resource *res_bcom;
++	void __iomem *regs;
  
- 	chan = to_chan(dchan);
+ 	int rv;
  
-+	if (!len)
-+		return NULL;
+ 	/* Inform user we're ok so far */
+ 	printk(KERN_INFO "DMA: MPC52xx BestComm driver\n");
+ 
++	/* Get, reserve & map io */
++	regs = devm_platform_get_and_ioremap_resource(op, 0, &res_bcom);
++	if (IS_ERR(regs))
++		return PTR_ERR(regs);
 +
- 	desc_cnt = DIV_ROUND_UP(len, ZYNQMP_DMA_MAX_TRANS_LEN);
+ 	/* Get the bestcomm node */
+ 	of_node_get(op->dev.of_node);
  
- 	spin_lock_irqsave(&chan->lock, irqflags);
+@@ -402,35 +407,13 @@ static int mpc52xx_bcom_probe(struct platform_device *op)
+ 	/* Save the node */
+ 	bcom_eng->ofnode = op->dev.of_node;
+ 
+-	/* Get, reserve & map io */
+-	if (of_address_to_resource(op->dev.of_node, 0, &res_bcom)) {
+-		printk(KERN_ERR DRIVER_NAME ": "
+-			"Can't get resource\n");
+-		rv = -EINVAL;
+-		goto error_sramclean;
+-	}
+-
+-	if (!request_mem_region(res_bcom.start, resource_size(&res_bcom),
+-				DRIVER_NAME)) {
+-		printk(KERN_ERR DRIVER_NAME ": "
+-			"Can't request registers region\n");
+-		rv = -EBUSY;
+-		goto error_sramclean;
+-	}
+-
+-	bcom_eng->regs_base = res_bcom.start;
+-	bcom_eng->regs = ioremap(res_bcom.start, sizeof(struct mpc52xx_sdma));
+-	if (!bcom_eng->regs) {
+-		printk(KERN_ERR DRIVER_NAME ": "
+-			"Can't map registers\n");
+-		rv = -ENOMEM;
+-		goto error_release;
+-	}
++	bcom_eng->regs = regs;
++	bcom_eng->regs_base = res_bcom->start;
+ 
+ 	/* Now, do the real init */
+ 	rv = bcom_engine_init();
+ 	if (rv)
+-		goto error_unmap;
++		goto error_sramclean;
+ 
+ 	/* Done ! */
+ 	printk(KERN_INFO "DMA: MPC52xx BestComm engine @%08lx ok !\n",
+@@ -439,10 +422,6 @@ static int mpc52xx_bcom_probe(struct platform_device *op)
+ 	return 0;
+ 
+ 	/* Error path */
+-error_unmap:
+-	iounmap(bcom_eng->regs);
+-error_release:
+-	release_mem_region(res_bcom.start, sizeof(struct mpc52xx_sdma));
+ error_sramclean:
+ 	kfree(bcom_eng);
+ 	bcom_sram_cleanup();
+@@ -463,10 +442,6 @@ static void mpc52xx_bcom_remove(struct platform_device *op)
+ 	/* Cleanup SRAM */
+ 	bcom_sram_cleanup();
+ 
+-	/* Release regs */
+-	iounmap(bcom_eng->regs);
+-	release_mem_region(bcom_eng->regs_base, sizeof(struct mpc52xx_sdma));
+-
+ 	/* Release the node */
+ 	of_node_put(bcom_eng->ofnode);
+ 
 -- 
 2.53.0
 
