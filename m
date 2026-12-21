@@ -1,58 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797874155;
-	b=KEHew5BM/l7qygjmuKsq1klKdx9ktY1hJpg8bI9IiEQ42JiJqKN2f3rdzWtBznOsc6Ze
-	 N8te5WwQvyBLM38b3sB/0qcsU50syD+Ovop9fxKTq8woj6Yo8K7DkwOSXvdVsk3aWhK6r
-	 UAS6e1EoQYnCIEj2VsHHVmaeqV7U1dwQdneYOnL/wH8pjqOY6n9ir06KHEDSAiwUaqmO7
-	 IvX0Y2dTLDhHEyzje85UYwL80l6fXvpr9y0DpH1k/JiSSMjsgc/esaoOLc381lIphe06H
-	 KwinotyIK8VDXhTXbAK5DJkO1bynRFLOCYU56G9UTCFtQ91kbbqtLdKzVWzp390NOyw==
+	t=1797874308;
+	b=x/E40cSgklz+mec7cvRTmEJFi178qB9ekDgS6gSru+FMhO8X9tZdeCo9wNVl8ZW42nEo
+	 ABuHryJS8j/clprcxKISUHcDYVfm+/lxPFmI+4xG4ik5REiZJglTcftRZlJcmq3bOKosF
+	 X4XCpSFxVhP3f64isafr8ciBa68RrjTFGTz9VxtBwgoR7+kD4q8vqA435gnQz62qKjZ1o
+	 XyC5BnqZzbl9EddaESBwlBB4coN3n700n8so91DCX+lx8TaSBqPaxBB4d0xDJTW3GGEUx
+	 kaLq8EAq4cJMPuf0W+QZpKUUTtXdxSHYJ/1L9IP3PmW05oXP64WoVkMPE5dg+DmezbQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797874155;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797874308;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=LD3+0EPZM7vKspaPcc7vvml4n4legdt32LZTfOK81Aw=;
-	b=ChcZSq/kdBVa8ujsGPD/RO0DP4EdTN24i4+smFtNxYTGFZOXchI4idxhtbDF67/UgKD4
-	 RJ8JEjb7X+l7U6WtSDctq0bMkMHyTKY8yP7MwpL+0uRK71zO+onK+mWp5X40NbSfR+6Gu
-	 9SHC+eWiPK/kW6R04+i94gqy2trC2S9kwRkBQhsPl10oZDSfPH/Y8Tc9WaNGJtSOZ5u5A
-	 QE7mb654FpATD1rPABS0Bhg4cz8P+0TeI7NloOpL2xagrTh6n9++CgPNyvccmzN4SJcCw
-	 YCo/nUVd9b3QdV3CUShMfpfJK5u5L6EbZFlB9wiVAzuiU1RVS/DkFcVDb3pgqpyGG9A==
+	bh=5x2KHL6SJ5AfZ8SbsD9O1EBwwub7cpdpPA0d1DD2Aao=;
+	b=OZUzaIC8mqIcyLd6sBsz4DRhWq20905o73HWso3JNndJ8nIt3zNBkxIX/NAeXDHvAlbi
+	 ar4yw9QPfp2p5OmUFZsG/Zhae3RW/6geDmzUQEM2uYwtajosPKFOW6PaKzB4ukZctB5I/
+	 /VAQdWpM3MV2Ov8otHN3DMaK+mcpwr9MUZoTLq5SUt7lm7m6u0qj5qPelzkFKjBWyMFS7
+	 nQJYGJyDyHTXQYkgUf5cPdi8/WpuMyaPsDinNOHOpd7rQn3rXe44kg+sZ0waEpxg8+mA3
+	 MRa2mbIR5CgFiULaRIGI6OI3i/AkWN/+8jscVwYln/sOD5LMqvbA83aXp0TmEP5Xjlw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lf61VfDQ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jMT8CmhR;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C363A6093EF8;
-	Mon, 21 Dec 2026 17:29:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3455B606E10F;
+	Mon, 21 Dec 2026 17:31:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lf61VfDQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A6A4F1F000DE;
-	Mon, 21 Dec 2026 17:29:14 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jMT8CmhR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A8E0A1F000D9;
+	Mon, 21 Dec 2026 17:31:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797874155;
-	bh=LD3+0EPZM7vKspaPcc7vvml4n4legdt32LZTfOK81Aw=;
+	s=k20260515; t=1797874307;
+	bh=5x2KHL6SJ5AfZ8SbsD9O1EBwwub7cpdpPA0d1DD2Aao=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Lf61VfDQ5CN+pgCJK1K6elmpl5EMzsBw7FVCGGW12pysTzGA2qkcvk01vFBMdDfLK
-	 zTvVy6LHPArhwJoX6SkjEpkfqECf1SQ32zDAGCDNbTDp0njFN6zCzOHmao0hcLgbEo
-	 0kt0GYnUo/DwSckvHZVvGT24RD1t6JPD0B75cpqhUHdEjcMfD4RFL0NPJXGQl7XOjf
-	 Cowbg3CZ1VxrvPNWv0rp/WSVmhbxZN4L6JcIpVZTtHmN501tzh9DXx0YOBtyIl1EAo
-	 25Vgrcaj6nqDhca3QaEck5/XAGPQi7jKBPAIkD7T8uMuG4EJId0QrcwrLJfw33GhT8
-	 F2ak/9b7BlmVg==
+	b=jMT8CmhRtJXbeiZInvKUqjM12cKCnHghN6TUc2WKOxOSFfLipNql6JKa2d3WKIZRx
+	 e33zIA5PKgayUnwdJcKfymMeXScjA/brCLy+jModhjo098NhJq8tFnbRh5kSxw/kXX
+	 uF9EYWATq74YivWpCXmU3oFuE8EqhWC4QjF0ewoXdK/vPnpPfoAdsxiFEzv/SX0T0Q
+	 hdMhBcJH4zEykynRz0CjwL+gxJ2GSJwf11wW1KYydyCXOS0Mk/4LzeX9ejUfnW+lkI
+	 lj7UVhxa1sN72VuEKLCxWrTcHnnYpzQew0hvxsc65juXPrG/BGol5uuBqggx1C8xZP
+	 UpyLDT6qtpwuQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Logan Gunthorpe <logang@deltatee.com>,
-	Sashiko <sashiko-bot@kernel.org>,
+Cc: Golla Nagendra <nagendra.golla@amd.com>,
 	Frank Li <Frank.Li@nxp.com>,
 	Vinod Koul <vkoul@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
+	michal.simek@xilinx.com,
 	dmaengine@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] dmaengine: switchtec-dma: fix chan_status_irq cleanup on create() error
-Date: Mon, 21 Dec 2026 11:57:03 -0500
-Message-ID: <20261221171316.1184659-508-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] dmaengine: zynqmp_dma: Fix stale kerneldoc comments
+Date: Mon, 21 Dec 2026 11:58:27 -0500
+Message-ID: <20261221171316.1184659-592-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -71,313 +72,347 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Logan Gunthorpe <logang@deltatee.com>
+From: Golla Nagendra <nagendra.golla@amd.com>
 
-[ Upstream commit 268f9159ebf38a7ed134e5008e705d8ff99e1c20 ]
+[ Upstream commit 67bb1c0e00cfd6988bad3c29491b753945431e8a ]
 
-chan_status_irq stores an MSI-X vector index, but err_exit freed it
-with plain free_irq() instead of pci_free_irq(), which would free the
-wrong Linux IRQ. The guard also treated a valid vector index of 0 as
-unset, skipping the free entirely in that case and leaving the handler
-registered against soon-to-be-freed swdma_dev.
+Correct kerneldoc comments that no longer matched the code.
 
-Initialize chan_status_irq to -1 and use the value being non-negative
-to signal when to free it with pci_free_irq().
-
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Link: https://lore.kernel.org/dmaengine/20260717223431.625EE1F000E9@smtp.kernel.org
+Signed-off-by: Golla Nagendra <nagendra.golla@amd.com>
 Reviewed-by: Frank Li <Frank.Li@nxp.com>
-Signed-off-by: Logan Gunthorpe <logang@deltatee.com>
-Link: https://patch.msgid.link/20260902062153.31048-6-logang@deltatee.com
+Link: https://patch.msgid.link/20260814045616.1661199-5-nagendra.golla@amd.com
 Signed-off-by: Vinod Koul <vkoul@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `268f9159ebf38` to the checked-out Linux `v7.3.6` tree.** A
-failed Switchtec probe can free `swdma_dev` while its threaded IRQ
-handler is still registered. The patch fixes both the vector-zero case
-and the mismatch between a PCI vector index and a Linux IRQ number. It
-applies cleanly and the patched driver compiles.
+Backport `67bb1c0e00cf` to the checked-out **v7.3.6** tree under the
+documentation-fix exception. Its generated kernel-doc tells readers that
+runtime resume puts the device into low power and always succeeds. The
+local implementation enables two clocks and can return an error from
+either operation. The patch corrects that contract and the description
+of descriptor recycling. It applies cleanly, and I verified the
+corrected text with the local kernel-doc tool.
 
 ### Phase 1 — Commit message
 
-| Step | Record: |
+| Step | Record: finding |
 |---|---|
-| 1.1 | **Subsystem** `dmaengine: switchtec-dma`. **Action** `fix`. The
-stated intent is to release the channel-status IRQ correctly when
-`switchtec_dma_create()` fails. |
-| 1.2 | `Reported-by: Sashiko <sashiko-bot@kernel.org>`. `Reviewed-by:
-Frank Li <Frank.Li@nxp.com>`. `Signed-off-by: Logan Gunthorpe
-<logang@deltatee.com>` and `Signed-off-by: Vinod Koul
-<vkoul@kernel.org>`. Two `Link:` trailers point to the [original report]
-(https://lore.kernel.org/dmaengine/20260717223431.625EE1F000E9@smtp.kern
-el.org/) and the [patch submission](https://patch.msgid.link/20260902062
-153.31048-6-logang@deltatee.com). The commit has no `Fixes:`, `Tested-
-by:`, `Acked-by:`, or stable `Cc:` trailer. |
-| 1.3 | The body describes two cleanup failures. A valid vector index of
-zero skips cleanup entirely. A nonzero index is passed directly to
-`free_irq()`, which expects a Linux IRQ number. The body identifies the
-stale handler and its soon-to-be-freed argument. It supplies no affected
-version, crash trace, or runtime reproduction. |
-| 1.4 | This is an explicit bug fix. The cleanup determines whether a
-registered handler can outlive the object it accesses. |
+| 1.1 Subject | `dmaengine: zynqmp_dma:` is the subsystem prefix. The
+verb is “Fix.” The stated intent is to bring stale kernel-doc into
+agreement with the driver. |
+| 1.2 Tags | `Signed-off-by: Golla Nagendra <nagendra.golla@amd.com>` ·
+`Reviewed-by: Frank Li <Frank.Li@nxp.com>` · `Link:` to the [original su
+bmission](https://patch.msgid.link/20260814045616.1661199-5-
+nagendra.golla@amd.com) · `Signed-off-by: Vinod Koul
+<vkoul@kernel.org>`. These are all four trailers. |
+| 1.3 Body | The author identifies a mismatch between comments and code.
+The message gives no affected version, reporter, runtime symptom, trace,
+or reproduction procedure. |
+| 1.4 Hidden fix | The diff confirms the stated purpose. Every changed
+line is a comment or a blank line. |
 
-### Phase 2 — Diff
+### Phase 2 — Diff analysis
 
-| Step | Record: |
+| Step | Record: finding |
 |---|---|
-| 2.1 | One file, `drivers/dma/switchtec_dma.c`, **4 insertions and 2
-deletions**. Both hunks are in `switchtec_dma_create()`. |
-| 2.2 | The first hunk initializes the signed `chan_status_irq` field to
-`-1` after allocation. Successful IRQ registration subsequently stores
-the hardware vector index. The second hunk changes `err_exit` to release
-every recorded index `>= 0` through `pci_free_irq(pdev, index,
-swdma_dev)`. Failures before registration skip the release. |
-| 2.3 | **IRQ resource leak with possible use-after-free.**
-`pci_request_irq()` registers the handler on `pci_irq_vector(pdev,
-index)`. The old cleanup skipped index zero and could look up the wrong
-IRQ descriptor for other indices. The IRQ core also matches `dev_id`, so
-a wrong-number lookup can leave the real handler installed. |
-| 2.4 | The PCI release helper uses the same translation and cookie as
-registration, waits for executing handlers, and frees the allocated IRQ
-name. The driver already uses this helper on normal removal. Regression
-risk is low. |
+| 2.1 Inventory | One file, `drivers/dma/xilinx/zynqmp_dma.c`, with 6
+insertions and 7 deletions across five hunks. Four hunks edit kernel-doc
+and one removes a blank line. |
+| 2.2 Hunk behavior | **1.** Normalizes the `@idle` field markup and
+removes trailing punctuation. **2.** Describes
+`zynqmp_dma_free_descriptor()` as returning a descriptor to the free
+pool. **3.** Removes a blank line before
+`zynqmp_dma_chan_desc_cleanup()`. **4.** Specifies that
+`zynqmp_dma_chan_probe()` returns zero or a negative error. **5.**
+Corrects the operation, clock effect, and return contract of
+`zynqmp_dma_runtime_resume()`. |
+| 2.3 Mechanism | Two descriptions give materially wrong guidance. The
+descriptor helper moves the parent and its children onto `free_list` and
+increments `desc_free_cnt`. Runtime resume enables the main and APB
+clocks, propagates either enable error, and disables the main clock if
+APB enable fails. [Descriptor helper](/home/sasha/linux-
+cve/drivers/dma/xilinx/zynqmp_dma.c:442) · [Runtime
+resume](/home/sasha/linux-cve/drivers/dma/xilinx/zynqmp_dma.c:1051) |
+| 2.4 Quality | The new descriptions agree with the local function
+bodies. Both source versions passed `scripts/kernel-doc -Wall -Werror`.
+Comparing the rendered output showed exactly the intended text
+corrections. This establishes a documentation benefit without claiming a
+build failure. |
 
 ### Phase 3 — Git history
 
-| Step | Record: |
+| Step | Record: finding |
 |---|---|
-| 3.1 | Blame attributes the request, saved index, faulty guard, and
-`free_irq()` call to Kelvin Cao’s `30eba9df76adf`, “Implement hardware
-initialization and cleanup.” Ancestry checks place its first mainline
-release in **v7.1** and confirm it is an ancestor of local `HEAD`. |
-| 3.2 | There is no `Fixes:` target. Inspection of the blame-identified
-commit establishes where the mismatch originated. |
-| 3.3 | Local history includes `01b4ef445a756`, which frees channel
-allocations on registration failure. Its diff leaves the faulty status-
-IRQ release in place. The candidate belongs to a series and fixes a
-distinct resource. |
-| 3.4 | `MAINTAINERS` lists author Logan Gunthorpe as a Switchtec DMA
-maintainer and Frank Li as a DMAengine reviewer. Logan’s local history
-includes fixes for this driver’s descriptor double-free and resource
-leaks. |
-| 3.5 | The preceding upstream commit `50bf400915d30` changes a channel-
-release helper’s return type. The candidate uses no part of that change.
-Its required field, PCI helpers, and error label all exist locally. |
+| 3.1 Blame | `b0cc417c163719` introduced the driver, including the
+descriptor, `idle`, and probe wording, first released in v4.8.
+`64c6f7da8c2cab` introduced runtime PM with the incorrect resume
+description, first released in v4.16. Both are ancestors of local
+`HEAD`. |
+| 3.2 Fixes target | There is no `Fixes:` trailer to follow. Blame
+identified the origins independently. |
+| 3.3 File history | Local history includes PM rollback
+(`1af5e66d6bb2`), descriptor-allocation cleanup (`dd0d85dfcf77`), and
+probe/remove error handling (`c91df62a47c8`). The candidate was a
+separate documentation patch in the same upstream series. |
+| 3.4 Author | Golla Nagendra also authored those three driver fixes and
+the earlier `zynqmp_dma_remove()` documentation correction,
+`f7e89cba18a1`. Local `MAINTAINERS` names Vinod Koul as DMAengine
+maintainer and Frank Li as reviewer. [Maintainer
+entry](/home/sasha/linux-cve/MAINTAINERS:7700) |
+| 3.5 Prerequisites | The candidate introduces no symbol or API and
+names no prerequisite. All documented operations exist locally. The
+unmodified patch passes the local application check. |
 
-### Phase 4 — Mailing-list evidence
+### Phase 4 — Mailing-list research
 
-| Step | Record: |
+| Step | Record: finding |
 |---|---|
-| 4.1 | `b4 dig` matched the commit by patch ID to **v6 05/10**.
-Archived messages show this particular fix in v2 through v6. Frank Li
-reviewed v3. The v6 cover says the retained patches were unchanged from
-v5. The reviewed thread contains no objection or stable nomination for
-this fix. [Frank Li’s
-review](https://lore.kernel.org/dmaengine/amfFzMyBpD5sQw6u@lizhi-
-Precision-Tower-5810/) · [v6 cover](https://lore.kernel.org/dmaengine/20
-260902062153.31048-1-logang@deltatee.com/) |
-| 4.2 | `b4 dig -w` confirmed that the submission included DMAengine
-maintainer Vinod Koul, reviewer Frank Li, Switchtec DMA co-maintainer
-Kelvin Cao, and the DMAengine, PCI, and kernel mailing lists. |
-| 4.3 | Sashiko flagged the mismatched IRQ and vector-zero case as high
-severity during code review. The report identifies a possible stale
-handler. It supplies no observed crash or affected-user count. A later
-automated reply also questioned vector teardown. The local probe caller
-explicitly calls `pci_free_irq_vectors()` after create fails. [Original
-report](https://lore.kernel.org/dmaengine/20260717223431.625EE1F000E9@sm
-tp.kernel.org/) · [v6 review reply](https://lore.kernel.org/dmaengine/20
-260902063456.2C11B1F000E9@smtp.kernel.org/) |
-| 4.4 | Follow-up `5b4c561554b2f`, **v6 06/10**, releases the status IRQ
-before freeing individual channels. That closes an earlier window during
-channel teardown. The candidate independently fixes the handler
-surviving the final `kfree(swdma_dev)`. The follow-up also passes an
-apply check on top of the candidate locally. [Follow-up submission](http
-s://lore.kernel.org/dmaengine/20260902062153.31048-7-
-logang@deltatee.com/) |
-| 4.5 | Separate stable-list discussion remains **unverified**. Direct
-stable archive searches returned HTTP 403, and the web search found no
-matching discussion. |
+| 4.1 Submission and review | `b4 dig` found v1 patch 3/6 and v2 patch
+4/8. Both submissions and the commit have the same Git patch ID. Frank
+Li reviewed v1. The automated replies raised possible pre-existing
+issues in cleanup and PM code. Those reports are unverified here and do
+not describe effects of the comment edits. I found no objection to the
+wording or stable nomination in the retrieved discussion. [Frank Li’s
+review](https://lore.kernel.org/r/anStE5woQ3UWc08k@SMW015318) · [V2
+submission](https://lists.openwall.net/linux-kernel/2026/08/14/259) |
+| 4.2 Recipients | `b4 dig -w` identified Vinod Koul, Frank Li, and
+Michal Simek as recipients, along with the DMAengine, ARM kernel, and
+Linux kernel lists, AMD’s Git address, and the author. [Submission
+headers](https://lists.openwall.net/linux-kernel/2026/08/14/259) |
+| 4.3 Bug report | The commit link identifies the patch submission. It
+gives no independent user report, affected-user count, or runtime
+failure attributable to these comments. [Original
+submission](https://lists.openwall.net/linux-kernel/2026/08/14/259) |
+| 4.4 Series | The cover letter identifies patch 4 as the kernel-doc
+correction and describes the allocation, probe, and transfer fixes
+separately. Vinod Koul acknowledged the series. [Cover
+letter](https://lists.openwall.net/linux-kernel/2026/08/14/253) ·
+[Maintainer reply](https://lists.infradead.org/pipermail/linux-arm-
+kernel/2026-September/1168245.html) |
+| 4.5 Stable discussion | The retrieved review and indexed search
+yielded no stable-specific rationale for or against this change. Direct
+stable-archive queries failed, so the wider archive history is
+**unverified** and carries no weight in the verdict. |
 
-### Phase 5 — Code semantics and reachability
+### Phase 5 — Code semantics
 
-| Step | Record: |
+| Step | Record: finding |
 |---|---|
-| 5.1 | `switchtec_dma_create()` is the only modified function. |
-| 5.2 | Its sole caller is `switchtec_dma_probe()`, the driver’s PCI
-`.probe` callback. Creation runs during device binding. The registered
-status callback runs in an IRQ thread. |
-| 5.3 | Create allocates MSI-X vectors, reads the status-vector index,
-and calls `pci_request_irq()`. The handler uses its `swdma_dev` cookie
-to traverse `dma_dev->channels`. The error exit unmaps the BAR and frees
-that same `swdma_dev`. |
-| 5.4 | The verified path is PCI device probe → `switchtec_dma_probe()`
-→ `switchtec_dma_create()` → post-registration error cleanup. Manual
-driver binding is owner-write-only in sysfs. No direct unprivileged
-trigger was established. |
-| 5.5 | Both normal status-IRQ removal and per-channel IRQ cleanup use
-`pci_free_irq()` with the saved vector and matching cookie. The create-
-error call is the inconsistent one. |
+| 5.1 Symbols | The documented symbols are `struct zynqmp_dma_chan`,
+`zynqmp_dma_free_descriptor()`, `zynqmp_dma_chan_probe()`, and
+`zynqmp_dma_runtime_resume()`. The blank-line edit falls between
+`zynqmp_dma_start_transfer()` and `zynqmp_dma_chan_desc_cleanup()`. |
+| 5.2 Callers | `zynqmp_dma_free_desc_list()` and
+`zynqmp_dma_chan_desc_cleanup()` call the descriptor helper. Platform
+probe calls channel probe. Runtime resume is registered in `dev_pm_ops`
+and is also called directly by probe when runtime PM is disabled.
+[Descriptor callers](/home/sasha/linux-
+cve/drivers/dma/xilinx/zynqmp_dma.c:466) · [Completion
+cleanup](/home/sasha/linux-cve/drivers/dma/xilinx/zynqmp_dma.c:643) ·
+[PM registration](/home/sasha/linux-
+cve/drivers/dma/xilinx/zynqmp_dma.c:1072) · [Probe
+calls](/home/sasha/linux-cve/drivers/dma/xilinx/zynqmp_dma.c:1134) |
+| 5.3 Callees | `list_move_tail()` implements descriptor recycling.
+Channel probe can return `-ENOMEM`, `-EINVAL`, or a propagated resource,
+property, or IRQ error before its final `return 0`. Runtime resume
+checks both `clk_prepare_enable()` calls. [Channel
+probe](/home/sasha/linux-cve/drivers/dma/xilinx/zynqmp_dma.c:913) |
+| 5.4 Reachability | A completion IRQ schedules the tasklet, which calls
+descriptor cleanup and reaches the recycling helper. Device binding and
+power management reach the other documented functions. The documentation
+defect itself is observable by rendering the file, without hardware,
+privileges, or a timing condition. [IRQ handler](/home/sasha/linux-
+cve/drivers/dma/xilinx/zynqmp_dma.c:737) · [Tasklet](/home/sasha/linux-
+cve/drivers/dma/xilinx/zynqmp_dma.c:776) |
+| 5.5 Similar patterns | The old descriptor summary also appears on
+`zynqmp_dma_issue_pending()`, which actually starts pending work. The
+old resume description duplicates the adjacent runtime-suspend
+description, where disabling clocks and returning zero accurately
+describe the implementation. [Issue pending](/home/sasha/linux-
+cve/drivers/dma/xilinx/zynqmp_dma.c:667) · [Runtime
+suspend](/home/sasha/linux-cve/drivers/dma/xilinx/zynqmp_dma.c:1027) |
 
-### Phase 6 — Applicability to this checkout
+### Phase 6 — Local applicability
 
-| Step | Record: |
+| Step | Record: finding |
 |---|---|
-| 6.1 | `git describe HEAD` returned **`v7.3.6`**, at `1a0388846138e`.
-The faulty guard and raw `free_irq()` call are present at the [local
-error exit](/home/sasha/linux-cve/drivers/dma/switchtec_dma.c:1326). |
-| 6.2 | `git apply --check --verbose` accepted both upstream hunks with
-a one-line offset each. No edits or prerequisite patches were needed. A
-temporary patched copy compiled to an x86-64 driver object against this
-checkout. |
-| 6.3 | Local file history, the IRQ-related history search, and
-inspection of the current function found no equivalent repair. The
-earlier channel-allocation fix leaves the mismatch intact. |
+| 6.1 Presence | `git describe HEAD` returned `v7.3.6` at
+`1a0388846138`. The Makefile confirms 7.3.6. All four original comment
+blocks and the extra blank line are present in that revision. |
+| 6.2 Backport difficulty | **Clean apply.** The sole difference in this
+file between the candidate’s parent and local `HEAD` is an unrelated
+label deletion in `zynqmp_dma_probe()`. `git apply --check --verbose`
+passed, and the patch applied to a temporary copy of the local source. |
+| 6.3 Equivalent fix | Local history includes earlier kernel-doc fixes
+for removal and the tasklet. Direct inspection and the pre-patch
+rendering establish that these specific descriptions still need
+correction. |
 
 ### Phase 7 — Subsystem context
 
-| Step | Record: |
+| Step | Record: finding |
 |---|---|
-| 7.1 | **PERIPHERAL** in reach. This is the DMAengine driver for
-matching Switchtec PCI functions. `CONFIG_SWITCHTEC_DMA` controls its
-build. |
-| 7.2 | The subsystem is active. The latest 20 local `drivers/dma`
-changes include fixes for probe cleanup, IRQ handling, and channel
-validation. The Switchtec file itself has received several targeted
-fixes since its introduction. |
+| 7.1 Criticality | **PERIPHERAL** for this change. Its scope is the
+Xilinx ZynqMP DMA driver, built under `CONFIG_XILINX_ZYNQMP_DMA`. The
+affected audience is readers of that driver’s documentation.
+[Kconfig](/home/sasha/linux-cve/drivers/dma/Kconfig:720) · [Build
+rule](/home/sasha/linux-cve/drivers/dma/xilinx/Makefile:4) |
+| 7.2 Activity | The latest 20 local commits under `drivers/dma/xilinx/`
+include descriptor, IRQ, probe, and PM work. The misleading descriptions
+predate that recent maintenance, as the line blame confirms. |
 
 ### Phase 8 — Impact and risk
 
-| Step | Record: |
+| Step | Record: finding |
 |---|---|
-| 8.1 | Exposure is hardware- and configuration-specific. It requires a
-matching PCI device and an enabled Switchtec DMA driver. |
-| 8.2 | Registration of the status IRQ must succeed before a later probe
-step fails. Verified exits include zero configured channels, failed
-channel enumeration, and failed DMAengine registration. Clean probes
-bypass the faulty exit. Field frequency is unverified. |
-| 8.3 | **HIGH** severity. Vector zero deterministically skips release
-on those exits. A mismatched nonzero index can also leave the handler
-registered. An executing handler can then access freed device state. A
-field crash was not verified. |
-| 8.4 | **High benefit for affected systems, low regression risk.** The
-patch restores IRQ ownership on a failed probe with two localized
-changes. Its remaining limitation is the earlier channel-teardown window
-addressed by `5b4c561554b2f`. |
+| 8.1 Population | Developers and maintainers consulting this driver’s
+source or generated kernel-doc, particularly when investigating
+descriptor reuse or clock-enable failures. |
+| 8.2 Trigger | Reading or rendering the affected documentation exposes
+the incorrect statements deterministically. Runtime frequency and
+unprivileged syscall reachability do not apply to a documentation
+defect. |
+| 8.3 Severity | **LOW.** The observable failure is incorrect technical
+guidance. The patch changes no executable statement. |
+| 8.4 Trade-off | The benefit is modest and directly demonstrated in the
+rendered output. Runtime regression risk is negligible, and the clean
+application requires no backport adjustment. |
 
-### Phase 9 — Decision
+### Phase 9 — Synthesis
 
-**9.1 — Record:** The local ownership mismatch, IRQ handler’s use of the
-freed object, established PCI helper pairing, maintainer review, clean
-application, and local tests favor backporting. Exposure is limited to
-failed probes on matching hardware. Hardware runtime behavior and field
-incidence remain unverified.
+**9.1 Record:** The evidence for backporting is the incorrect local
+documentation, the verified replacement text, subsystem review, and
+clean application. The limiting consideration is severity: this corrects
+a driver reference and provides no crash, security, or runtime fix.
+Wider stable-list discussion remains unverified.
 
-**9.2 — Record:**
+**9.2 Record:** Applying the requested stable criteria gives the
+following results.
 
-| Stable criterion | Result | Evidence |
+| Criterion | Result | Evidence |
 |---|---|---|
-| Obviously correct and tested | PASS | Matched request/release
-semantics, successful driver compilation, and four passing isolated
-cleanup tests. Hardware runtime testing remains unverified. |
-| Fixes a real bug | PASS | The checked-out error path skips a valid
-registration or looks up an IRQ using the wrong identifier. |
-| Important issue | PASS | A registered threaded handler can retain a
-pointer to freed kernel memory. |
-| Small and contained | PASS | Two hunks, one function, `+4/−2`. |
-| No new feature or API | PASS | Uses the existing signed field and PCI
-IRQ helper. |
-| Applies to the local tree | PASS | The exact upstream diff passed the
-apply check and compiled locally. |
+| Obviously correct and tested | PASS | Checked against the
+implementations and rendered before and after with warnings treated as
+errors. |
+| Fixes a real bug affecting users | PASS | The generated reference
+gives readers incorrect descriptor semantics and an incorrect runtime-
+resume contract. |
+| Fixes an important runtime issue | FAIL | Documentation severity is
+low. |
+| Small and contained | PASS | One driver file, 6 insertions and 7
+deletions. |
+| No new features or APIs | PASS | Only kernel-doc and whitespace
+change. |
+| Applies to this tree | PASS | The exact patch passed the dry run and
+applied to a copy of v7.3.6 source. |
 
-**9.3 — Record:** No exception is needed. This qualifies as a driver
-lifetime fix.
+**9.3 Record:** The documentation-fix exception specified for this
+review applies. The corrections to descriptor recycling and resume error
+handling establish a concrete benefit beyond the punctuation and
+whitespace edits.
 
-**9.4 — Record:** The candidate corrects a verified failure on `v7.3.6`
-independently of the follow-up that moves IRQ release earlier in
-teardown.
+**9.4 Record:** Include the patch in this tree on that documentation
+merit.
 
 ### Verification
 
-- **Phase 1:** Located the commit by a path-limited subject search and
-  checked its full message, authorship, and trailers with `git show`.
-- **Phase 2:** Checked `git show --numstat --patch`, the local create
-  and remove paths, the PCI helper implementations, and IRQ-core
-  `dev_id` matching. [PCI IRQ helpers](/home/sasha/linux-
-  cve/drivers/pci/irq.c:37) · [Vector translation](/home/sasha/linux-
-  cve/drivers/pci/msi/api.c:311) · [IRQ action
-  matching](/home/sasha/linux-cve/kernel/irq/manage.c:1890)
-- **Phase 3:** Ran line-limited blame, `git show` on the introducing and
-  neighboring commits, and path-limited file and author history. `git
-  merge-base --is-ancestor` excluded the introduction from `v7.0` and
-  confirmed it in `v7.1-rc1`, `v7.1`, and `HEAD`. [Driver
-  maintainers](/home/sasha/linux-cve/MAINTAINERS:26432)
-- **Phase 4:** The first bounded `b4 dig` timed out. The retry and `-w`
-  completed. `-a` timed out, so I verified the revisions from archived
-  message headers and the v6 cover. Direct web and raw-message requests
-  encountered errors, but the downloaded thread mailbox and `b4` archive
-  contained the patch, original report, reviewer reply, and series
-  discussion. Stable-list history remains unverified.
-- **Phase 5:** Semcode was unavailable. Scoped searches and source
-  inspection verified the caller, PCI probe dispatch, threaded handler,
-  sibling cleanup paths, and bind permissions. [Probe
-  dispatch](/home/sasha/linux-cve/drivers/pci/pci-driver.c:354) ·
-  [Status handler](/home/sasha/linux-
-  cve/drivers/dma/switchtec_dma.c:840) · [Bind
-  permissions](/home/sasha/linux-cve/drivers/base/bus.c:277)
-- **Phase 6:** Checked the exact tag, Makefile version, file history,
-  and clean patch application. Applied the candidate only to a temporary
-  copy and compiled `switchtec_dma.o`. The local `.config` has the
-  driver disabled, so the build explicitly targeted that object. The
-  tracked driver remained unchanged.
-- **Phase 7:** Checked the driver’s Kconfig, Makefile entry, PCI match
-  table, maintainer entries, and the latest 20 DMA subsystem commits.
-  [Driver configuration](/home/sasha/linux-cve/drivers/dma/Kconfig:590)
-  · [PCI driver registration](/home/sasha/linux-
-  cve/drivers/dma/switchtec_dma.c:1457)
-- **Phase 8:** Traced all post-registration error exits. Tested the
-  patched initialization, saved index, guard, and helper arguments with
-  a mock release function. The unregistered case made zero calls.
-  Registered indices `0`, `7`, and `65535` each made one call with the
-  expected device, index, and cookie. [Local registration and failure
-  paths](/home/sasha/linux-cve/drivers/dma/switchtec_dma.c:1266)
-- **Phase 9:** Compared the verified scope and behavior with the
-  checkout’s stable rules and inspected the exact follow-up diff to
-  distinguish the two lifetime fixes. [Local stable kernel
+- **Phase 1.** Located the commit with a subject search restricted to
+  the driver path. Read its subject, body, author, and complete trailers
+  with `git log`.
+- **Phase 2.** Used `git show --numstat --patch`, read all five hunks
+  and their surrounding function bodies, and ran `git diff --check`.
+  Confirmed one file, the 6/7 line counts, and comment-only changes plus
+  one blank line.
+- **Phase 3.** Ran line-range `git blame` against both the candidate
+  parent and `HEAD`. Inspected both originating commits and checked
+  ancestry against `HEAD` and adjacent release tags with `git merge-base
+  --is-ancestor`. File-, function-, and author-scoped history
+  established the related work.
+- **Phase 4.** Ran `b4 dig` in default, revision, recipient, and saved-
+  thread modes. Read the v1 review and v2 thread, checked the public
+  mailing-list copy, and compared both emailed patches with the commit
+  using `git patch-id --stable`. Direct Lore access returned HTTP
+  errors. The saved threads verified the review history. The separate
+  stable-list search remains inconclusive.
+- **Phase 5.** Semcode was unavailable. Used `git grep` and read the
+  driver’s call sites, callback registrations, error returns, list
+  operations, clock calls, and neighboring comments.
+- **Phase 6.** Checked the tag, Makefile, `HEAD` hash, and driver blob.
+  Compared the candidate parent with the local file, ran `git apply
+  --check --verbose`, and applied the patch to a temporary copy. The
+  checkout’s driver file remained unchanged.
+- **Phases 7–8.** Read Kconfig, Kbuild, `MAINTAINERS`, and the last 20
+  commits scoped to the Xilinx DMA directory. Ran `scripts/kernel-doc
+  -Wall -Werror` on both local-source copies. Both exited zero without
+  diagnostics. The output diff verified the corrected `idle`,
+  descriptor, probe, and resume descriptions.
+- **Phase 9.** Compared those findings with the [local stable
   rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-  rules.rst:7)
+  rules.rst:8) and the documentation exception in the request.
+  Validation covered the changed documentation. No kernel build or
+  hardware test was performed.
 
 **YES**
 
- drivers/dma/switchtec_dma.c | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ drivers/dma/xilinx/zynqmp_dma.c | 13 ++++++-------
+ 1 file changed, 6 insertions(+), 7 deletions(-)
 
-diff --git a/drivers/dma/switchtec_dma.c b/drivers/dma/switchtec_dma.c
-index 1708e7ff840dd..fecbc6cee7c49 100644
---- a/drivers/dma/switchtec_dma.c
-+++ b/drivers/dma/switchtec_dma.c
-@@ -1250,6 +1250,8 @@ static int switchtec_dma_create(struct pci_dev *pdev)
- 	if (!swdma_dev)
- 		return -ENOMEM;
+diff --git a/drivers/dma/xilinx/zynqmp_dma.c b/drivers/dma/xilinx/zynqmp_dma.c
+index 56464b6dc283f..41620facab31d 100644
+--- a/drivers/dma/xilinx/zynqmp_dma.c
++++ b/drivers/dma/xilinx/zynqmp_dma.c
+@@ -208,7 +208,7 @@ struct zynqmp_dma_desc_sw {
+  * @irq: Linux IRQ number, or -1 when not registered
+  * @is_dmacoherent: Tells whether dma operations are coherent or not
+  * @tasklet: Cleanup work after irq
+- * @idle : Channel status;
++ * @idle: Channel status
+  * @desc_size: Size of the low level descriptor
+  * @err: Channel has errors
+  * @bus_width: Bus width
+@@ -435,7 +435,7 @@ zynqmp_dma_get_descriptor(struct zynqmp_dma_chan *chan)
+ }
  
-+	swdma_dev->chan_status_irq = -1;
-+
- 	swdma_dev->bar = ioremap(pci_resource_start(pdev, 0),
- 				 pci_resource_len(pdev, 0));
+ /**
+- * zynqmp_dma_free_descriptor - Issue pending transactions
++ * zynqmp_dma_free_descriptor - Return a descriptor to the free pool
+  * @chan: ZynqMP DMA channel pointer
+  * @sdesc: Transaction descriptor pointer
+  */
+@@ -617,7 +617,6 @@ static void zynqmp_dma_start_transfer(struct zynqmp_dma_chan *chan)
+ 	zynqmp_dma_start(chan);
+ }
  
-@@ -1324,8 +1326,8 @@ static int switchtec_dma_create(struct pci_dev *pdev)
- 	switchtec_dma_chans_free(swdma_dev);
+-
+ /**
+  * zynqmp_dma_chan_desc_cleanup - Cleanup the completed descriptors
+  * @chan: ZynqMP DMA channel
+@@ -908,7 +907,7 @@ static void zynqmp_dma_chan_remove(struct zynqmp_dma_chan *chan)
+  * @zdev: Driver specific device structure
+  * @pdev: Pointer to the platform_device structure
+  *
+- * Return: '0' on success and failure value on error
++ * Return: 0 on success and negative error code on failure
+  */
+ static int zynqmp_dma_chan_probe(struct zynqmp_dma_device *zdev,
+ 			   struct platform_device *pdev)
+@@ -1042,11 +1041,11 @@ static int __maybe_unused zynqmp_dma_runtime_suspend(struct device *dev)
+ }
  
- err_exit:
--	if (swdma_dev->chan_status_irq)
--		free_irq(swdma_dev->chan_status_irq, swdma_dev);
-+	if (swdma_dev->chan_status_irq >= 0)
-+		pci_free_irq(pdev, swdma_dev->chan_status_irq, swdma_dev);
- 
- 	iounmap(swdma_dev->bar);
- 	kfree(swdma_dev);
+ /**
+- * zynqmp_dma_runtime_resume - Runtime suspend method for the driver
++ * zynqmp_dma_runtime_resume - Runtime resume method for the driver
+  * @dev:	Address of the device structure
+  *
+- * Put the driver into low power mode.
+- * Return: 0 always
++ * Enable device clocks.
++ * Return: 0 on success and failure value on error
+  */
+ static int __maybe_unused zynqmp_dma_runtime_resume(struct device *dev)
+ {
 -- 
 2.53.0
 
