@@ -1,112 +1,113 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797854837;
-	b=29gI6Dvrkd5yWwyqkPe+tmhR2ZwR+IqaTL1d6ywkYyt1xHGs7HHXGNyQswH35CCpyyIw
-	 2N2sXDbBKSXro16Riove/qHsaTGJHiFNP3T0U1+vJLEXY+au78KBR2oy+0cjJ2dzN/VUV
-	 kxg0TW3PikA5tT0mfVG3HK+kHu/9r6ebxupxPrKAyif4Jc9kC4wr4YqcxW09fm28MpMF+
-	 Yj7h99PrPtLlLAQYZmKy5ANBpE055kCXpt5jpMJN32ZE+KFbsMVu6fz0oYPRl8JArGVpP
-	 qX1QrfFpr6KNEXQCwAQfpvKJcyi9vGt2mYv0fQ0LhDbEBBxKnM3Z+bNxoSstVyQbY1g==
+	t=1797854842;
+	b=L+OlK/EKG6wTuyHL40wtBhUCMWikGHcdieq94+g41xMtU2leMnBfx6a17FnOBMZ0GR3K
+	 qm9DyNvmCRnGk97pGyxUTW525ZUMrFcjc9m6JtxcRt6sRIUnSlE81OZktVgDCwczs7VDp
+	 +ZO8otgYc7qmELAY0OCCS6p6un8UFi9uuXTqn8WOBxBXCFT7Lo0dsWHpFd73cHyRZxL5U
+	 0zQPeol8tGxag18JQk1wGlCh8bpE6NJ0CwoHybmiLLaGcjieskbvXPnzkklOswWTZU2Qc
+	 D4bIsptINVWQIBGiDamOXoI6xkpZWSloUzyMvZQLiT5afUBsNo+qSPTwGhmvSGAzg1A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797854837;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797854842;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
 	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-GUID:X-Proofpoint-Spam-Info:X-Authority-Analysis:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:X-Authority-Analysis:
+	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
 	 X-Proofpoint-Spam-Details;
-	bh=ynb4SW8WhTDc94Ni+5QRHYOyHtZObMyznZ5x0ZZYoaE=;
-	b=rOY9RRxs+zQXLCZVEQkZ+iJgwHjSScyDqV3wFGKRh1v1gF9lHhlHaVHSle3/f8jNuGeW
-	 lo+aVgV/FTuU/Wp2DSJHNJYyG0JzcBa8e6vxiRXYaOkX0aJ23fZY7zQirsIZosLsocwM/
-	 BKMP8+rEusapvBx4K3bC0N3feV5na68bqZYa2CoLQGhu56U06aJMREkmlhIyffYIOA+uW
-	 C+RrfQe5pTcPoYhgM0R1LibiJwZRmSTpagaA+mw1iid2RPBoNg2R+4J8zNkGdvW9DdAJB
-	 3Rpvo1C45T1gywTMeKWI0VVLVjnh/ujkcCQlCt0cEqUhnrYex3C4uwtUs6mR1JJt2JQ==
+	bh=9ucYSQv+4GNhLny/bAx7+sbD85ZoJK20hzO0WLkRecw=;
+	b=VrVf7/m9L33zpP8lqss6bIgllkV8By5jy/4WI4SNEd+C5kL9qdVhEHN1f1TJoPh56y8h
+	 CC9Lc2hlDpmlloKLkMO3MN7dCvZ+xSQh0Cd7GYfClvT82oObULGDGCR5UpbumlZidt9mN
+	 MolFG9tTLntUyzHLKoU1WjB7fyEzNj6PJpJE9Wej86PgXiHWoVfJ9kDpj/JliDwOnYnU9
+	 60r64fkCSFwnj8oPuP4GIUFmphoPCEinEvaDdLqs6titZZIgWoYfsDJ9RwfwAenYHlYFV
+	 wPXMWWLvz22EiQXN37U24YuINxSyglSWy1aUi3zG0HIsAO+jjL7jbmLiu5sANTEbRHg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=KAdkxO4p;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=XaoPzZ+z;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=OJtuDdoA;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=UBluT3GT;
 	arc=none smtp.remote-ip=205.220.168.131
 Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 324AE606A333
-	for <dmaengine@vger.kernel.org>; Mon, 21 Dec 2026 12:07:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 324AE606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF80A606A31A
+	for <dmaengine@vger.kernel.org>; Mon, 21 Dec 2026 12:07:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AF80A606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=KAdkxO4p;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=XaoPzZ+z
-Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BLBV90a1036785
-	for <dmaengine@vger.kernel.org>; Mon, 21 Dec 2026 12:07:16 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=OJtuDdoA;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=UBluT3GT
+Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BLBVYGm346479
+	for <dmaengine@vger.kernel.org>; Mon, 21 Dec 2026 12:07:21 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	ynb4SW8WhTDc94Ni+5QRHYOyHtZObMyznZ5x0ZZYoaE=; b=KAdkxO4pXHGvk1a3
-	KvB6axpdv8x/4F0B887SlRXou24P5UZrWMumhJsM41UEDpujcE8lf2+3seMc2ETF
-	doND/We6qAMP+y4q8sWZebX/zXlL3g54pEfDHnNn7wAdnlgg7IemVosTB5h4+1eC
-	znU4Xf6okPoMdupXKhCK73hA/0oZ+lL8KJYHZZIpmRBNKa1dlo6pAzjgROwuTZWE
-	s992mBvPQoiTXjMBKRufIstAGgB89V2q1eas21mpV7NTmcXnuV5c5ytp/HoyBcMp
-	uwv88KzuTn7pzsZBZmxXiJmpnGQBGTpB5z+F4lWry+6TJrIT5XjjHYIfzWLioAwd
-	IrBOyA==
-Received: from mail-pl1-f198.google.com (mail-pl1-f198.google.com [209.85.214.198])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jpy3rh3wv-1
+	9ucYSQv+4GNhLny/bAx7+sbD85ZoJK20hzO0WLkRecw=; b=OJtuDdoAlWw6JusD
+	/pyOL8ieEogrKginqYhbgKhwo7akgq3RYNkiGGGqodwF+ZV0Q5fZP1r8i77jPZ1c
+	lMI8s92ZwrXzOEkZMlauqmy/K5J26lOThnxGqBZQpgEDhI2JrzBHvXGC05REJB88
+	UbEb2KUAQsS7oGwre3iCJ8AICT5CYRZhTG6aHhWvYHMDRq/HL0B1q7hI+IQLhRCH
+	QP5nJyQVILYLfmLmNKsFaLVKT5ey5Jd86ljH2xjOJk7BbxXAbbTv/Jo6olbyS9sW
+	/0XPXSkv6og5/lrRilgEm/3LJAndfgXYaeQDpzsuzfuGyi6FoBXhgBeoCtmaRC+t
+	rUc0hA==
+Received: from mail-pl1-f197.google.com (mail-pl1-f197.google.com [209.85.214.197])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jq2nu08bt-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <dmaengine@vger.kernel.org>; Mon, 21 Dec 2026 12:07:16 +0000 (GMT)
-Received: by mail-pl1-f198.google.com with SMTP id d9443c01a7336-2f55dc6138cso595625ad.0
-        for <dmaengine@vger.kernel.org>; Mon, 21 Dec 2026 04:07:16 -0800 (PST)
+	for <dmaengine@vger.kernel.org>; Mon, 21 Dec 2026 12:07:20 +0000 (GMT)
+Received: by mail-pl1-f197.google.com with SMTP id d9443c01a7336-2f4d184de76so37496105ad.3
+        for <dmaengine@vger.kernel.org>; Mon, 21 Dec 2026 04:07:20 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797854836; x=1798459636; darn=vger.kernel.org;
+        d=oss.qualcomm.com; s=google; t=1797854840; x=1798459640; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=ynb4SW8WhTDc94Ni+5QRHYOyHtZObMyznZ5x0ZZYoaE=;
-        b=XaoPzZ+zNhlRkgqe+r6FI+a7Drm3+Uky9HucOA4z+0hUSfqemvb+ZG3Llx+tGQYUAM
-         qVnrB+inFOQB1S+dOzebt5W0LzH3/R+PXU0n4DsCeGGwm3Y5aE9XaL6JmCDy1yXkBm4W
-         odckjRrx8O95PlEvxmqOozRO6Ow55Jhq1MbE2y59DxaaK9U9AQF8Y6kpo/BuPVSC4jEW
-         wM75P5Y7mL7UBNcNepTauLxW7H7ODxL0PUMxsjIFkbuxcryyJX83ueSiHvLqMWta15BI
-         XAO7bWvVoTtLxjuQVI7XMCCJFU7Kjd/zPAvfXYe0BQyTOXPGOo2x3Ypi3+0jazhb3pU5
-         UxpA==
+        bh=9ucYSQv+4GNhLny/bAx7+sbD85ZoJK20hzO0WLkRecw=;
+        b=UBluT3GTI1mPhfBOb0ib+0in+b+7G0Ngr9AFX7xnrqP9X3hNywDu/JhZEQtPjCToyd
+         eXakJv4hup4LHgByA+OM0RqCG0ugc4lNULyW8/3x7kioHR1XT/8gQFWAGDp38u9bjWkl
+         eQ4+5M/hxDNjyF6wE99S9gWaE4blFXJH9IeS3YPBnfsDHyHmkxURSnJPXwZ/U3W+mLpw
+         tv646ExggytpYVzSOEqJNJsfZOwKU/k3eX6zGP7XaOJ8prg5aCLOavAE6V+fSS8UI1LG
+         dvjLQdrMbTY4bWwleg0sogn8m9YLzJ9H9QXowOHAsdCqYqgf94fImEMyaOxh02hMJFHa
+         qckw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797854836; x=1798459636;
+        d=1e100.net; s=20260707; t=1797854840; x=1798459640;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=ynb4SW8WhTDc94Ni+5QRHYOyHtZObMyznZ5x0ZZYoaE=;
-        b=aHWWGnnjWa1bntnHSFpCKBhJcHSJFpKngS7nxsKHA5hmcUQRwXZEs1pclAYAZpxaeY
-         2UL+eNzHt5n/WFh3mYfpPASJ0y6AtMebrFLFSz5Fdo8jmbNybMcEIgHbvVpCpBH/T49L
-         jZ14vUh6Cbpv6IIPG/Q+n9E9sIwXthQTCHEjP2txu0CdHvKRUV3Biw9DR58fq4VukjkB
-         SH/slgsXPW9ExNngEs+AYdNxa5+N6KMT2Z1jO3NZqGvYbuqNHxjzjpOFbgUWsdhqOpeu
-         uDH1GBqtC1I4GWq/FNgQ5zoxSdATHCNfeJDSftklYLTCRp0Bnhyg8wDjMmWUhlJo+jT7
-         Cp7w==
-X-Forwarded-Encrypted: i=1; AL+hErF/UUEWMHCNu2TXprcBTFYAQS0bFHTmn9TzX7F7irZKcZN4NMCM+VcvexS+XNuSBd7GAd94AYRYpk4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHVZN+/pENP1uEiVmh5v49A2pFzJ5TIXDKigXZx1CIBdbfc60mP
-	MpQMkpP8awKerxxizE8xpLXdQDfiN5AtEnDnOX2GHyq+5IB/Q73P5W2SwYoUXxaR6/wDrUN98v6
-	lCrDZ3sN1WoXe/ir+wc/4erg2c2PUJcbCZVPETupvfrTohexG7D/vXMJ5VtdFkXI=
-X-Gm-Gg: AZFdTZdQF31kW13loT3nvJm52QCJ63Ssq4/RVljQlXyRwzS9GRoqrTT1YIreAnU1iFm
-	OhLqutby/ttVfhXNcLaQ44yU8GBNoL4VdWK/XE3JvnnvcKX9h0QzSFcc7zYRa4MV2l5ccKcQON1
-	jfujvWtInqD5OLqyDwjAK13V5QkrLNfjYmHVJ6jKALsQ7xID64bbPZBE61VREmpgUlQybfxOHL6
-	H2FJ3EbE3ewyiS5B7OUHsbbBB7K66N7/1QEQKSQkUTYmtetIzpP9OUFdI55pazNDYXEKpHMJQzf
-	KmgV1eDHfhxQBz65OMyyzPUq67JLocYXJ7X4TLPtX7uNWdPJa1yn/+5CReFJQh2Rye1wtCaezoF
-	83T/7N3efGHrck1GyaqzpI4kHYZiMXL++7tAA7HMJm1OKSR9GdJcbVcCnep9JzW6tJtlseaJ/WE
-	6G+jpmWfKYDKGa5xtVNgaqyjnp0Z6qzOx+Gq9m5RcZmUZO6AWd97EQ35QH
-X-Received: by 2002:a17:903:3d05:b0:2f1:7ba9:17f5 with SMTP id d9443c01a7336-2f58cfd7f9fmr41677165ad.40.1797854835648;
-        Mon, 21 Dec 2026 04:07:15 -0800 (PST)
-X-Received: by 2002:a17:903:3d05:b0:2f1:7ba9:17f5 with SMTP id d9443c01a7336-2f58cfd7f9fmr41676975ad.40.1797854835171;
-        Mon, 21 Dec 2026 04:07:15 -0800 (PST)
+        bh=9ucYSQv+4GNhLny/bAx7+sbD85ZoJK20hzO0WLkRecw=;
+        b=HhgLttd8G5RmvREYKnCg80ISGIMk1nOdMFwd9uVd7L715jFqxIRcnZeFZH1vhkc2vy
+         u8eeAmSkfljOdjzl7luRbdhfPZpo/z3j7aNlgPqjLCOkdY7887eB76FBJOjfE7mmdfb5
+         SMkyNEKtuvMU3AcZkbthfWrVZyEZjbJwnUBv6K3LJbId5NPHV2HGmRoCjyyXk78KEukW
+         vWa77nyi/J9YCs6pLSx9UFg0m4kjBcOJ3E4awDkBQ0z7vu3OLzx3lUk0RU80uMGVx7MA
+         I5dIxuXXk1+OIoNlurbv58DFwXJNeIF62JXv2Ge+ehy7uQ0aTNJh4/Cw140UwnpO2rJ0
+         4qNw==
+X-Forwarded-Encrypted: i=1; AL+hErFE2vJf+cxpyV/ouqt1TgUYFD510gHrjzIFarEPCWbUDEA5LqJXTpA95hvZPRKeiy4K2VelErQlNYs=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGDMzPLT+6IGoxS1F6ujURSraNf4/sdENr2R+hZ8SOCvJHjEso0
+	yVv5Z4bKbh8ZfyjpYw0IisH5NfBGhMixFHkFyn3YvpV5Pp1+z33jPf/LAliK4MbvD5IHg9UBj2D
+	rUDDhcWzqQHnC8tExRoKNYzw1XMHxC12QAC1qDgD3mPh0Y4Lj9vwAGPE32f4b/F8=
+X-Gm-Gg: AZFdTZfxM0xY8UE8mSY/y7VX2pnYqQ8T5ZyUnI6Is82RZ/DO3mLViiH0V4ghVVj64cF
+	IRlLB/x79wPQ5T14RP9n6QIb5N6DxVMJ3bVhpHgV1iapsOKrLCZkBtlxj57oQ67bzbWwAN148ur
+	kQjEMecOmlkp9rDsFOAJJNDMB8a9UATnUu7vCDn8L/DcRFMOItdJZpM6cC59akQvYdTAySs72pk
+	sygnfDvwJxbjufDRUWQTTNIBGtbyJcCNE5l/WNOFzql63kGd/jIp2BApqnZTAisSoWLuNVVZp49
+	sear2R44tQJZPyGj5xDwpTkHEQe25E90/SEq1Gfwh7HtW3JoVoOK8//w61fhklaQaKC5Gbx9BSw
+	nxsBIwcf1Cu/UMaOhiva70pHJG+265dzq1DkjZfiAnbfIckhQFnTX2JsBi+uNSW2wd3PwGErXwx
+	dN25NF/zBiQIPw8DX7ITChMnZRwDHxRiYsXb+GmnoUKUIAiMjZhI61CqS/
+X-Received: by 2002:a17:903:4586:b0:2f5:3da8:ddc3 with SMTP id d9443c01a7336-2f58cb3c4cemr53141955ad.3.1797854839907;
+        Mon, 21 Dec 2026 04:07:19 -0800 (PST)
+X-Received: by 2002:a17:903:4586:b0:2f5:3da8:ddc3 with SMTP id d9443c01a7336-2f58cb3c4cemr53141665ad.3.1797854839340;
+        Mon, 21 Dec 2026 04:07:19 -0800 (PST)
 Received: from cse-cd04-lnx.ap.qualcomm.com (tpe-colo-wan-fw-bordernet.qualcomm.com. [103.229.16.4])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a52a056sm44711935ad.69.2026.12.21.04.07.11
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f58a52a056sm44711935ad.69.2026.12.21.04.07.15
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 04:07:14 -0800 (PST)
+        Mon, 21 Dec 2026 04:07:18 -0800 (PST)
 From: Wenjia Zhang <wenjia.zhang@oss.qualcomm.com>
-Date: Mon, 21 Dec 2026 20:06:31 +0800
-Subject: [PATCH v4 6/9] crypto: qce: Isolate the CCM DMA result buffer
+Date: Mon, 21 Dec 2026 20:06:32 +0800
+Subject: [PATCH v4 7/9] crypto: qce: Bound AEAD input DMA to the programmed
+ segment
 X-Mailing-List: dmaengine@vger.kernel.org
 List-Id: <dmaengine.vger.kernel.org>
 List-Post: <mailto:dmaengine@vger.kernel.org>
@@ -118,7 +119,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261221-codex-qce-dma-bounds-upstream-20261201-v4-6-86b03b18ed33@oss.qualcomm.com>
+Message-Id: <20261221-codex-qce-dma-bounds-upstream-20261201-v4-7-86b03b18ed33@oss.qualcomm.com>
 References: <20261221-codex-qce-dma-bounds-upstream-20261201-v4-0-86b03b18ed33@oss.qualcomm.com>
 In-Reply-To: <20261221-codex-qce-dma-bounds-upstream-20261201-v4-0-86b03b18ed33@oss.qualcomm.com>
 To: Bartosz Golaszewski <brgl@kernel.org>,
@@ -132,89 +133,369 @@ Cc: "David S. Miller" <davem@davemloft.net>, Vinod Koul <vkoul@kernel.org>,
         dmaengine@vger.kernel.org,
         Wenjia Zhang <wenjia.zhang@oss.qualcomm.com>
 X-Mailer: b4 0.14.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797854806; l=2132;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797854806; l=11136;
  i=wenjia.zhang@oss.qualcomm.com; s=20250717; h=from:subject:message-id;
- bh=xVJIrGgG2wu+5d23Wjg6serU918qUVQ+IPSTUyxnMCY=;
- b=4AeRBlvfsYUOkSr3UoJJ5Fw/Spc08fgNksHtMZs+ahDKEW7k8nTc7h+AHQGexu7nl4te9jdni
- fb+aF42I6fYDYmmBHvMejU6ajJ7iQrSBleMyHAGNw1tlYmf47Hcjbl8
+ bh=iixYfzMSzCDUBMBnc2g+Fmg/dMjVUFrd7ubDSd+wVeI=;
+ b=4RnOvhCNqHu/7JZ7zbnqmiPr4Giyd49GjzjPjA30/JcHCMNRZr78uANuA7lnNDoe0/rpf2CEp
+ ELU0anFxHtGADJR8SxcR5mLTGoww3XpYDoXjihEZwGGC2X/KqitI78s
 X-Developer-Key: i=wenjia.zhang@oss.qualcomm.com; a=ed25519;
  pk=Of53/+6KgVgPh1R/xUMTbXVCnBiHTmHby8ySh2ShLtw=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIxMDAzMCBTYWx0ZWRfXzw+0/MliRuc1
- mjh6AJRJ2miVZcBqxoWq9vdfIDCFtfOIavpgAwle6+IpFSbjkY8b9Txp1JT+hOYW7lVau98gf2m
- 9XZl1GlUbUNncrMwNzeSBaBo1fWpNyd6F695UFminjrXG07oOnlJR58RaTFY5ZXeWl7+SZkzaLa
- 99l2+5/w8ymUYBJ1Xl2057LhCU9Cx7r+iKFdaBj0kMkUO+QaKvT+NJj8sdVoLZ0EcUp55jxrnzK
- Hf8b4cGaJpfK3eWm3CIRI6HXECrI5lltQh7P9iGZoGEJqZXDI8DUqtxGccywdhHcN6QOuNRIR3E
- 9WaOf3/ObBhQGvp9bzfai+8VCVJOEEOEVVE7rFIfcC0JXpA+Krlc+wy18WGr4lZgPFWsxWjEHYs
- ERYowg3GzNVv58W/zJJYtefP4i2rRGtarFbZv1o2wUMvQOFj4g2pCHcKr1iM1eAeICubzZj7eUB
- eu/2vNZ8BOxT/SsbXhA==
-X-Proofpoint-GUID: xAGXAmKHDcZeFml6JQe9vZ2yf0w2vR9v
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIxMDAzMCBTYWx0ZWRfX0CcI8duHbHsi
- jaD28xRK6GfcHWwrpNQYxku8+8YymjMVFPMoEjxd9N7Frs8ovZ7bikZp2TT3Q82MgB0jFs3jikD
- Wrttoh9rRpTCaE1F5Kv1LDxrP/XqJe0=
-X-Authority-Analysis: v=2.4 cv=GYSCDgXL c=1 sm=1 tr=0 ts=6b291674 cx=c_pps
- a=MTSHoo12Qbhz2p7MsH1ifg==:117 a=nuhDOHQX5FNHPW3J6Bj6AA==:17
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjIxMDAzMCBTYWx0ZWRfX06ZPU8g5PmLe
+ TaSVxMTniRdQffv9TikBbinS1VZ4P7VBgzdvo0Prmr2FIISYXOFygsmAmj/jHCj19DiSVJiA+0+
+ AfoiL6WVP1IEtN1ArqNsGS/qz1w4ZRPQgzlv0NegrZ6p0Tvj7VajfKhIkmor5lsBMagcZXYG1pW
+ asWX6yil2+6GyS3gUEbfGrV8g6kgDQZIoSEXmyAOwZsnLzaLIOtT741g3C+iMr0MixIIfUH93/6
+ hb4kEN1gBtoYuaVRKI32iVi+Mh3DvjwGcyNXUJBAxpgOhJd5jbvsbqFF8qN8aJtvVOHqFIhLRpC
+ UVNW7XLR4CvsgUvVaaWQ2SJHDdV1lYPPfSIorxjoxCXZtTbcMMhf3NvGwUg8CfzxUze8+CoZpcY
+ SCSCatDa0NbBDRZSI4BD/S5EVqoSYlsIY9ZMH7XLIx3Fy6UKZnXOmvzbUNd9BT17Z2Z4XGy+3Ng
+ JN4VWkJVlhNb1t9G4bg==
+X-Proofpoint-ORIG-GUID: O6al-0h-Keaw-qZ2PLfNft_rT4pXnTcY
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjIxMDAzMCBTYWx0ZWRfXxUS9ZFpBDLnQ
+ 6X3vHjPExk+cfMRDehOYfEHcZKPLkwi+oop3AgPcB3M1rOehCUObBxKfaQQSYT+kau52kHORUlV
+ p2DujtFutmt8X4S0Z1/Qt8FyoKdYj7U=
+X-Authority-Analysis: v=2.4 cv=XaccX455 c=1 sm=1 tr=0 ts=6b291678 cx=c_pps
+ a=cmESyDAEBpBGqyK7t0alAg==:117 a=nuhDOHQX5FNHPW3J6Bj6AA==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_K5XuSEh1TEqbUxoQ0s3:22
- a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=sQ2qbsQCnxAAp2Oy2Q8A:9 a=QEXdDO2ut3YA:10
- a=GvdueXVYPmCkWapjIL-Q:22
-X-Proofpoint-ORIG-GUID: xAGXAmKHDcZeFml6JQe9vZ2yf0w2vR9v
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22
+ a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=yo1XiXlaAfUvoAj9aJsA:9 a=QEXdDO2ut3YA:10
+ a=1OuFwYUASf3TG4hYMiVC:22
+X-Proofpoint-GUID: O6al-0h-Keaw-qZ2PLfNft_rT4pXnTcY
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-21_04,2026-12-18_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- lowpriorityscore=0 spamscore=0 adultscore=0 suspectscore=0 phishscore=0
- malwarescore=0 impostorscore=0 priorityscore=1501 clxscore=1015 bulkscore=0
+ adultscore=0 priorityscore=1501 spamscore=0 phishscore=0 suspectscore=0
+ malwarescore=0 lowpriorityscore=0 bulkscore=0 clxscore=1015 impostorscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612210030
 
-The CCM result buffer is embedded in the request context without
-cache-line isolation. CPU writes to adjacent fields while the device
-owns the buffer can dirty a shared boundary line. DMA unmapping on a
-non-coherent system can then overwrite the device-written tag with
-stale CPU bytes.
+An AEAD source scatterlist can extend beyond the programmed input,
+for example into space reserved for an output tag. sg_nents_for_len()
+counts entries but does not shorten the last entry. Mapping the list
+in full can therefore send excess bytes to BAM and stall the request.
 
-Align the buffer to CRYPTO_DMA_ALIGN and pad its storage so adjacent
-fields cannot share its cache lines. This only changes the storage
-layout, not the DMA lengths. A later patch adjusts the CCM decrypt
-result length.
+Borrow the source list when its counted entries already cover exactly
+the input length. Otherwise build a byte-bounded source table. For a
+shared destination mapping, derive a bounded DMA input view. Include
+the input tag for CCM decryption, where hardware consumes it, and
+exclude it for authenc decryption, where software verifies it.
 
-The preceding bounded-input candidate produced corrupted leading tag
-bytes on QCS9100. Cache-line isolation resolved that failure in clean
-QCS9100 and Kaanapali full-selftest runs. Place the isolation before the
-AEAD change that writes input-view metadata after mapping the result.
+Keep the input view in a separate owned table: CCM associated-data
+preparation can already use src_tbl for the parent mapping. Bound the
+zero-AAD in-place CCM decrypt path as well, and reject nonpositive
+source counts and failed DMA mappings.
+
+Use nonblocking temporary SG allocations rather than inferring the
+dispatch context from a queued request's flags. Keep mapping ownership
+and entry counts unchanged, and release owned tables and views on
+completion and preparation or submission failure.
 
 Fixes: 9363efb4181c ("crypto: qce - Add support for AEAD algorithms")
-Link: https://lore.kernel.org/all/sashiko-outbox-259611@kernel.org/
-Link: https://lore.kernel.org/all/sashiko-outbox-259665@kernel.org/
-Link: https://lore.kernel.org/all/sashiko-outbox-269747@kernel.org/
+Link: https://lore.kernel.org/all/sashiko-outbox-242400@kernel.org/
+Link: https://lore.kernel.org/all/sashiko-outbox-269749@kernel.org/
 
 Signed-off-by: Wenjia Zhang <wenjia.zhang@oss.qualcomm.com>
 
 ---
 Changes in v4:
-- Describe unchanged DMA lengths at this point in the series.
-- Add Fixes for the original unisolated CCM DMA storage.
+- Borrow exact-length source lists instead of allocating a table.
+- Use nonblocking SG allocation throughout the request preparation.
 Changes in v3:
-- New patch: isolate the CCM DMA result before AEAD metadata updates.
+- Initialize SG metadata and keep input views separate from CCM parents.
 ---
- drivers/crypto/qce/aead.h | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ drivers/crypto/qce/aead.c | 151 ++++++++++++++++++++++++++++++----------------
+ drivers/crypto/qce/aead.h |   2 +
+ 2 files changed, 102 insertions(+), 51 deletions(-)
 
+diff --git a/drivers/crypto/qce/aead.c b/drivers/crypto/qce/aead.c
+index 4a724c3d45f3cae653b4e1bcc37852265e6a5eb2..1f6477037029efe0c406f2dbcba0b19231765e09 100644
+--- a/drivers/crypto/qce/aead.c
++++ b/drivers/crypto/qce/aead.c
+@@ -48,18 +48,9 @@ static void qce_aead_done(void *data)
+ 
+ 	dma_unmap_sg(qce->dma_dev, rctx->dst_sg, rctx->dst_nents, dir_dst);
+ 
+-	if (IS_CCM(rctx->flags)) {
+-		if (req->assoclen) {
+-			sg_free_table(&rctx->src_tbl);
+-			if (diff_dst)
+-				sg_free_table(&rctx->dst_tbl);
+-		} else {
+-			if (!(IS_DECRYPT(rctx->flags) && !diff_dst))
+-				sg_free_table(&rctx->dst_tbl);
+-		}
+-	} else {
+-		sg_free_table(&rctx->dst_tbl);
+-	}
++	sg_free_table(&rctx->src_view_tbl);
++	sg_free_table(&rctx->src_tbl);
++	sg_free_table(&rctx->dst_tbl);
+ 
+ 	error = qce_check_status(qce, &status);
+ 	if (error < 0 && (error != -EBADMSG))
+@@ -113,7 +104,6 @@ qce_aead_prepare_dst_buf(struct aead_request *req)
+ 	struct qce_alg_template *tmpl = to_aead_tmpl(crypto_aead_reqtfm(req));
+ 	struct qce_device *qce = tmpl->qce;
+ 	struct scatterlist *sg, *msg_sg, __sg[2];
+-	gfp_t gfp;
+ 	unsigned int assoclen = req->assoclen;
+ 	unsigned int totallen;
+ 	int ret;
+@@ -129,9 +119,7 @@ qce_aead_prepare_dst_buf(struct aead_request *req)
+ 	else
+ 		rctx->dst_nents += 1;
+ 
+-	gfp = (req->base.flags & CRYPTO_TFM_REQ_MAY_SLEEP) ?
+-						GFP_KERNEL : GFP_ATOMIC;
+-	ret = sg_alloc_table(&rctx->dst_tbl, rctx->dst_nents, gfp);
++	ret = sg_alloc_table(&rctx->dst_tbl, rctx->dst_nents, GFP_ATOMIC);
+ 	if (ret)
+ 		return ERR_PTR(ret);
+ 
+@@ -183,7 +171,6 @@ qce_aead_ccm_prepare_buf_assoclen(struct aead_request *req)
+ 	struct qce_aead_ctx *ctx = crypto_aead_ctx(tfm);
+ 	unsigned int assoclen = rctx->assoclen;
+ 	unsigned int adata_header_len, cryptlen, totallen;
+-	gfp_t gfp;
+ 	bool diff_dst;
+ 	int ret;
+ 
+@@ -233,8 +220,7 @@ qce_aead_ccm_prepare_buf_assoclen(struct aead_request *req)
+ 	else
+ 		rctx->src_nents = sg_nents_for_len(req->src, totallen) + 2;
+ 
+-	gfp = (req->base.flags & CRYPTO_TFM_REQ_MAY_SLEEP) ? GFP_KERNEL : GFP_ATOMIC;
+-	ret = sg_alloc_table(&rctx->src_tbl, rctx->src_nents, gfp);
++	ret = sg_alloc_table(&rctx->src_tbl, rctx->src_nents, GFP_ATOMIC);
+ 	if (ret)
+ 		return ret;
+ 
+@@ -291,11 +277,45 @@ qce_aead_ccm_prepare_buf_assoclen(struct aead_request *req)
+ 	return ret;
+ }
+ 
++static int qce_aead_prepare_src_buf(struct aead_request *req,
++				    unsigned int len)
++{
++	struct qce_aead_reqctx *rctx = aead_request_ctx_dma(req);
++	struct scatterlist *sg;
++	u64 total = 0;
++	int i, ret;
++
++	rctx->src_nents = sg_nents_for_len(req->src, len);
++	if (rctx->src_nents <= 0)
++		return rctx->src_nents ?: -EINVAL;
++
++	for_each_sg(req->src, sg, rctx->src_nents, i)
++		total += sg->length;
++	if (total == len) {
++		rctx->src_sg = req->src;
++		return 0;
++	}
++
++	ret = sg_alloc_table(&rctx->src_tbl, rctx->src_nents, GFP_ATOMIC);
++	if (ret)
++		return ret;
++
++	/* The last entry may include tag space or unrelated trailing bytes. */
++	sg = qce_sgtable_add(&rctx->src_tbl, req->src, len);
++	if (IS_ERR(sg)) {
++		ret = PTR_ERR(sg);
++		sg_free_table(&rctx->src_tbl);
++		return ret;
++	}
++	sg_mark_end(sg);
++	rctx->src_sg = rctx->src_tbl.sgl;
++
++	return 0;
++}
++
+ static int qce_aead_prepare_buf(struct aead_request *req)
+ {
+ 	struct qce_aead_reqctx *rctx = aead_request_ctx_dma(req);
+-	struct qce_alg_template *tmpl = to_aead_tmpl(crypto_aead_reqtfm(req));
+-	struct qce_device *qce = tmpl->qce;
+ 	struct scatterlist *sg;
+ 	bool diff_dst = (req->src != req->dst) ? true : false;
+ 	unsigned int totallen;
+@@ -305,17 +325,11 @@ static int qce_aead_prepare_buf(struct aead_request *req)
+ 	sg = qce_aead_prepare_dst_buf(req);
+ 	if (IS_ERR(sg))
+ 		return PTR_ERR(sg);
+-	if (diff_dst) {
+-		rctx->src_nents = sg_nents_for_len(req->src, totallen);
+-		if (rctx->src_nents < 0) {
+-			dev_err(qce->dev, "Invalid numbers of src SG.\n");
+-			return -EINVAL;
+-		}
+-		rctx->src_sg = req->src;
+-	} else {
+-		rctx->src_nents = rctx->dst_nents - 1;
+-		rctx->src_sg = rctx->dst_sg;
+-	}
++	if (diff_dst)
++		return qce_aead_prepare_src_buf(req, totallen);
++
++	rctx->src_nents = rctx->dst_nents - 1;
++	rctx->src_sg = rctx->dst_sg;
+ 	return 0;
+ }
+ 
+@@ -327,6 +341,7 @@ static int qce_aead_ccm_prepare_buf(struct aead_request *req)
+ 	struct scatterlist *sg;
+ 	bool diff_dst = (req->src != req->dst) ? true : false;
+ 	unsigned int cryptlen;
++	int ret;
+ 
+ 	if (rctx->assoclen)
+ 		return qce_aead_ccm_prepare_buf_assoclen(req);
+@@ -335,15 +350,14 @@ static int qce_aead_ccm_prepare_buf(struct aead_request *req)
+ 		return qce_aead_prepare_buf(req);
+ 
+ 	cryptlen = rctx->cryptlen + ctx->authsize;
++	ret = qce_aead_prepare_src_buf(req, cryptlen);
++	if (ret)
++		return ret;
+ 	if (diff_dst) {
+-		rctx->src_nents = sg_nents_for_len(req->src, cryptlen);
+-		rctx->src_sg = req->src;
+ 		sg = qce_aead_prepare_dst_buf(req);
+ 		if (IS_ERR(sg))
+ 			return PTR_ERR(sg);
+ 	} else {
+-		rctx->src_nents = sg_nents_for_len(req->src, cryptlen);
+-		rctx->src_sg = req->src;
+ 		rctx->dst_nents = rctx->src_nents;
+ 		rctx->dst_sg = rctx->src_sg;
+ 	}
+@@ -397,6 +411,27 @@ static int qce_aead_create_ccm_nonce(struct qce_aead_reqctx *rctx, struct qce_ae
+ 	return 0;
+ }
+ 
++static int qce_aead_check_input(struct aead_request *req, int mapped_nents)
++{
++	struct qce_aead_reqctx *rctx = aead_request_ctx_dma(req);
++	struct qce_aead_ctx *ctx = crypto_aead_ctx(crypto_aead_reqtfm(req));
++	struct scatterlist *sg;
++	u64 dma_len = 0;
++	unsigned int expected = rctx->cryptlen + rctx->assoclen;
++	int i, ret;
++
++	/* CCM decrypt consumes the tag; authenc verifies it in software. */
++	if (IS_CCM(rctx->flags) && IS_DECRYPT(rctx->flags))
++		expected += ctx->authsize;
++
++	for_each_sg(rctx->src_sg, sg, mapped_nents, i)
++		dma_len += sg_dma_len(sg);
++
++	ret = dma_len == expected ? 0 : -EINVAL;
++
++	return ret;
++}
++
+ static int
+ qce_aead_async_req_handle(struct crypto_async_request *async_req)
+ {
+@@ -408,8 +443,14 @@ qce_aead_async_req_handle(struct crypto_async_request *async_req)
+ 	struct qce_device *qce = tmpl->qce;
+ 	enum dma_data_direction dir_src, dir_dst;
+ 	bool diff_dst;
++	unsigned int input_len;
+ 	int dst_nents, src_nents, ret;
+ 
++	rctx->src_tbl = (struct sg_table){};
++	rctx->src_view_tbl = (struct sg_table){};
++	rctx->dst_tbl = (struct sg_table){};
++	rctx->src_view = NULL;
++
+ 	if (IS_CCM_RFC4309(rctx->flags)) {
+ 		memset(rctx->ccm_rfc4309_iv, 0, QCE_MAX_IV_SIZE);
+ 		rctx->ccm_rfc4309_iv[0] = 3;
+@@ -441,7 +482,7 @@ qce_aead_async_req_handle(struct crypto_async_request *async_req)
+ 		ret = qce_aead_prepare_buf(req);
+ 
+ 	if (ret)
+-		return ret;
++		goto error_free;
+ 	dst_nents = dma_map_sg(qce->dma_dev, rctx->dst_sg, rctx->dst_nents, dir_dst);
+ 	if (!dst_nents) {
+ 		ret = -EIO;
+@@ -450,21 +491,33 @@ qce_aead_async_req_handle(struct crypto_async_request *async_req)
+ 
+ 	if (diff_dst) {
+ 		src_nents = dma_map_sg(qce->dma_dev, rctx->src_sg, rctx->src_nents, dir_src);
+-		if (src_nents < 0) {
+-			ret = src_nents;
++		if (!src_nents) {
++			ret = -EIO;
+ 			goto error_unmap_dst;
+ 		}
+ 	} else {
++		input_len = rctx->cryptlen + rctx->assoclen;
++
+ 		if (IS_CCM(rctx->flags) && IS_DECRYPT(rctx->flags))
+-			src_nents = dst_nents;
+-		else
+-			src_nents = dst_nents - 1;
++			input_len += ctx->authsize;
++		src_nents = qce_dma_sg_prefix(rctx->dst_sg, dst_nents,
++					      input_len, &rctx->src_view,
++					      &rctx->src_view_tbl, GFP_ATOMIC);
++		if (src_nents < 0) {
++			ret = src_nents;
++			goto error_unmap_dst;
++		}
++		rctx->src_sg = rctx->src_view;
+ 	}
+ 
++	ret = qce_aead_check_input(req, src_nents);
++	if (ret)
++		goto error_unmap_src;
++
+ 	ret = qce_dma_prep_sgs(&qce->dma, rctx->src_sg, src_nents, rctx->dst_sg, dst_nents,
+ 			       qce_aead_done, async_req);
+ 	if (ret)
+-		goto error_unmap_src;
++		goto error_terminate;
+ 
+ 	ret = qce_start_dma(qce, async_req, tmpl->crypto_alg_type);
+ 	if (ret)
+@@ -476,17 +529,13 @@ qce_aead_async_req_handle(struct crypto_async_request *async_req)
+ 	qce_dma_terminate_all(&qce->dma);
+ error_unmap_src:
+ 	if (diff_dst)
+-		dma_unmap_sg(qce->dma_dev, req->src, rctx->src_nents, dir_src);
++		dma_unmap_sg(qce->dma_dev, rctx->src_sg, rctx->src_nents, dir_src);
+ error_unmap_dst:
+ 	dma_unmap_sg(qce->dma_dev, rctx->dst_sg, rctx->dst_nents, dir_dst);
+ error_free:
+-	if (IS_CCM(rctx->flags) && rctx->assoclen) {
+-		sg_free_table(&rctx->src_tbl);
+-		if (diff_dst)
+-			sg_free_table(&rctx->dst_tbl);
+-	} else {
+-		sg_free_table(&rctx->dst_tbl);
+-	}
++	sg_free_table(&rctx->src_view_tbl);
++	sg_free_table(&rctx->src_tbl);
++	sg_free_table(&rctx->dst_tbl);
+ 	return ret;
+ }
+ 
 diff --git a/drivers/crypto/qce/aead.h b/drivers/crypto/qce/aead.h
-index efb8477cc088712fe73bf7e700c206b6b9bee8ae..5e923db889b2f8bf625285b4c29af1bdd1724738 100644
+index 5e923db889b2f8bf625285b4c29af1bdd1724738..04a7e6ae6b4f5dc7a6780896b95dbdd42f70f983 100644
 --- a/drivers/crypto/qce/aead.h
 +++ b/drivers/crypto/qce/aead.h
-@@ -39,7 +39,9 @@ struct qce_aead_reqctx {
+@@ -33,8 +33,10 @@ struct qce_aead_reqctx {
+ 	struct scatterlist adata_sg;
+ 	struct sg_table dst_tbl;
+ 	struct sg_table src_tbl;
++	struct sg_table src_view_tbl;
+ 	struct scatterlist *dst_sg;
+ 	struct scatterlist *src_sg;
++	struct scatterlist *src_view;
+ 	unsigned int cryptlen;
  	unsigned int assoclen;
  	unsigned char *adata;
- 	u8 ccm_nonce[QCE_MAX_NONCE];
--	u8 ccmresult_buf[QCE_BAM_BURST_SIZE];
-+	/* Keep CPU-written fields out of the CCM result cache lines. */
-+	u8 ccmresult_buf[ALIGN(QCE_BAM_BURST_SIZE, CRYPTO_DMA_ALIGN)]
-+		__aligned(CRYPTO_DMA_ALIGN);
- 	u8 ccm_rfc4309_iv[QCE_MAX_IV_SIZE];
- 	struct aead_request fallback_req;
- };
 
 -- 
 2.43.0
