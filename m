@@ -1,58 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797873373;
-	b=sJui7dUJ3XmKKRLUVeUJW3KY6yHFrAiK+YDaXyeHPJL84WbNNaLbTPS+/JTjvzfgN5ix
-	 34yZABKDkc/5Kr1FR9vdWREmIZZ/E0/5fx+5k+SHW8+q8skh6q5h/0xfX5Y+Bqj6u3dLG
-	 ixDnRuheis5cl34IyjQPslIBBYwl2h5GuQCI/OCDnmbVcsKfZ9VA3Jd7WlwH7LlikybVv
-	 3SRZ7Twf3nidvdRc0V6DCjajs3XB9FGDDMyumWe//Orj0qKQqPU3TtFvUauNP2mJLYrD3
-	 yBeaDVomu7YQcvCmuxFQdK9ylxCobQn/+fzk/iFC3CVyILZtt/1JSfSIcgwaZw6jr+g==
+	t=1797873393;
+	b=iufDdYcfLZD/M7REa9FAL1q9ggluNqMEVzXp7IWXoTt2Vtf1n4wuQcBGJ3GdCLvs12Du
+	 IIj5GATgvxEFwGFCPTsjEvVwIiJMe4XWkaKR45u9t5WUF7y+PKuQickM6ICNTKDZDz5PE
+	 vTLWS5weej7FclddJHQ86cbUXTyeAnVSqHIOsF2Swq9Kr+b5dCSYFEsW9UGL0IbUztIDl
+	 igJFJWiGXEpC5ENakbET3PFmmrdgRwwq1klm48hoVjLQqwF5jZpUlNbxzSTPr2HbRniTK
+	 IXbrLaQPsDMRQFx4xWZHSO8QK2h5VudV6SV3FkJdgnpzuQa2BpFteN1GpPm1y3NRXIg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797873373;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797873393;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=VuVtBhdqVt+K5WEXsDL2kyEtfW0Ku4ngaWkU52nBWmU=;
-	b=tGXehRCE0Q7L6W5XksaHqqEcSyELHZx5iMAvGDK6/N7oVupWXNPYlZTRNdMJHdqQRAgI
-	 uSebbGYzN+XkAGLnTlEimUBQSDGqB4GuQfu8owXTWGAg+em3jzJb8MBmG/L122Toj5Dgj
-	 rmvYStaSCmXaeepiETwP/+Fmj0NWsqB2rumISHD1wUWBJBwtEA9HFXj1ZAZsy+/TvHPWy
-	 ODwVAPUgcGwamAwrVNu92z5VakoQ8EffhXDeDf88Lo8BWn6Bg3IqY6YcAUnQBcBvCXv4Q
-	 tAhxjH5mTNkhZjwUv8EdPPh+rJ8tzVlaBSPBur/gDV9fitqmVwoItPQ67XZN2MKvVSg==
+	bh=z97b9WtVPB+UxkrB5HputVk5u4MrSzT89YhuAMtdl6A=;
+	b=xmQKAznz/moTwTpG3Z+Px1uDBDMYuAr+IJi0mvzoWXLjUIyzN3Qo5LcdYEcorORS/9A6
+	 D/6zFUDXiQFI55jfhK693LBggDPHiZlWX169JgBn3zoNA4/3xK88gkboQvT85LixFHQv/
+	 EZesWflIi8tdpd45SpnxJ/81PRdcYfmt1xiNNygr5X0nEhSAB5wT2rSYOBetAFqmwewe7
+	 9PNrVhwp0EME66jNVd9kND5pLIoDhrpu9iGpzkX2Z07zSe0MUP7ZRYFtPgjrh0LW0LIPT
+	 A6uKOIWVfWmbhsUSjMz2IisUaGn/s+fpFPX9RgMxI+yT9PS8mepSzgpE/jlXCaPkExw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZD1ybroa;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LXH3xdQ0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 297C1606CB91;
-	Mon, 21 Dec 2026 17:16:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 477796079630;
+	Mon, 21 Dec 2026 17:16:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZD1ybroa
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F06611F000D9;
-	Mon, 21 Dec 2026 17:16:11 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LXH3xdQ0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 991161F000D9;
+	Mon, 21 Dec 2026 17:16:31 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797873372;
-	bh=VuVtBhdqVt+K5WEXsDL2kyEtfW0Ku4ngaWkU52nBWmU=;
+	s=k20260515; t=1797873392;
+	bh=z97b9WtVPB+UxkrB5HputVk5u4MrSzT89YhuAMtdl6A=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ZD1ybroaCXIwMhGXjLZr+PI5Q1yuofSTyfTtxo1F6HkGzTKatar0u/h32/VYt3kS6
-	 dnvF7lRZuCmgmSpVwf1jXEBT8KhXvwLXnxaqNnSaMtmUd7ETMOU6+ar0tfM02rlpGE
-	 EisQy76gMkJWIz/Av2dmHeVgnHHZ7WjT3F2z4ffVeg+r/SYsDc+tLFrhpNxzKAcG5f
-	 8U9/JT1MWQq3wvwXCz6S79dwuX0ix3dZpnwMQdMOuVbxPqIJl5dVuqiTMa3hBvyhAm
-	 ZtLpNT1+YyhLooIzzPqi8gzQHMn0Moi6Pu0IYzdqvxZs9alK3GbgJA2v/RDZ3n6gGy
-	 zE4UVDUVDIcsQ==
+	b=LXH3xdQ0f36hqMpCTr5euOd9O7Ehy9PaALQhCBmAgCC4e6pkA5wxEXZaxmQ1Mcxa2
+	 e6UulCOADp/qnbn14y/D7JPu0W9NKwrOFDNDbZKo27CRQYzmJ4Y88WxLg6lNC7t08f
+	 8RqV3PjJVeG7O10X5nFl1HGJ7z+Kw9z5dt0zUlcdR5FFudkkdPuLVC41fQgOsiKZa5
+	 TYtGrOiGp0L7mmG3O19lYPXFtESnTAfIJavufBMfzqgLQzYP7tmxv+fD3HDcG7PL8+
+	 pINiO42+4QtrM7CEol7Fb99P9zLqZ0RfCcWpzxFvaIRLJ863rdEt3wUcIl/9iVlwpj
+	 mdJol/BtoYAyA==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Logan Gunthorpe <logang@deltatee.com>,
-	Sashiko <sashiko-bot@kernel.org>,
+Cc: Rosen Penev <rosenp@gmail.com>,
 	Frank Li <Frank.Li@nxp.com>,
 	Vinod Koul <vkoul@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
 	dmaengine@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3] dmaengine: switchtec-dma: fix use-after-free of swdma_dev in remove()
-Date: Mon, 21 Dec 2026 11:50:11 -0500
-Message-ID: <20261221171316.1184659-96-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] dmaengine: mv_xor: return descriptor to free pool on io_win failure
+Date: Mon, 21 Dec 2026 11:50:21 -0500
+Message-ID: <20261221171316.1184659-106-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -71,304 +70,336 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Logan Gunthorpe <logang@deltatee.com>
+From: Rosen Penev <rosenp@gmail.com>
 
-[ Upstream commit 9f744689c49defa61238836829202d1473da2ea5 ]
+[ Upstream commit 5d5f4b3407d6ec86e76d094c332301135f493636 ]
 
-dma_async_device_unregister() can drop the last reference on dma_dev
-and free swdma_dev synchronously via switchtec_dma_release(), but
-switchtec_dma_remove() then uses swdma_dev->bar for iounmap().
+When mv_xor_prep_dma_xor() allocates a descriptor slot and then
+mv_xor_add_io_win() fails in the source-address loop, the slot
+stays on the allocated list and is never reclaimed, leaking a
+descriptor resource.
 
-Cache bar in a local variable before the unregister call.
+Return the slot to the free pool under the channel lock before
+returning NULL on failure.
 
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Link: https://lore.kernel.org/dmaengine/20260717223431.625EE1F000E9@smtp.kernel.org
+Assisted-by: opencode:big-pickle
+Signed-off-by: Rosen Penev <rosenp@gmail.com>
 Reviewed-by: Frank Li <Frank.Li@nxp.com>
-Signed-off-by: Logan Gunthorpe <logang@deltatee.com>
-Link: https://patch.msgid.link/20260902062153.31048-8-logang@deltatee.com
+Link: https://patch.msgid.link/20260909234924.103418-1-rosenp@gmail.com
 Signed-off-by: Vinod Koul <vkoul@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `9f744689c49de` to the checked-out Linux v7.3.6 tree.** When
-unregister drops the last DMA-device reference, the release callback
-frees `swdma_dev` before `switchtec_dma_remove()` reads its BAR pointer.
-Saving that pointer while the object is still alive fixes the invalid
-read and preserves the PCI cleanup order. The patch applies cleanly, the
-patched driver object builds, and a focused callback test passed. [Local
-removal path](/home/sasha/linux-cve/drivers/dma/switchtec_dma.c:1368) ·
-[Local release callback](/home/sasha/linux-
-cve/drivers/dma/switchtec_dma.c:1228)
+**Backport `5d5f4b3407d6` to the checked-out Linux v7.3.6 tree.** Each
+failed source-window setup strands one descriptor until channel
+resources are freed. Repeated failures can exhaust the pool and prevent
+subsequent valid DMA requests from obtaining a descriptor. The patch
+applies cleanly, and a focused test confirmed that the same slot can
+serve a valid request after the error. [Local failure
+path](/home/sasha/linux-cve/drivers/dma/mv_xor.c:583) · [Upstream commit
+](https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/com
+mit/?id=5d5f4b3407d6ec86e76d094c332301135f493636)
 
-### Phase 1 · Commit message
+### Phase 1 — Commit message
 
-- **1.1 Record:** Subsystem `dmaengine: switchtec-dma`. Action `fix`.
-  The stated intent is to prevent a use-after-free during PCI driver
-  removal.
-- **1.2 Record:** The complete trailers, in order, are `Reported-by:
-  Sashiko <sashiko-bot@kernel.org>`, the report `Link`, `Reviewed-by:
-  Frank Li <Frank.Li@nxp.com>`, `Signed-off-by: Logan Gunthorpe
-  <logang@deltatee.com>`, the submission `Link`, and `Signed-off-by:
-  Vinod Koul <vkoul@kernel.org>`. There is no `Fixes`, `Tested-by`,
-  `Acked-by`, or stable `Cc` trailer. [Report link](https://lore.kernel.
-  org/dmaengine/20260717223431.625EE1F000E9@smtp.kernel.org) ·
-  [Submission link](https://patch.msgid.link/20260902062153.31048-8-
-  logang@deltatee.com)
-- **1.3 Record:** The message identifies both the last-reference release
-  and the subsequent read of `swdma_dev->bar` for `iounmap()`. It gives
-  no affected version, crash trace, or observed user symptom.
-- **1.4 Record:** The fix is explicit. Its significance is that
-  evaluating the argument to `iounmap()` already reads freed memory,
-  even if the old pointer value happens to survive.
+- **1.1 Record:** Subsystem `dmaengine: mv_xor`. Action verb `return`.
+  The intent is to return an allocated descriptor to the channel’s free
+  pool when source I/O-window setup fails.
+- **1.2 Record:** The commit has five trailers, in order: `Assisted-by:
+  opencode:big-pickle`, `Signed-off-by: Rosen Penev <rosenp@gmail.com>`,
+  `Reviewed-by: Frank Li <Frank.Li@nxp.com>`, `Link:
+  https://patch.msgid.link/20260909234924.103418-1-rosenp@gmail.com`,
+  and `Signed-off-by: Vinod Koul <vkoul@kernel.org>`. The commit has no
+  `Fixes`, `Reported-by`, `Tested-by`, `Acked-by`, or stable `Cc`
+  trailer. The original submission does identify the introducing commit.
+  [Original submission](https://patch.msgid.link/20260909234924.103418-
+  1-rosenp@gmail.com)
+- **1.3 Record:** The author describes a source-address check returning
+  an error after slot allocation. The caller receives `NULL` and loses
+  access to the slot. The message gives no crash trace, reproducer,
+  affected release, or field report. Its “never reclaimed” wording
+  applies during channel use. Channel-resource teardown explicitly
+  drains `allocated_slots`. [Teardown](/home/sasha/linux-
+  cve/drivers/dma/mv_xor.c:647)
+- **1.4 Record:** This is an explicit resource-leak fix. Each qualifying
+  error leaves one fewer descriptor available for subsequent work.
 
-### Phase 2 · Diff
+### Phase 2 — Diff and ownership
 
-- **2.1 Record:** One file, `drivers/dma/switchtec_dma.c`, two
-  insertions and one deletion. Both hunks modify
-  `switchtec_dma_remove()`.
-- **2.2 Record:** The first hunk saves `swdma_dev->bar` at function
-  entry. The second passes that saved value to `iounmap()` after
-  unregister. Both affect normal removal of a bound device.
-- **2.3 Record:** This is an object-lifetime bug. The DMA device is
-  embedded in `swdma_dev`. Its release callback frees that allocation.
-  The BAR mapping was obtained separately with `ioremap()`, and the
-  release callback does not unmap it. [Object layout](/home/sasha/linux-
-  cve/drivers/dma/switchtec_dma.c:173) · [Release and mapping
-  setup](/home/sasha/linux-cve/drivers/dma/switchtec_dma.c:1228)
-- **2.4 Record:** The driver assigns the BAR field once. Capturing it
-  earlier preserves the mapping address and leaves channel shutdown, IRQ
-  cleanup, unmapping, region release, and PCI disable in their original
-  order. Regression risk is very low.
+- **2.1 Record:** One file, `drivers/dma/mv_xor.c`, one hunk, one
+  function, **6 insertions and 1 deletion**. The only function modified
+  is `mv_xor_prep_dma_xor()`.
+- **2.2 Record:** Before the patch, `mv_chan_alloc_slot()` moves a node
+  from `free_slots` to `allocated_slots`. If a source-window check then
+  fails, preparation returns `NULL` immediately. The patch takes
+  `mv_chan->lock` with `spin_lock_bh()`, moves that node back to
+  `free_slots`, releases the lock, and returns the same `NULL`. The
+  destination check occurs before allocation.
+  [Allocator](/home/sasha/linux-cve/drivers/dma/mv_xor.c:349) ·
+  [Preparation](/home/sasha/linux-cve/drivers/dma/mv_xor.c:571)
+- **2.3 Record:** The leaked resource is a slot in a bounded per-channel
+  pool. Normal cleanup examines `completed_slots` and the submitted
+  `chain`. The failed descriptor sits on neither. Only a later
+  `mv_xor_tx_submit()` would put it on the hardware chain, and the
+  failed preparation returns no descriptor to submit.
+  [Cleanup](/home/sasha/linux-cve/drivers/dma/mv_xor.c:263) ·
+  [Submission](/home/sasha/linux-cve/drivers/dma/mv_xor.c:382)
+- **2.4 Record:** The rollback uses the allocator’s lock and reverses
+  its list move. Reuse is safe even if an earlier source was already
+  recorded. The next preparation resets `desc_command`, and each
+  accepted source sets its enable bit anew. The additional critical
+  section contains one list operation and runs only on this error path.
+  [Descriptor initialization](/home/sasha/linux-
+  cve/drivers/dma/mv_xor.c:48) · [Source programming](/home/sasha/linux-
+  cve/drivers/dma/mv_xor.c:89)
 
-### Phase 3 · Git history
+### Phase 3 — Git history
 
-- **3.1 Record:** `git blame` attributes both the unregister-then-read
-  sequence and `kfree(swdma_dev)` to Kelvin Cao’s `d9587042b50f6`, which
-  introduced the driver skeleton. Ancestry checks place it after v7.0
-  and in v7.1-rc1. **v7.1 was the first release with the bug.**
-- **3.2 Record:** There is no `Fixes` trailer to follow. Inspection of
-  `d9587042b50f6` independently confirmed that it installed the release
-  callback and introduced the faulty ordering. That commit is an
-  ancestor of local `HEAD`.
-- **3.3 Record:** Local file history includes fixes for descriptor
-  double-free, channel-resource leakage, and registration-failure
-  cleanup (`8cba9a0fb1627`, `40c59812a3193`, `01b4ef445a756`). The
-  removal callback still reads the field after unregister.
-- **3.4 Record:** Logan Gunthorpe is a listed Switchtec DMA maintainer
-  alongside Kelvin Cao. His path-limited history includes the related
-  Switchtec fixes and DMA work on PLX and IOAT. [Switchtec
-  maintainers](/home/sasha/linux-cve/MAINTAINERS:26432)
-- **3.5 Record:** The patch is independently applicable. For example,
-  the local `switchtec_dma_chans_release()` still returns `int`, while
-  an earlier series patch makes it `void`. The candidate does not use
-  that return value, and it applies and compiles without that change.
+- **3.1 Record:** Blame attributes the source-window check and bare
+  `return NULL` to Stefan Roese’s `77ff7a706f01`, “dmaengine: mv_xor:
+  Add support for IO (PCIe) src/dst areas.” Its diff introduced that
+  return after allocation. Ancestry checks place it in v4.9-rc1 and
+  v4.9, outside v4.8, and in the local `HEAD`. The first mainline
+  release containing it was **v4.9**. [Introducing commit](https://git.k
+  ernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/commit/?id=77ff7
+  a706f014a56d38f07acf220f381a8fe0fd8)
+- **3.2 Record:** The committed message has no `Fixes:` trailer to
+  follow. The mailed patch names `77ff7a706f01`, independently
+  confirming the blame result. The intervening file history and current
+  source show that the error return survived in this checkout. [Mailed p
+  atch](https://patch.msgid.link/20260909234924.103418-1-
+  rosenp@gmail.com)
+- **3.3 Record:** The recent local change `493949e28a12` kills a tasklet
+  on channel-add failure. It is the only difference in this file between
+  the candidate’s parent and local `HEAD`, and its hunk is in
+  `mv_xor_channel_add()`. It does not alter descriptor preparation.
+- **3.4 Record:** Rosen Penev is a recurring DMAengine contributor.
+  Path-limited author history includes the separate `mv_xor` tasklet fix
+  and several `fsl_raid` fixes. `MAINTAINERS` identifies Vinod Koul as
+  DMAengine maintainer and Frank Li as reviewer. [DMAengine
+  maintainers](/home/sasha/linux-cve/MAINTAINERS:7700)
+- **3.5 Record:** The commit is standalone. All lists, lock operations,
+  and descriptor fields it uses exist in this checkout. Subsequent
+  upstream changes to this file also leave the repaired hunk intact.
 
-### Phase 4 · Mailing-list evidence
+### Phase 4 — Mailing-list evidence
 
-- **4.1 Record:** `b4 dig` matched the patch ID to **v6 07/10**. The
-  archived submissions show this particular fix first appeared in v2.
-  Its three changed lines are identical in v2 through v6. Frank Li
-  reviewed v3. The v6 cover letter identifies two *other* patches
-  dropped after review. I found no objection to caching the BAR or later
-  revision of this fix. [Frank Li’s
-  review](https://lore.kernel.org/dmaengine/amfMSVyuqhV4KKgv@lizhi-
-  Precision-Tower-5810/) · [v6 cover letter](https://lore.kernel.org/dma
-  engine/20260902062153.31048-1-logang@deltatee.com/)
-- **4.2 Record:** `b4 dig -w` confirmed the recipients included Vinod
-  Koul, Frank Li, Kelvin Cao, and the DMAengine, PCI, and Linux kernel
-  lists. Local `MAINTAINERS` identifies Koul as the DMAengine maintainer
-  and Li as a reviewer. [DMAengine maintainers](/home/sasha/linux-
-  cve/MAINTAINERS:7700)
-- **4.3 Record:** The original July 17 message was a Sashiko automated
-  code review. It rated the pre-existing teardown issue **High** and
-  identified the synchronous free and subsequent BAR access. It supplied
-  no sanitizer trace or hardware failure report. The affected-user count
-  is unknown. [Original report](https://lore.kernel.org/dmaengine/202607
-  17223431.625EE1F000E9@smtp.kernel.org)
-- **4.4 Record:** The ten-patch v6 series also addressed descriptor
-  handling, registration failures, and other drivers. The v6 reply to
-  this patch raised separate pre-existing concerns. None of the reviewed
-  messages identified a prerequisite for the BAR fix. [Series and review
-  discussion](https://lore-kernel.gnuweeb.org/linux-
-  pci/20260902062833.A931C1F000E9%40smtp.kernel.org/T/)
-- **4.5 Record:** Searching the stable archive for `swdma_dev` found no
-  candidate-specific technical objection or reviewer nomination in the
-  returned material.
+- **4.1 Record:** `b4 dig` matched the exact patch ID. Its revision
+  search found one unnumbered v1, posted September 9, 2026. Frank Li
+  supplied his review, and Vinod Koul linked the resulting upstream
+  commit. An automated reviewer raised three explicitly pre-existing
+  concerns about MBus synchronization and teardown. The four-message
+  thread contains no NAK, requested change to this rollback, or stable
+  nomination. [Review thread](https://lore.kernel.org/dmaengine/20260909
+  234924.103418-1-rosenp@gmail.com/T/)
+- **4.2 Record:** `b4 dig -w` identified Rosen Penev, Vinod Koul, Frank
+  Li, Stefan Roese, `dmaengine@vger.kernel.org`, and `linux-
+  kernel@vger.kernel.org`. Frank Li’s reply verifies the review
+  independently of the recipient list. [Review
+  reply](https://lore.kernel.org/dmaengine/aqILzde0y_CTT8gM@SMW015318/)
+- **4.3 Record:** The commit link leads to the patch submission. A lore
+  search for the driver, descriptor, and `io_win` returned that patch
+  and its three replies. I found no separate user or sanitizer report.
+  Field incidence and the number of affected users are unknown.
+- **4.4 Record:** The maintainer’s reply identifies this as patch `1/1`.
+  The author also posted separate tasklet and descriptor-ordering
+  changes. Neither supplies anything referenced by this patch.
+  [Maintainer reply](https://lore.kernel.org/dmaengine/178904943964.1183
+  20.2401943102810826405.b4-ty@kernel.org/)
+- **4.5 Record:** A stable-archive query for `mv_xor` and `io_win`
+  returned no matches. A broader descriptor search returned other
+  cleanup and ordering patches. I found no stable-specific objection or
+  nomination for this change in those searches.
 
-### Phase 5 · Code semantics
+### Phase 5 — Call paths and semantics
 
-- **5.1 Record:** `switchtec_dma_remove()` is the only modified
-  function.
-- **5.2 Record:** It is the `.remove` callback of
-  `switchtec_dma_pci_driver`. The PCI core invokes it through
-  `pci_device_remove()` during detach. [Driver
-  registration](/home/sasha/linux-cve/drivers/dma/switchtec_dma.c:1457)
-  · [PCI callback dispatch](/home/sasha/linux-cve/drivers/pci/pci-
-  driver.c:521)
-- **5.3 Record:** `dma_async_device_unregister()` calls
-  `dma_device_put()`. Its `kref_put()` calls `dma_device_release()`
-  synchronously when the count reaches zero. The core then invokes
-  `switchtec_dma_release()`, which frees `swdma_dev`. The next driver
-  statement reads the freed object. This sequence requires no competing
-  thread. [DMA unregister](/home/sasha/linux-
-  cve/drivers/dma/dmaengine.c:1320) · [DMA release and
-  put](/home/sasha/linux-cve/drivers/dma/dmaengine.c:425) · [Last-
-  reference callback](/home/sasha/linux-cve/include/linux/kref.h:62)
-- **5.4 Record:** Both PCI device removal and administrative driver
-  unbind reach the callback. The sysfs `unbind` attribute is root-owned
-  and mode `0200` by default. I verified no ordinary unprivileged
-  trigger. [PCI device stop](/home/sasha/linux-
-  cve/drivers/pci/remove.c:20) · [Driver unbind](/home/sasha/linux-
-  cve/drivers/base/bus.c:235)
-- **5.5 Record:** The other `iounmap(swdma_dev->bar)` in this driver is
-  in creation-error cleanup and precedes `kfree(swdma_dev)`. The
-  neighboring PLX DMA removal path uses only `pdev` after DMA
-  unregister. [Switchtec error cleanup](/home/sasha/linux-
-  cve/drivers/dma/switchtec_dma.c:1326) · [PLX
-  teardown](/home/sasha/linux-cve/drivers/dma/plx_dma.c:609)
+- **5.1 Record:** `mv_xor_prep_dma_xor()` is the sole modified function.
+- **5.2 Record:** It is the registered XOR preparation callback. The
+  memcpy wrapper, the dummy-transfer interrupt-preparation wrapper, and
+  the driver’s XOR self-test also call it. The memcpy self-test reaches
+  it through the wrapper. The hardware IRQ handler schedules a cleanup
+  tasklet. [Wrappers](/home/sasha/linux-cve/drivers/dma/mv_xor.c:599) ·
+  [Callback registration](/home/sasha/linux-
+  cve/drivers/dma/mv_xor.c:1098) · [IRQ handler](/home/sasha/linux-
+  cve/drivers/dma/mv_xor.c:730)
+- **5.3 Record:** `mv_xor_add_io_win()` accepts a cached mapping and
+  treats an address without an MBus I/O-window match as SDRAM. For a
+  recognized I/O region that needs a new mapping, it returns `-ENOMEM`
+  when the selected index is beyond the eight hardware windows.
+  `mv_chan_alloc_slot()`, `mv_desc_init()`, and `mv_desc_set_src_addr()`
+  establish the ownership and partial-initialization state at that
+  return. [Window lookup](/home/sasha/linux-
+  cve/drivers/dma/mv_xor.c:483) · [Window count](/home/sasha/linux-
+  cve/drivers/dma/mv_xor.h:75)
+- **5.4 Record:** One real consumer path is MD RAID5 parity work →
+  `async_xor_offs()` → `do_async_xor()` → the selected device’s XOR
+  callback. `do_async_xor()` retries when preparation returns `NULL`, so
+  exhaustion can prevent later XOR work from progressing. This
+  establishes an impact on kernel I/O clients. I did not verify an
+  unprivileged userspace path that can force the special I/O-window
+  condition. [RAID5 parity](/home/sasha/linux-
+  cve/drivers/md/raid5.c:1898) · [DMA selection](/home/sasha/linux-
+  cve/crypto/async_tx/async_xor.c:169) · [Retry loop](/home/sasha/linux-
+  cve/crypto/async_tx/async_xor.c:65)
+- **5.5 Record:** The nearest comparable operations already move
+  finished descriptors to `free_slots` under channel serialization. The
+  destination-window failure needs no rollback because it precedes
+  allocation. The memcpy wrapper shares the fixed source path.
+  [Completion cleanup](/home/sasha/linux-cve/drivers/dma/mv_xor.c:234)
 
-### Phase 6 · Applicability to this checkout
+### Phase 6 — Local applicability
 
-- **6.1 Record:** `git describe --exact-match HEAD` returned `v7.3.6`,
-  commit `1a0388846138e`. The Makefile independently reports 7.3.6. The
-  faulty read is present at line 1383. [Local source](/home/sasha/linux-
-  cve/drivers/dma/switchtec_dma.c:1381)
-- **6.2 Record:** `git apply --check --verbose` accepted both upstream
-  hunks at a 12-line offset. I applied the patch without edits to a
-  temporary copy of the file from `HEAD` and compiled `switchtec_dma.o`
-  against the checkout’s prepared x86-64 build. The checkout’s `.config`
-  has this optional driver disabled, so I built the object explicitly.
-- **6.3 Record:** File history and the current removal body show no
-  equivalent fix. The related channel-cleanup changes still leave the
-  BAR load after the potentially final put.
+- **6.1 Record:** `git describe --exact-match HEAD` returned **v7.3.6**,
+  at `1a0388846138`. The Makefile agrees. The local driver still has the
+  bare error return at line 587. [Makefile](/home/sasha/linux-
+  cve/Makefile:2) · [Local error return](/home/sasha/linux-
+  cve/drivers/dma/mv_xor.c:585)
+- **6.2 Record:** `git apply --check --verbose` passed against the
+  checkout. The exact diff also applied to a temporary copy of its
+  driver source. The patched driver compiled as a kernel object with the
+  non-stub MBus lookup enabled. **No backport adjustment is required.**
+- **6.3 Record:** Path-limited history searches found no equivalent
+  rollback. Inspection of allocation, submission, normal cleanup, and
+  teardown confirms the leak remains. The checked-out driver’s blob
+  matched `HEAD` after verification.
 
-### Phase 7 · Subsystem context
+### Phase 7 — Subsystem context
 
-- **7.1 Record:** **PERIPHERAL** under the requested classification.
-  This is the driver for DMA functions on supported Switchtec PCIe
-  switches. The patch changes no generic DMAengine code. [Driver
-  Kconfig](/home/sasha/linux-cve/drivers/dma/Kconfig:590)
-- **7.2 Record:** The local `drivers/dma/` history shows active
-  maintenance. Its latest 20 entries include teardown, validation, and
-  error-handling fixes. The Switchtec-specific history independently
-  dates this bug to driver introduction.
+- **7.1 Record:** **PERIPHERAL**, platform-specific Marvell XOR hardware
+  under DMAengine. `CONFIG_MV_XOR` selects the driver. Its table covers
+  Orion, Armada 380, and Armada 3700, but the 3700 returns success
+  immediately from the window helper and cannot reach this error.
+  [Kconfig](/home/sasha/linux-cve/drivers/dma/Kconfig:461) · [Device
+  matches](/home/sasha/linux-cve/drivers/dma/mv_xor.c:1300) · [3700
+  bypass](/home/sasha/linux-cve/drivers/dma/mv_xor.c:493)
+- **7.2 Record:** The latest 20 local `drivers/dma/` commits show active
+  subsystem maintenance. The narrower file history and blame show that
+  this particular source-error branch dates to 2016.
 
-### Phase 8 · Impact and risk
+### Phase 8 — Impact and risk
 
-- **8.1 Record:** The affected population is systems with
-  `CONFIG_SWITCHTEC_DMA` built in or loaded and a matching PCI function
-  bound to the driver.
-- **8.2 Record:** The trigger is device teardown when unregister drops
-  the last reference. An idle bound device can meet that condition.
-  Registration initializes the reference count to one, and this driver
-  sets `DMA_PRIVATE`, so registration skips automatic public-channel
-  references. Frequency in deployed systems is unknown. [DMA
-  registration](/home/sasha/linux-cve/drivers/dma/dmaengine.c:1245)
-- **8.3 Record:** **HIGH** severity. The verified failure is a kernel
-  heap use-after-free while obtaining the address to unmap. A particular
-  crash, incorrect unmap, or security outcome was not established.
-- **8.4 Record:** **High benefit for affected systems, very low
-  regression risk.** The patch removes a reachable invalid read with one
-  local pointer and preserves teardown order. A test of the patched
-  callback confirmed that `iounmap()` received the original address both
-  when mock unregister retained the BAR field and when it cleared it.
+- **8.1 Record:** Affected users are those running the `mv_xor` driver
+  on hardware using programmable MBus windows. Once slots are stranded,
+  other DMA clients sharing that channel have fewer descriptors
+  available.
+- **8.2 Record:** The destination check must succeed, a slot must be
+  allocated, and a source must then require an I/O window the controller
+  cannot provide. Existing mappings and ordinary SDRAM take successful
+  paths through the helper. Trigger frequency and direct unprivileged
+  control remain unverified.
+- **8.3 Record:** **HIGH if the channel pool is exhausted.** The pool
+  holds at most 3,072 slots. Each qualifying failure removes one from
+  circulation for the channel-resource lifetime. Even a subsequent valid
+  transfer can then fail allocation, and an async XOR caller can keep
+  retrying. The verified failure is loss of DMA capacity and potentially
+  forward progress. I found no field evidence of a system-wide hang or
+  data corruption. [Pool size](/home/sasha/linux-
+  cve/drivers/dma/mv_xor.h:14) · [Pool allocator](/home/sasha/linux-
+  cve/drivers/dma/mv_xor.c:434) · [Async XOR retry](/home/sasha/linux-
+  cve/crypto/async_tx/async_xor.c:72)
+- **8.4 Record:** **High benefit on affected channels, low regression
+  risk.** The patch preserves a scarce resource after every qualifying
+  failure. It adds one locked list move to the error path and preserves
+  the caller’s failure result. It does not make an unmappable request
+  succeed.
 
-### Phase 9 · Stable decision
+### Phase 9 — Synthesis and stable rules
 
-- **9.1 Record:** Evidence for backporting includes the verified last-
-  reference path, the bug’s presence in v7.3.6, subsystem review, clean
-  application, successful compilation, and passing callback test. The
-  scope of impact is limited to matching hardware during teardown.
-  Physical-device behavior and field incidence remain unverified.
-- **9.2 Record:** Applying the requested criteria to this checkout
-  yields the following results. [Local stable rules](/home/sasha/linux-
+- **9.1 Record:** The decisive evidence is the live buggy branch,
+  bounded pool, lack of normal reclamation, clean application, and
+  successful slot-reuse test. The limiting factors are the hardware-
+  specific trigger, unknown field frequency, and absence of a physical
+  Marvell hardware run.
+- **9.2 Record:** Applying the six requested criteria to this checkout
+  gives the following results. [Local stable rules](/home/sasha/linux-
   cve/Documentation/process/stable-kernel-rules.rst:7)
 
 | Criterion | Result | Evidence |
 |---|---|---|
-| Obviously correct and tested | PASS | The BAR is captured while its
-owner is live. The object build and both mock callback cases passed.
-Hardware teardown was not tested. |
-| Fixes a real bug | PASS | The local final-reference callback frees the
-object before its field is read. |
-| Important issue | PASS | Reachable kernel heap use-after-free during
-device removal. |
-| Small and contained | PASS | Two insertions, one deletion, one
-function. |
-| No new feature or API | PASS | Adds one local variable. |
-| Applies to this tree | PASS | Both upstream hunks applied without
-edits and the patched object compiled. |
+| Obviously correct and tested | PASS | Ownership reversal verified in
+code. The patched object compiled, and a focused test passed for both
+source-error positions and subsequent reuse. |
+| Fixes a real bug | PASS | A failed preparation leaves its allocated
+node outside the lists serviced by normal cleanup. |
+| Important issue | PASS | Cumulative slot loss can exhaust the channel
+and prevent valid DMA work from progressing. |
+| Small and contained | PASS | One error hunk in one function, +6/−1. |
+| No new feature or API | PASS | Internal list rollback using existing
+primitives. |
+| Applies to the local tree | PASS | The upstream diff passed `git apply
+--check` and applied cleanly to a copy of the local source. |
 
-- **9.3 Record:** No exception category is needed. This is a driver
-  memory-safety fix.
-- **9.4 Record:** Backport the upstream change as written to this tree.
+- **9.3 Record:** No exception category is needed. This qualifies as a
+  resource-leak fix.
+- **9.4 Record:** The verified loss of usable descriptors and the
+  narrow, tested rollback favor inclusion in v7.3.6.
 
 ### Verification
 
 | Phase | Actions and results |
 |---|---|
-| 1 | Read the full commit with `git show -s`. Verified subject, body,
-author, and all trailers against the supplied candidate. |
-| 2 | Checked `git show --numstat`, both diff hunks, the embedded DMA
-device, BAR assignment, release callback, and unmap sites. Confirmed the
-sole behavioral change is when the address is read. |
-| 3 | Used line-limited `git blame`, inspected `d9587042b50f6`, checked
-ancestry against release tags and `HEAD`, and read file- and author-
-limited history. The older local `master` search returned no match. The
-path-limited `origin/master` history identified the upstream commit. |
-| 4 | Ran `b4 dig`, `-a`, and `-w`. The first lookup printed the
-matching URL before timeout. The `-a` attempts timed out, and direct
-archive pages returned access or fetch errors. `-w` completed. Recovered
-the v6 thread as an mbox and used archive queries to verify the original
-report, individual v2–v6 diffs, Frank Li’s review, and the stable-list
-search. |
+| 1 | Located the exact subject on `origin/master`. `git show` verified
+the author, committer, body, and trailers. The local `master` search had
+no match. |
+| 2 | `git show --numstat --patch` verified the hunk and counts. Read
+descriptor initialization, allocation, submission, completion, and
+channel-resource teardown to check ownership and reuse. |
+| 3 | Ran line-limited `git blame`, inspected `77ff7a706f01`, checked
+ancestry against `HEAD` and release tags, and searched path-limited
+file, function, and author histories. Compared the candidate parent with
+local `HEAD` and checked subsequent upstream changes to the file. |
+| 4 | Ran `b4 dig -c`, then its separate `-a`, `-w`, and `-m` modes, and
+read all four archived messages. The web fetcher could not open lore
+directly. `b4` and `lei` retrieved the thread and archive search
+results. An initial combined `b4` invocation and an unsupported `lei`
+limit option were corrected. |
 | 5 | Semcode was unavailable. Used `git grep`, `rg`, and source reads
-to trace PCI detach, DMA reference handling, synchronous release, and
-both drivers’ teardown paths. Checked default sysfs ownership and
-permissions. |
-| 6 | Checked the exact release tag, Makefile, local file history, and
-current source. Ran the apply check, applied the candidate to a
-temporary copy of `HEAD`, and built an x86-64 ELF driver object.
-Verified the tracked driver file remained identical to `HEAD`. |
-| 7 | Read both relevant `MAINTAINERS` entries, driver Kconfig and
-Makefile selection, PCI registration, and the latest 20 path-limited DMA
-subsystem commits. |
-| 8 | Checked initial reference ownership and `DMA_PRIVATE` handling.
-Ran the extracted patched callback against two mock unregister
-behaviors. Both assertions on BAR identity and cleanup order passed. |
-| 9 | Compared the verified findings with the checked-out stable rules.
-**Unverified:** physical-device teardown, field failure rate, and any
-observed crash or exploit. The decision rests on the local lifetime
-violation. |
+for the driver callbacks, self-tests, IRQ handler, MBus implementation,
+DMAengine clients, and RAID5 call chain. |
+| 6 | Verified the version with Git and the Makefile, compared file
+hashes, checked ancestry, dry-ran the patch, and applied it to a
+temporary source copy. Kbuild produced an x86-64 compile-test object.
+`nm` confirmed that it retained the real MBus lookup reference. |
+| 7 | Read `MAINTAINERS`, the driver Kconfig and Makefile, platform
+configuration, device matches, and the last 20 path-limited subsystem
+commits. |
+| 8 | Checked the pool limit, hardware window limit, allocation failure,
+and client retry behavior. A host-side test used the patched preparation
+and allocator function bodies with mocked window and lock operations.
+Destination failure, first-source failure, later-source failure, and
+successful reuse of the same slot all passed. An initial duplicate
+assertion macro in the harness was removed before the successful run. |
+| 9 | Compared the findings with the checked-out stable rules.
+**Unverified:** physical-hardware behavior, field incidence, affected-
+user count, and direct unprivileged triggering. The verdict relies on
+the verified ownership defect. |
 
 **YES**
 
- drivers/dma/switchtec_dma.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ drivers/dma/mv_xor.c | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/dma/switchtec_dma.c b/drivers/dma/switchtec_dma.c
-index fecbc6cee7c49..f037a4f59670e 100644
---- a/drivers/dma/switchtec_dma.c
-+++ b/drivers/dma/switchtec_dma.c
-@@ -1370,6 +1370,7 @@ static int switchtec_dma_probe(struct pci_dev *pdev,
- static void switchtec_dma_remove(struct pci_dev *pdev)
- {
- 	struct switchtec_dma_dev *swdma_dev = pci_get_drvdata(pdev);
-+	void __iomem *bar = swdma_dev->bar;
- 
- 	switchtec_dma_chans_release(pdev, swdma_dev);
- 
-@@ -1382,7 +1383,7 @@ static void switchtec_dma_remove(struct pci_dev *pdev)
- 
- 	dma_async_device_unregister(&swdma_dev->dma_dev);
- 
--	iounmap(swdma_dev->bar);
-+	iounmap(bar);
- 	pci_release_mem_regions(pdev);
- 	pci_disable_device(pdev);
- }
+diff --git a/drivers/dma/mv_xor.c b/drivers/dma/mv_xor.c
+index 24f22db5dfa11..c4e0dce3ca64e 100644
+--- a/drivers/dma/mv_xor.c
++++ b/drivers/dma/mv_xor.c
+@@ -583,8 +583,13 @@ mv_xor_prep_dma_xor(struct dma_chan *chan, dma_addr_t dest, dma_addr_t *src,
+ 		while (src_cnt--) {
+ 			/* Check if a new window needs to get added for 'src' */
+ 			ret = mv_xor_add_io_win(mv_chan, src[src_cnt]);
+-			if (ret)
++			if (ret) {
++				spin_lock_bh(&mv_chan->lock);
++				list_move_tail(&sw_desc->node,
++					       &mv_chan->free_slots);
++				spin_unlock_bh(&mv_chan->lock);
+ 				return NULL;
++			}
+ 			mv_desc_set_src_addr(sw_desc, src_cnt, src[src_cnt]);
+ 		}
+ 	}
 -- 
 2.53.0
 
