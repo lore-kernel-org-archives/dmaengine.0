@@ -1,57 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875104;
-	b=gP4dMCIQdR0cDYIkLjHl6YvsQS3nPTEwMIvCV26/lmCic43qC8oAmy3x3sux5p05LZ70
-	 1A54jgLBGFWHc50OVs5LuFLq9zeTjnuGGok5nECOsUvRMOCqSF0iPWQOj22iEBsSiAeiQ
-	 SGGPX+KEpCkAdYda3u3a946DM0fIDUv7xbF36v1WNTzdrexQLHcv3xe9XoSLUikWw7rnr
-	 HlxxKy7opAQ1j8LsMmtewuEfygk8ds6TNssdhoYbgyKAo/6c2/aEc3snUuq4aTfDY68Oz
-	 c9EviutYcXBA20nD0NE8+FUaZg0nFoAmLoSZqM2amW9J3+6tM+f0d3IVb/4nWizt+Qw==
+	t=1797875152;
+	b=cfuMzxslhdgVbjQ9gS63TmtAvJWAGKUmiLyKejERC4nmW37AtcxJBc0TaXGq/l/x9a21
+	 jwzHr7v3Q129ynI/MHUPRefFmcAk4PvUlluzZozvBD0FiHP0eT/6jXaR5UlD3ZYocgJZL
+	 dzBBe9SxezLjoy8p3eNsrdoyr8fbNbm1f3ST7Qxjpm8+AszG2oYm7OR7KCWod61V8X0ku
+	 AuOIe7wyelvkpGPOCWR6gbfa3xDhKWkch1UEieSGv4D1HxhzOxNLwPYpn8maRba6kcx7E
+	 ZMgBDCn3TKJplrdJ5bPnECwhwAVhXX0LDUBEyjP4FvIp2nR/+vrRcb6OyW0E4M0yh/Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875104;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875152;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=ilr9pxDRvXncEya6IqxLaARmENm61M5VUVIkOSzlMtw=;
-	b=M5VEVMIUJU2dF2C+T9cWeQofwAejMRhqE5GJceeSSu4M0HfDHx0mbcnhfRkwSTrjRN1h
-	 wtvoxNlMHjmIDxdvw2GQtVM2ATf3oW8yMlS7kH5FGbHlqRC9Jjwe1fpQ8YMtnV8zQuSGY
-	 n80S0XwOOluj6lLApj9sL5ACr+tFIiGjhPZ4jG5LlC1cc3a4RgL8wNsE+13A48wA8iKNm
-	 OVWeoxx5Y6DSD8BdrMsGuD8zezvhLQMHqDA6rWTKWbBmrN10Agbcsq9DA78gYQnZ1JW0y
-	 smXbRnRuyMypJFDKnPg+HGt7vK8Hh8E6iE8kcc2BZJ1zDX6Ee8gLeaLT7vMk3nSfs/g==
+	bh=cKJ3tOEmABGkyP166VWihxtLB9QK530qwvilXF9cWPM=;
+	b=0e9IYah5bhMO5a3/xzdzWqdZv2qEu+fT3g64hjXq73Eh6v0PC5i4vrBongUmBa5nWSDh
+	 3wJMG9zZsIpbrPGw267D1qEs/hOXCPgFs1LNnVQcUf79ond4TbiPu+bFgmz54OApsu+Z5
+	 zqxT6WMx8JQDqRYhD4dtivCG8ceZgebf4zhkvC8H2QrDtNf0Jh7A4wZ1I3mIgkKXPuVGx
+	 iR/zcwHqeFXV+xHb2Gakl1lJWxX8zIH3EFkxVUjBn9lc0bTpqa4fhYn8LOb6uee/Z4N4W
+	 Zq87XmXGwhI7PHCuLQC05ZkoBRsTzCkYsb2ohQ5n470lX4akYSubq5j3/QRJb33cBQw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="WU1ftt/v";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E5I1GfsD;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40E2860CC0B1;
-	Mon, 21 Dec 2026 17:45:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8576C608A220;
+	Mon, 21 Dec 2026 17:45:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WU1ftt/v
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 334041F000E8;
-	Mon, 21 Dec 2026 17:45:03 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E5I1GfsD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 660A21F000DD;
+	Mon, 21 Dec 2026 17:45:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875104;
-	bh=ilr9pxDRvXncEya6IqxLaARmENm61M5VUVIkOSzlMtw=;
+	s=k20260515; t=1797875152;
+	bh=cKJ3tOEmABGkyP166VWihxtLB9QK530qwvilXF9cWPM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=WU1ftt/vM74Zu9oeoc/TXU2QrbAe/ANEX9CbdkseCU241MCEaZUqW1QO7zAmSFuOk
-	 ZtoCxfH39FH6Let09DwPSN77xU6KY0MGpk0um6F21XM1b2ng4Ln844jL6kcFrn5TZa
-	 D+JkpKc0UGBeXT+hackfRJrwtjMcI1QtZXvgDF4rvVbAJj2JiAcNlxeToDZNU/fKEI
-	 UxHzNVBkBMJwLMWSGppV5LzLAhIUAcBgM2GjpE+NHV04HOkNjnibO8lAzzZlEeoDbX
-	 //t9lpc7BO7nWFjvFnC+8OUrn9opveVzWsQTosE3yOilha4YnydL0Y0zoYzTLNG+uU
-	 UzshHAWNpGcgA==
+	b=E5I1GfsDw20K1SVl8gTO3GiOzTvAIhAnjzkc2XgGoFXrENaYTkuJQE+o8/LS6UCet
+	 NRCB94M1gGAwruEb6wfW/kpkTZ5TMA2kK7x9YgWkVbIPSIaGcrMz6Uos7BKs0os2Hh
+	 BywFLziuoV3iQVH64xXjwpC6LgzRbnMQfD6WnIajUpFeTqFlNPK5hZLT0xeXUwlwdP
+	 hT2Gh+ZlY05K8d0jYa+WnhvLMjB3R5I28PGWCG65vWAPKgTRoUWf6+OKx4stBLQMCJ
+	 nwDhjB2lAX2psgw1TvKZBTE5thAC/fg48d7ExA1b0G4mFjkBIcYSm9FA4vqYbEWYDQ
+	 hmwrsOF/M+NBw==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Rosen Penev <rosenp@gmail.com>,
+Cc: Slavin Liu <bolin.liu@seu.edu.cn>,
 	Frank Li <Frank.Li@nxp.com>,
 	Vinod Koul <vkoul@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
 	dmaengine@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.6] dmaengine: bestcomm: use devm_platform_get_and_ioremap_resource() to simplify code
-Date: Mon, 21 Dec 2026 12:05:58 -0500
-Message-ID: <20261221171316.1184659-1043-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.6] dmaengine: fsl-edma: check channel acquisition before use
+Date: Mon, 21 Dec 2026 12:06:25 -0500
+Message-ID: <20261221171316.1184659-1070-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -70,398 +70,322 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Rosen Penev <rosenp@gmail.com>
+From: Slavin Liu <bolin.liu@seu.edu.cn>
 
-[ Upstream commit 0a8dda0a15d3926422d286567f945a05328a4ac6 ]
+[ Upstream commit bfd958664fccd794377a8adb74b492498c824643 ]
 
-Replace the open-coded resource lookup, request_mem_region, ioremap and
-the manual iounmap/release_mem_region cleanup in probe/remove with the
-managed devm_platform_get_and_ioremap_resource() helper. This removes the
-now-unused error-unmap/release paths and simplifies probing.
+dma_get_slave_channel() can return NULL when acquiring a channel fails,
+for example if fsl_edma_alloc_chan_resources() cannot request an IRQ.
+fsl_edma3_xlate() dereferences that return value to update privatecnt.
 
-Fix a resource size mismatch between allocating and freeing where
-request_mem_region() and release_mem_region() hopefully use the same size
-but is not guarenteed.
+Acquire and check the channel before publishing its source ID and
+request parameters. A NULL-only check after the existing source-ID
+assignment would leave the failed request marked as in use, causing
+fsl_edma_srcid_in_use() to reject a subsequent request for that source.
+The channel resource-allocation callback does not consume these request
+parameters, so set them only after acquisition succeeds. The existing
+scoped mutex release and successful-channel return are preserved.
 
-Signed-off-by: Rosen Penev <rosenp@gmail.com>
+Detected by static analysis and reviewed with AI-assisted source auditing.
+
+Assisted-by: LLM
+Signed-off-by: Slavin Liu <bolin.liu@seu.edu.cn>
 Reviewed-by: Frank Li <Frank.Li@nxp.com>
-Link: https://patch.msgid.link/20260915072853.58587-1-rosenp@gmail.com
+Link: https://patch.msgid.link/20260911060902.94153-1-bolin.liu@seu.edu.cn
 Signed-off-by: Vinod Koul <vkoul@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `0a8dda0a15d3` to the checked-out Linux 7.3.6 tree.** Four
-in-tree MPC5200 hardware descriptions reserve `0x80` bytes for BestComm.
-The driver tries to release `0x84` bytes on removal and on two probe
-failure paths. The kernel requires an exact range match, so the
-reservation survives cleanup and a subsequent probe fails with `-EBUSY`.
-I verified the size on a PowerPC build, tested the release behavior with
-a synthetic resource, and compile-tested the backport. [Local
-driver](/home/sasha/linux-cve/drivers/dma/bestcomm/bestcomm.c:413) ·
-[Resource release implementation](/home/sasha/linux-
-cve/kernel/resource.c:1409)
+**Backport `bfd958664fcc` to the checked-out v7.3.6 tree.** A failed IRQ
+request can make `dma_get_slave_channel()` return NULL, which this
+tree’s eDMA driver immediately dereferences. The patch handles that
+failure before recording the channel as in use, so a later request for
+the same source can succeed. It applies cleanly, compiles for ARM64, and
+passed a focused failure-and-retry test.
 
 ### Phase 1 — Commit message
 
-| Step | Record: |
-|---|---|
-| 1.1 Subject | Subsystem `dmaengine: bestcomm`. Action verb `use`. The
-stated intent is to simplify probe and removal with
-`devm_platform_get_and_ioremap_resource()`. |
-| 1.2 Tags | `Signed-off-by: Rosen Penev <rosenp@gmail.com>`, `Reviewed-
-by: Frank Li <Frank.Li@nxp.com>`, `Link:
-https://patch.msgid.link/20260915072853.58587-1-rosenp@gmail.com`,
-`Signed-off-by: Vinod Koul <vkoul@kernel.org>`. These are all the
-trailers. |
-| 1.3 Body | The author identifies different sources for the reservation
-and release lengths. The message gives no affected version, field
-report, stack trace, or reproduction. The local code establishes the
-failed-release and reprobe consequences. |
-| 1.4 Hidden fix | The simplification also repairs a resource leak. The
-mismatch described as possible in the message is present in the checked-
-out board descriptions. |
+- **1.1 Record:** Subsystem `dmaengine: fsl-edma`. Action `check`. The
+  stated intent is to verify channel acquisition before using the
+  result.
+- **1.2 Record:** The committed trailers are `Assisted-by: LLM`,
+  `Signed-off-by: Slavin Liu <bolin.liu@seu.edu.cn>`, `Reviewed-by:
+  Frank Li <Frank.Li@nxp.com>`, `Link:
+  https://patch.msgid.link/20260911060902.94153-1-bolin.liu@seu.edu.cn`,
+  and `Signed-off-by: Vinod Koul <vkoul@kernel.org>`. The commit has no
+  `Fixes`, `Reported-by`, `Tested-by`, `Acked-by`, or stable `Cc`
+  trailer. The original submission does identify the introducing commit.
+  [Original submission](https://patch.msgid.link/20260911060902.94153-1-
+  bolin.liu@seu.edu.cn)
+- **1.3 Record:** The author identifies an IRQ allocation failure as a
+  concrete path to a NULL dereference at `chan->device->privatecnt++`.
+  The message also explains why the acquisition must precede the source-
+  ID assignment. Static analysis found the defect. The message supplies
+  no crash trace, affected-version range, or hardware test result.
+- **1.4 Record:** This is an explicit correctness fix. The less obvious
+  part is preserving retry behavior after the immediate crash is fixed.
 
-### Phase 2 — Diff and mechanism
+### Phase 2 — Diff
 
-| Step | Record: |
-|---|---|
-| 2.1 Inventory | One file, `drivers/dma/bestcomm/bestcomm.c`, with 10
-additions and 35 deletions. The modified functions are
-`mpc52xx_bcom_probe()` and `mpc52xx_bcom_remove()`. |
-| 2.2 Hunks | **1.** Drops the unused OF address header. **2.** Obtains,
-reserves, and maps memory resource 0 before taking the OF node reference
-or initializing SRAM. **3.** Stores the returned mapping and physical
-base, replacing the manual acquisition block, and redirects engine-init
-failure to the existing cleanup. **4.** Deletes the manual probe-error
-unmap and release. **5.** Deletes the manual remove-time unmap and
-release. |
-| 2.3 Mechanism | **MMIO reservation leak.** `__release_region()`
-compares both endpoints. Releasing 132 bytes cannot remove the 128-byte
-reservation. It emits `Trying to free nonexistent resource` and leaves
-the range busy. The managed helper reserves the DT length and records
-that same start and length for release. [Resource
-manager](/home/sasha/linux-cve/kernel/resource.c:1409) · [Managed
-reservation](/home/sasha/linux-cve/kernel/resource.c:1759) |
-| 2.4 Quality and risk | The substantive changes are earlier acquisition
-and a 128-byte mapping on the checked boards. BestComm’s register
-accesses fit that range. Lite5200 resume does access the final
-`PTDDebug` word at offset `0x80`, but obtains its own mapping of the
-larger register block. Engine shutdown still runs while the driver
-mapping is valid. [Register layout](/home/sasha/linux-
-cve/arch/powerpc/include/asm/mpc52xx.h:77) · [Suspend
-mapping](/home/sasha/linux-
-cve/arch/powerpc/platforms/52xx/lite5200_pm.c:71) |
+- **2.1 Record:** One file, `drivers/dma/fsl-edma-main.c`, with four
+  lines added and one removed. The single hunk changes only
+  `fsl_edma3_xlate()`.
+- **2.2 Record:** Previously, the translator selected a channel, wrote
+  five request fields, acquired the channel, and dereferenced the result
+  unconditionally. The patch first acquires the selected channel and
+  returns NULL on failure. On success it writes the same five fields,
+  increments `privatecnt`, and returns the acquired channel. [Local
+  translator](/home/sasha/linux-cve/drivers/dma/fsl-edma-main.c:294)
+- **2.3 Record:** The primary bug is a NULL pointer dereference. The
+  ordering also matters because `fsl_edma_srcid_in_use()` checks every
+  channel for a matching **nonzero** source ID. A NULL check placed
+  after the assignment would allow a failed request to block its own
+  retry. [Source-ID check](/home/sasha/linux-cve/drivers/dma/fsl-edma-
+  main.c:235)
+- **2.4 Record:** The allocation callback uses the channel clock,
+  descriptor pool, and IRQ information. It consumes none of the five
+  deferred fields. The existing scoped mutex covers the new return. The
+  principal limitation is that a failed acquisition ends this
+  translation attempt, even on hardware that could offer another
+  channel. [Allocation callback](/home/sasha/linux-cve/drivers/dma/fsl-
+  edma-common.c:842)
 
 ### Phase 3 — Git history
 
-| Step | Record: |
-|---|---|
-| 3.1 Blame | The original driver, `2f9ea1bde0d1`, used `sizeof` on both
-sides. **`b5961f86802a` introduced the mismatch** by changing only the
-request to `resource_size()`. Its message explains that the structure
-has an extra undocumented field. Ancestry places the change after v3.8,
-in v3.9-rc1, and in local `HEAD`. |
-| 3.2 Fixes tag | No `Fixes:` trailer. Blame and the introducing diff
-independently identify `b5961f86802a`. |
-| 3.3 File history | Local history includes allocator conversions and
-platform remove-callback changes. The one source difference between
-local `HEAD` and the candidate’s parent is an error-path `bcom_eng =
-NULL` added by `140ebb6d10559`. |
-| 3.4 Author | Path-limited history shows Rosen Penev is a repeat DMA
-contributor, including BestComm ATA and `gen_bd` changes. The local
-maintainer file lists Vinod Koul as DMA maintainer and Frank Li as
-reviewer. [MAINTAINERS](/home/sasha/linux-cve/MAINTAINERS:7700) |
-| 3.5 Prerequisites | The platform helper and its devres implementation
-exist locally. The pointer reset is an independent fix. The MMIO change
-builds and applies through a three-way merge without importing it. |
+- **3.1 Record:** Blame assigns the current dereference to
+  `2e7b5cf72e51`, but its parent already contained the same unchecked
+  operation. Inspecting `72f5801a4e2b` showed that it introduced
+  `fsl_edma3_xlate()` with the dereference. Ancestry checks place its
+  first mainline release at v6.6 and confirm it is in local `HEAD`.
+- **3.2 Record:** The committed message has no `Fixes` trailer. The
+  original RFC names `72f5801a4e2b` (“dmaengine: fsl-edma: integrate v3
+  support”), consistent with the introducing diff. Later local changes
+  added duplicate-source detection (`9542961494bf`) and moved the
+  source-ID write ahead of acquisition (`2e7b5cf72e51`). Both are
+  ancestors of this checkout.
+- **3.3 Record:** The file history also contains `3fa53518ad41`, an
+  earlier channel-selection fix, and `90d21f6e57a8`, the scoped-mutex
+  conversion. Both are present. The candidate is a standalone change.
+- **3.4 Record:** The path-limited author search found no earlier Slavin
+  Liu commit under `drivers/dma/` in local `HEAD`. The relevant driver
+  maintainer is Frank Li, who reviewed this patch and authored the
+  original translator. [Maintainer entry](/home/sasha/linux-
+  cve/MAINTAINERS:10394)
+- **3.5 Record:** No prerequisite backport is needed. The helper,
+  source-ID check, selection logic, and mutex guard are present. The
+  local driver blob matches the candidate’s parent blob exactly.
 
-### Phase 4 — Mailing-list investigation
+### Phase 4 — Mailing-list evidence
 
-| Step | Record: |
-|---|---|
-| 4.1 Submission and revisions | `b4 dig` matched v5 by patch ID. `-a`
-found two postings under the final subject. Searching the earlier
-subject located v1–v3; the September 9 posting identifies itself as v4
-in its changelog. Vinod requested a rebase when that posting failed to
-apply. Frank reviewed v5, and the maintainer’s reply identifies the
-exact upstream commit. No outstanding objection appeared in the v5
-thread. [Earlier review]‌(https://lore.kernel.org/all/20260909232623.893
-21-1-rosenp@gmail.com/T/) · [v5 thread](https://lore.kernel.org/all/2026
-0915072853.58587-1-rosenp@gmail.com/T/) |
-| 4.2 Reviewers | `b4 dig -w` identified Rosen Penev, Vinod Koul, Frank
-Li, `dmaengine@vger.kernel.org`, and `linux-kernel@vger.kernel.org`.
-Frank supplied the review trailer. |
-| 4.3 Bug report | The commit link leads to the patch. Earlier
-correspondence discussed the size mismatch. I found no independent
-hardware failure report, affected-user count, or hardware test result.
-[Early discussion](https://lore.kernel.org/all/20260823044900.11466-1-
-rosenp@gmail.com/T/) |
-| 4.4 Series | An earlier proposal bundled IRQ handling. Frank requested
-that it be split out. The final submission is one patch and changes no
-IRQ handling. [Original proposal and review](https://lore.kernel.org/all
-/20260817004500.59251-1-rosenp@gmail.com/T/) |
-| 4.5 Stable discussion | The stable-list search found discussions about
-BestComm engine-pointer publication and SRAM allocation. I found no
-nomination or objection specific to this MMIO mismatch in the results or
-review threads. |
+- **4.1 Record:** `b4 dig` matched the RFC by patch ID. It found one
+  revision, v1. Frank Li suggested removing the RFC label and including
+  Joy Zou, who had changed this logic. He then gave `Reviewed-by`. The
+  five-message thread contains no human NAK or stable nomination.
+  [Initial
+  review](https://lore.kernel.org/r/aqQWpnGmv1NxUGcr@SMW015318/) ·
+  [Final review](https://lore.kernel.org/r/aqgZmtQwpZoxuTzd@lizhi-
+  Precision-Tower-5810/)
+- **4.2 Record:** Original recipients included Frank Li, DMAengine
+  maintainer Vinod Koul, and the `imx`, `dmaengine`, and `linux-kernel`
+  lists. Vinod confirmed mainline application. [Maintainer reply](https:
+  //lore.kernel.org/r/178949379263.248239.2249782721178774310.b4-
+  ty@kernel.org/)
+- **4.3 Record:** The targeted bug-report search returned this patch
+  thread. It yielded no independent crash report, hardware reproduction,
+  or affected-user count. An automated reviewer asked whether
+  multiplexed allocation should try another channel and flagged pre-
+  existing concerns about `privatecnt`, legacy-translator cleanup, free-
+  time state updates, and pool allocation. The thread did not establish
+  those other concerns as consequences of this patch. [Automated review]
+  (https://lore.kernel.org/r/20260911062609.D49AE1F00893@smtp.kernel.org
+  /)
+- **4.4 Record:** `b4 dig -a`, the author/subject archive search, and
+  the maintainer’s `[1/1]` reply identified a single patch. No companion
+  change was found.
+- **4.5 Record:** Stable-list searches by exact subject and by the
+  specific dereference found no matching discussion. A broader search
+  found discussion of the earlier fixed-channel parameter change. No
+  stable-specific technical objection to this candidate surfaced.
 
-### Phase 5 — Code semantics and reachability
+### Phase 5 — Code semantics
 
-| Step | Record: |
-|---|---|
-| 5.1 Functions | The diff changes the platform probe and remove
-callbacks. `bcom_engine_cleanup()` appears as hunk context. |
-| 5.2 Callers | `mpc52xx_bcom_of_platform_driver` registers both
-callbacks. The platform bus invokes them through `platform_probe()` and
-`platform_remove()` during binding and detachment. [Driver
-registration](/home/sasha/linux-cve/drivers/dma/bestcomm/bestcomm.c:487)
-· [Platform dispatch](/home/sasha/linux-
-cve/drivers/base/platform.c:1481) |
-| 5.3 Callees | Probe initializes SRAM and the engine. Engine SRAM
-allocation can return `-ENOMEM` after register reservation. Remove stops
-the tasks and cleans up SRAM. The driver core releases managed resources
-after remove and during failed-probe cleanup. [Engine
-initialization](/home/sasha/linux-
-cve/drivers/dma/bestcomm/bestcomm.c:274) · [Driver-core
-cleanup](/home/sasha/linux-cve/drivers/base/dd.c:594) |
-| 5.4 Reachability | MPC52xx platform population creates the OF device
-and translates its `reg` property into a platform resource.
-Administrative sysfs unbind/rebind reaches the callbacks.
-`CONFIG_DEBUG_TEST_DRIVER_REMOVE` also performs probe/remove/probe
-automatically when enabled. [Platform population](/home/sasha/linux-
-cve/arch/powerpc/platforms/52xx/mpc52xx_common.c:99) · [OF
-resources](/home/sasha/linux-cve/drivers/of/platform.c:97) · [Driver-
-core reprobe](/home/sasha/linux-cve/drivers/base/dd.c:740) |
-| 5.5 Similar code | The sibling SRAM allocator already releases the
-requested DT length on both its error and normal cleanup paths. The two
-mismatched releases are in the BestComm register handling. [SRAM
-resource handling](/home/sasha/linux-cve/drivers/dma/bestcomm/sram.c:67)
-|
+- **5.1 Record:** `fsl_edma3_xlate()` is the only modified function.
+- **5.2 Record:** `fsl_edma_probe()` registers it as the device-tree DMA
+  translation callback when `drvdata->dmamuxs` is zero. The OF DMA core
+  invokes that callback during channel requests and can also dispatch
+  through an OF DMA router. The direct request path runs under a mutex.
+  [Driver registration](/home/sasha/linux-cve/drivers/dma/fsl-edma-
+  main.c:885) · [OF request dispatch](/home/sasha/linux-
+  cve/drivers/dma/of-dma.c:292)
+- **5.3 Record:** The translator checks source ownership and calls
+  `dma_get_slave_channel()`. That helper calls `dma_chan_get()`, which
+  invokes the driver’s resource allocator. A negative allocator result
+  propagates back to the helper, which unwinds its private count and
+  returns NULL. Both per-channel IRQ request error paths in the driver
+  can return such an error. [DMA core acquisition](/home/sasha/linux-
+  cve/drivers/dma/dmaengine.c:455) · [NULL return](/home/sasha/linux-
+  cve/drivers/dma/dmaengine.c:710)
+- **5.4 Record:** An in-tree example is i.MX93 LPUART. Its device tree
+  specifies eDMA channels for RX and TX. Serial-port startup calls
+  `lpuart_request_dma()`, then `dma_request_chan()`, OF DMA, and the
+  translator. A user with device access can reach startup through
+  ordinary TTY use. The ability of an unprivileged user to *cause
+  acquisition to fail* was not established. [i.MX93 DMA
+  wiring](/home/sasha/linux-
+  cve/arch/arm64/boot/dts/freescale/imx91_93_common.dtsi:299) · [UART
+  channel request](/home/sasha/linux-
+  cve/drivers/tty/serial/fsl_lpuart.c:1728)
+- **5.5 Record:** The sibling `fsl_edma_xlate()` already checks the
+  acquired pointer before dereferencing it. Both translators contain a
+  driver-side `privatecnt` increment on success, in addition to the core
+  increment. The candidate preserves that existing behavior. [Sibling
+  translator](/home/sasha/linux-cve/drivers/dma/fsl-edma-main.c:273)
 
-### Phase 6 — Applicability to this checkout
+### Phase 6 — Local applicability
 
-| Step | Record: |
-|---|---|
-| 6.1 Local bug | `git describe HEAD` returned **v7.3.6**, at
-`1a0388846138`; the Makefile agrees. The driver contains both faulty
-releases. `charon.dts`, `lite5200.dts`, `tqm5200.dts`, and
-`mpc5200b.dtsi` each specify `reg = <0x1200 0x80>`. PowerPC compile-time
-assertions confirmed `sizeof(struct mpc52xx_sdma) == 0x84` and
-`offsetof(…, PTDDebug) == 0x80`. [MPC5200B device
-tree](/home/sasha/linux-cve/arch/powerpc/boot/dts/mpc5200b.dtsi:168) |
-| 6.2 Backport difficulty | **Minor context difference.** Default `git
-apply --check` failed on the absent pointer-reset line. `git apply -C2`
-and an independent three-way file merge produced the same backport. I
-compared that result with upstream and compiled it using
-`mpc5200_defconfig`. |
-| 6.3 Existing fixes | The local driver still requests the DT length and
-releases the structure length at both sites. File history and direct
-inspection found no equivalent fix. |
+- **6.1 Record:** `git describe HEAD` returned **v7.3.6** at
+  `1a0388846138`. The Makefile agrees. Lines 335–336 contain the
+  unchecked acquisition and dereference. [Affected
+  lines](/home/sasha/linux-cve/drivers/dma/fsl-edma-main.c:335)
+- **6.2 Record:** `git apply --check` passed. Applying the patch to an
+  isolated copy with zero fuzz produced blob `6934ac8826976`, exactly
+  matching the upstream result. No adjustment is required.
+- **6.3 Record:** The local history includes related selection and
+  parameter fixes. Direct inspection confirms the failure remains in
+  `HEAD`.
 
-### Phase 7 — Subsystem context
+### Phase 7 — Subsystem
 
-| Step | Record: |
-|---|---|
-| 7.1 Criticality | **PERIPHERAL** in kernel-wide scope, but important
-on MPC5200. Its on-chip FEC Ethernet driver depends on BestComm and
-acquires both RX and TX DMA tasks during probe. [BestComm
-Kconfig](/home/sasha/linux-cve/drivers/dma/bestcomm/Kconfig:6) · [FEC
-probe](/home/sasha/linux-
-cve/drivers/net/ethernet/freescale/fec_mpc52xx.c:872) |
-| 7.2 Activity | The latest 20 path-limited commits show active
-maintenance across DMA. Local BestComm history is comparatively sparse,
-and its register-release expressions survived the intervening changes. |
+- **7.1 Record:** **PERIPHERAL** under the requested classification.
+  This is the Freescale/NXP eDMA platform driver. The patch changes one
+  translator and leaves the generic DMA core untouched.
+- **7.2 Record:** `drivers/dma/` is active. Its latest 20 local commits
+  include multiple driver fixes. The narrower eDMA history distinguishes
+  the long-standing dereference from the later parameter-ordering
+  change.
 
 ### Phase 8 — Impact and risk
 
-| Step | Record: |
-|---|---|
-| 8.1 Population | Platform- and configuration-specific.
-`CONFIG_PPC_BESTCOMM` depends on `PPC_MPC52xx`, and the in-tree
-`mpc5200_defconfig` enables it. |
-| 8.2 Trigger | Driver removal, a failed register mapping after
-successful reservation, or engine initialization failure after mapping.
-On the verified DT sizes, the mismatch is deterministic once cleanup is
-reached. The sysfs bind/unbind attributes have mode `0200`. I verified
-no ordinary unprivileged trigger. [Sysfs handlers](/home/sasha/linux-
-cve/drivers/base/bus.c:235) |
-| 8.3 Severity | **HIGH for device availability.** A subsequent probe
-encounters its own stale reservation and returns `-EBUSY`, preventing
-BestComm from coming back. The evidence establishes loss of the DMA
-engine on reprobe. |
-| 8.4 Trade-off | **High benefit on affected systems, low regression
-risk.** The change restores recovery after a failed bind or detach. The
-earlier acquisition and shorter mapping are confined to this driver, and
-the only identified user of the trailing register has a separate
-mapping. |
+- **8.1 Record:** Exposure is platform- and configuration-specific. It
+  requires `CONFIG_FSL_EDMA`, an OF DMA consumer, and a controller using
+  this translator. The local match table includes affected i.MX8QM,
+  i.MX8ULP, i.MX93, and i.MX95 configurations. [Driver
+  configuration](/home/sasha/linux-cve/drivers/dma/Kconfig:218) ·
+  [Platform data](/home/sasha/linux-cve/drivers/dma/fsl-edma-main.c:562)
+- **8.2 Record:** An eligible channel must fail acquisition. IRQ
+  allocation is a verified error path. The defect requires no timing
+  race. Its field frequency is unknown.
+- **8.3 Record:** **CRITICAL under the supplied oops rubric.** The
+  unchecked access can turn a recoverable resource failure into a kernel
+  NULL dereference. No actual system-wide panic or security exploit was
+  verified.
+- **8.4 Record:** **High benefit, low regression risk.** The patch
+  removes a crash path and keeps the source available for retry. A
+  multiplexed request can still fail on its first eligible channel, as
+  the reviewer observed. The new failure return is understood by the OF
+  caller, and the successful path passed the focused test.
 
-### Phase 9 — Synthesis and stable criteria
+### Phase 9 — Synthesis
 
-| Step | Record: |
-|---|---|
-| 9.1 Evidence | **For:** concrete board sizes, exact-match release
-semantics, blocked reprobe, a reviewed single-file fix, a passing
-resource test, and a successful target build. **Against:** platform-
-limited impact, changed acquisition order and mapping length, and a
-minor patch-context difference. **Unresolved:** hardware runtime
-behavior and field incidence. |
-| 9.2 Stable checklist | **1. Correct and tested — PASS.** Target
-compile, layout assertions, and synthetic release test passed. **2. Real
-bug — PASS.** Shipped DT descriptions disagree with the release length.
-**3. Important issue — PASS.** A leaked reservation blocks driver
-recovery. **4. Small and contained — PASS.** One file, +10/−35. **5. No
-new feature or API — PASS.** Uses an existing helper. **6. Applicable
-locally — PASS.** Verified three-way result and compiled it. [Local
-stable rules](/home/sasha/linux-cve/Documentation/process/stable-kernel-
-rules.rst:10) |
-| 9.3 Exception | No exception is needed. This qualifies as a functional
-resource-management fix. |
-| 9.4 Decision basis | The deciding evidence is that Linux 7.3.6
-demonstrably retains the busy range and has all the code needed to
-release it correctly. |
+- **9.1 Record:** Evidence for backporting includes the concrete error
+  propagation, local presence, exact patch fit, driver-maintainer
+  review, ARM64 compilation, and successful retry test. The remaining
+  limitations are the first-channel failure behavior, unknown field
+  incidence, and lack of a hardware run.
+- **9.2 Record:** The six requested stable checks yield the following
+  results. [Local stable rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:9)
+
+  | Criterion | Result | Evidence |
+  |---|---|---|
+  | Obviously correct and tested | PASS | Verified allocator contract,
+  ARM64 compile, and mocked failure/retry test of the patched functions
+  |
+  | Fixes a real user-affecting bug | PASS | A normal driver request
+  reaches an unchecked nullable return |
+  | Important failure | PASS | Kernel NULL dereference on resource
+  failure |
+  | Small and contained | PASS | One function, one hunk, +4/−1 |
+  | No new feature or API | PASS | Existing helper, fields, lock, and
+  callback contract |
+  | Applies to this tree | PASS | Clean application and exact upstream
+  result blob |
+
+- **9.3 Record:** No exception category is needed. This qualifies as a
+  driver crash fix.
+- **9.4 Record:** The local tree contains the defect and accepts the
+  reviewed fix without adaptation. The remaining test limitation does
+  not outweigh the verified failure path.
 
 ### Verification
 
-- **Phase 1:** Read the upstream Git object, full message, author, and
-  trailers. Matched it to the supplied diff and confirmed upstream
-  ancestry.
-- **Phase 2:** Inspected all five hunks and `--numstat`. Traced request,
-  map, release, and busy-conflict handling through
-  `drivers/base/platform.c`, `lib/devres.c`, `include/linux/ioport.h`,
-  and `kernel/resource.c`.
-- **Phase 3:** Ran line-limited blame, inspected the original driver and
-  `b5961f86802a`, checked release-tag and `HEAD` ancestry, and compared
-  local and upstream file histories. Author searches and `MAINTAINERS`
-  established contributor and reviewer roles.
-- **Phase 4:** Ran `b4 dig -c`, `-a`, `-w`, and `b4 mbox`. Direct web
-  fetches were inaccessible or returned HTTP 403. b4 retrieved the
-  review threads. After correcting an archive-client initialization
-  error, the earlier-subject and stable-list searches succeeded. Two
-  narrower bug-report queries returned HTTP 404, so the absence of a
-  field report remains unverified.
-- **Phase 5:** No semcode tool was available. Traced callbacks, OF
-  resource creation, devres cleanup, debug reprobe, sysfs permissions,
-  sibling SRAM releases, and the independent Lite5200 suspend mapping
-  directly in source.
-- **Phase 6:** Checked the tag, Makefile, four DT declarations, both
-  release sites, and patch applicability. Compared the three-way merge
-  byte-for-byte with the tested backport. Two partial build snapshots
-  lacked build-system inputs. The completed snapshot produced a 32-bit
-  big-endian PowerPC object and passed both layout assertions. The
-  checkout’s driver file had no working-tree changes.
-- **Phase 7:** Checked the driver and FEC Kconfig entries, MPC5200
-  defconfig, FEC probe, and the latest 20 path-limited commits for DMA
-  and BestComm.
-- **Phase 8:** Ran the checkout’s `__release_region()` and
-  `devm_region_release()` in an isolated host test with a synthetic
-  128-byte busy resource. The 132-byte release warned and retained it.
-  The managed callback released it. The `-EBUSY` consequence was
-  verified separately in the kernel request path.
-- **Phase 9:** Checked the result against the local stable rules.
-  **Unverified:** execution on physical MPC5200 hardware, including
-  suspend/resume, and the number of affected installations.
+| Phase | Actions and results |
+|---|---|
+| 1 | Read the supplied message and the path-matched upstream Git
+commit. Compared the committed trailers with the original RFC. |
+| 2 | Checked the blob diff and `--numstat`. Read the translator,
+duplicate-ID lookup, complete allocator, and mutex-guard definitions. |
+| 3 | Ran targeted blame, inspected the introducing and reworking diffs,
+searched file and author history, and checked ancestry against `HEAD`
+and release tags. This distinguished the original defect from the later
+line attribution. |
+| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`, then read all five
+messages. Direct web/HTML fetches failed. Lore’s mailbox search
+interface succeeded for the author, bug-report, and stable-list queries.
+|
+| 5 | Semcode was unavailable. Source searches traced the OF dispatch
+sites, DMA core, IRQ allocation callback, sibling translator, TTY
+startup, and device-tree consumer. |
+| 6 | Checked `git describe`, the Makefile, driver blob IDs, local
+history, and `git apply --check`. A zero-fuzz application in an isolated
+copy reproduced the expected result. |
+| 7 | Read the DMAengine and Freescale entries in `MAINTAINERS`, driver
+Kconfig and platform data, and the latest 20 subsystem commits. |
+| 8 | Cross-compiled `fsl-edma-main.o` and `fsl-edma-common.o` with
+ARM64 defconfig and `CONFIG_FSL_EDMA=y`. Initial sandbox and isolated-
+build attempts hit exhausted `/tmp` inodes, missing build inputs, and an
+unavailable aggregate object target. Both individual ARM64 objects
+subsequently compiled. |
+| 9 | Ran the patched translator and source-ID helper with mocked
+acquisition in fixed and multiplexed modes. Failed acquisition preserved
+request state, same-source retry succeeded, and a duplicate request was
+rejected. Checked the six criteria against the local rules and removed
+the temporary test files. |
+
+**Unverified:** On-hardware behavior, real-world failure frequency,
+affected-user count, and whether an unprivileged user can induce the
+underlying resource failure. The verdict relies on the local code path
+and the verified patch behavior.
 
 **YES**
 
- drivers/dma/bestcomm/bestcomm.c | 45 ++++++++-------------------------
- 1 file changed, 10 insertions(+), 35 deletions(-)
+ drivers/dma/fsl-edma-main.c | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/dma/bestcomm/bestcomm.c b/drivers/dma/bestcomm/bestcomm.c
-index 432b43520ddc9..44ff4a42376b1 100644
---- a/drivers/dma/bestcomm/bestcomm.c
-+++ b/drivers/dma/bestcomm/bestcomm.c
-@@ -13,7 +13,6 @@
- #include <linux/kernel.h>
- #include <linux/slab.h>
- #include <linux/of.h>
--#include <linux/of_address.h>
- #include <linux/of_irq.h>
- #include <linux/platform_device.h>
- #include <asm/io.h>
-@@ -365,13 +364,19 @@ bcom_engine_cleanup(void)
- static int mpc52xx_bcom_probe(struct platform_device *op)
- {
- 	struct device_node *ofn_sram;
--	struct resource res_bcom;
-+	struct resource *res_bcom;
-+	void __iomem *regs;
+diff --git a/drivers/dma/fsl-edma-main.c b/drivers/dma/fsl-edma-main.c
+index d9fb717b5b53c..6934ac8826976 100644
+--- a/drivers/dma/fsl-edma-main.c
++++ b/drivers/dma/fsl-edma-main.c
+@@ -326,13 +326,16 @@ static struct dma_chan *fsl_edma3_xlate(struct of_phandle_args *dma_spec,
+ 		if ((dma_spec->args[2] & FSL_EDMA_ODD_CH) && !(i & 0x1))
+ 			continue;
  
- 	int rv;
- 
- 	/* Inform user we're ok so far */
- 	printk(KERN_INFO "DMA: MPC52xx BestComm driver\n");
- 
-+	/* Get, reserve & map io */
-+	regs = devm_platform_get_and_ioremap_resource(op, 0, &res_bcom);
-+	if (IS_ERR(regs))
-+		return PTR_ERR(regs);
++		chan = dma_get_slave_channel(chan);
++		if (!chan)
++			return NULL;
 +
- 	/* Get the bestcomm node */
- 	of_node_get(op->dev.of_node);
+ 		fsl_chan->srcid = dma_spec->args[0];
+ 		fsl_chan->priority = dma_spec->args[1];
+ 		fsl_chan->is_rxchan = dma_spec->args[2] & FSL_EDMA_RX;
+ 		fsl_chan->is_remote = dma_spec->args[2] & FSL_EDMA_REMOTE;
+ 		fsl_chan->is_multi_fifo = dma_spec->args[2] & FSL_EDMA_MULTI_FIFO;
  
-@@ -402,35 +407,13 @@ static int mpc52xx_bcom_probe(struct platform_device *op)
- 	/* Save the node */
- 	bcom_eng->ofnode = op->dev.of_node;
- 
--	/* Get, reserve & map io */
--	if (of_address_to_resource(op->dev.of_node, 0, &res_bcom)) {
--		printk(KERN_ERR DRIVER_NAME ": "
--			"Can't get resource\n");
--		rv = -EINVAL;
--		goto error_sramclean;
--	}
--
--	if (!request_mem_region(res_bcom.start, resource_size(&res_bcom),
--				DRIVER_NAME)) {
--		printk(KERN_ERR DRIVER_NAME ": "
--			"Can't request registers region\n");
--		rv = -EBUSY;
--		goto error_sramclean;
--	}
--
--	bcom_eng->regs_base = res_bcom.start;
--	bcom_eng->regs = ioremap(res_bcom.start, sizeof(struct mpc52xx_sdma));
--	if (!bcom_eng->regs) {
--		printk(KERN_ERR DRIVER_NAME ": "
--			"Can't map registers\n");
--		rv = -ENOMEM;
--		goto error_release;
--	}
-+	bcom_eng->regs = regs;
-+	bcom_eng->regs_base = res_bcom->start;
- 
- 	/* Now, do the real init */
- 	rv = bcom_engine_init();
- 	if (rv)
--		goto error_unmap;
-+		goto error_sramclean;
- 
- 	/* Done ! */
- 	printk(KERN_INFO "DMA: MPC52xx BestComm engine @%08lx ok !\n",
-@@ -439,10 +422,6 @@ static int mpc52xx_bcom_probe(struct platform_device *op)
- 	return 0;
- 
- 	/* Error path */
--error_unmap:
--	iounmap(bcom_eng->regs);
--error_release:
--	release_mem_region(res_bcom.start, sizeof(struct mpc52xx_sdma));
- error_sramclean:
- 	kfree(bcom_eng);
- 	bcom_sram_cleanup();
-@@ -463,10 +442,6 @@ static void mpc52xx_bcom_remove(struct platform_device *op)
- 	/* Cleanup SRAM */
- 	bcom_sram_cleanup();
- 
--	/* Release regs */
--	iounmap(bcom_eng->regs);
--	release_mem_region(bcom_eng->regs_base, sizeof(struct mpc52xx_sdma));
--
- 	/* Release the node */
- 	of_node_put(bcom_eng->ofnode);
- 
+-		chan = dma_get_slave_channel(chan);
+ 		chan->device->privatecnt++;
+ 		return chan;
+ 	}
 -- 
 2.53.0
 
