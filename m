@@ -1,57 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797875152;
-	b=cfuMzxslhdgVbjQ9gS63TmtAvJWAGKUmiLyKejERC4nmW37AtcxJBc0TaXGq/l/x9a21
-	 jwzHr7v3Q129ynI/MHUPRefFmcAk4PvUlluzZozvBD0FiHP0eT/6jXaR5UlD3ZYocgJZL
-	 dzBBe9SxezLjoy8p3eNsrdoyr8fbNbm1f3ST7Qxjpm8+AszG2oYm7OR7KCWod61V8X0ku
-	 AuOIe7wyelvkpGPOCWR6gbfa3xDhKWkch1UEieSGv4D1HxhzOxNLwPYpn8maRba6kcx7E
-	 ZMgBDCn3TKJplrdJ5bPnECwhwAVhXX0LDUBEyjP4FvIp2nR/+vrRcb6OyW0E4M0yh/Q==
+	t=1797875343;
+	b=xWm0PJTMGm7Ns81eQApGf3Akzhi9aSDva5Ax/kZvKxloD97gKlmObMJNoE1bEHXcW3Lb
+	 tc+CX6qyX1SIeLjkiUKN0Ffl2MpJq/SOYFhzH5jaRr7DZUW86xN13qkk2BEUtnnIlcy9f
+	 YMOyaqqgsc4nIjnSznYQAf/DszvJJpsnrwDq/7EkdoahrB6o4HhIwhRIqj7kM95LojAfa
+	 Q8eSg44kaW2PzMedj1Y7YF7XG4hTshrP1MiALhNloAZPfMWcWuOGRXyJeZO4bEPatag06
+	 coQwKYvG/EUozSNT4VeXWcX08vYZZF+h8BWEyTbmU8nHehq2BNKE0bN2frukVfqRRbg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797875152;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797875343;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:X-stable:X-Patchwork-Hint:
 	 X-stable-base:Content-Type:Content-Transfer-Encoding;
-	bh=cKJ3tOEmABGkyP166VWihxtLB9QK530qwvilXF9cWPM=;
-	b=0e9IYah5bhMO5a3/xzdzWqdZv2qEu+fT3g64hjXq73Eh6v0PC5i4vrBongUmBa5nWSDh
-	 3wJMG9zZsIpbrPGw267D1qEs/hOXCPgFs1LNnVQcUf79ond4TbiPu+bFgmz54OApsu+Z5
-	 zqxT6WMx8JQDqRYhD4dtivCG8ceZgebf4zhkvC8H2QrDtNf0Jh7A4wZ1I3mIgkKXPuVGx
-	 iR/zcwHqeFXV+xHb2Gakl1lJWxX8zIH3EFkxVUjBn9lc0bTpqa4fhYn8LOb6uee/Z4N4W
-	 Zq87XmXGwhI7PHCuLQC05ZkoBRsTzCkYsb2ohQ5n470lX4akYSubq5j3/QRJb33cBQw==
+	bh=fM/kPKTHoyfTppyKjWtmVasW0gF3bOVEYhodIJbYtPM=;
+	b=OM9M3aoCjai/AkijhgfQ9AkpD7HM4gv7iLTqdtFZyb7fBIzzNgnstNg70Ze7OqhuoTHY
+	 hIDJcxAlpb38rbqii8lPhAaEMKwCEBAnvoyi7O8mKRLaHXaZzIVP2ieDlW2lVFwg8By0D
+	 BGp30fxBIGZsec/RZ2d+jC+P88+0F/2FjDQGdCL2ab5uvRWn1DVk/dsS+o1aX5/8LYXlW
+	 fmhorEe3JDjzWshrnqJwd/54YjZk3VR2rF7S5/B6mAQbzgc+L1jHBtUL3RkeIkrg4z68U
+	 WYFOOETmGud1FcgiOgnT4StuG910DYMdZBmoey/R8536TMSnfZQWV8dSXKBiHhm0rFg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E5I1GfsD;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="glDHQr1/";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8576C608A220;
-	Mon, 21 Dec 2026 17:45:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1214861A5D94;
+	Mon, 21 Dec 2026 17:49:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E5I1GfsD
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 660A21F000DD;
-	Mon, 21 Dec 2026 17:45:51 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=glDHQr1/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C19161F000D9;
+	Mon, 21 Dec 2026 17:49:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797875152;
-	bh=cKJ3tOEmABGkyP166VWihxtLB9QK530qwvilXF9cWPM=;
+	s=k20260515; t=1797875342;
+	bh=fM/kPKTHoyfTppyKjWtmVasW0gF3bOVEYhodIJbYtPM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=E5I1GfsDw20K1SVl8gTO3GiOzTvAIhAnjzkc2XgGoFXrENaYTkuJQE+o8/LS6UCet
-	 NRCB94M1gGAwruEb6wfW/kpkTZ5TMA2kK7x9YgWkVbIPSIaGcrMz6Uos7BKs0os2Hh
-	 BywFLziuoV3iQVH64xXjwpC6LgzRbnMQfD6WnIajUpFeTqFlNPK5hZLT0xeXUwlwdP
-	 hT2Gh+ZlY05K8d0jYa+WnhvLMjB3R5I28PGWCG65vWAPKgTRoUWf6+OKx4stBLQMCJ
-	 nwDhjB2lAX2psgw1TvKZBTE5thAC/fg48d7ExA1b0G4mFjkBIcYSm9FA4vqYbEWYDQ
-	 hmwrsOF/M+NBw==
+	b=glDHQr1/jK25iJ4nS64nAdDFcXjLR/1oc6bG5W734AsGUh9ZU+rho7D+awk6IjbO/
+	 zuTSTb4yJ0pu8KYzNna82KvwxJXeeTK6RtPDw93xpraEV7wksWx6etG94kOAXDNC6p
+	 Qw1avfKmMg13p8u25YMv8EeoYCVM01M7nC38Uvljv+0YCzzDa19YIHA/OGdq5yJ39e
+	 SSXTRhhyFCZcRkt1GlgrlivaCtVt453u2MYu8zvj+VTZOPj6DoQJyCc2wi5YIAEzH1
+	 56KrpFUxkPcGswhXYHRZ6mHhjdtfej9ENprM4f7pAh+mabs2Yfo8EVxBz+UfQIUBJn
+	 Le2g61B1FgEEQ==
 From: Sasha Levin <sashal@kernel.org>
 To: patches@lists.linux.dev,
 	stable@vger.kernel.org
-Cc: Slavin Liu <bolin.liu@seu.edu.cn>,
+Cc: Rosen Penev <rosenp@gmail.com>,
 	Frank Li <Frank.Li@nxp.com>,
 	Vinod Koul <vkoul@kernel.org>,
 	Sasha Levin <sashal@kernel.org>,
+	leoyang.li@nxp.com,
+	zw@zh-kernel.org,
+	linuxppc-dev@lists.ozlabs.org,
 	dmaengine@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH AUTOSEL 7.3-6.6] dmaengine: fsl-edma: check channel acquisition before use
-Date: Mon, 21 Dec 2026 12:06:25 -0500
-Message-ID: <20261221171316.1184659-1070-sashal@kernel.org>
+Subject: [PATCH AUTOSEL 7.3-6.1] dmaengine: fsldma: kill tasklet before removing channel
+Date: Mon, 21 Dec 2026 12:08:03 -0500
+Message-ID: <20261221171316.1184659-1168-sashal@kernel.org>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261221171316.1184659-1-sashal@kernel.org>
 References: <20261221171316.1184659-1-sashal@kernel.org>
@@ -70,322 +73,299 @@ X-stable-base: Linux 7.3.10
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From: Slavin Liu <bolin.liu@seu.edu.cn>
+From: Rosen Penev <rosenp@gmail.com>
 
-[ Upstream commit bfd958664fccd794377a8adb74b492498c824643 ]
+[ Upstream commit 32ac4723e5526c44e5a1f3b1586578c17647f2ef ]
 
-dma_get_slave_channel() can return NULL when acquiring a channel fails,
-for example if fsl_edma_alloc_chan_resources() cannot request an IRQ.
-fsl_edma3_xlate() dereferences that return value to update privatecnt.
+Add tasklet_kill() in fsl_dma_chan_remove() to prevent a race where the
+tasklet is scheduled by the IRQ handler and runs after the channel has been
+freed.
 
-Acquire and check the channel before publishing its source ID and
-request parameters. A NULL-only check after the existing source-ID
-assignment would leave the failed request marked as in use, causing
-fsl_edma_srcid_in_use() to reject a subsequent request for that source.
-The channel resource-allocation callback does not consume these request
-parameters, so set them only after acquisition succeeds. The existing
-scoped mutex release and successful-channel return are preserved.
-
-Detected by static analysis and reviewed with AI-assisted source auditing.
-
-Assisted-by: LLM
-Signed-off-by: Slavin Liu <bolin.liu@seu.edu.cn>
+Assisted-by: opencode:big-pickle
+Signed-off-by: Rosen Penev <rosenp@gmail.com>
 Reviewed-by: Frank Li <Frank.Li@nxp.com>
-Link: https://patch.msgid.link/20260911060902.94153-1-bolin.liu@seu.edu.cn
+Link: https://patch.msgid.link/20260910202846.48941-1-rosenp@gmail.com
 Signed-off-by: Vinod Koul <vkoul@kernel.org>
 Signed-off-by: Sasha Levin <sashal@kernel.org>
 ---
 
 LLM Generated explanations, may be completely bogus:
 
-**Backport `bfd958664fcc` to the checked-out v7.3.6 tree.** A failed IRQ
-request can make `dma_get_slave_channel()` return NULL, which this
-tree’s eDMA driver immediately dereferences. The patch handles that
-failure before recording the channel as in use, so a later request for
-the same source can succeed. It applies cleanly, compiles for ARM64, and
-passed a focused failure-and-retry test.
+Backport `32ac4723e5526` to the checked-out **Linux v7.3.6** tree. The
+driver frees its IRQ handlers before destroying each DMA channel, but a
+handler can have already queued the channel’s tasklet. That tasklet
+takes a lock inside the channel and reads a channel register. The one-
+line fix waits for it to finish while both the channel and its register
+mapping are still valid. The patch applies unchanged, and I compiled the
+patched driver for PowerPC. Hardware runtime testing remains unverified.
 
-### Phase 1 — Commit message
+## Verification
 
-- **1.1 Record:** Subsystem `dmaengine: fsl-edma`. Action `check`. The
-  stated intent is to verify channel acquisition before using the
-  result.
-- **1.2 Record:** The committed trailers are `Assisted-by: LLM`,
-  `Signed-off-by: Slavin Liu <bolin.liu@seu.edu.cn>`, `Reviewed-by:
-  Frank Li <Frank.Li@nxp.com>`, `Link:
-  https://patch.msgid.link/20260911060902.94153-1-bolin.liu@seu.edu.cn`,
-  and `Signed-off-by: Vinod Koul <vkoul@kernel.org>`. The commit has no
-  `Fixes`, `Reported-by`, `Tested-by`, `Acked-by`, or stable `Cc`
-  trailer. The original submission does identify the introducing commit.
-  [Original submission](https://patch.msgid.link/20260911060902.94153-1-
-  bolin.liu@seu.edu.cn)
-- **1.3 Record:** The author identifies an IRQ allocation failure as a
-  concrete path to a NULL dereference at `chan->device->privatecnt++`.
-  The message also explains why the acquisition must precede the source-
-  ID assignment. Static analysis found the defect. The message supplies
-  no crash trace, affected-version range, or hardware test result.
-- **1.4 Record:** This is an explicit correctness fix. The less obvious
-  part is preserving retry behavior after the immediate crash is fixed.
+### Phase 1 · Commit message
 
-### Phase 2 — Diff
+- **1.1 Record:** Subsystem `dmaengine: fsldma`. Action verb `kill`. The
+  stated intent is to drain the channel tasklet before removal.
+- **1.2 Record:** `git show` confirmed all five trailers, in order:
+  `Assisted-by: opencode:big-pickle`, `Signed-off-by: Rosen Penev
+  <rosenp@gmail.com>`, `Reviewed-by: Frank Li <Frank.Li@nxp.com>`,
+  `Link:
+  https://patch.msgid.link/20260910202846.48941-1-rosenp@gmail.com`, and
+  `Signed-off-by: Vinod Koul <vkoul@kernel.org>`. The candidate carries
+  no `Fixes`, `Reported-by`, `Tested-by`, `Acked-by`, or stable `Cc`
+  trailer. [Original submission](https://lore.kernel.org/all/20260910202
+  846.48941-1-rosenp@gmail.com/)
+- **1.3 Record:** The body describes an IRQ scheduling a tasklet that
+  can run after the channel is freed. It gives no affected version,
+  observed crash, stack trace, or reproducer. I verified the lifetime
+  error against the local code in Phase 5.
+- **1.4 Record:** This is an explicit use-after-free fix. The subject
+  describes the synchronization operation, and the body identifies the
+  object whose lifetime it protects.
 
-- **2.1 Record:** One file, `drivers/dma/fsl-edma-main.c`, with four
-  lines added and one removed. The single hunk changes only
-  `fsl_edma3_xlate()`.
-- **2.2 Record:** Previously, the translator selected a channel, wrote
-  five request fields, acquired the channel, and dereferenced the result
-  unconditionally. The patch first acquires the selected channel and
-  returns NULL on failure. On success it writes the same five fields,
-  increments `privatecnt`, and returns the acquired channel. [Local
-  translator](/home/sasha/linux-cve/drivers/dma/fsl-edma-main.c:294)
-- **2.3 Record:** The primary bug is a NULL pointer dereference. The
-  ordering also matters because `fsl_edma_srcid_in_use()` checks every
-  channel for a matching **nonzero** source ID. A NULL check placed
-  after the assignment would allow a failed request to block its own
-  retry. [Source-ID check](/home/sasha/linux-cve/drivers/dma/fsl-edma-
-  main.c:235)
-- **2.4 Record:** The allocation callback uses the channel clock,
-  descriptor pool, and IRQ information. It consumes none of the five
-  deferred fields. The existing scoped mutex covers the new return. The
-  principal limitation is that a failed acquisition ends this
-  translation attempt, even on hardware that could offer another
-  channel. [Allocation callback](/home/sasha/linux-cve/drivers/dma/fsl-
-  edma-common.c:842)
+### Phase 2 · Diff and correctness
 
-### Phase 3 — Git history
+- **2.1 Record:** `git show --numstat` reported **1 insertion, 0
+  deletions**, entirely in `drivers/dma/fsldma.c`. The only modified
+  function is `fsl_dma_chan_remove()`.
+- **2.2 Record:** The existing helper disposes of the IRQ mapping,
+  unlinks the channel, unmaps its registers, and frees it. The sole hunk
+  inserts `tasklet_kill(&chan->tasklet)` before those operations. It
+  covers normal removal and probe-error cleanup. [Channel removal
+  helper](/home/sasha/linux-cve/drivers/dma/fsldma.c:1206)
+- **2.3 Record:** This is a synchronization bug with a memory-safety
+  consequence. `free_irq()` waits for executing IRQ handlers. A tasklet
+  already queued by a handler has its own execution state.
+  `tasklet_kill()` waits on its scheduled and running states, closing
+  that gap. [IRQ teardown](/home/sasha/linux-
+  cve/kernel/irq/manage.c:2006) · [Tasklet
+  synchronization](/home/sasha/linux-cve/kernel/softirq.c:1045)
+- **2.4 Record:** The placement is correct on both callers. Normal
+  removal releases the controller or channel IRQs first. On partial per-
+  channel IRQ setup failure, the unwind releases previously installed
+  handlers before channel cleanup. Neither caller holds
+  `chan->desc_lock` across the new wait. The additional cost is confined
+  to teardown. [IRQ setup and unwind](/home/sasha/linux-
+  cve/drivers/dma/fsldma.c:1050) · [Removal ordering](/home/sasha/linux-
+  cve/drivers/dma/fsldma.c:1311)
 
-- **3.1 Record:** Blame assigns the current dereference to
-  `2e7b5cf72e51`, but its parent already contained the same unchecked
-  operation. Inspecting `72f5801a4e2b` showed that it introduced
-  `fsl_edma3_xlate()` with the dereference. Ancestry checks place its
-  first mainline release at v6.6 and confirm it is in local `HEAD`.
-- **3.2 Record:** The committed message has no `Fixes` trailer. The
-  original RFC names `72f5801a4e2b` (“dmaengine: fsl-edma: integrate v3
-  support”), consistent with the introducing diff. Later local changes
-  added duplicate-source detection (`9542961494bf`) and moved the
-  source-ID write ahead of acquisition (`2e7b5cf72e51`). Both are
-  ancestors of this checkout.
-- **3.3 Record:** The file history also contains `3fa53518ad41`, an
-  earlier channel-selection fix, and `90d21f6e57a8`, the scoped-mutex
-  conversion. Both are present. The candidate is a standalone change.
-- **3.4 Record:** The path-limited author search found no earlier Slavin
-  Liu commit under `drivers/dma/` in local `HEAD`. The relevant driver
-  maintainer is Frank Li, who reviewed this patch and authored the
-  original translator. [Maintainer entry](/home/sasha/linux-
-  cve/MAINTAINERS:10394)
-- **3.5 Record:** No prerequisite backport is needed. The helper,
-  source-ID check, selection logic, and mutex guard are present. The
-  local driver blob matches the candidate’s parent blob exactly.
+### Phase 3 · Git history
 
-### Phase 4 — Mailing-list evidence
+- **3.1 Record:** Line-range blame attributes the current `kfree(chan)`
+  spelling to `a1c0331901806`, a variable rename. Inspecting the older
+  source shows that `77cd62e8082b9` introduced the normal removal helper
+  with an IRQ release and channel free but no tasklet drain. Ancestry
+  checks place that commit in **v2.6.28**, after v2.6.27, and in local
+  `HEAD`. The original driver, `173acc7ce8538`, already scheduled a
+  channel tasklet in v2.6.25.
+- **3.2 Record:** The candidate has no `Fixes` target. A separate
+  September submission named `d3f620b2c4fe`, which is in local `HEAD`. I
+  checked its parent and found both IRQ tasklet scheduling and undrained
+  channel removal already present. That commit reorganized IRQ handling.
+  [Separate submission](https://lore.kernel.org/stable/20260923135301.24
+  48228-1-qwe.aldo@gmail.com/)
+- **3.3 Record:** The path-limited file history and diffs show that
+  `59cd818763e8b` converted tasklet initialization, `cbc0ad004c03a`
+  disposed of the controller IRQ mapping on removal, and `b202d4e82531a`
+  added channel cleanup on probe failure. The immediately preceding
+  upstream file change, `eb18901d48197`, changed kernel-doc comments
+  only.
+- **3.4 Record:** Author-filtered DMA history shows Rosen Penev
+  contributed other DMA fixes, including `493949e28a12a`, an analogous
+  tasklet fix in `mv_xor`. Local `MAINTAINERS` lists Zhang Wei for
+  fsldma, Vinod Koul as DMAengine maintainer, and Frank Li as DMAengine
+  reviewer. [DMAengine entry](/home/sasha/linux-cve/MAINTAINERS:7700) ·
+  [Freescale DMA entry](/home/sasha/linux-cve/MAINTAINERS:10379)
+- **3.5 Record:** File- and function-scoped history, the parent diff,
+  and the local build identified no prerequisite. The tasklet member,
+  its initialization, and the exported `tasklet_kill()` implementation
+  all exist in this tree.
 
-- **4.1 Record:** `b4 dig` matched the RFC by patch ID. It found one
-  revision, v1. Frank Li suggested removing the RFC label and including
-  Joy Zou, who had changed this logic. He then gave `Reviewed-by`. The
-  five-message thread contains no human NAK or stable nomination.
-  [Initial
-  review](https://lore.kernel.org/r/aqQWpnGmv1NxUGcr@SMW015318/) ·
-  [Final review](https://lore.kernel.org/r/aqgZmtQwpZoxuTzd@lizhi-
-  Precision-Tower-5810/)
-- **4.2 Record:** Original recipients included Frank Li, DMAengine
-  maintainer Vinod Koul, and the `imx`, `dmaengine`, and `linux-kernel`
-  lists. Vinod confirmed mainline application. [Maintainer reply](https:
-  //lore.kernel.org/r/178949379263.248239.2249782721178774310.b4-
-  ty@kernel.org/)
-- **4.3 Record:** The targeted bug-report search returned this patch
-  thread. It yielded no independent crash report, hardware reproduction,
-  or affected-user count. An automated reviewer asked whether
-  multiplexed allocation should try another channel and flagged pre-
-  existing concerns about `privatecnt`, legacy-translator cleanup, free-
-  time state updates, and pool allocation. The thread did not establish
-  those other concerns as consequences of this patch. [Automated review]
-  (https://lore.kernel.org/r/20260911062609.D49AE1F00893@smtp.kernel.org
-  /)
-- **4.4 Record:** `b4 dig -a`, the author/subject archive search, and
-  the maintainer’s `[1/1]` reply identified a single patch. No companion
-  change was found.
-- **4.5 Record:** Stable-list searches by exact subject and by the
-  specific dereference found no matching discussion. A broader search
-  found discussion of the earlier fixed-channel parameter change. No
-  stable-specific technical objection to this candidate surfaced.
+### Phase 4 · Mailing-list evidence
 
-### Phase 5 — Code semantics
+- **4.1 Record:** `b4 dig -c 32ac4723e5526` matched the September 10
+  standalone v2 by patch ID. `b4 dig -a` also found June 5, 9, and 10
+  versions. Frank Li requested clearer wording and line wrapping and
+  supplied `Reviewed-by`. The September thread contains Vinod Koul’s
+  upstream application notice. An automated review raised pre-existing
+  concerns, including hardware DMA shutdown. I found no human objection
+  to the tasklet drain or stable nomination in the matched review
+  thread. [Frank Li’s
+  review](https://lore.kernel.org/all/aii_d2iifIoDetMW@SMW015318/) ·
+  [September thread](https://lore.kernel.org/all/20260910202846.48941-1-
+  rosenp@gmail.com/)
+- **4.2 Record:** `b4 dig -w` listed Zhang Wei, Vinod Koul, Frank Li,
+  and the DMAengine, Linux PowerPC, and Linux kernel lists. Frank Li’s
+  review is independently visible in the June thread.
+- **4.3 Record:** The commit link leads to the patch submission. The
+  retrieved threads contain a source-level diagnosis and an author-
+  reported PowerPC LLVM `allmodconfig` series build. I found no hardware
+  crash report, sanitizer trace, runtime test result, or affected-user
+  count. [Series cover letter](https://lore.kernel.org/all/2026060922192
+  6.35538-1-rosenp@gmail.com/)
+- **4.4 Record:** The fix was patch 1 in the June cleanup series. The
+  September changelog explicitly says the author split it out. Comparing
+  the posted diffs confirmed the same one-line change. An early
+  description discussed managed allocation, but local v7.3.6 explicitly
+  calls `kfree(chan)`. The subsequent allocation conversions are
+  unnecessary here. [June patch](https://lore.kernel.org/all/20260605220
+  134.43295-2-rosenp@gmail.com/) · [Standalone patch](https://lore.kerne
+  l.org/all/20260910202846.48941-1-rosenp@gmail.com/)
+- **4.5 Record:** A scoped stable-archive search found two September 23
+  postings by Aldo Ariel Panzardo proposing the same line and copying
+  stable. They credit Sashiko and supply no runtime trace. The follow-up
+  asks whether more testing is needed. I found no technical objection in
+  those threads. [Stable-list discussion](https://lore.kernel.org/stable
+  /20260923135301.2448228-1-qwe.aldo@gmail.com/)
 
-- **5.1 Record:** `fsl_edma3_xlate()` is the only modified function.
-- **5.2 Record:** `fsl_edma_probe()` registers it as the device-tree DMA
-  translation callback when `drvdata->dmamuxs` is zero. The OF DMA core
-  invokes that callback during channel requests and can also dispatch
-  through an OF DMA router. The direct request path runs under a mutex.
-  [Driver registration](/home/sasha/linux-cve/drivers/dma/fsl-edma-
-  main.c:885) · [OF request dispatch](/home/sasha/linux-
-  cve/drivers/dma/of-dma.c:292)
-- **5.3 Record:** The translator checks source ownership and calls
-  `dma_get_slave_channel()`. That helper calls `dma_chan_get()`, which
-  invokes the driver’s resource allocator. A negative allocator result
-  propagates back to the helper, which unwinds its private count and
-  returns NULL. Both per-channel IRQ request error paths in the driver
-  can return such an error. [DMA core acquisition](/home/sasha/linux-
-  cve/drivers/dma/dmaengine.c:455) · [NULL return](/home/sasha/linux-
-  cve/drivers/dma/dmaengine.c:710)
-- **5.4 Record:** An in-tree example is i.MX93 LPUART. Its device tree
-  specifies eDMA channels for RX and TX. Serial-port startup calls
-  `lpuart_request_dma()`, then `dma_request_chan()`, OF DMA, and the
-  translator. A user with device access can reach startup through
-  ordinary TTY use. The ability of an unprivileged user to *cause
-  acquisition to fail* was not established. [i.MX93 DMA
-  wiring](/home/sasha/linux-
-  cve/arch/arm64/boot/dts/freescale/imx91_93_common.dtsi:299) · [UART
-  channel request](/home/sasha/linux-
-  cve/drivers/tty/serial/fsl_lpuart.c:1728)
-- **5.5 Record:** The sibling `fsl_edma_xlate()` already checks the
-  acquired pointer before dereferencing it. Both translators contain a
-  driver-side `privatecnt` increment on success, in addition to the core
-  increment. The candidate preserves that existing behavior. [Sibling
-  translator](/home/sasha/linux-cve/drivers/dma/fsl-edma-main.c:273)
+Direct web access to lore failed, and initial `lei` searches encountered
+a full `/tmp` inode table and a timeout. I recovered the discussions
+with `b4 dig -m`, `b4 mbox`, and the public-inbox search endpoint. A
+separate sanitizer-subject search returned HTTP 404, so the absence of a
+report beyond the retrieved threads is unverified.
 
-### Phase 6 — Local applicability
+### Phase 5 · Code semantics and reachability
 
-- **6.1 Record:** `git describe HEAD` returned **v7.3.6** at
-  `1a0388846138`. The Makefile agrees. Lines 335–336 contain the
-  unchecked acquisition and dereference. [Affected
-  lines](/home/sasha/linux-cve/drivers/dma/fsl-edma-main.c:335)
-- **6.2 Record:** `git apply --check` passed. Applying the patch to an
-  isolated copy with zero fuzz produced blob `6934ac8826976`, exactly
-  matching the upstream result. No adjustment is required.
-- **6.3 Record:** The local history includes related selection and
-  parameter fixes. Direct inspection confirms the failure remains in
-  `HEAD`.
+- **5.1 Record:** Semcode was unavailable. The hunk and `git grep`
+  identify `fsl_dma_chan_remove()` as the sole changed function.
+- **5.2 Record:** It has exactly two local call sites:
+  `fsldma_of_probe()` after IRQ setup fails, and `fsldma_of_remove()`
+  during platform-device teardown. Both operate on channels whose
+  tasklets were initialized during channel probe.
+  [Initialization](/home/sasha/linux-cve/drivers/dma/fsldma.c:1155) ·
+  [Probe unwind](/home/sasha/linux-cve/drivers/dma/fsldma.c:1301) ·
+  [Normal removal](/home/sasha/linux-cve/drivers/dma/fsldma.c:1323)
+- **5.3 Record:** The helper’s existing callees include
+  `irq_dispose_mapping()`, `list_del()`, `iounmap()`, and `kfree()`. The
+  callback it must outlive, `dma_do_tasklet()`, recovers the enclosing
+  channel, takes `chan->desc_lock`, sets `chan->idle`, and calls
+  `fsldma_cleanup_descriptors()`. That routine calls `get_cdar()` to
+  read the channel’s mapped registers. Both the allocation and the
+  mapping therefore matter. [Tasklet callback](/home/sasha/linux-
+  cve/drivers/dma/fsldma.c:980) · [Register access](/home/sasha/linux-
+  cve/drivers/dma/fsldma.c:75)
+- **5.4 Record:** The per-channel IRQ handler schedules the tasklet
+  directly. The controller IRQ handler dispatches to that same handler.
+  This is the driver’s sole tasklet scheduling site. I also traced
+  administrative device unbind through the driver core to the platform
+  remove callback. No unprivileged trigger was verified. [IRQ
+  scheduling](/home/sasha/linux-cve/drivers/dma/fsldma.c:975) ·
+  [Controller dispatch](/home/sasha/linux-cve/drivers/dma/fsldma.c:1019)
+  · [Unbind permissions](/home/sasha/linux-cve/drivers/base/bus.c:235) ·
+  [Platform callback](/home/sasha/linux-
+  cve/drivers/base/platform.c:1518)
+- **5.5 Record:** The local `mv_xor` driver uses the same ordering on
+  its channel-add unwind: `free_irq()`, then `tasklet_kill()`, then
+  resource release. [Sibling DMA driver](/home/sasha/linux-
+  cve/drivers/dma/mv_xor.c:1163)
 
-### Phase 7 — Subsystem
+### Phase 6 · Local applicability
 
-- **7.1 Record:** **PERIPHERAL** under the requested classification.
-  This is the Freescale/NXP eDMA platform driver. The patch changes one
-  translator and leaves the generic DMA core untouched.
-- **7.2 Record:** `drivers/dma/` is active. Its latest 20 local commits
-  include multiple driver fixes. The narrower eDMA history distinguishes
-  the long-standing dereference from the later parameter-ordering
-  change.
+- **6.1 Record:** `git describe HEAD` returned **v7.3.6**, commit
+  `1a0388846138e`. The Makefile independently reports `7.3.6`. The
+  checked-out removal helper contains the undrained free, and `git
+  merge-base --is-ancestor` confirmed the historical removal commit is
+  in `HEAD`.
+- **6.2 Record:** `git apply --check --index` passed on the exact
+  upstream diff. Comparing the local file with the candidate’s parent
+  showed only unrelated kernel-doc differences. In an isolated copy of
+  local `HEAD`, I applied the patch and built `drivers/dma/fsldma.o`
+  with LLVM and `corenet64_smp_defconfig`, with `CONFIG_FSL_DMA=y`.
+  `file` confirmed a 64-bit PowerPC object, and `llvm-nm` confirmed its
+  reference to `tasklet_kill`. Earlier build attempts encountered
+  incomplete temporary source snapshots and an unsupported `8540` CPU
+  option on a different configuration. The CoreNet build completed
+  successfully. Final status showed no driver changes or temporary
+  review files left in the checkout.
+- **6.3 Record:** The candidate is not an ancestor of local `HEAD`. More
+  importantly, direct inspection, path-scoped history searches, and both
+  call paths found no equivalent tasklet drain in the local driver.
 
-### Phase 8 — Impact and risk
+### Phase 7 · Subsystem context
 
-- **8.1 Record:** Exposure is platform- and configuration-specific. It
-  requires `CONFIG_FSL_EDMA`, an OF DMA consumer, and a controller using
-  this translator. The local match table includes affected i.MX8QM,
-  i.MX8ULP, i.MX93, and i.MX95 configurations. [Driver
-  configuration](/home/sasha/linux-cve/drivers/dma/Kconfig:218) ·
-  [Platform data](/home/sasha/linux-cve/drivers/dma/fsl-edma-main.c:562)
-- **8.2 Record:** An eligible channel must fail acquisition. IRQ
-  allocation is a verified error path. The defect requires no timing
-  race. Its field frequency is unknown.
-- **8.3 Record:** **CRITICAL under the supplied oops rubric.** The
-  unchecked access can turn a recoverable resource failure into a kernel
-  NULL dereference. No actual system-wide panic or security exploit was
-  verified.
-- **8.4 Record:** **High benefit, low regression risk.** The patch
-  removes a crash path and keeps the source available for retry. A
-  multiplexed request can still fail on its first eligible channel, as
-  the reviewer observed. The new failure return is understood by the OF
-  caller, and the successful path passed the focused test.
+- **7.1 Record:** **PERIPHERAL**, specific to the Freescale Elo-family
+  DMA controller driver. `CONFIG_FSL_DMA` depends on `FSL_SOC`. Its
+  device table matches `fsl,elo-dma`, `fsl,eloplus-dma`, and
+  `fsl,elo3-dma`. [Kconfig](/home/sasha/linux-
+  cve/drivers/dma/Kconfig:207) · [Device matches](/home/sasha/linux-
+  cve/drivers/dma/fsldma.c:1393)
+- **7.2 Record:** The last 20 local `drivers/dma/` commits show active
+  subsystem maintenance. The fsldma file history shows comparatively
+  little recent churn, and blame traces the affected teardown back to
+  the driver’s early history.
 
-### Phase 9 — Synthesis
+### Phase 8 · Impact and risk
 
-- **9.1 Record:** Evidence for backporting includes the concrete error
-  propagation, local presence, exact patch fit, driver-maintainer
-  review, ARM64 compilation, and successful retry test. The remaining
-  limitations are the first-channel failure behavior, unknown field
-  incidence, and lack of a hardware run.
-- **9.2 Record:** The six requested stable checks yield the following
-  results. [Local stable rules](/home/sasha/linux-
-  cve/Documentation/process/stable-kernel-rules.rst:9)
+- **8.1 Record:** The affected population is systems running this driver
+  on matching hardware. The CoreNet build verified one configuration
+  that enables it.
+- **8.2 Record:** The failure requires teardown to overlap a queued or
+  running tasklet. Normal removal and partial IRQ-setup unwind provide
+  concrete paths. The sysfs unbind attribute has mode `0200`, and module
+  removal checks `CAP_SYS_MODULE`. Trigger frequency and unprivileged
+  reachability remain unverified. [Driver-core
+  permissions](/home/sasha/linux-cve/drivers/base/bus.c:251) · [Module
+  removal permission check](/home/sasha/linux-
+  cve/kernel/module/main.c:804)
+- **8.3 Record:** **HIGH severity.** The callback can access freed
+  kernel memory and an unmapped register. A kernel fault is a credible
+  consequence of those verified accesses. An actual crash or privilege
+  escalation was not established.
+- **8.4 Record:** **High benefit for affected systems, low backport
+  risk.** The patch closes a channel lifetime error with a wait at two
+  teardown sites. It changes no transfer submission path, IRQ fast path,
+  hardware programming, or public interface.
 
-  | Criterion | Result | Evidence |
-  |---|---|---|
-  | Obviously correct and tested | PASS | Verified allocator contract,
-  ARM64 compile, and mocked failure/retry test of the patched functions
-  |
-  | Fixes a real user-affecting bug | PASS | A normal driver request
-  reaches an unchecked nullable return |
-  | Important failure | PASS | Kernel NULL dereference on resource
-  failure |
-  | Small and contained | PASS | One function, one hunk, +4/−1 |
-  | No new feature or API | PASS | Existing helper, fields, lock, and
-  callback contract |
-  | Applies to this tree | PASS | Clean application and exact upstream
-  result blob |
+### Phase 9 · Stable decision
+
+- **9.1 Record:** The verified evidence for backporting is the live bug
+  in v7.3.6, the IRQ shutdown ordering that makes the drain effective,
+  the independent code review, clean application, and successful target
+  build. The limitations are the hardware-specific scope, unknown
+  incidence, and lack of verified runtime testing. The mailing-list
+  concern about halting hardware is a separate teardown question.
+- **9.2 Record:** I checked the local stable rules, upstream ancestry,
+  and `checkpatch.pl`, which reported zero errors and zero warnings.
+  [Local stable kernel rules](/home/sasha/linux-
+  cve/Documentation/process/stable-kernel-rules.rst:8)
+
+| Criterion | Result | Evidence |
+|---|---|---|
+| Obviously correct and tested | PASS | IRQ producers are removed before
+the drain. The patched local driver compiled for PowerPC. Testing
+verified here is build-level. |
+| Fixes a real bug affecting users | PASS | The local driver can free a
+channel while its scheduled callback still references it. |
+| Important issue | PASS | Kernel use-after-free and possible access to
+unmapped registers. |
+| Small and contained | PASS | One added line in one driver teardown
+helper. |
+| No new feature or API | PASS | Uses the existing `tasklet_kill()` API.
+|
+| Applies to this tree | PASS | Exact diff passed the index
+applicability check and compiled unchanged. |
 
 - **9.3 Record:** No exception category is needed. This qualifies as a
-  driver crash fix.
-- **9.4 Record:** The local tree contains the defect and accepts the
-  reviewed fix without adaptation. The remaining test limitation does
-  not outweigh the verified failure path.
-
-### Verification
-
-| Phase | Actions and results |
-|---|---|
-| 1 | Read the supplied message and the path-matched upstream Git
-commit. Compared the committed trailers with the original RFC. |
-| 2 | Checked the blob diff and `--numstat`. Read the translator,
-duplicate-ID lookup, complete allocator, and mutex-guard definitions. |
-| 3 | Ran targeted blame, inspected the introducing and reworking diffs,
-searched file and author history, and checked ancestry against `HEAD`
-and release tags. This distinguished the original defect from the later
-line attribution. |
-| 4 | Ran `b4 dig -c`, `-a`, `-w`, and `-m`, then read all five
-messages. Direct web/HTML fetches failed. Lore’s mailbox search
-interface succeeded for the author, bug-report, and stable-list queries.
-|
-| 5 | Semcode was unavailable. Source searches traced the OF dispatch
-sites, DMA core, IRQ allocation callback, sibling translator, TTY
-startup, and device-tree consumer. |
-| 6 | Checked `git describe`, the Makefile, driver blob IDs, local
-history, and `git apply --check`. A zero-fuzz application in an isolated
-copy reproduced the expected result. |
-| 7 | Read the DMAengine and Freescale entries in `MAINTAINERS`, driver
-Kconfig and platform data, and the latest 20 subsystem commits. |
-| 8 | Cross-compiled `fsl-edma-main.o` and `fsl-edma-common.o` with
-ARM64 defconfig and `CONFIG_FSL_EDMA=y`. Initial sandbox and isolated-
-build attempts hit exhausted `/tmp` inodes, missing build inputs, and an
-unavailable aggregate object target. Both individual ARM64 objects
-subsequently compiled. |
-| 9 | Ran the patched translator and source-ID helper with mocked
-acquisition in fixed and multiplexed modes. Failed acquisition preserved
-request state, same-source retry succeeded, and a duplicate request was
-rejected. Checked the six criteria against the local rules and removed
-the temporary test files. |
-
-**Unverified:** On-hardware behavior, real-world failure frequency,
-affected-user count, and whether an unprivileged user can induce the
-underlying resource failure. The verdict relies on the local code path
-and the verified patch behavior.
+  memory-safety fix.
+- **9.4 Record:** The verified teardown ordering and successful local
+  build support taking the single upstream line in v7.3.6.
 
 **YES**
 
- drivers/dma/fsl-edma-main.c | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ drivers/dma/fsldma.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/drivers/dma/fsl-edma-main.c b/drivers/dma/fsl-edma-main.c
-index d9fb717b5b53c..6934ac8826976 100644
---- a/drivers/dma/fsl-edma-main.c
-+++ b/drivers/dma/fsl-edma-main.c
-@@ -326,13 +326,16 @@ static struct dma_chan *fsl_edma3_xlate(struct of_phandle_args *dma_spec,
- 		if ((dma_spec->args[2] & FSL_EDMA_ODD_CH) && !(i & 0x1))
- 			continue;
+diff --git a/drivers/dma/fsldma.c b/drivers/dma/fsldma.c
+index 6ce0e5668dc2a..5eca8ab235646 100644
+--- a/drivers/dma/fsldma.c
++++ b/drivers/dma/fsldma.c
+@@ -1207,6 +1207,7 @@ static int fsl_dma_chan_probe(struct fsldma_device *fdev,
  
-+		chan = dma_get_slave_channel(chan);
-+		if (!chan)
-+			return NULL;
-+
- 		fsl_chan->srcid = dma_spec->args[0];
- 		fsl_chan->priority = dma_spec->args[1];
- 		fsl_chan->is_rxchan = dma_spec->args[2] & FSL_EDMA_RX;
- 		fsl_chan->is_remote = dma_spec->args[2] & FSL_EDMA_REMOTE;
- 		fsl_chan->is_multi_fifo = dma_spec->args[2] & FSL_EDMA_MULTI_FIFO;
- 
--		chan = dma_get_slave_channel(chan);
- 		chan->device->privatecnt++;
- 		return chan;
- 	}
+ static void fsl_dma_chan_remove(struct fsldma_chan *chan)
+ {
++	tasklet_kill(&chan->tasklet);
+ 	irq_dispose_mapping(chan->irq);
+ 	list_del(&chan->common.device_node);
+ 	iounmap(chan->regs);
 -- 
 2.53.0
 
