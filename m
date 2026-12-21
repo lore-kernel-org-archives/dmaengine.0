@@ -1,61 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797856599;
-	b=tjfUV9DRRZnzfDH0OlNgJxzr1qu/BgD4mJAnSKe2FQeG/0PbP93G1fkPo/99v85FWIa9
-	 NRXkmig6zzWEtc2K4XRWSI9aI8itpvctpvp1auDHN/O3yRSbOgOIxJsTSviJK2hxbpmuW
-	 dk4rd+L6jre66sdCKqNZPHOmZRTpjYKy0lB4RYk0bQ7udrjsTWOrk7nw7hyBPhW8iumSE
-	 39NmFllK1pQvqroPVLjh9X6L9eYzUS6NnPO/o8rNQNtOBShXUXjil7DiHkbDkrIkZV5/i
-	 yy8Gn1gwnxUbz0r7PEOIEROlnihcEjRsdNbc+cpoT26ApdIKExN9xn2COPYkel2RiPA==
+	t=1797858159;
+	b=MXGrNda+eRkve2fTPB8Ah7jVoRcna5Rs07Mw/uyijVCpm1GXk43DPY4SIbPC/6Q6EVrE
+	 ADxrEnpd8JIoAqybLLLv3cgYojDQyMih+I3Y7H4XMn8bq5cqLYpA66LpjJwW3ySFuDQiy
+	 f25/H3BORlg3eNzx0Ln5p8nTuGMziGN5TkrkCqW+3l9y6yYNKgqSh0jYl84FllZz+HJ4D
+	 h4IkIaJ161QSLt957ypqz1mJOPjQd7wLCgxzufBtudvaWQEbgJocApbo88czqeA94LpxO
+	 qV3NzSGzkBnwRbzzUonh78xzrBFVBnaNsgbNErI5pScF8cPYYqI5D0aUY7TgMAJKS9A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797856599;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=O3t4PenOtNAqoWONzpHnOQ/1g6g40lcOsdCa58E9dpg=;
-	b=jPFaENkxxhj7gSWbLl7D231krQQAzOy0SSYxyAxkt3SuN22F6rUSFxpMItWyZjMpWq1I
-	 zT8LnrBalIiMw0rvsrAGDE6v+9mItrrsKBvOUTJiX2S90jazjTWuW/wB1TFD45NTpB4NR
-	 QtDYAXWwfY3QJ0s4gzgPN6bXP4pnq8epkx4a6Gxnkb+i0OUZxjmQmfh0JZMITq2Wrv4m6
-	 zyz+Dpm9IVGqVeaSKkP4rWliJUU+Dr9QnAR4Fs5MEF57fcIlGzqHB5GnQap0nceLNkfOT
-	 Xag3XEqXeP+K+M2E1Ap7NcCOroezxnzAFraLPZvEi0FnoAiZVnA0F+qIFComcDyfPyQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797858159;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=lvG/pVlHSYMq/VgN0acHI4Ht/TDbihRU1oRrhx5e8RI=;
+	b=0vgo+ijkzLz6GQc0GAEwiqDqy1lxmo1N/ESqyPUzI6vkPD0qSbhqoHmYRg6CNNF7s3pu
+	 oKeZGHCfzEmwclqnNAK2XdQwzjXySmzaqDFe4GZqhJYdYM7HxQ/TAD8JA7Dn+Mpz2BqwJ
+	 febo2o3cAZWeE3sudEjMzu0JFCsPEqoWyWisrIReQ9GsfXW3DioYhhcylkKpYY5gZ6LvV
+	 yGdcCTlgiV/xbpPZNfCaoN8jXtR+VJbErWRpvrts3qgqZOfXFLzOdwX4dw4jeCNDZq0V5
+	 GfDy3ABpmZldyJyyqUuf/oPwAULvrHEOGeW1NqIt7AkXryMYFP/1mbzx/KYPNWBSXoQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MHxNsBRw;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=n4Dt46tB;
+	arc=none smtp.remote-ip=209.85.218.50
+Received: from mail-ej1-f50.google.com (mail-ej1-f50.google.com [209.85.218.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE60F606A31A;
-	Mon, 21 Dec 2026 12:36:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF7A1606A33A
+	for <dmaengine@vger.kernel.org>; Mon, 21 Dec 2026 13:02:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DF7A1606A33A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MHxNsBRw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2D7951F000D9;
-	Mon, 21 Dec 2026 12:36:39 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797856599;
-	bh=O3t4PenOtNAqoWONzpHnOQ/1g6g40lcOsdCa58E9dpg=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=MHxNsBRwAG8phJbZF7XoIlAoZMqgKcltTmqubGtiLMQcOav9zKmBBL3jQgPiCXC4a
-	 uwPbMRFCxiRaXe1sQMaqjfuQrA0V9SWoBOy50Sjv5rklOW2hED8lCDmZE46f00T19P
-	 x8hJhvFzZNK1MT94igIEYZTusgFx50Zv7u6i2H9YrZvXiSCGP46EjG27hwRhjkLQ8w
-	 pbaS82opvl+Pamfb0r4LMd0H0VuIN0C4Ms6zLAYfFjfUxKdDftdPKKs50dfb/eWQT8
-	 0KAAG9k7eLY7VWCld8KNQfuQVBSXITUVszqJaICqNjOiJFyxWMUKHsJnlqSuBaV6Pg
-	 zLxt8b4IjYbmA==
-Message-ID: <sashiko-outbox-281629@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 9/9] crypto: qce: Bound skcipher input DMA to
- cryptlen
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Wenjia Zhang" <wenjia.zhang@oss.qualcomm.com>, "Bartosz Golaszewski" <brgl@kernel.org>, "Herbert
- Xu" <herbert@gondor.apana.org.au>
-Cc: "David S. Miller" <davem@davemloft.net>, "Vinod Koul" <vkoul@kernel.org>, "Frank
- Li" <Frank.Li@kernel.org>, "Frank Li" <Frank.li@oss.nxp.com>, "Konrad
- Dybcio" <konrad.dybcio@oss.qualcomm.com>, "Thara Gopinath" <thara.gopinath@linaro.org>, "Kuldeep
- Singh" <kuldeep.singh@oss.qualcomm.com>, linux-crypto@vger.kernel.org, dmaengine@vger.kernel.org
-In-Reply-To: <20261221-codex-qce-dma-bounds-upstream-20261201-v4-9-86b03b18ed33@oss.qualcomm.com>
-References: <20261221-codex-qce-dma-bounds-upstream-20261201-v4-0-86b03b18ed33@oss.qualcomm.com>
- <20261221-codex-qce-dma-bounds-upstream-20261201-v4-9-86b03b18ed33@oss.qualcomm.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=n4Dt46tB
+Received: by mail-ej1-f50.google.com with SMTP id a640c23a62f3a-c4d28f75d62so595226166b.0
+        for <dmaengine@vger.kernel.org>; Mon, 21 Dec 2026 05:02:38 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797858157; x=1798462957; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=lvG/pVlHSYMq/VgN0acHI4Ht/TDbihRU1oRrhx5e8RI=;
+        b=n4Dt46tB5Mdg/hI2FNWVOsKvHX1obhfm9I6bbkVGNH1XCxTXATeIqcwiIDOY3syuRG
+         tPuyNH5sYMb8qiexipmPPgUvsHtAULs/b3rf0zNebgIs4UpQS4AahaUE+VarWQoZVIKP
+         LBcx4g0kTnl9xBbuFdpgYZV6WjAg0g9jvKn3TdXNGr/5nrRgJYbBRfSQjXmd3CClofAY
+         rgYJsTu2Q8S7N8VTUOdY2nQnOMKSLh6awMWuFbLaNlBOySuJlI3Vj2WQnZmECoIxhwog
+         Mxp0p9eKrMpE3dQwNszy105pD0Zv9gTckf7NioWgT1TN0zxyvV9/hmyi0u0Vbycx1lle
+         AEEQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797858157; x=1798462957;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=lvG/pVlHSYMq/VgN0acHI4Ht/TDbihRU1oRrhx5e8RI=;
+        b=ZUe/FkJx+4Zg2eJJEsy+AngmYoIssT+WScHcFJ/5rMRILQzq228Fu+JGgZ9OIwdFpu
+         HC12QVRmtktr03/xUoju+S9dyaYdABNtMzs1clCJSDiISrRltLzfLOfJGtcddzBWQswS
+         efHGKkrGNuG6Vd5nZxlSyA08G+ZiCPiJKBK8UHoG43QPIk6rjVgwDPvTZNwcPplIq6cg
+         d9/q465ZYxDo7urkPcYDp7NTQzlPlo4UEAW8xH/3B7CxzM0Boa+joel8RMwhNrp/w1SZ
+         tn/8KvBryZPELMaC7bg2N6Qlm/CM+rnChvckIML9qmZu2DYFf/9RASWm9gYoq96EYYeG
+         xFQA==
+X-Forwarded-Encrypted: i=1; AL+hErF1jfc9WSXhAh9GD0EIHNn5IKOo3eXNGeATavL5NGlapIcE0nozrHT0ktTnSG4wltgpYBictk/wfWg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE3isjLgKMVRDnpMcV5JV5w62mLUwo8SDVjKLGFc1HxZhuHE7mi
+	HUjlnlPH4aabMoP9Y2Mn57TRH8J8PhcYUyRgtVJVPfqATE0mf/fOh650FjsHlkRM
+X-Gm-Gg: AZFdTZci+2AveCwQYhJ8c5zHMQCwLwlB7HMGqHINyYSSAeUaTTvleT0yC9F0rRD8ik/
+	zQjKkZxZFyY0xbo4m8vPaF3VDuiONwTZeqgkZO6MM78I5GnhRMF6DimbhOGS7RlgZgqvk9LrP2v
+	iTvJd1LakMNNY2Q9ukkRseBoNQr7yKspaPVTn1dif0EPYU+ytJYv12AKUcc3uSc0dPhTHA05Vqb
+	CUxL9YHmrxSqtd8x55ud7j09FBBagUskzbVC7JWIGdHagZlLCNqyIYYkA15ob0vSYYRhELWIahS
+	FzCoKSKsAoRhHyN5whz12uS3Hn4jnh8MdtpzLGeSFKc0YGd0c53v2fZmA7bSqNimz6SGKHaVV7H
+	OZhGDp16icFWCryc40BeHBUzUd/9ud7Al3kJmeB5rnF3ATaMCxsCeHjt/Jw3xYdiq+glSSnyfFx
+	5AldI4AyAVrRchouNOHZZdzR1CFLSgnoaUIfW9WxHoTDlejuoKK1oBU0geyeUScClfbxPNTg5/Z
+	USNl3NSN25KnQzfL5zwoc/QvajsiBmgxP0uGdOLdV5CXYd6NV7sQWLnVq3oRrmyv9hnrI+i9l+x
+	WNunU0GA9WEBNs+twzLwxlEr7m9wQLh0uDOoUFiY1+2ye3xaRUU9nWbQ8889nw==
+X-Received: by 2002:a17:907:9443:b0:c55:8652:d13b with SMTP id a640c23a62f3a-c599c655826mr424720166b.16.1797858157024;
+        Mon, 21 Dec 2026 05:02:37 -0800 (PST)
+Received: from aragorn.endor ([195.136.82.49])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c599a5f2916sm172580866b.34.2026.12.21.05.02.36
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 21 Dec 2026 05:02:36 -0800 (PST)
+From: =?UTF-8?q?Krzysztof=20Soko=C5=82owski?= <krzysiek.sokolowski@gmail.com>
+To: Mizuno Miotsuki <founder@crepuse.com>
+Cc: vkoul@kernel.org,
+	Frank.Li@kernel.org,
+	dmaengine@vger.kernel.org,
+	krzk@kernel.org,
+	ulfh@kernel.org,
+	m.szyprowski@samsung.com,
+	huibin.hong@rock-chips.com,
+	rmk+kernel@arm.linux.org.uk,
+	sugar.zhang@rock-chips.com,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3] dmaengine: pl330: Fix unbalanced runtime PM
+Date: Mon, 21 Dec 2026 14:01:55 +0100
+Message-ID: <20261221130228.56543-1-krzysiek.sokolowski@gmail.com>
+X-Mailer: git-send-email 2.55.0
+In-Reply-To: <20261015-review-pl330-pm-original-v3-v3-1-5be09f37df77@crepuse.com>
+References: <1650450456-34351-1-git-send-email-sugar.zhang@rock-chips.com> <20261015-review-pl330-pm-original-v3-v3-1-5be09f37df77@crepuse.com>
 X-Mailing-List: dmaengine@vger.kernel.org
 List-Id: <dmaengine.vger.kernel.org>
 List-Post: <mailto:dmaengine@vger.kernel.org>
@@ -65,69 +106,23 @@ List-Unsubscribe: <mailto:dmaengine+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:dmaengine+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 21 Dec 2026 12:36:38 +0000
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] crypto: qce: unconditional src_tbl alloc in
-  qce_skcipher_prepare_src()
---
+On Thu, Oct 15, 2026 at 07:58:08AM +0800, Mizuno Miotsuki wrote:
+> -		power_down = true;
+> +		power_down = pch->active;
 
-commit 94a207434af16eb98d1022a123688dd0e9004f02
-Author: Wenjia Zhang <wenjia.zhang@oss.qualcomm.com>
+Tested on a Powkiddy A12 mini arcade cabinet (RK3128, 4x Cortex-A7,
+256 MB RAM). Its SD card controller (dw_mmc) uses the PL330 for DMA.
+Without this change, combined SD and USB network load gave "Runtime PM
+usage count underflow" and "pl330_update:1678 Unexpected!", and then the
+SD reset path oopsed in dw_mci_edmac_start_dma().
 
-crypto: qce: Bound skcipher input DMA to cryptlen
+I have carried the same one-line change since 2026-10-12, on 7.1.2,
+7.3.5 and 7.3.9, with SD DMA on by default, on the A12 and on an A13
+(same board). Six rounds of combined SD writes and reads, USB Ethernet
+traffic and all four cores busy showed neither message, and none of the
+boot logs and crash records saved on both boards since then shows them.
 
-This commit bounds skcipher input DMA transfers to req->cryptlen by
-allocating a bounded source scatterlist table for separate-buffer requests
-and using a mapped prefix view for in-place requests.  It also switches
-temporary scatterlist allocations to GFP_ATOMIC and terminates prepared DMA
-transfers on submission failure.
-
-Link: https://lore.kernel.org/all/sashiko-outbox-242397@kernel.org/
-
-> diff --git a/drivers/crypto/qce/skcipher.c b/drivers/crypto/qce/skcipher.c
-> index 14c56f082a0db..4bc740e1374f9 100644
-> --- a/drivers/crypto/qce/skcipher.c
-> +++ b/drivers/crypto/qce/skcipher.c
-> @@ -25,6 +25,39 @@ MODULE_PARM_DESC(aes_sw_max_len,
-> =20
->  static LIST_HEAD(skcipher_algs);
-> =20
-> +static int qce_skcipher_prepare_src(struct skcipher_request *req)
-> +{
-> +	struct qce_cipher_reqctx *rctx =3D skcipher_request_ctx(req);
-> +	struct scatterlist *sg;
-> +	int ret;
-> +
-> +	ret =3D sg_alloc_table(&rctx->src_tbl, rctx->src_nents, GFP_ATOMIC);
-> +	if (ret)
-> +		return ret;
-> +	sg =3D qce_sgtable_add(&rctx->src_tbl, req->src, req->cryptlen);
-> +	if (IS_ERR(sg)) {
-> +		ret =3D PTR_ERR(sg);
-> +		sg_free_table(&rctx->src_tbl);
-> +		return ret;
-> +	}
-> +	sg_mark_end(sg);
-> +	rctx->src_sg =3D rctx->src_tbl.sgl;
-> +	return 0;
-> +}
-
-[Severity: Medium]
-Does qce_skcipher_prepare_src() need to allocate rctx->src_tbl when the
-first rctx->src_nents entries of req->src already total req->cryptlen?
-
-Previously, separate-buffer requests mapped req->src directly without a
-temporary source table.  Always calling sg_alloc_table() with GFP_ATOMIC
-doubles the per-request slab allocations alongside dst_tbl and adds an
-avoidable -ENOMEM failure under memory pressure in the exact-length case.
-
-Checking whether the counted entries sum to req->cryptlen and borrowing
-req->src directly, as qce_aead_prepare_src_buf() in
-drivers/crypto/qce/aead.c does, would avoid the allocation while leaving
-rctx->src_tbl empty for sg_free_table().
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261221-codex-qce-=
-dma-bounds-upstream-20261201-v4-0-86b03b18ed33@oss.qualcomm.com?part=3D9
+Tested-by: Krzysztof Sokołowski <krzysiek.sokolowski@gmail.com>
