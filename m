@@ -1,85 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797826990;
-	b=dDPcnX2lLMk8K1rLw1g4hu2FWs6N9p/trHFtk8azM8BELuu0paYd+kPtat27z8T2azjQ
-	 1ebWrXXAYbJR9jaYeQF+BYZZQ1U4NCDRKO+VQsIl9SLvQtssi72OMRCj6VIypiBNXCs0L
-	 rJYg03MpQ/lf844VM41Vni4z94zL/Pe2lEO/YF3iONtYqk0vw15/u8MRWW+XY54lApNvk
-	 2d6OtuB279GhuGwGmjuthsBNhrdeWzT58TxRkoGG5Y9bo1718rFUyn+f+WUJEPWn3Z9n+
-	 DhcUNtzCfhDuiuCHBrZ+sFCSnpx1mEcJK5DnhESJe+Kf/cPjI1S5zPfdoNuxb/rYE0Q==
+	t=1797829086;
+	b=i9vTWCcdkoa3E4EYa4MLrSx/VI+3OwQbBDCfrRoSeJligoisgWOMYQ6VIxpqiVc62Cxz
+	 YgiUyMFCcHkhAy4aQOwKoWRAYnmnyEhslJbJCUdCWhMWawO5GebePywwGwr6M7Mq/T6Oi
+	 LdkXj7nmU3cdiEzyMy6daFI8dQQy0Zyl0OljZ5V7tJBnWOKu8Gvd2RoR2XHGbLtTxPHZv
+	 Cmg1Mz91XL2OiYEQ3HZgnGJlWJmpaJPwrAw74HZb+Qw9Vx9c7YLHe7/zOUfMF9lmKhUSo
+	 9UJVNftMwDP4UkIasViEhUtNbua0ouPsTVEsrty3BXE6BW7ZLDGaxOkaOVarYLjfNzw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797826990;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797829086;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
 	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=CSLeNnms0uu9ydH/UX9FiGjVsYqJVSPct28k1AjSnho=;
-	b=zJKuy+3fZdtFv9wCKEgh2vg20VqmxNlNgL/zTo6KxpwRqrrqwTt5ozynu84OKz6rh3un
-	 /OxfwmszoUE1Q+d23dwBNV6c3UywjJBq8aG7DGHPYPRZ8/mkxcMHbQR3n/IW/3BpsbhqK
-	 B49nKfgCORhlPXnDaDO4KNPGBrnlRxlX678M0+v7oEM+as4wFw7GMKLjyxn+alOq+3AGn
-	 zw/Lb+zjQdBrbxiPKc0rTM2hq9jzr65gPDOWGmh+KqX4ElNeyM2AxmYTEWiNO8dJAwK02
-	 06Izro0a2XkkoqPv2oyoleACRunsIjix6M1ZDviux1TYS7MrC9R1UZuYd1wU1GoQs8g==
+	bh=HjYb+UqLrSH4oqkeJd26JIgw+luzvhgoQlnp2FYSVQQ=;
+	b=FGz+fdeL/e3NjEgQQ/BCfNADta8Q3pPlIYfmtdafXDWPf0SUhM+1ziJ1E/KfAsOn8s2s
+	 YstrCph70mbOovitMfPJQPY4vHqlZpSPmW57jhWbzDLknNgTGXabwKbFHtvwfWB5gG23s
+	 DGF4HdIbSANf+2koftt+gcQlHZ1rBGsHFfMGS633dEVWIWYLkqTbG22upQU2Ak57cnEt2
+	 6G76JV+5SdxYZsHoouW3rbVwtsiaIPntilNJ3zckznHQCLUJ04u1xpuoTdhmz4F8/W4NJ
+	 jROQtOesYSqX3+mcz3wLkfxmTHH9yF911QuaFyWgB/V7dp4QPdUNuMb1r6hkSCzjnbg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linaro.org;
 	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b="swQE/qrw";
-	arc=none smtp.remote-ip=74.125.82.178
-Received: from mail-dy1-f178.google.com (mail-dy1-f178.google.com [74.125.82.178])
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=R3cYDJg9;
+	arc=none smtp.remote-ip=74.125.82.172
+Received: from mail-dy1-f172.google.com (mail-dy1-f172.google.com [74.125.82.172])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4482606A333
-	for <dmaengine@vger.kernel.org>; Mon, 21 Dec 2026 04:23:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C4482606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2436606A338
+	for <dmaengine@vger.kernel.org>; Mon, 21 Dec 2026 04:58:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B2436606A338
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=swQE/qrw
-Received: by mail-dy1-f178.google.com with SMTP id 5a478bee46e88-33fb4680717so8074461eec.1
-        for <dmaengine@vger.kernel.org>; Sun, 20 Dec 2026 20:23:09 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=R3cYDJg9
+Received: by mail-dy1-f172.google.com with SMTP id 5a478bee46e88-38aa42d64daso2286204eec.0
+        for <dmaengine@vger.kernel.org>; Sun, 20 Dec 2026 20:58:05 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1797826989; x=1798431789; darn=vger.kernel.org;
+        d=linaro.org; s=google; t=1797829085; x=1798433885; darn=vger.kernel.org;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:from:date:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=CSLeNnms0uu9ydH/UX9FiGjVsYqJVSPct28k1AjSnho=;
-        b=swQE/qrw0EOXUStq30ePXzwrGVl+ylcF6qkUXXuMtEZUf69mjGlxpE5/DwGyAcTFMG
-         qrXu1HjOtrmuSOSwoSQvPnDU34RjcD3jq8HBunJ2lG3+nlPiEteRfCeeQUj8nrynsWqv
-         4eOwyHDK3+2KgKtlWcStwb8JfWFudym41obuaW9lEBV0FilmoNxoVz3UG3c/KRGG6et+
-         pxhu1HHuJFnLW5t6eTo+q/CWZxurAM1oJ62lohmH6ajniC2cnq8/narFNnW3VRwhKIhm
-         CNjcxp+xZIn4Y/O3C2nZNK991NaPIA4q/wnm2ixkbcae6THZWkXkRUO3fR7uW+4wkATA
-         eTuQ==
+        bh=HjYb+UqLrSH4oqkeJd26JIgw+luzvhgoQlnp2FYSVQQ=;
+        b=R3cYDJg9knYkwhEqTlJbeLvn7f9XtaJAT06ww7iWyT09AV45/6/QSWo8jkmOo+Cw57
+         NVQROwWLxwGjXgj6o9pXTxpQ+sK7rQKSpKJyaiTHvRY57xYN4AfJYiUgGfc6v1E+0aje
+         +zIyXBxkS2EW22gsTTrxcJ9BHeIjHJafQL4ONaF9YHHH4xpo7XSjkpqZCHr1tzmtMfg1
+         VXOG0hDe5VqQy6YDL4AYAAO3q1o12jlsORUhlKcPIqUtoG9EaHw/u0hU4M5609CvXURc
+         dCbzPycRsGo1OdNYZ5PjwIZbmLVHVaNbH3YyNXRBpg8deEqzpd0B+qXtlMPN+jMvt7og
+         HghA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797826989; x=1798431789;
+        d=1e100.net; s=20260707; t=1797829085; x=1798433885;
         h=in-reply-to:content-disposition:content-type:mime-version
          :references:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=CSLeNnms0uu9ydH/UX9FiGjVsYqJVSPct28k1AjSnho=;
-        b=RacRKLd+eEvSV5JUmD4sq8Gu2eT9R/horVOHZf36iYoIBtXxGNFl/OE3cxigu1N0QX
-         ZHm/WQF755OpOUznu7GzTzYcgGkgO9nGTqL7NhaL7T83aue1CAEVmwD7yTZbuBZUahEm
-         CGWRVAK8FBD9oiBd1ZcyVdJYn8U6rVeHC7EfJijvwpjCUS7SnDHAP1ifJdzpenjd59eK
-         ykJs48Qt6ZqGIJFK8e8AHIl8wgX7A43TlJRiq+fizHRaiLKejkr2uAL2197v4uQ5g7k1
-         T/QgjzNbXMd1B8wa+8RjfQALFEuDsaDtlGaP/4SNKUf4mpYx3Koga0M6RyjhwtKzTrkf
-         C1ZA==
-X-Forwarded-Encrypted: i=1; AL+hErEWx/CH4Rwwb6/AEg8YfnNOPv3ZmYsfOafbJorDNh3artQ1MI9XURxJ5wE/Xajzhln1JzsVvviaq3k=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFY5IXWGBBQbaB1EiyItpjHLeDjFHqOT7Rb7PLMeUe4MY6XXUqr
-	erh1VuBX/FWHXkwphLtdN6ZSDcKKzrIzczqg/yo3C11mq7F5/rd9p0Wud5VlPcOqADI=
-X-Gm-Gg: AZFdTZcXBTIyHJku4UXznX/j1Uw+IFVgkLUE0cCVxOJ4PQ1l4LKebO6EzNissesZo2U
-	Ufj2WJObIBkIo9L6rYRdcFHwH0ZuWd5o5pWkofAyQeH2eXzhnf9hx0i6dpRjLQ4yyJ/eRuRET/O
-	U4/UHMJzqU/OC6qUpYVZZWWcTvZXZb026qDhuWApz47V+JJOvsdlV6FbcCvMQBED1ujJEEBc7kQ
-	VjlKDY01sE1vUuYD39c4bqJNz2SQyn0Kf/qYr/L3hrQAn/jhOHilHappUc5L+lJP0Uvx/C0BtTI
-	KjVTTXt/G6Mpm0cy6x1QkFXo2OCiz3U75CQxaR8PyZvVt/y4bqNrrrTi/YfKYK+FDk6zBfX4O9t
-	2rliBZS45NYPnKyf14/NfKz1yM9tt1Hw1yIe4RDyOW5EZ7CgVTX88Nrgk22c7Zqh9X1iB0F5Nvq
-	nn8W8RJk1Ss9CyjVmIU7p56sqiHUUqLqQ+sG8hiR3bMWnqD+ObFWByiIe3Th540D8o9hKsCL6hm
-	+CYtevB6MkeiWXbEZAHy1IxESm4cH5ZLCKFgimlX3dRmvrfQMQP0TGoy9nSu7mhGet0VON6rWY/
-	efQpiejiIHtceyNApH/KPwzFCj2gkuzwYdrq1tDf6s0l/eFfj4E=
-X-Received: by 2002:a05:7300:6da6:b0:38a:b193:6151 with SMTP id 5a478bee46e88-38ab1936342mr5068018eec.9.1797826988431;
-        Sun, 20 Dec 2026 20:23:08 -0800 (PST)
+        bh=HjYb+UqLrSH4oqkeJd26JIgw+luzvhgoQlnp2FYSVQQ=;
+        b=MZP/Cha3n+l7SRE3+sX+zXwwrm6cSdJOd2ffG78kH6WvlmOC9ap+fv+nJByIhrwok7
+         6IRLzvoqkouWJm1mER98qp5QbfLuZj9ZZ3VP5J2BKTowFyH3HBeqlsWCWelTcHchoiVh
+         ldufvkKyylnOLek/QiXgfkWYpFsSWGTAd+ZW5CMmyDNYkOAmTk29DhKfXf4nzp+AT+Yh
+         D420ZFvCe9p0BJX8L1uJd7t3+20ZAfFqUD1B75+0xLbMN8N0JYdrhio0Rfxq5F7mdQ5u
+         rrfzcuGrZAVdkz5sNk0O3xal3kz/5M/GEpI4CnGEXUE/zo+OXbNywdikr2kbqItVfv4A
+         ZolQ==
+X-Forwarded-Encrypted: i=1; AL+hErFlnTY/DESELB1/0aNC9HFo5Qzu7584Ket6qB4bDEzvnh4pdHXp5uXXO3hLDNz/H9HcPsVVdnwFlvs=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHMGfVnbVsl23FGuHOMqQUKpjh5Ynvo9tSSIyKs3UXRCzr03P6i
+	SSwRw5FkIzQ8pe+GKL4f1zH81y+NMvp5WBYwTaIzqaY/YPLYkbW9AGxs7twHavVdXDZRs3OjfIJ
+	C4MOh5gQ=
+X-Gm-Gg: AZFdTZfApkOyJ2MRaFJpgJ+6h2Lu6Fa/QZcwLI3H4Rla2YsXJOv6RPxSW6kIv3aE9j5
+	Rm+EwVLVuWDul6lgFE4r59N7HGzXwpKKUaPtQ2tT/M7rLfAvO+TzKTm064Cqi9tQEn8PZKFn2PG
+	tgc0a/Z2xBMxRH/V09lqFaHj1rnmj3FBwHu19D1MiFv5JmoNBrsoKlgy88zMTY89k6EWCRyd0tC
+	T6jtHucNXZVFkgHvdnFRqjCMbcAXV3dPEqkYMwbU9vbz0sQnSb/oSlI84t3mGAs9UjDh2Fv9FLA
+	+xvHuQYXj9eLBY9sm+S7tU9t2gG8T1NYbCaEIGt+/hcz2Wm1Hc7g3YFcwqAl368yykt14aEfyc6
+	qqOYyro3c4vsQmNfrxJcDnMp+kH/n+Wk60ed07bWCihicFkw9by63V7dok6+Yj/zXuUbV8fJAvZ
+	3D3JvjlYMvXhZCvYYSNnPAkT8QFEzGQAqILMQFE21SxFZq0yIomXHFDZ2HCQQb4XD2iRRxxgRwM
+	GQcVh+9EvvxUt8KoTnmnFmxVokx1Z25TfCBXXSRpqRaBKqi2h/d7fJa75oR1OIBEeCXz6odyRTp
+	BkfP4LEFO2t/ZXwBgusVk+NoICb0gsUUROQ3TUIX27i7BZH5Wsiq
+X-Received: by 2002:a05:7300:4354:b0:386:b0ea:327d with SMTP id 5a478bee46e88-38a9cfe6483mr8925559eec.5.1797829084620;
+        Sun, 20 Dec 2026 20:58:04 -0800 (PST)
 Received: from localhost ([122.172.87.76])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a9a363e7csm20587670eec.17.2026.12.20.20.23.07
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a99fea2bcsm20812073eec.3.2026.12.20.20.58.03
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 20 Dec 2026 20:23:07 -0800 (PST)
-Date: Mon, 21 Dec 2026 09:53:05 +0530
+        Sun, 20 Dec 2026 20:58:03 -0800 (PST)
+Date: Mon, 21 Dec 2026 10:28:01 +0530
 From: Viresh Kumar <viresh.kumar@linaro.org>
 To: Aditya Choudhury <mail@inferno0230.in>
 Cc: Bjorn Andersson <andersson@kernel.org>,
@@ -119,9 +120,10 @@ Cc: Bjorn Andersson <andersson@kernel.org>,
 	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 Subject: Re: [PATCH v3 14/23] dt-bindings: cpufreq: qcom-hw: document Camano
  CPUFREQ Hardware
-Message-ID: <ayipqeqQNUI4ANQJ@vireshk-B250M-D3H>
+Message-ID: <ayix2UJqNtlvZtYL@vireshk-B250M-D3H>
 References: <20261218-sm7550-soc-id-v1-v3-0-33971f121835@inferno0230.in>
  <20261218-sm7550-soc-id-v1-v3-14-33971f121835@inferno0230.in>
+ <ayipqeqQNUI4ANQJ@vireshk-B250M-D3H>
 X-Mailing-List: dmaengine@vger.kernel.org
 List-Id: <dmaengine.vger.kernel.org>
 List-Post: <mailto:dmaengine@vger.kernel.org>
@@ -133,18 +135,21 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261218-sm7550-soc-id-v1-v3-14-33971f121835@inferno0230.in>
+In-Reply-To: <ayipqeqQNUI4ANQJ@vireshk-B250M-D3H>
 
-On 18-12-26, 12:25, Aditya Choudhury wrote:
-> Document the CPUFREQ Hardware on the Camano SoC.
+On 21-12-26, 09:53, Viresh Kumar wrote:
+> On 18-12-26, 12:25, Aditya Choudhury wrote:
+> > Document the CPUFREQ Hardware on the Camano SoC.
+> > 
+> > Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+> > Signed-off-by: Aditya Choudhury <mail@inferno0230.in>
+> > ---
+> >  Documentation/devicetree/bindings/cpufreq/cpufreq-qcom-hw.yaml | 2 ++
+> >  1 file changed, 2 insertions(+)
 > 
-> Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-> Signed-off-by: Aditya Choudhury <mail@inferno0230.in>
-> ---
->  Documentation/devicetree/bindings/cpufreq/cpufreq-qcom-hw.yaml | 2 ++
->  1 file changed, 2 insertions(+)
+> Acked-by: Viresh Kumar <viresh.kumar@linaro.org>
 
-Acked-by: Viresh Kumar <viresh.kumar@linaro.org>
+Ignore that.. Applied now. Thanks.
 
 -- 
 viresh
