@@ -1,101 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797946509;
-	b=pOAshRUfEIRMEAXSQU70alAKtDzUvztTUMlavHQrQkLZFrwYDaQdpm0EUHi68ZvmgmQH
-	 kMjXD+4b7x6pi+VM+VVOUANpKTErUtYhuO5PMFYEZPgL7ih2Z4CjQ04GjSRGPx8oJwFEL
-	 ikGLZihsVs/B1RzL5kyhb1Jhjtk6MExc2FU6lGaVxddLeABzaa39wgzmBNDH+ppvpDc/1
-	 mFWTW9E3j4IuFHfkDzlT1bHfzx6SkwATpOzlacqBiodbEAiJk5LJMqV0VAObzP52La/Vs
-	 slvYHKkBMQ+KwA/LVUJKSZQ5ZEZ3SifQmeEduUnC1cHiVl7Ak8WKgfSy7giXUhZ0pJQ==
+	t=1797946648;
+	b=A0PTehjImaMhGtCPV7CDW39z3Vxqn2FNtcU98kdlYel5TTHg6hnctOKKOPyRUbbCRup2
+	 tkcaue0h7yk5mDJ32QIKyT1p08mdXtp2wfQcLIENYcpoL6dnr3NvjOxTK89un5LD/4AyU
+	 DVJ0qvb61qFlkpm8VQBAcjaPF48GkrvqfuC2loKFVKFIKX0OF3MPEIwkfBED2DS9oRag2
+	 znpo9JDvFaO14Qxvi0/bIdKBnvLHRk2V3TagJpeouk11LvjyxtjZCkpPBhph4nfcEaogM
+	 BZGDDHLkBzBnCVUs9fZBIVV9c7DZYOJrYR68CkO+ZWI8jqD3CBafMsHqF16jwhepJhg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797946509;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=MxmT5oNnKXaOaqRTqKwIoqC49TNiE5si+FogIk4fvj0=;
-	b=V9T5tkHX6AmD/h5tRFp5Ruv5Qhmt4NxxNHegsubfMAAr4AsO0f0AoXJRGTb+SaxHbywa
-	 xLjcCtimkIf8veDvTXA7iuLL7TI9pQp9yjNkMKInsjXZkT3UujQAolfiQ9shbguzq0iIo
-	 z2Vctk6bQms22m+NOLGbDPwGd6VLelme2fA+cXXQxIwum9ZWIPqBLMWURQLmSRLCxzBHr
-	 jWP30d9zwK3zYWArjYOXJc94ul61JcZJKdKN4g8T0rTZw74sRWo3/ZSO67MufvtC9zQpU
-	 G4lisRI6lZuiIWMMh4Bg7m0Z01+P0kl+rqGr4hnbTJvMgXgobAMrz839ig/9d0MY3rQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797946648;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=tMiPVXEkfBKQQqDgKDqlWBbUdSa7QRP1udGblUH76Gk=;
+	b=lIN1keLFikPiOlV4ZWiyRPJ0ZzS2d0EeCQHstwN5/Seonm3re6H8YGod/UPl4BVvLHwX
+	 3B/fsMcmZNzeR6SW2SKOF4cRIa8BbHPuj8D2il9mokVxn78gzvd6gw6CZ2Xm5Q0YlqHql
+	 eLH8HcdCU1hjUHXfT5ciIco5L8VaRnGvVupR6eZq9tlOQ7B8XFBOKechrzBF/L0RChELm
+	 gVV6qQ0nHJckwF2ezcaxVUTyZA4YhYb96Ll6ByJKnCNOrgwlcdnM/uhYYqWo0L5QplqL8
+	 8bM2AUPj/RbfyB6h2OW9zFDpWL2UZgx2bp+nyOfMcu4f0uAomu2sb6UDTca2glwSyRA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XtAnzgqb;
-	arc=none smtp.remote-ip=209.85.222.51
-Received: from mail-ua1-f51.google.com (mail-ua1-f51.google.com [209.85.222.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=mail.sdu.edu.cn;
+	spf=pass smtp.mailfrom=mail.sdu.edu.cn;
+	dkim=pass header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=bjbEG7Do;
+	arc=none smtp.remote-ip=101.71.155.101
+Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2FB7606A685
-	for <dmaengine@vger.kernel.org>; Tue, 22 Dec 2026 13:35:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C2FB7606A685
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79E2C606A336
+	for <dmaengine@vger.kernel.org>; Tue, 22 Dec 2026 13:37:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 79E2C606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=mail.sdu.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.sdu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XtAnzgqb
-Received: by mail-ua1-f51.google.com with SMTP id a1e0cc1a2514c-99e0082c434so121069241.3
-        for <dmaengine@vger.kernel.org>; Tue, 22 Dec 2026 05:35:08 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797946508; x=1798551308; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=MxmT5oNnKXaOaqRTqKwIoqC49TNiE5si+FogIk4fvj0=;
-        b=XtAnzgqbRnaKgfWhdYKvttE9tvBhggkRCVEYFBhV5BsErGICfKpXnryunMJUOLM6nm
-         P+hEbu75q63NMkjTxKoNM2PSbFWT6KGNycllmQaWlAVMB+zAwD2n7lGn4FBIapnxRCyJ
-         yJtf52vAleBsY2vFBEwCnqD6Y1KkLuUIVoX9slotAjKToMa7cOdd7q85YJxZSEl3HWi2
-         nxuj7JbxLldsORrBv2XOwEHoReFsk7pn+9QO8XCo6hz9k8Eb3y00frgxWrH1+zucd5Qy
-         xFTCO27ZmVh7zmf6+fCa+XXfYd0zEoNgKASIjCiY9uJW6Ji0XKFQ06kuKRkygz8S5cII
-         4XxA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797946508; x=1798551308;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=MxmT5oNnKXaOaqRTqKwIoqC49TNiE5si+FogIk4fvj0=;
-        b=DZOPtZWqFxMNP+hKS1FG/Iol+1f/j//HioESEpmseAnxp0UG4C6bRuAAEWcNQeux3u
-         rDEv7ioDW9SUi2QHWCl7daZygzllA6slZ5Ts8xxUSzopySv6kQ7A/SqWcgO/0NfEv3UF
-         V3ybu+qwdCEDmoPsblFrPa4O1POyduouVhk+hIkSfygbsa4htj1I8Snorr53AI6kJ+Xi
-         SB1BK56tzBK8wIHvfhg6k84nu6/ZWfaHEea/UnWpB5JSOTKESYqHpCOJVisY4Jgjm50k
-         jmvHi2YGvWCF7UziSTuyDVBnuA3aD+Mrv/rcfOQjdXxUlvn1Q5X4k880xAw0PEgLiLPm
-         XpBA==
-X-Forwarded-Encrypted: i=1; AL+hErH+z1ZvlagoVsKYf+9L26+56azCLAAN/4Z2A65zZsGZJYERy+/eyhULAbmRclbwnNVbpsNQXaN7n1Q=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFjWf2fsA3Vl8LoNmSvh2V4vw2vnXDYNMRoZJuJnZFH9jgUgK/P
-	T7CfA9mVcKDiJKG3A0KKFnL1Dk/c+8WS5XBbzK/AWHu1xq95x0rG+4ic
-X-Gm-Gg: AZFdTZcCFU+bUnRSYxTyW4BEXu+oDG+O6sfppJ97UBtlXWkgXvxr3O6PN3BYLEq/zH0
-	5Ocmc6zJrHeeAypLchCW5lI2jDgtGkbFcjmVE1IQceqQVep+1R2c/vNOrjIuJZfLBiKbHytiOp7
-	HVnJka/OFC6KqfjPhIVSFUsQDVTrDp07e1EvTfMnejsHlwv7ezpNxl2QClAbY7VCGynXILLaMCb
-	wKm4SY6wTvSCniEWGabufQvq1FBE/gvO5S+o+rujlrIIUH8nGiJVCai1fHOkj8m2EsADvHqF9YF
-	2uAiSzLbjccLkTR+ZK/tcrD7vEXeK6YLV4ST9sbKLVukZozck0RIL5oOtho5hGriFewHO6u2Fsc
-	NVV7ij4TSszxdolCJ4xS1xP3qiqrmoAnyF1Mr1yZlOoA5z4QenBgLuU8he7nHQUdCEQJtgKWlM/
-	tEI4cUQsNdFkDtAMD/q070UZlf4X4y5yhl3x3kyEF5r7dOzxvA9ZWEFQ3RlDF2UCm0YRuShEOOj
-	yKQYs4b1hz8MyWI86pTBEjxk5JF60tUkLiGtywZ6wm15K3vw00Zoe7qh8dTXvIjfzAxrVV3Lo3V
-	oBKq2MVCIXTyoo9dTiLdEjV3sha3k20EB03Y7sUUV4lLfoGWShQYU+XvDkE866biUbngJJpYx5V
-	mRQ3i4CsoDe3Ltgr1vT4cO2vMXIeTZav6RRG3O8X1CnpWrAEDVxaboVktVPKc4yk6O1XM7EdA+9
-	n2Yh4PTHauIQGHI55qHwVL0A0=
-X-Received: by 2002:a05:6102:6444:b0:79c:99ea:2c9a with SMTP id ada2fe7eead31-7ddbffe5806mr521180137.11.1797946507561;
-        Tue, 22 Dec 2026 05:35:07 -0800 (PST)
-Received: from kernel-test.us-east1-b.c.kerneles-bugger-518311.internal (218.176.24.34.bc.googleusercontent.com. [34.24.176.218])
-        by smtp.gmail.com with ESMTPSA id ada2fe7eead31-7dd908fb1b3sm3153205137.10.2026.12.22.05.35.06
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 05:35:07 -0800 (PST)
-From: David Maximiliano Hermitte <davemadmaxxx@gmail.com>
-To: kelvin.cao@microchip.com,
-	logang@deltatee.com,
-	vkoul@kernel.org
+	dkim=pass (1024-bit key, unprotected) header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=bjbEG7Do
+Received: from user.localdomain (unknown [223.80.110.101])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 71da8da5c;
+	Tue, 22 Dec 2026 21:37:15 +0800 (GMT+08:00)
+From: Tian Xuechen <202300460064@mail.sdu.edu.cn>
+To: vkoul@kernel.org
 Cc: Frank.Li@kernel.org,
-	george.ge@microchip.com,
-	Markus.Elfring@web.de,
+	florian.fainelli@broadcom.com,
+	bcm-kernel-feedback-list@broadcom.com,
+	ray.jui@broadcom.com,
+	scott.branden@broadcom.com,
 	dmaengine@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	David Maximiliano Hermitte <davemadmaxxx@gmail.com>
-Subject: [PATCH v4] dmaengine: switchtec_dma: check ioremap() return value
-Date: Tue, 22 Dec 2026 13:34:47 +0000
-Message-ID: <20261222133447.3504-1-davemadmaxxx@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <CADy8qZi_9=oL2Su_dpmWan-=sYz137OhzS3XbWBhPRRRUdscGA@mail.gmail.com>
-References: <CADy8qZi_9=oL2Su_dpmWan-=sYz137OhzS3XbWBhPRRRUdscGA@mail.gmail.com>
+	linux-rpi-kernel@lists.infradead.org,
+	linux-arm-kernel@lists.infradead.org,
+	dinghao.liu@sdu.edu.cn,
+	guoshanqing@sdu.edu.cn
+Subject: [PATCH v2] dmaengine: bcm2835: Use managed DMA registration APIs
+Date: Tue, 22 Dec 2026 21:37:15 +0800
+Message-Id: <20261222133715.3587181-1-202300460064@mail.sdu.edu.cn>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: dmaengine@vger.kernel.org
 List-Id: <dmaengine.vger.kernel.org>
 List-Post: <mailto:dmaengine@vger.kernel.org>
@@ -106,81 +62,110 @@ List-Owner: <mailto:dmaengine+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa29df8758f03a2kunmc0d905cf11c52d
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaTkkfVkIZGE8dGR9MQ0hNGlYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlJSUhVQ0tVSkpLVUpLSllXWRYaDxIVHRRZQVlPS0hVSktJQk
+	NDTFVKS0tVS1kG
+DKIM-Signature: a=rsa-sha256;
+	b=bjbEG7DoONRjctnxGczRNrn5BC4KRFMGqgodTm/jnxEz8V+Gn3SRhj4f212wtRZsW0dbYxj7FsE51OzQwGFJmO9iVlQ6Ua0AiydYPN1L+KKlXePtBXUrDRoN5NZuFMwPfJONLtBs99pmeFLky8Iq4aJCXGLkvbDD3ackzRffiyU=; s=default; c=relaxed/relaxed; d=mail.sdu.edu.cn; v=1;
+	bh=tMiPVXEkfBKQQqDgKDqlWBbUdSa7QRP1udGblUH76Gk=;
+	h=date:mime-version:subject:message-id:from;
 
-ioremap() can fail and return NULL. Accessing the device registers
-without checking its return value may cause a kernel fault.
+The BCM2835 driver leaves the OF DMA controller registered if DMA
+engine registration fails or the driver is unbound. A later lookup
+can then pass a stale pointer to bcm2835_dma_xlate().
 
-Return -ENOMEM on mapping failure and reuse the existing memory
-cleanup path without attempting to unmap an invalid address.
-Consolidate the -ENXIO error handling.
+Register the DMA engine before publishing the OF controller and use
+managed helpers for both. Install a cleanup action after allocating
+the channels so that devres removes the OF controller, unregisters
+the DMA engine and only then releases the channel resources and
+unmaps the zero page.
 
-Fixes: 30eba9df76ad ("dmaengine: switchtec-dma: Implement hardware initialization and cleanup")
-Signed-off-by: David Maximiliano Hermitte <davemadmaxxx@gmail.com>
+Fixes: 96286b576690 ("dmaengine: Add support for BCM2835")
+Signed-off-by: Tian Xuechen <202300460064@mail.sdu.edu.cn>
 ---
-Changes in v4:
-- Remove the blank line after ioremap().
-- Consolidate the -ENXIO error handling.
-- Keep the Fixes tag on a single line.
+Changes in v2:
+- Use managed registration helpers and drop the static analysis
+  paragraph as suggested by Frank Li.
+- Send the BCM2835 fix separately from the other two drivers in v1.
 
-Compile-tested on x86-64, Linux v7.4-rc4, with W=1.
-No runtime testing on Switchtec hardware.
+v1: https://lore.kernel.org/r/20261210115256.122293-2-202300460064@mail.sdu.edu.cn/
+Cross-built bcm2835-dma.o with arm64 defconfig and W=1.
+No hardware testing.
 
- drivers/dma/switchtec_dma.c | 15 +++++++++++----
- 1 file changed, 11 insertions(+), 4 deletions(-)
+ drivers/dma/bcm2835-dma.c | 37 ++++++++++++++-----------------------
+ 1 file changed, 14 insertions(+), 23 deletions(-)
 
-diff --git a/drivers/dma/switchtec_dma.c b/drivers/dma/switchtec_dma.c
-index a386c3a28..31c11c176 100644
---- a/drivers/dma/switchtec_dma.c
-+++ b/drivers/dma/switchtec_dma.c
-@@ -1262,6 +1262,10 @@ static int switchtec_dma_create(struct pci_dev *pdev)
- 
- 	swdma_dev->bar = ioremap(pci_resource_start(pdev, 0),
- 				 pci_resource_len(pdev, 0));
-+	if (!swdma_dev->bar) {
-+		rc = -ENOMEM;
-+		goto err_free;
-+	}
- 
- 	RCU_INIT_POINTER(swdma_dev->pdev, pdev);
- 
-@@ -1283,16 +1287,14 @@ static int switchtec_dma_create(struct pci_dev *pdev)
- 	chan_cnt = readl(swdma_dev->bar + SWITCHTEC_REG_CHAN_CNT);
- 	if (!chan_cnt) {
- 		pci_err(pdev, "No channel configured.\n");
--		rc = -ENXIO;
--		goto err_exit;
-+		goto err_enxio;
- 	}
- 
- 	chan_cnt = switchtec_dma_chans_enumerate(swdma_dev, pdev, chan_cnt);
- 	if (chan_cnt < 0) {
- 		pci_err(pdev, "Failed to enumerate dma channels: %d\n",
- 			chan_cnt);
--		rc = -ENXIO;
--		goto err_exit;
-+		goto err_enxio;
- 	}
- 
- 	swdma_dev->chan_cnt = chan_cnt;
-@@ -1329,6 +1331,10 @@ static int switchtec_dma_create(struct pci_dev *pdev)
- 
+diff --git a/drivers/dma/bcm2835-dma.c b/drivers/dma/bcm2835-dma.c
+index d41b0f6ec427..2c13000face1 100644
+--- a/drivers/dma/bcm2835-dma.c
++++ b/drivers/dma/bcm2835-dma.c
+@@ -822,8 +822,9 @@ static int bcm2835_dma_chan_init(struct bcm2835_dmadev *d, int chan_id,
  	return 0;
+ }
  
-+err_enxio:
-+	rc = -ENXIO;
-+	goto err_exit;
+-static void bcm2835_dma_free(struct bcm2835_dmadev *od)
++static void bcm2835_dma_free(void *data)
+ {
++	struct bcm2835_dmadev *od = data;
+ 	struct bcm2835_chan *c, *next;
+ 
+ 	list_for_each_entry_safe(c, next, &od->ddev.channels,
+@@ -999,20 +1000,19 @@ static int bcm2835_dma_probe(struct platform_device *pdev)
+ 
+ 	dev_dbg(&pdev->dev, "Initialized %i DMA channels\n", i);
+ 
+-	/* Device-tree DMA controller registration */
+-	rc = of_dma_controller_register(pdev->dev.of_node,
+-			bcm2835_dma_xlate, od);
+-	if (rc) {
+-		dev_err(&pdev->dev, "Failed to register DMA controller\n");
+-		goto err_no_dma;
+-	}
++	/* Release the channels after both registrations have been undone. */
++	rc = devm_add_action_or_reset(&pdev->dev, bcm2835_dma_free, od);
++	if (rc)
++		return rc;
+ 
+-	rc = dma_async_device_register(&od->ddev);
+-	if (rc) {
+-		dev_err(&pdev->dev,
+-			"Failed to register slave DMA engine device: %d\n", rc);
+-		goto err_no_dma;
+-	}
++	rc = dmaenginem_async_device_register(&od->ddev);
++	if (rc)
++		return dev_err_probe(&pdev->dev, rc, "Failed to register DMA engine\n");
 +
- err_chans_release_exit:
- 	switchtec_dma_chans_disable(pdev, swdma_dev);
- 	switchtec_dma_chans_release(pdev, swdma_dev);
-@@ -1339,6 +1345,7 @@ static int switchtec_dma_create(struct pci_dev *pdev)
- 		pci_free_irq(pdev, swdma_dev->chan_status_irq, swdma_dev);
++	rc = devm_of_dma_controller_register(&pdev->dev, pdev->dev.of_node,
++					     bcm2835_dma_xlate, od);
++	if (rc)
++		return dev_err_probe(&pdev->dev, rc, "Failed to register DMA controller\n");
  
- 	iounmap(swdma_dev->bar);
-+err_free:
- 	kfree(swdma_dev);
+ 	dev_dbg(&pdev->dev, "Load BCM2835 DMA engine driver\n");
+ 
+@@ -1023,17 +1023,8 @@ static int bcm2835_dma_probe(struct platform_device *pdev)
  	return rc;
  }
+ 
+-static void bcm2835_dma_remove(struct platform_device *pdev)
+-{
+-	struct bcm2835_dmadev *od = platform_get_drvdata(pdev);
+-
+-	dma_async_device_unregister(&od->ddev);
+-	bcm2835_dma_free(od);
+-}
+-
+ static struct platform_driver bcm2835_dma_driver = {
+ 	.probe	= bcm2835_dma_probe,
+-	.remove = bcm2835_dma_remove,
+ 	.driver = {
+ 		.name = "bcm2835-dma",
+ 		.of_match_table = of_match_ptr(bcm2835_dma_of_match),
+
+base-commit: 07aa4b02beee4a457f4d96b3a26d1a51faa2538f
 -- 
-2.43.0
+2.34.1
 
