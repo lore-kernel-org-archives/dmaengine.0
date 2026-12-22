@@ -1,122 +1,123 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=5.75.144.95
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797950619;
-	b=oyUpIOpsZW/cteJLUAHk0TwAQFc4viWDSCw0R7oIft4n+WNa5Gur0Gkn1wxtbZSlM8m/
-	 eefmOipn2OXQd75HQ+yrpJH5J85iT86HO8+TT6+z1dqFVvbioCU1o1GFyBPkn0jbLv5aC
-	 rZczHsWt2g+epxK3XAhTGQPTbP5croK4+XZ3YBcmo/HOxin4mN5B4R7w+iNuAhir9h1CB
-	 qKN4oZ0qZDVwpEG+6nSAyqU52bkqtm3eGyEc0z7J0s0rRWQylDqZSpvw6QUn1hcGzRqpz
-	 7nCsVsVF+nZ9FnhG5OpVypgurnb6A0cDJMOkljoKfupHfqKQzksAPeV4PKWAgxxOksg==
+	b=AgDXfTLcc80jwoxGcx1bg2nw69uUIzrp240aJKre41jLaW1NlJoyBed0C2ZJMpp6i6As
+	 CRfHK0IfHNk3jfDNrlfmlvTvnoFmRNt1kReWOLxJxkQ+bG/JT5hbBxeDIhXe9qnRnN1lz
+	 NAtTHEDO4X2wJuHPOPWfnI07ZEGmmOUpdPb047OlNFNT07JbBNXfsry+dz9Uf62v/oI/b
+	 DnriHsjZy6xFYcAk0bA8dxeNrqKXN/Lzk1lDcaAyA+DYu7f2Z4OId/5eJUEv4NWkl4dwt
+	 FwCK9JyriZoHs5Imt/7J3+wg4O3/PY0i7nnijvluir32OEow8ueQjof1oGjKWooyNag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797950619;
 	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:Message-Instance:
 	 DKIM2-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=kDw29isNbWYvL6+enS7i+y59/PXHFrMcifnPY94bpWY=;
-	b=nkmBmTEjXvxPLU+wpmf9KRFn1PaRyyAij7GwDbN6ZEuGdu8sQPqaiPJBWll8Qe585S/a
-	 Eabt7oFbHXc4vWm3U7BUj/Xwgmn/hZOKDBYByI/q3i8srGlzm7rLPsQCqLIK3F1FiLr9G
-	 uhHdmSLO8qVYhwx9LWlSfJMovwUi22bJc4D5jLoriyNvjW2DxBcMPvV8V4snDut/FMXA2
-	 8D+kfirxOFsCwZRhjdpGRF+ZB2gDaBrl28XumEcoqvUTS6gmemHTO5X4dhaiHGWQgfUUa
-	 gsn9SYpjZs+7/h4m8b+oJe2KMq2RfVHf+cmIaLtAj8OiekfuTLmj03vNxg+43DHSvMg==
+	bh=8QViUH28cRZ/NjwTnR7g2RPJ3X6DdFIMXCBpdVQgMV0=;
+	b=B2eyfdHEDseKL00mby1MeUaOHlmXodBNe6YXhX5DcZI/D0hdpJlIyGRxZvKo8H7lawOe
+	 vP65GiKyb7Gbwf5d7dw3z+A7fNuGgs240DZ6HIsM/GbGBo/568+LQ3vDJ4nMhQWA+Pm0A
+	 e9gtZO1UTASHiviIrj5j/UegB5cjXtgHI3hkQI1EAshceRt5ZxPaswWUHo/ysRY5/2b8T
+	 eBMndAgUf+T1I9B1NYpxeqCBZ9Xiw0ykS6Wga6JqM2h7ofI9Baw34S8VhG6FYYzemNl/O
+	 qDdw4B9bfef9Vp+KPSx8fKEGIs2WXvnazbXXNWQpKDQWeHD2MuW8NNj3R8PUTf/en5g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=mainlining.org;
 	spf=pass smtp.mailfrom=mainlining.org;
-	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=ed25519-sha256 header.s=v1-ed25519-20261206 header.b=XQAVIjFr;
-	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=rsa-sha256 header.s=v1-rsa-20261206 header.b=v2BBPJ3b;
+	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=ed25519-sha256 header.s=v1-ed25519-20261206 header.b=h+eJ0VPZ;
+	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=rsa-sha256 header.s=v1-rsa-20261206 header.b=uekh10jA;
 	arc=none smtp.remote-ip=5.75.144.95
 Received: from mail.mainlining.org (mail.mainlining.org [5.75.144.95])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6547260A3806;
-	Tue, 22 Dec 2026 14:43:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6547260A3806
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3805960A380D;
+	Tue, 22 Dec 2026 14:43:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3805960A380D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mainlining.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mainlining.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=ed25519-sha256 header.s=v1-ed25519-20261206 header.b=XQAVIjFr;
-	dkim=pass (2048-bit key) header.d=mainlining.org header.i=@mainlining.org header.a=rsa-sha256 header.s=v1-rsa-20261206 header.b=v2BBPJ3b
+	dkim=pass header.d=mainlining.org header.i=@mainlining.org header.a=ed25519-sha256 header.s=v1-ed25519-20261206 header.b=h+eJ0VPZ;
+	dkim=pass (2048-bit key) header.d=mainlining.org header.i=@mainlining.org header.a=rsa-sha256 header.s=v1-rsa-20261206 header.b=uekh10jA
 DKIM-Signature: v=1; a=ed25519-sha256; s=v1-ed25519-20261206; d=mainlining.org; c=relaxed/relaxed; r=y;
-	h=To:Message-Id:Subject:Date:From; t=1797950609; bh=kDw29isNbWYvL6+enS7i+y5
-	9/PXHFrMcifnPY94bpWY=; b=XQAVIjFrSuCdYsK2kRj2EeSPmrs/h7nn7tt3/3reCbPASOahQr
-	6w4w7EJ4QG1qSVaXg9DuIwZeHP2ucLZHyACw==;
+	h=To:Message-Id:Subject:Date:From; t=1797950605; bh=8QViUH28cRZ/NjwTnR7g2RP
+	J3X6DdFIMXCBpdVQgMV0=; b=h+eJ0VPZ/UCJ9AjwqYM64f6+KVou1ow81+jHm2nrzHZ4+npB6t
+	8f31JGgMT0xIjW6eSff/WPexC5IXelPZ+TAw==;
 DKIM-Signature: v=1; a=rsa-sha256; s=v1-rsa-20261206; d=mainlining.org; c=relaxed/relaxed; r=y;
-	h=To:Message-Id:Subject:Date:From; t=1797950609; bh=kDw29isNbWYvL6+enS7i+y5
-	9/PXHFrMcifnPY94bpWY=; b=v2BBPJ3bvJ8iM0IVfog84oBEjjHBiJJB7N7L9GDPZCJkQkKzip
-	xW+UJsTd9flehJ1y/ZbRfsXjmGemr+ZLuQQUzl1Uvi67rmEUODkzbnyD3Gk+nHTFcrA3MpFq8uZ
-	BuYtf5Q2paOnPHGWq61yjVn0l5CJtgdaWcj9AtutULPcXkVkS86CaR07CH4oSy5ol/f8tvkpqdD
-	A5MiXZO+AFF1sXY/+M7z7cE/T+w8v8jNMBF0MSxUPq1U1Jkmb2E8u602sb3FARhRE9bb2FEDBaS
-	poO2165FPZw3BsX77sb1ZucZiv1NykOFOFtdjQkT/axB1CDUFBU+XC82rMNOHAlabng==;
-Message-Instance: m=1; h=sha256:ZBiVRZtTUDAFh4UeuihkyaUxJTWiN3apkgEBX4HG
-	8AI=:/olUgq8rl4HCfelY7DgGbVYvwmhj2fDSb47AfSPvhLU=;
-DKIM2-Signature: i=1; m=1; t=1797950609; d=mainlining.org; mf=PHNldG90YXVA
-	bWFpbmxpbmluZy5vcmc+; rt=PGRhdmVtQGRhdmVtbG9mdC5uZXQ+,PHNpcmVlc2hrb2RhbGkx
-	QGdtYWlsLmNvbT4=,PHJvc3RlZHRAZ29vZG1pcy5vcmc+,PGFiZWx2ZXNhQGtlcm5lbC5vcmc+,
-	PGFncm9zc0BrZXJuZWwub3JnPg==,PGFuZGVyc3NvbkBrZXJuZWwub3JnPg==,PGNscmt3bGxt
-	c0BrZXJuZWwub3JnPg==,PGNvbm9yK2R0QGtlcm5lbC5vcmc+,PGVkdW1hemV0QGtlcm5lbC5v
-	cmc+,PGVsZGVyQGtlcm5lbC5vcmc+,PEZyYW5rLkxpQGtlcm5lbC5vcmc+,PGtvbnJhZHliY2lv
-	QGtlcm5lbC5vcmc+,PGtyemsrZHRAa2VybmVsLm9yZz4=,PGt1YmFAa2VybmVsLm9yZz4=,PHJv
-	YmhAa2VybmVsLm9yZz4=,PHZrb3VsQGtlcm5lbC5vcmc+,PGJpZ2Vhc3lAbGludXRyb25peC5k
-	ZT4=,PGxpbnV4LXJ0LWRldmVsQGxpc3RzLmxpbnV4LmRldj4=,PGFuZHJldytuZXRkZXZAbHVu
-	bi5jaD4=,PHBhYmVuaUByZWRoYXQuY29tPg==,PGRldmljZXRyZWVAdmdlci5rZXJuZWwub3Jn
-	Pg==,PGRtYWVuZ2luZUB2Z2VyLmtlcm5lbC5vcmc+,PGxpbnV4LWFybS1tc21Admdlci5rZXJu
-	ZWwub3JnPg==,PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+,PG5ldGRldkB2Z2VyLmtl
-	cm5lbC5vcmc+; s=v2-ed25519-20261206:ed25519-sha256:90lGIf5J7Ov3vGfpNYZxwgXN
-	jA6YtD+4cIemPNfMbOvk310FZdtCtrOej6Kp8hgmwG2JdWjXicuw4/HjsyDRCg==|
-	v2-mldsa44-20261206:mldsa44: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
-	AAAAAAAAABEgKTU=|v2-rsa-20261206:rsa-sha256:Lri7/nm7mK4lJ6zVv8x2p4xX5GUd
-	LtWnZYe0mYFQP3e9lQJmZjBimVo8eS3bm71k04pr8kWtyYf+ZGt1cb7c7Yznmy7HHizP8xPp
-	9R4ptpBU0E2fiuZJjNzcXexbL854ykRKpGkMCR4akTlhG9H9gthr9M5thz+JDtp1LnyEHFzc
-	F7aUoXgjoqM0ZbCvQFQ3oj/w9k9rfJhuenhr42r5/ynVIZmo5k8ULRJpLfRRSMs4tpBYJnkY
-	bFR8gawAc/q+KJsxXCzHk2dHD5oUPoSZu4w6QckRPaepA+k4cnTFcNGehXmbjJ3h87jrgM0p
-	43nJ0W2sstJJDNV0FDbd9xcAaw==;
+	h=To:Message-Id:Subject:Date:From; t=1797950605; bh=8QViUH28cRZ/NjwTnR7g2RP
+	J3X6DdFIMXCBpdVQgMV0=; b=uekh10jA27dpa8ZBuJS4B1lPT7KXCkFu2fn/qTUWXix35M7E0W
+	hSBCFxtJ4wEBgCTy2dxgh4q0RY9ecWM1FZuDvuhJ4D5Ml4Rja3g3ay0vNojufw0EnQ8kRdTcOdm
+	LYsroI9Yosneoxq3aZQ1MguIFT+pm+Lc7/6LnzfWbDXq42HB2fBCcfCQfK8B7OlP6ckam4ma5sw
+	KYtpDVEbCWUagrxWtSnlRoWK8P+6ps97/mwKZ7FDuRMMdxXNgQcBVStLtmGy+mYjj8z1dibX7C7
+	/KPnG7ZdstIEDIGiZXSy1gxbgQjsURJ8P5pzPl5z+x4rzlaIpvk6VShZBmRgrjN4PWA==;
+Message-Instance: m=1; h=sha256:2BImN/WTAhiM7ZdrKrhO8PIbiK1c4JyYAboA22H2
+	moA=:/AAESSOG9EITdUxG9XiKzEx8WjP+jcO+97PE26RAIZ0=;
+DKIM2-Signature: i=1; m=1; t=1797950605; d=mainlining.org; mf=PHNldG90YXVA
+	bWFpbmxpbmluZy5vcmc+; rt=PGRhdmVtQGRhdmVtbG9mdC5uZXQ+,PHJvc3RlZHRAZ29vZG1p
+	cy5vcmc+,PGFiZWx2ZXNhQGtlcm5lbC5vcmc+,PGFncm9zc0BrZXJuZWwub3JnPg==,PGFuZGVy
+	c3NvbkBrZXJuZWwub3JnPg==,PGNscmt3bGxtc0BrZXJuZWwub3JnPg==,PGNvbm9yK2R0QGtl
+	cm5lbC5vcmc+,PGVkdW1hemV0QGtlcm5lbC5vcmc+,PGVsZGVyQGtlcm5lbC5vcmc+,PEZyYW5r
+	LkxpQGtlcm5lbC5vcmc+,PGtvbnJhZHliY2lvQGtlcm5lbC5vcmc+,PGtyemsrZHRAa2VybmVs
+	Lm9yZz4=,PGt1YmFAa2VybmVsLm9yZz4=,PHJvYmhAa2VybmVsLm9yZz4=,PHZrb3VsQGtlcm5l
+	bC5vcmc+,PGJpZ2Vhc3lAbGludXRyb25peC5kZT4=,PGxpbnV4LXJ0LWRldmVsQGxpc3RzLmxp
+	bnV4LmRldj4=,PGFuZHJldytuZXRkZXZAbHVubi5jaD4=,PHNldG90YXVAbWFpbmxpbmluZy5v
+	cmc+,PHBhYmVuaUByZWRoYXQuY29tPg==,PGRldmljZXRyZWVAdmdlci5rZXJuZWwub3JnPg==,
+	PGRtYWVuZ2luZUB2Z2VyLmtlcm5lbC5vcmc+,PGxpbnV4LWFybS1tc21Admdlci5rZXJuZWwu
+	b3JnPg==,PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+,PG5ldGRldkB2Z2VyLmtlcm5l
+	bC5vcmc+; s=v2-ed25519-20261206:ed25519-sha256:04JDLnOyUCgVXd4hBuWh5iSnMu5E
+	pTYqGy1uQWWulzY5pEVuaYaNFb7yXbZcxmNoLbAl0Kdq1Azk2xdzIm7yCg==|
+	v2-mldsa44-20261206:mldsa44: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
+	AAAAAAAAABEnMUI=|v2-rsa-20261206:rsa-sha256:XZcOafGyj3kFZzQfvYFlsQEXhu0j
+	ogIfVlW7qHsvi8K/+aW2pzKxt2rsXEirqJLIe5t3EX570/mrL+2vxiHqTt9VA155c04U+wd/
+	4EwB7/pBu6A+qekJ7XQgyfuJVvIwiuQAJ+QmhqWBIYd9Db/V/BvzL8OSG25IOtqlHB6Ox5No
+	afhQHY+TqselctnXbRhcjCo6ZPBhWu5fA3M+lXVYosSBs9wUA5aBiLObIEW//+7Um1CZcLZ7
+	aori8triBrAKcVaygTnnKPaGdQRnfZ5HL79Cocy25X90+Y1gzExzJSUB6FMRcB73fn/w9KtL
+	X2tlx23BXUvgX2OQ26sxfEgT5A==;
 From: Nickolay Goppen <setotau@mainlining.org>
-Date: Tue, 22 Dec 2026 17:43:23 +0300
-Subject: [PATCH v4 09/16] net: ipa: add support for IPA v2.x endpoints
+Date: Tue, 22 Dec 2026 17:43:20 +0300
+Subject: [PATCH v4 06/16] dmaengine: qcom: bam_dma: implement
+ device_synchronize
 X-Mailing-List: dmaengine@vger.kernel.org
 List-Id: <dmaengine.vger.kernel.org>
 List-Post: <mailto:dmaengine@vger.kernel.org>
@@ -128,7 +129,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261222-qcom-ipa2-support-v4-9-ac7b6601260d@mainlining.org>
+Message-Id: <20261222-qcom-ipa2-support-v4-6-ac7b6601260d@mainlining.org>
 References: <20261222-qcom-ipa2-support-v4-0-ac7b6601260d@mainlining.org>
 In-Reply-To: <20261222-qcom-ipa2-support-v4-0-ac7b6601260d@mainlining.org>
 To: Alex Elder <elder@kernel.org>, Andrew Lunn <andrew+netdev@lunn.ch>, 
@@ -144,449 +145,70 @@ To: Alex Elder <elder@kernel.org>, Andrew Lunn <andrew+netdev@lunn.ch>,
 Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
  linux-arm-msm@vger.kernel.org, dmaengine@vger.kernel.org, 
  devicetree@vger.kernel.org, Nickolay Goppen <setotau@mainlining.org>, 
- linux-rt-devel@lists.linux.dev, Sireesh Kodali <sireeshkodali1@gmail.com>
+ linux-rt-devel@lists.linux.dev
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797950597; l=17456;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797950597; l=2236;
  i=setotau@mainlining.org; s=20250815; h=from:subject:message-id;
- bh=/olUgq8rl4HCfelY7DgGbVYvwmhj2fDSb47AfSPvhLU=;
- b=oj8lDU0QbAkNTAnyjDqZgR691YdXtY3BzcaoHhCLJ541VmvJyGE49PSrU7LNiU3Cmhb+nHbPp
- t0Vmg4CIZTQCDH5oit4sKuq0IVdsCAfCL5ZfnvXyju6k/b+cBWB8j89
+ bh=/AAESSOG9EITdUxG9XiKzEx8WjP+jcO+97PE26RAIZ0=;
+ b=ys+wZa3LJ+WKI3zuZ6VwF4EGBEGfRiVtKsZEtEB8rO9Dq1/M7q4p1jEoVV0lz39Ib6C13uBCV
+ oUo9aXCynyrDMRExtXjm4x6K7PmuIuL2xqLY8h4pLepyjfRbzLAH7Bi
 X-Developer-Key: i=setotau@mainlining.org; a=ed25519;
  pk=Og7YO6LfW+M2QfcJfjaUaXc8oOr5zoK8+4AtX5ICr4o=
 
-IPA v2.x endpoints are largely the same as the endpoints on later
-versions.  The status structure layout, the aggregation machinery, and
-several register programming details differ, so add the v2.x handling:
+The dmaengine core documents that dmaengine_terminate_sync()
+guarantees that all of a channel's completion callbacks have finished
+running when it returns.  virt-dma runs those callbacks in a
+per-channel tasklet, and bam_dma neither drains the tasklet on
+termination nor implements device_synchronize, so the guarantee is
+silently void for BAM: a client that frees memory referenced by its
+callbacks after terminating can be raced by a still-running tasklet.
 
-- Status decoding: the v2.x status words place the filter fields in
-  word 3, the router/NAT fields in word 6, the full 32-bit time of day
-  in word 5, and the 48-bit tag in word 3 bits 16-31 plus word 4;
-  there is no sequence number, and a routing rule miss is reported as
-  rule index 0xff.  Status parsing gains v2.x sanity checks: an
-  invalid RX status length stops parsing with an error, and a trailing
-  status-sized block is treated as padding rather than a packet;
-  ipa_status_format_packet() interprets the v2.x opcode values (small
-  integers) rather than the v3+ bitmask values.
+Wire vchan_synchronize() up as the driver's device_synchronize
+callback, which kills the channel's tasklet (and frees its terminated
+cyclic descriptor).  Clients that terminate a channel before
+releasing it now get the documented behavior: no completion callback
+can run after dmaengine_terminate_sync() returns.
 
-- Tagged transfers: v2.x signals a valid tag with a status mask bit;
-  the IPA tag process stores IPA_COOKIE in the tag to mark pipeline
-  synchronization, and v2.6L firmware tags ordinary WAN downlink data,
-  which must be delivered rather than dropped.
+The IPA BAM DMA transport relies on this guarantee when it frees its
+transaction pools after terminating a channel.
 
-- Aggregation: the suspend workaround and the special RX reset sequence
-  apply to GSI hardware only (the v2.x register tables have no
-  aggregation state registers); modem pause is not supported on v2.x.
-
-- Filter map: IPA v2.x uses a fixed filter map (0x1fffff) rather
-  than one derived from the endpoint data.
-
-- Register programming: in BASIC mode the v2.x ENDP_INIT_MODE
-  destination pipe is the fallback for packets matching no rule (route
-  them to the AP LAN consumer); the default route sends fragments to
-  the AP's modem TX pipe and does not retain the header; NAT,
-  resource group, and sequence number initialization are skipped;
-  endpoint reset just resets the BAM pipe.
-
-While at it, fix the endpoint count computation in ipa_endpoint_init(): a
-zero maximum from ipa_endpoint_max() means the endpoint data was
-rejected, but adding one to it produced a bogus endpoint_count of 1
-that passed the zero check, letting the driver silently continue
-with a nonsense endpoint set.  Check the maximum directly and fail
-with -EINVAL instead.
-
-Co-developed-by: Sireesh Kodali <sireeshkodali1@gmail.com>
-Signed-off-by: Sireesh Kodali <sireeshkodali1@gmail.com>
 Signed-off-by: Nickolay Goppen <setotau@mainlining.org>
 ---
- drivers/net/ipa/ipa_endpoint.c | 193 +++++++++++++++++++++++++++++++++++++----
- 1 file changed, 175 insertions(+), 18 deletions(-)
+ drivers/dma/qcom/bam_dma.c | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
 
-diff --git a/drivers/net/ipa/ipa_endpoint.c b/drivers/net/ipa/ipa_endpoint.c
-index dea536ccc953..76d1613afbce 100644
---- a/drivers/net/ipa/ipa_endpoint.c
-+++ b/drivers/net/ipa/ipa_endpoint.c
-@@ -84,6 +84,13 @@ enum ipa_status_mask {
- 	IPA_STATUS_MASK_BYTE_LIMIT		= BIT(15),
- };
+diff --git a/drivers/dma/qcom/bam_dma.c b/drivers/dma/qcom/bam_dma.c
+index 22d45e5774e0..164fa2c18b73 100644
+--- a/drivers/dma/qcom/bam_dma.c
++++ b/drivers/dma/qcom/bam_dma.c
+@@ -1199,6 +1199,19 @@ static enum dma_status bam_tx_status(struct dma_chan *chan, dma_cookie_t cookie,
+ 	return ret;
+ }
  
-+/* Cookie stored in the status tag_f_2 field by the IPA tag process
-+ * (IPA_IP_PACKET_TAG_STATUS command).  The tag process is used to
-+ * flush/synchronize the IPA pipeline, and its status packets carry
-+ * this cookie in the 48-bit tag.
++/*
++ * The dmaengine core guarantees that dmaengine_terminate_sync() does not
++ * return until the channel's completion callbacks have finished running.
++ * virt-dma runs those callbacks in the channel's tasklet, so synchronize
++ * it here.
 + */
-+#define IPA_COOKIE				0x57831603
-+
- /* Special IPA filter/router rule field value indicating "rule miss" */
- #define IPA_STATUS_RULE_MISS	0x3ff	/* 10-bit filter/router rule fields */
- 
-@@ -156,46 +163,86 @@ static u32 ipa_status_extract(struct ipa *ipa, const void *data,
- 	case STATUS_FILTER_LOCAL:
- 		return le32_get_bits(word[3], GENMASK(0, 0));
- 	case STATUS_FILTER_HASH:
-+		if (version <= IPA_VERSION_2_6L)
-+			return 0;	/* Not present on IPA v2.x */
- 		return le32_get_bits(word[3], GENMASK(1, 1));
- 	case STATUS_FILTER_GLOBAL:
-+		if (version <= IPA_VERSION_2_6L)
-+			return le32_get_bits(word[3], GENMASK(1, 1));
- 		return le32_get_bits(word[3], GENMASK(2, 2));
- 	case STATUS_FILTER_RETAIN:
-+		if (version <= IPA_VERSION_2_6L)
-+			return le32_get_bits(word[3], GENMASK(7, 7));
- 		return le32_get_bits(word[3], GENMASK(3, 3));
- 	case STATUS_FILTER_RULE_INDEX:
-+		if (version <= IPA_VERSION_2_6L)
-+			return le32_get_bits(word[3], GENMASK(15, 8));
- 		return le32_get_bits(word[3], GENMASK(13, 4));
- 	/* ROUTER_TABLE is in word 3, bits 14-21 (IPA v5.0+) */
- 	case STATUS_ROUTER_LOCAL:
-+		if (version <= IPA_VERSION_2_6L)
-+			return le32_get_bits(word[6], GENMASK(16, 16));
- 		if (version < IPA_VERSION_5_0)
- 			return le32_get_bits(word[3], GENMASK(14, 14));
- 		return le32_get_bits(word[1], GENMASK(27, 27));
- 	case STATUS_ROUTER_HASH:
-+		if (version <= IPA_VERSION_2_6L)
-+			return 0;	/* Not present on IPA v2.x */
- 		if (version < IPA_VERSION_5_0)
- 			return le32_get_bits(word[3], GENMASK(15, 15));
- 		return le32_get_bits(word[1], GENMASK(28, 28));
- 	case STATUS_UCP:
-+		if (version <= IPA_VERSION_2_6L)
-+			return le32_get_bits(word[6], GENMASK(23, 23));
- 		if (version < IPA_VERSION_5_0)
- 			return le32_get_bits(word[3], GENMASK(16, 16));
- 		return le32_get_bits(word[7], GENMASK(31, 31));
- 	case STATUS_ROUTER_TABLE:
-+		if (version <= IPA_VERSION_2_6L)
-+			return le32_get_bits(word[6], GENMASK(21, 17));
- 		if (version < IPA_VERSION_5_0)
- 			return le32_get_bits(word[3], GENMASK(21, 17));
- 		return le32_get_bits(word[3], GENMASK(21, 14));
- 	case STATUS_ROUTER_RULE_INDEX:
-+		if (version <= IPA_VERSION_2_6L)
-+			return le32_get_bits(word[6], GENMASK(31, 24));
- 		return le32_get_bits(word[3], GENMASK(31, 22));
- 	case STATUS_NAT_HIT:
-+		if (version <= IPA_VERSION_2_6L)
-+			return le32_get_bits(word[6], GENMASK(0, 0));
- 		return le32_get_bits(word[4], GENMASK(0, 0));
- 	case STATUS_NAT_INDEX:
-+		if (version <= IPA_VERSION_2_6L)
-+			return le32_get_bits(word[6], GENMASK(13, 1));
- 		return le32_get_bits(word[4], GENMASK(13, 1));
- 	case STATUS_NAT_TYPE:
-+		if (version <= IPA_VERSION_2_6L)
-+			return le32_get_bits(word[6], GENMASK(15, 14));
- 		return le32_get_bits(word[4], GENMASK(15, 14));
- 	case STATUS_TAG_LOW32:
-+		/* IPA v2.x: the 48-bit tag is tag_f_2 (word 4, the high
-+		 * 32 bits, which carries the cookie) plus tag_f_1 (word 3
-+		 * bits 31:16, the low 16 bits).  This is not the v3+ tag
-+		 * split shifted one word earlier: v2.x uses words 5 and 6
-+		 * for entirely different fields (time of day; router and
-+		 * NAT), so the tag placement is specific to v2.x hardware.
-+		 */
-+		if (version <= IPA_VERSION_2_6L)
-+			return (le32_get_bits(word[4], GENMASK(15, 0)) << 16) |
-+				le32_get_bits(word[3], GENMASK(31, 16));
- 		return le32_get_bits(word[4], GENMASK(31, 16)) |
- 			(le32_get_bits(word[5], GENMASK(15, 0)) << 16);
- 	case STATUS_TAG_HIGH16:
-+		if (version <= IPA_VERSION_2_6L)
-+			return le32_get_bits(word[4], GENMASK(31, 16));
- 		return le32_get_bits(word[5], GENMASK(31, 16));
- 	case STATUS_SEQUENCE:
-+		if (version <= IPA_VERSION_2_6L)
-+			return 0;	/* Not present on IPA v2.x */
- 		return le32_get_bits(word[6], GENMASK(7, 0));
- 	case STATUS_TIME_OF_DAY:
-+		if (version <= IPA_VERSION_2_6L)
-+			return le32_to_cpu(word[5]);
- 		return le32_get_bits(word[6], GENMASK(31, 8));
- 	case STATUS_HEADER_LOCAL:
- 		return le32_get_bits(word[7], GENMASK(0, 0));
-@@ -534,6 +581,13 @@ static void ipa_endpoint_suspend_aggr(struct ipa_endpoint *endpoint)
- {
- 	struct ipa *ipa = endpoint->ipa;
- 
-+	/* The aggregation suspend workaround applies to GSI hardware
-+	 * only; IPA v2.x (BAM) register tables have no aggregation
-+	 * state registers.
-+	 */
-+	if (!IPA_HAS_GSI(ipa->version))
-+		return;
-+
- 	if (!endpoint->config.aggregation)
- 		return;
- 
-@@ -579,6 +633,10 @@ void ipa_endpoint_modem_pause_all(struct ipa *ipa, bool enable)
- {
- 	u32 endpoint_id = 0;
- 
-+	/* Pausing is not supported on IPA v2.6L */
-+	if (ipa->version <= IPA_VERSION_2_6L)
-+		return;
-+
- 	while (endpoint_id < ipa->endpoint_count) {
- 		struct ipa_endpoint *endpoint = &ipa->endpoint[endpoint_id++];
- 
-@@ -942,7 +1000,17 @@ static void ipa_endpoint_init_mode(struct ipa_endpoint *endpoint)
- 		val = reg_encode(reg, ENDP_MODE, IPA_DMA);
- 		val |= reg_encode(reg, DEST_PIPE_INDEX, dma_endpoint_id);
- 	} else {
-+		/* In BASIC mode DEST_PIPE_INDEX is the fallback destination
-+		 * used when no filter or routing rule matches.  Stock routes
-+		 * these to the AP LAN consumer (endpoint 2); see ipa2-lite's
-+		 * REG_IPA_EP_MODE and downstream ipa2_cfg_ep_mode().
-+		 */
- 		val = reg_encode(reg, ENDP_MODE, IPA_BASIC);
-+		if (ipa->version <= IPA_VERSION_2_6L) {
-+			u32 lan_rx_id = ipa->name_map[IPA_ENDPOINT_AP_LAN_RX]->endpoint_id;
-+
-+			val |= reg_encode(reg, DEST_PIPE_INDEX, lan_rx_id);
-+		}
- 	}
- 	/* All other bits unspecified (and 0) */
- 
-@@ -1407,7 +1475,8 @@ static void ipa_endpoint_replenish_enable(struct ipa_endpoint *endpoint)
- 	set_bit(IPA_REPLENISH_ENABLED, endpoint->replenish_flags);
- 
- 	/* Start replenishing if hardware currently has no buffers */
--	if (gsi_channel_trans_idle(&endpoint->ipa->dma_subsys, endpoint->channel_id))
-+	if (gsi_channel_trans_idle(&endpoint->ipa->dma_subsys,
-+				   endpoint->channel_id))
- 		ipa_endpoint_replenish(endpoint);
- }
- 
-@@ -1473,8 +1542,21 @@ static bool ipa_endpoint_skb_build(struct ipa_endpoint *endpoint,
-  /* The format of an IPA packet status structure is the same for several
-   * status types (opcodes).  Other types aren't currently supported.
-  */
--static bool ipa_status_format_packet(enum ipa_status_opcode opcode)
--{
-+static bool ipa_status_format_packet(struct ipa *ipa, u32 opcode)
++static void bam_dma_synchronize(struct dma_chan *chan)
 +{
-+	if (ipa->version <= IPA_VERSION_2_6L) {
-+		/* IPA v2.x uses enum values, not the v3+ bitmask values. */
-+		switch (opcode) {
-+		case 0:	/* packet */
-+		case 2:	/* dropped */
-+		case 3:	/* suspended */
-+		case 6:	/* packet, second pass */
-+			return true;
-+		default:
-+			return false;
-+		}
-+	}
++	struct bam_chan *bchan = to_bam_chan(chan);
 +
- 	switch (opcode) {
- 	case IPA_STATUS_OPCODE_PACKET:
- 	case IPA_STATUS_OPCODE_DROPPED_PACKET:
-@@ -1494,7 +1576,7 @@ ipa_endpoint_status_skip(struct ipa_endpoint *endpoint, const void *data)
- 	u32 endpoint_id;
- 
- 	opcode = ipa_status_extract(ipa, data, STATUS_OPCODE);
--	if (!ipa_status_format_packet(opcode))
-+	if (!ipa_status_format_packet(ipa, opcode))
- 		return true;
- 
- 	endpoint_id = ipa_status_extract(ipa, data, STATUS_DST_ENDPOINT);
-@@ -1513,8 +1595,12 @@ ipa_endpoint_status_tag_valid(struct ipa_endpoint *endpoint, const void *data)
- 	u32 endpoint_id;
- 
- 	status_mask = ipa_status_extract(ipa, data, STATUS_MASK);
--	if (!status_mask)
-+	if (ipa->version <= IPA_VERSION_2_6L) {
-+		if (!(status_mask & IPA_STATUS_MASK_TAG_VALID))
-+			return false;	/* No valid tag */
-+	} else if (!status_mask) {
- 		return false;	/* No valid tag */
-+	}
- 
- 	/* The status contains a valid tag.  We know the packet was sent to
- 	 * this endpoint (already verified by ipa_endpoint_status_skip()).
-@@ -1525,6 +1611,35 @@ ipa_endpoint_status_tag_valid(struct ipa_endpoint *endpoint, const void *data)
- 	command_endpoint = ipa->name_map[IPA_ENDPOINT_AP_COMMAND_TX];
- 	if (endpoint_id == command_endpoint->endpoint_id) {
- 		complete(&ipa->completion);
-+	} else if (ipa->version <= IPA_VERSION_2_6L) {
-+		u32 tag_low32;
-+		u32 tag_high16;
++	vchan_synchronize(&bchan->vc);
++}
 +
-+		tag_low32 = ipa_status_extract(ipa, data, STATUS_TAG_LOW32);
-+		tag_high16 = ipa_status_extract(ipa, data, STATUS_TAG_HIGH16);
-+
-+		/* The IPA tag process (IPA_IP_PACKET_TAG_STATUS) stores
-+		 * IPA_COOKIE in tag_f_2, the high 32 bits of the 48-bit
-+		 * tag.  Such a status is a pipeline flush/synchronization
-+		 * marker, not an unexpected packet: consume it without
-+		 * treating it as an error.
-+		 */
-+		if (tag_high16 == (IPA_COOKIE >> 16) &&
-+		    (tag_low32 >> 16) == (IPA_COOKIE & 0xffff)) {
-+			dev_dbg(ipa->dev,
-+				"IPA tag process status from endpoint %u\n",
-+				endpoint_id);
-+			return true;	/* pipeline sync marker, drop it */
-+		}
-+
-+		/* IPA v2.6L firmware tags ordinary WAN downlink data with a
-+		 * non-cookie tag.  Dropping those packets leaves the modem
-+		 * netdev with RX == 0 even though the downlink arrives.
-+		 */
-+		dev_dbg_ratelimited(ipa->dev,
-+				    "tagged data from endpoint %u, delivering\n",
-+				    endpoint_id);
-+		return false;
- 	} else {
- 		dev_err(ipa->dev, "unexpected tagged packet from endpoint %u\n",
- 			endpoint_id);
-@@ -1552,8 +1667,11 @@ ipa_endpoint_status_drop(struct ipa_endpoint *endpoint, const void *data)
+ /**
+  * bam_apply_new_config
+  * @bchan: bam dma channel
+@@ -1568,6 +1581,7 @@ static int bam_dma_probe(struct platform_device *pdev)
+ 	bdev->common.device_terminate_all = bam_dma_terminate_all;
+ 	bdev->common.device_issue_pending = bam_issue_pending;
+ 	bdev->common.device_tx_status = bam_tx_status;
++	bdev->common.device_synchronize = bam_dma_synchronize;
+ 	bdev->common.dev = bdev->dev;
  
- 	/* Drop the packet if it fails to match a routing rule; otherwise no */
- 	rule = ipa_status_extract(ipa, data, STATUS_ROUTER_RULE_INDEX);
-+	if (rule == (ipa->version <= IPA_VERSION_2_6L ? 0xff :
-+		     IPA_STATUS_RULE_MISS))
-+		return true;
- 
--	return rule == IPA_STATUS_RULE_MISS;
-+	return false;
- }
- 
- static void ipa_endpoint_status_parse(struct ipa_endpoint *endpoint,
-@@ -1572,9 +1690,13 @@ static void ipa_endpoint_status_parse(struct ipa_endpoint *endpoint,
- 		u32 len;
- 
- 		if (resid < IPA_STATUS_SIZE) {
--			dev_err(dev,
--				"short message (%u bytes < %zu byte status)\n",
--				resid, IPA_STATUS_SIZE);
-+			if (ipa->version <= IPA_VERSION_2_6L)
-+				dev_dbg(dev, "short RX status transaction (%u bytes)\n",
-+					resid);
-+			else
-+				dev_err(dev,
-+					"short message (%u bytes < %zu byte status)\n",
-+					resid, IPA_STATUS_SIZE);
- 			break;
- 		}
- 
-@@ -1597,6 +1719,16 @@ static void ipa_endpoint_status_parse(struct ipa_endpoint *endpoint,
- 		if (endpoint->config.checksum)
- 			len += sizeof(struct rmnet_map_dl_csum_trailer);
- 
-+		if (ipa->version <= IPA_VERSION_2_6L &&
-+		    (len > resid || length > buffer_size)) {
-+			u32 word0 = le32_to_cpu(*(__le32 *)data);
-+
-+			dev_err_ratelimited(dev,
-+					    "invalid RX status length %u (resid %u, word0 0x%08x)\n",
-+					    length, resid, word0);
-+			break;
-+		}
-+
- 		if (!ipa_endpoint_status_drop(endpoint, data)) {
- 			void *data2;
- 			u32 extra;
-@@ -1616,6 +1748,11 @@ static void ipa_endpoint_status_parse(struct ipa_endpoint *endpoint,
- 		/* Consume status and the full packet it describes */
- 		data += len;
- 		resid -= len;
-+
-+		/* A trailing status-sized block is padding, not a packet. */
-+		if (ipa->version <= IPA_VERSION_2_6L &&
-+		    resid <= IPA_STATUS_SIZE)
-+			break;
- 	}
- }
- 
-@@ -1671,8 +1808,12 @@ void ipa_endpoint_default_route_set(struct ipa *ipa, u32 endpoint_id)
- 	val = reg_encode(reg, ROUTE_DEF_PIPE, endpoint_id);
- 	val |= reg_bit(reg, ROUTE_DEF_HDR_TABLE);
- 	/* ROUTE_DEF_HDR_OFST is 0 */
-+	/* Stock v2.5/2.6L routes fragments to the same pipe as the default
-+	 * route and does not retain the header; v3+ retains it.
-+	 */
- 	val |= reg_encode(reg, ROUTE_FRAG_DEF_PIPE, endpoint_id);
--	val |= reg_bit(reg, ROUTE_DEF_RETAIN_HDR);
-+	if (ipa->version > IPA_VERSION_2_6L)
-+		val |= reg_bit(reg, ROUTE_DEF_RETAIN_HDR);
- 
- 	iowrite32(val, ipa->reg_virt + reg_offset(reg));
- }
-@@ -1787,9 +1928,13 @@ static void ipa_endpoint_reset(struct ipa_endpoint *endpoint)
- 
- 	/* On IPA v3.5.1, if an RX endpoint is reset while aggregation
- 	 * is active, we need to handle things specially to recover.
--	 * All other cases just need to reset the underlying GSI channel.
-+	 * All other cases just need to reset the underlying channel.
-+	 * The special sequence reads a byte through a GSI TRE, so it
-+	 * only applies to GSI-based hardware; BAM (IPA v2.x) just gets
-+	 * its pipe reset.
- 	 */
--	special = ipa->version < IPA_VERSION_4_0 && !endpoint->toward_ipa &&
-+	special = IPA_HAS_GSI(ipa->version) &&
-+			ipa->version < IPA_VERSION_4_0 && !endpoint->toward_ipa &&
- 			endpoint->config.aggregation;
- 	if (special && ipa_endpoint_aggr_active(endpoint))
- 		ret = ipa_endpoint_reset_rx_aggr(endpoint);
-@@ -1818,7 +1963,8 @@ static void ipa_endpoint_program(struct ipa_endpoint *endpoint)
- 		(void)ipa_endpoint_program_suspend(endpoint, false);
- 	}
- 	ipa_endpoint_init_cfg(endpoint);
--	ipa_endpoint_init_nat(endpoint);
-+	if (endpoint->ipa->version > IPA_VERSION_2_6L)
-+		ipa_endpoint_init_nat(endpoint);
- 	ipa_endpoint_init_hdr(endpoint);
- 	ipa_endpoint_init_hdr_ext(endpoint);
- 	ipa_endpoint_init_hdr_metadata_mask(endpoint);
-@@ -1831,8 +1977,10 @@ static void ipa_endpoint_program(struct ipa_endpoint *endpoint)
- 			ipa_endpoint_init_hol_block_disable(endpoint);
- 	}
- 	ipa_endpoint_init_deaggr(endpoint);
--	ipa_endpoint_init_rsrc_grp(endpoint);
--	ipa_endpoint_init_seq(endpoint);
-+	if (endpoint->ipa->version > IPA_VERSION_2_6L) {
-+		ipa_endpoint_init_rsrc_grp(endpoint);
-+		ipa_endpoint_init_seq(endpoint);
-+	}
- 	ipa_endpoint_status(endpoint);
- }
- 
-@@ -2197,13 +2345,18 @@ int ipa_endpoint_init(struct ipa *ipa, u32 count,
- {
- 	enum ipa_endpoint_name name;
- 	u32 filtered;
-+	u32 max;
- 
- 	BUILD_BUG_ON(!IPA_REPLENISH_BATCH);
- 
--	/* Number of endpoints is one more than the maximum ID */
--	ipa->endpoint_count = ipa_endpoint_max(ipa, count, data) + 1;
--	if (!ipa->endpoint_count)
-+	/* Number of endpoints is one more than the maximum ID.  A zero
-+	 * maximum means the configuration was rejected; fail loudly rather
-+	 * than silently running with endpoint_count == 1.
-+	 */
-+	max = ipa_endpoint_max(ipa, count, data);
-+	if (!max)
- 		return -EINVAL;
-+	ipa->endpoint_count = max + 1;
- 
- 	/* Initialize endpoint state bitmaps */
- 	ipa->defined = bitmap_zalloc(ipa->endpoint_count, GFP_KERNEL);
-@@ -2231,6 +2384,10 @@ int ipa_endpoint_init(struct ipa *ipa, u32 count,
- 			ipa->modem_tx_count++;
- 	}
- 
-+	/* IPA v2.x uses a fixed filter map */
-+	if (ipa->version <= IPA_VERSION_2_6L)
-+		filtered = 0x1fffff;
-+
- 	/* Make sure the set of filtered endpoints is valid */
- 	if (!ipa_filtered_valid(ipa, filtered)) {
- 		ipa_endpoint_exit(ipa);
+ 	ret = dma_async_device_register(&bdev->common);
 
 -- 
 2.98.0
