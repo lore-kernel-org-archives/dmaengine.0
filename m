@@ -1,77 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.15.14
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797958076;
-	b=QoQPcsDYB1t3XYXMPZX8VrRhDEVU8QfvbxIyN2Hz6eXlsQpiSTPivEMmUwcGI9ZNWnRc
-	 IpJOnbFS98pauLWiogC2U8QZEaD4KBabHzHuF+R/ScHXf4FiW5ByMcpzEePTZHGRf4do/
-	 fsPoYyOxphKqSyReL6Yoj5JTbfkQWMuhuZHjf1Yj9lkNs5zyWIV+VEld0dWIHYw26+ukd
-	 gDWqV2Jdbm3JQ4R4btZUVluQ1FBC4xeQHQrrpXIGYG1IEzvSlaAcIfCBM8pHLbMbX/I3U
-	 uRPg5WIRYo1br6RGHA9YtViYIIYlVnQfyp+/mjkYU4CsU538llqsjtFNCi5xDooVqng==
+	t=1797958350;
+	b=VeGm42tV2EQE+JCnarwq5hYDwVZxmWt8QYd5wcc1siMWPOBJkBItw30mmJz+X4RqwDhQ
+	 22x3vRRJ7qP/aN7dRSgnfLKdJ+8ORiSdHncKjst12hA1PXzz/2aI53FyIwt3hHvX03SGa
+	 eL3T3QL6yGHDMtL2JLdkGPs10ZTDL3YSHnqiA56POKssLdc9tDrKlFrDZjk6alVdJ0FJs
+	 jLywBAhPODbkNJMtJ2vtzoDGR9XjDAoSN8O0TYtVKyhAktbEOOHGtmfjYeV3T9c5OiSF7
+	 rnJtqBoWh8IwHmcmN150tYRQSphMNEe6nX74y8mEoJ7JpQmQ5l97aU/jMFYqml05qzQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797958076;
-	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
-	 X-UI-Sender-Class:Received:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:
-	 UI-OutboundReport;
-	bh=0+pUZajxrV/ohiMSaA/wnAPCxtiAflYPC2pQshXIwt0=;
-	b=Vo0IQzAp4cRI8lspo2MCijmE3AhZFtqzs5d5T53Ouc+u5e3HerRuRMGYvhSqu7yd0o5y
-	 CG9AKMsZO6DOXEiojN7ntWffl+qXk2c5gS6y8Yq/wFC930/H4ikcAtKTBkXI9bwNSvAkR
-	 F2We1Z+QvPRaxFTgkxumU9/JYJxoPN6rCX0bnHADCUxDi09qogQvOGIUxcW7FX4opYxO4
-	 tuApTEdOrHEAh+lUif9o91eYOc6AhTLhNNmF4o/DWshLAngjslJfPku75nE8uCEWSXJRF
-	 eKULjOiggWIwD9co2drZN0iuFk44lSid8zbKZ1tCdFUMxMazcztb+ko4F6OpK6926TA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797958350;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=CBMkHTygaUzJ9AaNegpkU2I/ulXSAvLBAMo+YqUvCZs=;
+	b=bVqBpPrdHofT/J99bkHLvlroU49BQw6UsoBxc+2R9gZkHF6k6zGH0fbflWxXB2SN6FBM
+	 dDm5Kkpo8dfNiQ5fjGoenGmbfQ2/LEdbX61YeUyQYR1ZQZ9gQcANwjCdwOX5lldbLs+Zu
+	 29XSDdsra2ULANTrUgA670Wdl6fCn6jRYVXP0tEFuv3XqxpaCZQBXooisakQ6K+ejRcq6
+	 kVdblXvT3KvlIB42tfn1dAFTBu5N64mTRsIu87ktktKrRLJcLWQ4dXu1FJMuwZzlJZTk2
+	 xzU1SSCRG3zr5Pph7jp2qH2zh1BEi7iQ0lFf9qrl2xXXFlsGvcjBY1BpQ49h9fEChnA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=web.de;
-	spf=pass smtp.mailfrom=web.de;
-	dkim=pass header.d=web.de header.i=markus.elfring@web.de header.a=rsa-sha256 header.s=s29768273 header.b=AbiKs9ra;
-	arc=none smtp.remote-ip=212.227.15.14
-Received: from mout.web.de (mout.web.de [212.227.15.14])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rVrv+LIB;
+	arc=none smtp.remote-ip=209.85.214.178
+Received: from mail-pl1-f178.google.com (mail-pl1-f178.google.com [209.85.214.178])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1033C606A31A
-	for <dmaengine@vger.kernel.org>; Tue, 22 Dec 2026 16:47:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1033C606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=web.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=web.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6065606A333
+	for <dmaengine@vger.kernel.org>; Tue, 22 Dec 2026 16:52:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D6065606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=web.de header.i=markus.elfring@web.de header.a=rsa-sha256 header.s=s29768273 header.b=AbiKs9ra
-DKIM2-Signature:  i=1; m=1; t=1797958073;
- mf=PE1hcmt1cy5FbGZyaW5nQHdlYi5kZT4=;
- rt=PGRtYWVuZ2luZUB2Z2VyLmtlcm5lbC5vcmc+;
- d=web.de;
- s=s29768273:rsa-sha256:LwQpdTMKoeQoOcQWrXG3xUvNFB4J
-   SHX7KZnQ3Lr0Ru3/Acf2xBvpWMerB/g+lbuOFJxBycGh/gRn+GIxwRLKpGT8sBrTV32QLE8yRND
-   0HJHikhXjyUtvh7/a9Q3pGK0R3x+l0d7YaDciLojf/Ff6ndA9ZbAmK9rK76ORLoQc2WANquhH12
-   NWXXdg2AVopCUgNRRrm2/4ymXxUU8pnHC+4RFMPvSVRk0fQNytm9sQvvDQQkZhwkmnoxLEQJ3Le
-   bDsmkt6LiKkr0kXpamgkVxWhZC7qE3q2s0nzD8POchvecYHRQ7nT8UR6z9k215z0Nz/Y0auxYme
-   Dtnfsa0w+NQD2Q==;
-Message-Instance:  m=1;
- h=sha256:
-   QVk8t10mLUj/mxksP6i1wxN/YUO3gUcC9Uu0xdKbJRE=:
-   0+pUZajxrV/ohiMSaA/wnAPCxtiAflYPC2pQshXIwt0=,
-  sha512:
-   IpKDOa9IM4aYZ+MlUSC/suEzip7V9Uy1nlJfVaobJ5WrlRN2TVlr0XicgI3XBsXZw3+FDo/nQDbXL7SDFX7iag==:
-   QpIuCX7gsmE3ZfvatAACXZcXsImHpSxMcYDQLAtp3I2JwjlVWEgRFDJCVdjUsJCJmTWfy3uPlDMamg4F/HMJjw==;
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=web.de;
-	s=s29768273; t=1797958046; x=1798562846; i=markus.elfring@web.de;
-	bh=0+pUZajxrV/ohiMSaA/wnAPCxtiAflYPC2pQshXIwt0=;
-	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:Subject:To:Cc:
-	 References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:cc:content-transfer-encoding:
-	 content-type:date:from:message-id:mime-version:reply-to:subject:
-	 to;
-	b=AbiKs9rakRf2rohrnWQoPF9UoC9rNZe843+lj/bIC2MsOanLc3r15a8Dnj8SOSHx
-	 HaFkSJQDmh26IS7x6cy8FMcIxi/F6w+kANumNFnmwwgER28qH2+EhX3aXk+xd2Aje
-	 1k0kBpNPoVQUzLiF6+zOEUaVU2H/XjFAKFw8Tc9vJRhQ3jQN8PxyVCjuRkLW+TQt5
-	 3AeHw0c9OitwcJ3/maQzo80VEsVZ2ovfpZAlh6m6HelS509OnZbQLSJ/d69uC/CVU
-	 XsyBv0cV11vTWTFyxGe9SFJL6HmI2KfjeYFlxBpZPSJkLCdbLJWLUMTtXjhkI7Oi9
-	 ufnEia5kus5twlvAdA==
-X-UI-Sender-Class: 814a7b36-bfc1-4dae-8640-3722d8ec6cd6
-Received: from client.hidden.invalid by smtp.web.de (mrweb005
- [213.165.67.108]) with ESMTPSA (Nemesis) id 1MZB49-1xtZZH1nBB-00UHYS; Tue, 22
- Dec 2026 17:47:26 +0100
-Message-ID: <381abe40-2773-4979-86d4-291ae8773b44@web.de>
-Date: Tue, 22 Dec 2026 17:47:22 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rVrv+LIB
+Received: by mail-pl1-f178.google.com with SMTP id d9443c01a7336-2f7470ce351so9959385ad.1
+        for <dmaengine@vger.kernel.org>; Tue, 22 Dec 2026 08:52:29 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797958349; x=1798563149; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=CBMkHTygaUzJ9AaNegpkU2I/ulXSAvLBAMo+YqUvCZs=;
+        b=rVrv+LIBPsLhfJrDlE4St9wMjftF6d4NsaQMihuW7JyuLgF5pw1PxKO0WZnE2sEaH7
+         Znz8KhE4w3fDAeSCRbx+1FAwW8eqhIsvMiywZ7wBvRTDiRYkOIMJkJMvawcpq2y6xwsE
+         THrj5z9Qy3tKrcuFYmBtihTf6iGsMHdGIAZtz738DTuvNrSo5kBpi63Wzs+EEmeJ61oN
+         y4zrGM/Uv4Erf6RXsr+fHF27nA4aSSWCY2hPV/Bm/3HOnzbhIJrO1KWGrCAa/9fr3UgV
+         y0krcHkqmHt11TEloZwsh98Q3VRUWMFlJtDzHoJ8rn6CmgQU8nUptXdiVk2KjMBx/iwM
+         dTrA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797958349; x=1798563149;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=CBMkHTygaUzJ9AaNegpkU2I/ulXSAvLBAMo+YqUvCZs=;
+        b=dQl226NloksslOi7/Z9lCg+HCYXh3zfw5jPxY8caS/fE7ysAfnwnQsuyFDVhgp2ydy
+         ju0ZRc3tZ/orgcPcy7cBSxUXmaYE1TWZXMpz+74L6hkqRYWpgQUNjl90vK2DJ0kGgtkf
+         E12VAYsAjSreRiJ58vuAIeUCvdvzOw6v40GzrHOKewPtrEPaWKyeFGaWd2a0lAGzfjmZ
+         482bzSD6K8HV1BDAiDWHseWVjhAIZZ+10kE4gnuzTQYrVYi+p/v7yOyq/quDHYJ58eY3
+         I5cEg3P3H8nrP1Af5M3sUtr+Jjj1KJBJGaa1ACJfjx5SRbgbI+w2/W8E73T4ULxYRcB5
+         BpZQ==
+X-Forwarded-Encrypted: i=1; AL+hErGEFGhY1Rq92YvcCPDyZryuXmiABtjLa83EafHmltq6L2dMCGpOuUuebkQad5HvhEDEjh4cVXlP6V8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGaq7OV/Re4ht8h5JLKkQztVGMRYoEA+s0Pvt4IKpI+ihW+H9YN
+	7pLgxkrs4qPUWGxorIjZsPCdV1dOl4er3pZgBQT/ig3q5WNm4/umBL5K
+X-Gm-Gg: AZFdTZfIYTIdGvumnXkgfVm3d/pXQWcvtgwnfz+uMvWrewchB2APfhfHkvZCmW2sZod
+	jNXZSp/z7Ug4XL9Ivd6gFEOCTnHLqjo+LWwyPXTWXPVJlVqL/SC6YjUfC9O611/Rnb4wtpcFcdS
+	Uu/s8KZpaTRj+E6JUSRvDMIU2x5ikeb878YrmD/sZXqmfTi60YfdlaK25USujV62NS6mvZ8FEul
+	O8GVP5Lc8YixJxXS3tOYELsp8C/3l2KvlQSKukJ12pF8LPUNsmeayQkHl0+z57bxv1Nvr19qo3B
+	7GEYMlXzneP6ooZXlsMbaaHZyIk1oKUMRapzwSoBrovYEs3VaAaugr52jFY8gecYq2u2b4OUELQ
+	C0D1w5LhL+ppEklYeC1xLKRXZw4A5blA1TlFtRMv3yGECknyt71St7vE3rxaTttA8XMDWvUZIPv
+	S8Rc3KAqM5LEhch/mh1bBWDJJZMf8xnXe2R5RjXu5NBHR75PcvXajPynq6fhozd+LaESOpZWiPW
+	50BMjO4go8VHhTUxTdE7bEuVCCgMta83ZgjAOBP6WFRlz/Sj5LLpCnd094QDNNgjz7/Ucm1n5kB
+	L15KF6HmHeHI1WmVu31T1or7M/+UIprq6dlChlHSvRyPjye+bg==
+X-Received: by 2002:a17:902:ce01:b0:2f7:5d3d:43c2 with SMTP id d9443c01a7336-2f7722ffbf7mr24942355ad.13.1797958349141;
+        Tue, 22 Dec 2026 08:52:29 -0800 (PST)
+Received: from hs-server ([125.251.198.55])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f72aa4b2aesm50757535ad.36.2026.12.22.08.52.26
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 22 Dec 2026 08:52:28 -0800 (PST)
+From: Hyeonseok Seong <gustjr7297@gmail.com>
+To: vkoul@kernel.org,
+	Frank.Li@kernel.org
+Cc: djbw@kernel.org,
+	andriy.shevchenko@linux.intel.com,
+	dmaengine@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Hyeonseok Seong <gustjr7297@gmail.com>
+Subject: [PATCH] dmaengine: dmatest: Fix rate calculation for long runtimes
+Date: Tue, 22 Dec 2026 16:52:13 +0000
+Message-ID: <20261222165213.534173-1-gustjr7297@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: dmaengine@vger.kernel.org
 List-Id: <dmaengine.vger.kernel.org>
 List-Post: <mailto:dmaengine@vger.kernel.org>
@@ -81,139 +98,64 @@ List-Unsubscribe: <mailto:dmaengine+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:dmaengine+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4] dmaengine: switchtec_dma: check ioremap() return value
-To: David Maximiliano Hermitte <davemadmaxxx@gmail.com>,
- dmaengine@vger.kernel.org, Kelvin Cao <kelvin.cao@microchip.com>,
- Logan Gunthorpe <logang@deltatee.com>, Vinod Koul <vkoul@kernel.org>
-Cc: LKML <linux-kernel@vger.kernel.org>, kernel-janitors@vger.kernel.org,
- Frank Li <Frank.Li@kernel.org>, George Ge <george.ge@microchip.com>
-References: <CADy8qZi_9=oL2Su_dpmWan-=sYz137OhzS3XbWBhPRRRUdscGA@mail.gmail.com>
- <20261222133447.3504-1-davemadmaxxx@gmail.com>
-Content-Language: en-GB, de-DE
-From: Markus Elfring <Markus.Elfring@web.de>
-In-Reply-To: <20261222133447.3504-1-davemadmaxxx@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-X-Provags-ID: V03:K1:NBzWw6wsfu+oHVCmUGswMlMCu3zPSkNBnllBU0u8J5R4oJ3BL9k
- f+4wDxmVaDux40QrK3ji6sAKsv5I6f0uf9JLWzMBqFduQAlLdpbDFCFOSTuaox/DZr72PHz
- /ZIRPFiSryLxZsIH+VobXLlOutVrVxYE4pmvzCkchnZW47W0kZoBj9RczmAsR8PL2YK7hxu
- djwdA7G0OYKwZ3WEd8JHg==
-X-Spam-Flag: NO
-UI-OutboundReport: notjunk:1;M01:P0:54pb7dAAsSw=;vMQ9k8kdMdPslEzY+ZAIGJuAN+t
- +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
- 0mA=
+Content-Transfer-Encoding: 8bit
 
-=E2=80=A6
-> ---
-> Changes in v4:
-=E2=80=A6
-> - Consolidate the -ENXIO error handling.=E2=80=A6
+When runtime exceeds UINT_MAX microseconds, dmatest_persec()
+halves the runtime while doubling the numerator, inflating the
+calculated rate by approximately a factor of four per iteration.
 
-See also once more:
-https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/tree/Do=
-cumentation/process/submitting-patches.rst?h=3Dv7.4#n81
+For example, 4300000 tests over 4300000000 microseconds are
+reported as 4000 IOPS instead of 1000 IOPS.
 
-Regards,
-Markus
+Remove the scaling loop and use div64_u64() with the original
+64-bit runtime. The fixed-point numerator fits in u64 for all
+possible unsigned int values.
+
+The calculation is performed only when reporting the test
+summary, rather than for each DMA transfer.
+
+Verified the arithmetic with 14 userspace test cases and
+compiled dmatest.o for both arm64 and arm. No DMA hardware
+runtime testing was performed.
+
+Fixes: 86727443a04f ("dmatest: add basic performance metrics")
+
+Signed-off-by: Hyeonseok Seong <gustjr7297@gmail.com>
+---
+ drivers/dma/dmatest.c | 10 ++--------
+ 1 file changed, 2 insertions(+), 8 deletions(-)
+
+diff --git a/drivers/dma/dmatest.c b/drivers/dma/dmatest.c
+index 59001e833aa2..b6059f437a44 100644
+--- a/drivers/dma/dmatest.c
++++ b/drivers/dma/dmatest.c
+@@ -20,6 +20,7 @@
+ #include <linux/random.h>
+ #include <linux/slab.h>
+ #include <linux/wait.h>
++#include <linux/math64.h>
+ 
+ static bool nobounce;
+ module_param(nobounce, bool, 0644);
+@@ -494,17 +495,10 @@ static unsigned long long dmatest_persec(s64 runtime, unsigned int val)
+ 	if (runtime <= 0)
+ 		return 0;
+ 
+-	/* drop precision until runtime is 32-bits */
+-	while (runtime > UINT_MAX) {
+-		runtime >>= 1;
+-		per_sec <<= 1;
+-	}
+-
+ 	per_sec *= val;
+ 	per_sec = INT_TO_FIXPT(per_sec);
+-	do_div(per_sec, (u32)runtime);
+ 
+-	return per_sec;
++	return div64_u64(per_sec, runtime);
+ }
+ 
+ static unsigned long long dmatest_KBs(s64 runtime, unsigned long long len)
+-- 
+2.53.0
 
