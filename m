@@ -1,75 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.14
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=34.2.88.16
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797971473;
-	b=sZVF8FEhbJdMWEflxkokjsM1+sWtplNaQ144KOUmtGVpnsv4Nge2oBNPePi7tchaBBsh
-	 be8hThhHnBAx8EcuF8ZMj7Vm4PK8actZUeEb4pPBPeLdK++HHfh35MtPN/XlGMxuvqJFp
-	 aehwZ2oaPgp1yn2ZTUVkhFTdrIj/axExgV/kJ+8Hj3CN5nMo1S5dXO6HwgSj33axe5Oq3
-	 HUZLdK7RzPmiB50Vv4oEFuOiyeia/rFkH4F+6TWIBdHQcE/u/tlytXoHkAow15vtI3+j7
-	 YNYyNZ5xvH8NiweyADvEZYKEp3+X5chTlUd19+xrmdgHdvp87VvJakPEQTCYseHegzA==
+	t=1797976161;
+	b=jTbLG2iqe3dP6/s3wHYTpkXlnsXNlLc0lTsqa2mTa5lMD3hKKSKaKmwOjJwR7NlW71TV
+	 bVZ5oQE6IYJNlq+yD/ikjq0QvLkq0Ht42pzfAJNAF99SZL2bMOH1ZfMvHc92oIF7Dz/qF
+	 y95/RXaPP7JdESN17nxDq/j+bdlYxu08h2U97Y7NrFj6RcBtLQYwPmd2fHngXa1Azk1OE
+	 +L6NX1wK0RUtxk/dGIe8wf3xSVwAIWrvfxsT29p6oL8qtmhpMvC1MlhPMBHf8NmNNKb+m
+	 GytJcOFvodJenFR3W4+YKUJcDjyNbRveleZsHKkHLrwUA1p0ELfYzkYdMHr8pEINrQQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797971473;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=h7XjpMDi0AojynLXEdUg9Rs/NkLtuuayxmQF2rgMlMM=;
-	b=FWhgJ0SbktvsZvN/4QsfhPMaF2C8Zaro/fZrfwV4ZTv5GvM4v9449q3e9e2XpZbDUdVI
-	 2C8jL/yR4teCqfXBNudlu7Vb3cQpC4KmA3hdHSjgmi+IhwxmcRq0o84OvQamaM+FGmp6n
-	 iHft5kAjs6fiRPpHy1EVGhOySYFLjO3b9rwCWIupeFvLnDeNjWvc4XkYeqr2hMoxWMXJD
-	 vUFjL1Ze4cKpp/0sgEHHlYLFwHSeS0h4DhaBo7IzA5Prbb1E+k0vSxwO+hes6UcsP6c6Z
-	 V9/MDIo6yOUH7iTm+Taj4oCksuprsHblxNECK4jnp+IC+4++RmDJT5cramQW8MmXUBw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797976161;
+	h=DMARC-Filter:DKIM-Signature:X-SONIC-DKIM-SIGN:X-YMail-OSG:X-Sonic-MF:
+	 X-Sonic-ID:Received:Received:Message-ID:Date:MIME-Version:User-Agent:
+	 To:Cc:References:Subject:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Mailer;
+	bh=+Ix84KyN4iuLhO7N2+SB3AYqMp3+mvzxPySMtqFmjvw=;
+	b=3c0l6EIz02FqstUrmMskr6vpaN8i/I+rH5RoqPnKSruI3Omlops41Ntv7hwZGsU1qbQU
+	 hSS2+WgjObkqJny7M1pMWE7Z1WDX2sC/aw5eb9NDXwXOtcyztYVTm0vVOY67MJ1JeiSah
+	 ur+59qBEWd9pY/AF+yxZj4Wo+3ERdKphWreJYZEPgAc2doeHjff7/KPBZ2r7pPYH6VjKR
+	 nKvgf9DYurc2TG0MLkYc+/Xz2UanZj2SiaE0uKYvb24qJADA/B5aEIvfciyuIK4ZOcbUn
+	 1OmgA4KWr+iMhqLDAyVTgdSFLJf7L8eAM7GthX8vSGm7N18DJPYELMxXCotpO6zRauw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=TTXOBcRl;
-	arc=none smtp.remote-ip=192.198.163.14
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.14])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=yahoo.com;
+	spf=pass smtp.mailfrom=yahoo.com;
+	dkim=pass header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=hnJjjWeC;
+	arc=none smtp.remote-ip=34.2.88.16
+Received: from sonic.asd.mail.yahoo.com (sonic-euwe9-0017.asd.mail.yahoo.com [34.2.88.16])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 213F4606A31A;
-	Tue, 22 Dec 2026 20:31:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 213F4606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83F21606A31A
+	for <dmaengine@vger.kernel.org>; Tue, 22 Dec 2026 21:49:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 83F21606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=yahoo.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yahoo.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=TTXOBcRl
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797971473; x=1829507473;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=h7XjpMDi0AojynLXEdUg9Rs/NkLtuuayxmQF2rgMlMM=;
-  b=TTXOBcRl3lUIb4SEeOOl8hQjGl5KltsJ3vfnXGaynB12QwQ81I9n9kla
-   2ufXYefVVeYmo/1cNch/s4LNGXQwbGZ49rPRua8EnFc6AlJd5/Ogw2Mr7
-   wXm+wpfgRr4neR9L6leO59FYQnHBo6u0ghcFoMmYRAbsQ+S17ImE12YqZ
-   flJaoj0s4pkOBBLE6Te4Dk4JYMmxzvcUEFQO8iDmiCtx9QyZIUFqZdX3I
-   XIuDGFoaNuNipc7qWP2/IYNWvDT4IrbJglwOb/BxFengDma43lLDAJObp
-   y/WpAYSXiBuN+6PFtjVuiW+6adnvcR5OAicGuBQNwyI59c00LmKSSnA/K
-   g==;
-X-CSE-ConnectionGUID: 1iLDl88TTCWWCTYDjBqDyw==
-X-CSE-MsgGUID: XRTQTrmjRfK7qgsk7ewKdQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,12004"; a="7061900"
-X-IronPort-AV: E=Sophos;i="6.29,121,1794902400"; 
-   d="scan'208";a="7061900"
-Received: from fmviesa004.fm.intel.com ([10.60.135.144])
-  by fmvoesa108.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 12:31:13 -0800
-X-CSE-ConnectionGUID: pToLdiStQmuY1OxVJO+RIQ==
-X-CSE-MsgGUID: 17uktGAvTHq3Ldc1vWx/JA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,121,1794902400"; 
-   d="scan'208";a="19150747"
-Received: from klitkey1-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.244.118])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 22 Dec 2026 12:31:11 -0800
-Date: Tue, 22 Dec 2026 22:31:08 +0200
-From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-To: Hyeonseok Seong <gustjr7297@gmail.com>
-Cc: vkoul@kernel.org, Frank.Li@kernel.org, djbw@kernel.org,
-	dmaengine@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] dmaengine: dmatest: Fix rate calculation for long
- runtimes
-Message-ID: <ayreDP3vFmQEy9x_@ashevche-desk.local>
-References: <20261222165213.534173-1-gustjr7297@gmail.com>
+	dkim=pass (2048-bit key) header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=hnJjjWeC
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
+ t=1797976158; bh=+Ix84KyN4iuLhO7N2+SB3AYqMp3+mvzxPySMtqFmjvw=;
+ h=Date:To:Cc:References:Subject:From:In-Reply-To:Content-Type:From:Subject:Reply-To:Content-Type;
+ b=hnJjjWeCz4ZmV4+Q3iYssSaMNl+1Ie7/rWvthkcdzTLBmw7303PiuS9Zp89KcARX3no6vVBoemT
+ U7zUEC7gHGs65gmrsQoKfS/pTbS2H9fbzyNrBP4iaX/Si5RwIoSjsxYJ7uLvdARwLOfF0mWS0xoat
+ BLF5Jvnsp01k20IQb2+GKWb/0SOSD/Z1MVBrC/tXbRDYzqY2s6ScrT9aQ1NTG0SAvyWf1Dia4nbzq
+ 0fzeJh2bxlSeG6G3faBlJJ8iJpRi6IpVr+Xhq1aPnfyyNlklLig0xQ3qKnmQnp0XPMUjPx/7JTVIA
+ styepQuMzYt+fAmuH0iOdVLbLLTEE1lvEXDA==
+X-SONIC-DKIM-SIGN: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
+ t=1797976158; bh=82X+XOxMCi9PSi/duCrToEuzT0c1YJMFc3HZrhY7ERR=;
+ h=X-Sonic-MF:Date:To:Subject:From:From:Subject; b=JtSVeJWHtHrJJlOon7Fxcx4oBT2
+ /hlp7MBHf/wDSMIppp2wjwQHC4Ym1z2wanOPRg6gVnF3cPV6THkAIzVyU8jmcOz9/tJnqre4KPyLE
+ dNL1xn2vGOEQG5NjjufihscisyE2mdh/5SlPlC5UGe9uWfB9qjV+9BRprUqmPlASK5gzarWTyE8A1
+ V61AnkY3nw88vd0LqeGdBK32EsFGqMcYftDnP69aXvdb3FYkGss1rzoH6siC9fjSjamlbrIc4Hgib
+ 4ScsFb6QYaMTeEMINZRcuAmarkJ0GV6aDu53wslMvVxBDbS3g0agI15AEnyKBj6n4y+0Hve958FAH
+ qQfr8+A==
+X-YMail-OSG: GoxkDFQVM1nVltnzKzKKx4Z3JvqsaceAURS_S_sLTtuQzwBfiod_h8FhSowOLvf
+ .45pj1LjmhN.9vy64Fru.aj1ts9QQJJ5qVQ3hwPvUI9D7T0lHsgOTi0hBRUOvipebYhizR4r4j9u
+ R7qJgFMw1P.bYhDe_eQjI17Sui2M_Qtj.92k.y0QQLl.UWvfyzytOi68TH4jT1q9bcevL7F2zbhX
+ AKPqlD_0gUqX0u8czkHf4NmQKYHYhZMreVLBeyai.TgiZmkMT5bjvwIqWuD7ZCuFtsZws05.w7et
+ sUVs1FJtOQYAuwF68J6UF_5Vpyfuj_eNtBJTD2KrxkQHaYtL8fUYdBJMS51SOlBSBJtRVuhVObag
+ XIJNZY5jciK61PrAfq7wSY99hXFeFPjqfCU26sC5ZjKJS7NazK2JzfSC.mt.otUDfViSMUSCyS6P
+ arSNDMX.PFB6rrHMVGoReYwC4ufmQuFWRPyVKr_kqrbfNH.NK27mesEpxS05XUVeGNLU3_dAzOFX
+ MXCwBuU4vyhMrvwV3cUusjMne5NtN8kkVKZq14gxeaWViq2YDoR3J7m5BYdCjBhe7QeSFPMnb9I3
+ By_Wn8XFRvxwv.7PF4KkMkQwQJzLEZntwhlkrE.do3Yh3YZDsNyjv9Ue6IJoWKH00WGMbKOmhF3T
+ 6QpjhOhYtLKYYHYEvNtQwNA_Oc1eNhbWDMmQLBvf9eExUW06PLruMilxBlVj4TMv75B5wbQI.JM7
+ wMIeQc6iGdldtd0fVrfevJs3kAyEDqvH2ewulxyBvl.iZNrbxaT2i01uSDJ0xA.gSXlNK.WK2U0p
+ yd.fFgojaGdYKhhafdUzL95Qjp6n1stTIRyWj5dzMvL4BXvPONwcS6uZi.ALbhEoT9ZXCn16Qpre
+ wiFYvKIcfy91tP1yl_4YGiibx3t_KdwQ2Sn0ZZQXqNpwsubO3xiuNHCDK1cIwQ9TDESGcMCdcfZY
+ XpVGy_l1tU76rA_ZHbGnfrlGpobIVNK6LcTLKlWEEO4caHBKmFI7lvtjsrWAAVkfxDWR9m.U1gCl
+ SVSaEGWn0GDwgkQcxyVRS6pK2cA4slaiOpLZvCwx_YiaYVlJWTq7ue3wjMl5VNwMlA4L3ipbpb.a
+ RBzMqd4_qYYwilB2vagWlPGmIm9cKMArjQpFj5jgI5TkK7w_M.GLI8MUw10QafBUNgX96ao7y5Km
+ 7kwBSA2SA9T.Hsnjw3eDLg2ZW9kOwtBtH1EMtJBaGbtxE6_DPu9zPcR9oZGO27LE1SmNZyq4V8kY
+ HHIwjpMir3jjbiFpdromfDlMRUnGU3wo6xfXWUjbo9reBm0XWedNfJ8SSUxke63dsFyaao.ytDw9
+ EIPEAjbzhLPTDbHl8PQ0lfx2g7NdCDkf_0kRFZ8hrHO4hrP.byPqU1yh9R1WrZ4FBSarBwmf8a36
+ OomrKZcgM0OWJBfwrzpWmRw_B886JYswkikYIIQFzt.t7ZazxbTNx3DLa3gQKmvwcYwpMOF3H8ln
+ mBGRKUtm5LUUCwr2rKdGVGz2L9iaTyF4NBDTe_35WTSumi6PeWdXL6inocEIU6dH3fe414RCuX1l
+ c17medbWvD8UOdKi8zWn2YqiU9WiLv8RUrFH94CLzrRrjdNjZSmN6_It_kWcBrLYjB_a69OdwL2t
+ 4S.fMJNHR3ck.zUqdyjAP4O26gVpIIZGcHu3VHmnictlXoAPXjUjVOx6fDyB1vUNxbF4aAOkoYip
+ TjmWDQKIMvb6JBMJ9pjoGtpG1JGRngt7PbAtTGX52p8Ya0RClyKCJhmpw70Qcuv2u4qzQN9M6N8S
+ Wjs_CxeNeE7nDdgMr7bR0p1_VN5PHdDi.T71R0QI7XzxHBtKoOeFOATLdPX1zGIB36lNRcbtrSVk
+ jguQRvkMvc0DVg8DB3QXTeJO6X9ouEuQy6DIMYf7s86xivvs1Azq6NwETaFipoh7kN.Krd3ka9Bc
+ Z4qrRNF6lfkUKqwQnd39Go3dAyZlwso9_7OvjOuNH_iwCwIbNONutX2efK.eFxIF.PwJfMO6DKy0
+ -
+X-Sonic-MF: <serdeliuk@yahoo.com>
+X-Sonic-ID: 5494ab9c-c024-42ce-8cbe-2ee5b9260ab3
+Received: from sonic.gate.mail.ne1.yahoo.com by mail-asdoutdeli-p-cin-euwe9-prod-sonicconsumer-svc-102 with HTTP; Tue, 22 Dec 2026 21:49:18 +0000
+Received: from dip17.lsn.bf1.yahoo.com ([67.195.177.26])
+          by hello (SMTP) with SMTP ID 9e7d101108391f79991e6b9ded6c9ecf;
+          Tue, 22 Dec 2026 21:49:16 +0000 (UTC)
+Message-ID: <09776596-680b-43e7-a3e3-254993a86717@yahoo.com>
+Date: Tue, 22 Dec 2026 22:50:18 +0100
 X-Mailing-List: dmaengine@vger.kernel.org
 List-Id: <dmaengine.vger.kernel.org>
 List-Post: <mailto:dmaengine@vger.kernel.org>
@@ -79,52 +95,54 @@ List-Unsubscribe: <mailto:dmaengine+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:dmaengine+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261222165213.534173-1-gustjr7297@gmail.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+User-Agent: Mozilla Thunderbird
+To: bartosz.golaszewski@oss.qualcomm.com
+Cc: Frank.Li@kernel.org, agross@codeaurora.org, andersson@kernel.org,
+ bartosz.golaszewski@linaro.org, brgl@kernel.org, corbet@lwn.net,
+ davem@davemloft.net, dmaengine@vger.kernel.org,
+ dmitry.baryshkov@oss.qualcomm.com, herbert@gondor.apana.org.au,
+ konrad.dybcio@oss.qualcomm.com, konradybcio@kernel.org,
+ kuldeep.singh@oss.qualcomm.com, linux-arm-kernel@lists.infradead.org,
+ linux-arm-msm@vger.kernel.org, linux-crypto@vger.kernel.org,
+ linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, lumag@kernel.org,
+ mani@kernel.org, mdalam@qti.qualcomm.com, michal.simek@amd.com,
+ mukesh.savaliya@oss.qualcomm.com, neil.armstrong@linaro.org,
+ peter.ujfalusi@gmail.com, quic_utiwari@quicinc.com,
+ stephan.gerhold@linaro.org, thara.gopinath@gmail.com, vigneshr@ti.com,
+ vkoul@kernel.org
+References: <20261209-qcom-qce-cmd-descr-v25-0-06fa78ed43f7@oss.qualcomm.com>
+Subject: Re: [PATCH v25 00/11] crypto/dmaengine: qce: introduce BAM locking
+ and use DMA for register I/O
+Content-Language: en-US
+From: Alexandru Serdeliuc <serdeliuk@yahoo.com>
+In-Reply-To: <20261209-qcom-qce-cmd-descr-v25-0-06fa78ed43f7@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-Mailer: WebService/1.1.27227 mail.core.serving.mcws.prd.acl:role.token.mcws.jsmtp.yahoo
 
-On Tue, Dec 22, 2026 at 04:52:13PM +0000, Hyeonseok Seong wrote:
-> When runtime exceeds UINT_MAX microseconds, dmatest_persec()
-> halves the runtime while doubling the numerator, inflating the
-> calculated rate by approximately a factor of four per iteration.
-> 
-> For example, 4300000 tests over 4300000000 microseconds are
-> reported as 4000 IOPS instead of 1000 IOPS.
-> 
-> Remove the scaling loop and use div64_u64() with the original
-> 64-bit runtime. The fixed-point numerator fits in u64 for all
-> possible unsigned int values.
-> 
-> The calculation is performed only when reporting the test
-> summary, rather than for each DMA transfer.
-> 
-> Verified the arithmetic with 14 userspace test cases and
-> compiled dmatest.o for both arm64 and arm. No DMA hardware
-> runtime testing was performed.
+Hi Bartosz,
 
-> Fixes: 86727443a04f ("dmatest: add basic performance metrics")
-> 
+I tested this series on an ASUS Zenbook A14 (UX3407QA), X1P42100.
+The base was v7.4-rc6 with the QCE commits from next-20261209, the
+v17 core split and Allen's tasklet to BH series v5.
 
-No blank lines in the tag block.
+What works:
+- qce-core binds the crypto node and sync_state finishes
+- the engine reports version 5.7.1
+- with qcrypto.do_register_algos=1 all 8 algorithms pass
+   CRYPTO_SELFTESTS_FULL
+- outputs match the CPU drivers for CBC and SHA-256 up to 4 MB and
+   for XTS up to 512 KB, with one contiguous buffer per request
 
-> Signed-off-by: Hyeonseok Seong <gustjr7297@gmail.com>
-> ---
+One problem: a single contiguous 1 MB xts-aes-qce request never
+completes. The caller stays in crypto_wait_req() in D state and the
+machine does not shut down cleanly after that. 512 KB works fine.
+CBC and SHA-256 at 1 MB to 4 MB work. I did not test without this
+series, so I don't know if it is new.
 
-...
+Tested-by: Alexandru Marc Serdeliuc <serdeliuk@yahoo.com> # ASUS Zenbook 
+A14 (UX3407QA)
 
-> @@ -20,6 +20,7 @@
->  #include <linux/random.h>
->  #include <linux/slab.h>
->  #include <linux/wait.h>
-
-> +#include <linux/math64.h>
-
-Please, keep the new inclusion ordered.
-
--- 
-With Best Regards,
-Andy Shevchenko
-
+Thanks,
+Marc
 
