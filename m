@@ -1,49 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.142.180.65
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798284760;
-	b=BlN4FBwghuJKmuRaVPWQT/rg9Z+cpPQkudQods7UuVgDnfj2/sdsnUzKM+xhoM2ry4D6
-	 kuM3bvklGcH3EXRltM6VfCCeBe8pJ0ABPpPJQjqlI4UvJAHWqHrg961NfYrIAIYNS7kvL
-	 GPzbv1CqHDGuV4YtOjHR21GhH2xURachRr5obtWejSubhIcJDxfUsC8rak1fAmWaXuETK
-	 VlIVMGxMpDGHfAMAVa50IbFOKmiZuqJslhARQchW6yvTgkL06jNYx115vW+DXbsdBKr8q
-	 7dG+InnflCfx55tucG/FD+j1XaCV2sSVQ7jIwD7mg1L0b5iMh2K1M7eECJyF+akAltg==
+	t=1798307095;
+	b=2AqUisDV4D7+F5dHPwKNjj+tRh+KcpeZjbqFMSSb++/LrOGA12xHUJyk0wAsfrX19pCp
+	 WI9MzbP16z3XsY06i9VS9R8AXi45GPLp8FPpC1UVacjYH+M7VmC0417QLcHTC1Y+Ftxs1
+	 LxUYAGc/sRoo0ssBFip8mKh6o99mP1WZiDXU+7iamuHKw0xsgUAwxHhEoyPARL35jQyhf
+	 zcFMyIuElJtH6Z2niXHXsMGsXL/a0ZCQK9XqpLqGiDeHEzCXwnqNoKCMZBn0gKeu+B5vn
+	 IiW0tLT/2/5A7JlQUBB19IZGVX9qX77cMlUkU1TYuGaHZH9a6ZYlZEQ/MIkQ3XNlXQQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798284760;
-	h=DMARC-Filter:Received:Date:From:To:Subject:Message-ID:MIME-Version:
-	 Content-Type:Content-Disposition;
-	bh=IhzLNEXeDDbiAevTi9+eN7jpJb+dzhy5dKpL2zvb1GA=;
-	b=fShD2Bg0mKTyl7/DPjgAJSuFKXkxh4y9uxcLAi4YVHUdiIE7iHrNVl+CMGOB0SI8muW8
-	 cnKi87Z45VXjuT9OJFA1EMk36lA7L+EHU9itb6oAIdb0aaf8i24NZPuhyFuVh8ocIhrza
-	 B5xrxENINw4H4GhjgkWb5vcMCtwXFzo0i46W4UaAcWLEydTTeF4bleeX4G15IM7PsYTL2
-	 Z+Y3O9VUJCwP6J83sMHbTqcI0zPnLQ/rmnGbshn4t0onar/qlgUaAOa2VQW19CRKOKv7r
-	 cTRuBocnKxVOziwcvZShV+56byxPFjGCN5aldFbfjw/KJzLek70stTYYMYItS3MYcow==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798307095;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 X-Last-TLS-Session-Version;
+	bh=JzrKuvZo9h+16QN/y1rm6lqkZ61+Xi5q0cZYtzZxH1Q=;
+	b=IBsswPDCKMMHGIap85H//6H3buThsCtKpuPK3Z0FhLDfkSTgQqX1gOjOwjrbeJo0RxQ0
+	 meumHGOJun93U+ENaKHrE4m0nkZkmt3ciAa3NLIOtc85HUSldFGVEXvMQsDMV0f+O0LTM
+	 JVFdX5wrqTtbEks/shOsMIex8RgambHL4kf3iTn1AmGYeov6yHAPTOe8i0y/AUzOGVaSd
+	 V4aZ9YbxIypqHtNzFP1EB2+ESKx0Vd8+e1ysUcfEMQCLPao2QWw7NxD7eYhE1hSqxfUy0
+	 sDE5WadSxUhHQlxRp4jYIM7zwl1bXMs+8ASgWeNnDrHkOmczpUPFju8L36nRQYlYnuA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=makrotopia.org;
-	spf=pass smtp.mailfrom=makrotopia.org;
-	arc=none smtp.remote-ip=185.142.180.65
-Received: from pidgin.makrotopia.org (pidgin.makrotopia.org [185.142.180.65])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=fCeidkm7;
+	arc=none smtp.remote-ip=185.246.85.4
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C75C0606A31A
-	for <dmaengine@vger.kernel.org>; Sat, 26 Dec 2026 11:32:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C75C0606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=makrotopia.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=makrotopia.org
-Received: from local
-	by pidgin.makrotopia.org with esmtpsa (TLS1.3:TLS_AES_256_GCM_SHA384:256:X25519MLKEM768)
-	 (Exim 4.100.3)
-	(envelope-from <daniel@makrotopia.org>)
-	id 1xhQ0q-000000000M4-0Fhk;
-	Sat, 26 Dec 2026 11:32:36 +0000
-Date: Sat, 26 Dec 2026 11:32:33 +0000
-From: Daniel Golle <daniel@makrotopia.org>
-To: Vinod Koul <vkoul@kernel.org>, Frank Li <Frank.Li@kernel.org>,
-	Chen-Yu Tsai <wens@kernel.org>,
-	Jernej Skrabec <jernej.skrabec@gmail.com>,
-	Samuel Holland <samuel@sholland.org>, dmaengine@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev
-Subject: [PATCH] dmaengine: sun6i-dma: Set the DMA mask to the address width
-Message-ID: <60c21975d903a4db8bb208934bebe8627efe2afb.1798166339.git.daniel@makrotopia.org>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1CEFD606A320
+	for <dmaengine@vger.kernel.org>; Sat, 26 Dec 2026 17:44:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1CEFD606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=fCeidkm7
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-03.galae.net (Postfix) with ESMTPS id 2B0F74E41AD1;
+	Sat, 26 Dec 2026 17:44:51 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id D900A608A6;
+	Sat, 26 Dec 2026 17:44:50 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 349E01155006C;
+	Sat, 26 Dec 2026 18:44:45 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1798307089; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:content-language:in-reply-to:references;
+	bh=JzrKuvZo9h+16QN/y1rm6lqkZ61+Xi5q0cZYtzZxH1Q=;
+	b=fCeidkm7fIM7mlgBvYF8jOvMOxz167yKJnFKA24+SLc2Btv6Okf6KxgYX12PiT41EksLZd
+	wkYmvei3tMencA8EVCEGPX+aPqNF8Y0nCEFKPAha2F83525/bghh5VNSE0oP9ojVqNU1WU
+	j3D07NfJuObBQc2a6NBoyi7jhgbcse0EODnVG5VXALHSY4FO5z2OMeOXQnmZKRFM0LBfiA
+	eE8nhbAdCIGvuwBO8T9YyMSticeB7UJi6CRqjCIcsWdU2gXIVn+G8OLF7kJmvuMQ0rLGwn
+	MN8TyWRqpahOyJ96D7qQ7NLlGq9/MwVKCmGCjamArxIDjIjl6ZaxFWWdorvpog==
+Message-ID: <89723e4c-6a61-4532-b3ee-90c7803175b6@bootlin.com>
+Date: Sat, 26 Dec 2026 18:44:44 +0100
 X-Mailing-List: dmaengine@vger.kernel.org
 List-Id: <dmaengine.vger.kernel.org>
 List-Post: <mailto:dmaengine@vger.kernel.org>
@@ -53,73 +62,108 @@ List-Unsubscribe: <mailto:dmaengine+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:dmaengine+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 1/2] dmaengine: change dmaengine_get_unmap_data() first
+ arg to dma_chan
+To: sashiko-reviews@lists.linux.dev, Frank.Li@oss.nxp.com,
+ "open list:DMA GENERIC OFFLOAD ENGINE SUBSYSTEM"
+ <dmaengine@vger.kernel.org>, "open list:NTB DRIVER CORE"
+ <ntb@lists.linux.dev>
+Cc: imx@lists.linux.dev, vkoul@kernel.org, Frank.Li@kernel.org,
+ Andrew Lunn <andrew@lunn.ch>, Gregory Clement <gregory.clement@bootlin.com>,
+ Thomas Petazzoni <thomas.petazzoni@bootlin.com>
+References: <20261015155118.3063149-1-Frank.Li@oss.nxp.com>
+ <sashiko-outbox-173122@kernel.org>
+From: Maxime Chevallier <maxime.chevallier@bootlin.com>
+Content-Language: en-US
+In-Reply-To: <sashiko-outbox-173122@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Last-TLS-Session-Version: TLSv1.3
 
-The A100 and A733 configurations, used by the A100, D1, H616, A523 and
-A733, write the high bits of the source and destination addresses into
-the para word of each LLI, but the driver never sets a DMA mask. The
-device keeps the default 32-bit mask, so every buffer above 4 GiB is
-bounced through swiotlb, which maps at most 256 KiB at once
-(IO_TLB_SEGSIZE slots of 2 KiB). On the Orange Pi 4 Pro, whose RAM
-extends above 4 GiB, SPI NOR reads with larger buffers fail with -EIO.
+Hi,
 
-Set the streaming mask to 32 bits plus the width of the narrower high
-address field: GENMASK(17, 16) and GENMASK(19, 18) give 34 bits,
-GENMASK(13, 11) and GENMASK(17, 15) give 35 bits, and configurations
-without the fields stay at 32 bits. The coherent mask stays at its
-32-bit default, which keeps the LLIs reachable through the 32-bit link
-address the driver programs.
+On 10/15/26 18:01, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 2 potential issue(s) to consider:
+> - [High] dmaengine: Mismatched DMA device used for mapping and unmapping
+> - [High] dmaengine: NULL pointer dereference in dmaengine_get_dma_device() during mv_xor probe
+> --
+> 
+> commit 811fe2fcd19af9f3eb46610a12e2d1dc77b628e0
+> Author: Frank Li <Frank.Li@nxp.com>
+> 
+> dmaengine: change dmaengine_get_unmap_data() first arg to dma_chan
+> 
+> This commit modifies dmaengine_get_unmap_data() to accept a dma_chan
+> instead of a device pointer, automatically resolving the correct DMA device
+> for the channel. It updates various callers in the crypto, NTB, and DMA
+> test subsystems to match this new signature.
+> 
+> Link: https://lore.kernel.org/dmaengine/20260923-dmaengine_prep_dma_pq-v2-0-32ed65b8a9b4@nxp.com/
+> Link: https://lore.kernel.org/imx/b40fa0d7-fbd0-4ee8-b99c-781d08c18838@intel.com/T/#t
+> 
+>> diff --git a/crypto/async_tx/async_memcpy.c b/crypto/async_tx/async_memcpy.c
+>> --- a/crypto/async_tx/async_memcpy.c
+>> +++ b/crypto/async_tx/async_memcpy.c
+>> @@ -39,8 +39,8 @@
+>>  	struct dma_async_tx_descriptor *tx = NULL;
+>>  	struct dmaengine_unmap_data *unmap = NULL;
+>>  
+>> -	if (device)
+>> -		unmap = dmaengine_get_unmap_data(device->dev, 2, GFP_NOWAIT);
+>> +	if (chan)
+>> +		unmap = dmaengine_get_unmap_data(chan, 2, GFP_NOWAIT);
+> 
+> [Severity: High]
+> Will this create a DMA API mapping mismatch for systems with per-channel IOMMUs?
+> 
+> The updated dmaengine_get_unmap_data() now sets unmap->dev using
+> dmaengine_get_dma_device(chan). If the channel supports a per-channel IOMMU,
+> this correctly resolves to the channel's specific device.
+> 
+> However, the memory mapping calls later in async_memcpy() still use the parent
+> device:
+> 
+> unmap->addr[0] = dma_map_page(device->dev, src, src_offset, len,
+>                               DMA_TO_DEVICE);
+> 
+> When the operation finishes, dmaengine_unmap() will attempt to unmap the
+> memory from unmap->dev (the child IOMMU device), while it was mapped to
+> device->dev (the parent device). This asymmetry can cause stranded IOMMU
+> mappings and invalid unmap page faults.
+> 
+> A similar mismatch appears in drivers/ntb/ntb_transport.c in
+> ntb_async_rx_submit(), which maps using device->dev instead of resolving
+> through the channel.
+> 
+> [ ... ]
+> 
+>> diff --git a/drivers/dma/mv_xor.c b/drivers/dma/mv_xor.c
+>> --- a/drivers/dma/mv_xor.c
+>> +++ b/drivers/dma/mv_xor.c
+>> @@ -789,7 +789,7 @@
+>>  		goto out;
+>>  	}
+>>  
+>> -	unmap = dmaengine_get_unmap_data(dma_chan->device->dev, 2, GFP_KERNEL);
+>> +	unmap = dmaengine_get_unmap_data(dma_chan, 2, GFP_KERNEL);
+> 
+> [Severity: High]
+> Does this introduce a NULL pointer dereference during device probe?
+> 
+> In the mv_xor driver, mv_chan_memcpy_self_test() is called during driver
+> initialization via mv_xor_channel_add(). This happens before the channel
+> is fully registered with the DMA core.
 
-Fixes: ec31c5c59492 ("dmaengine: sun6i: Add support for 34-bit physical addresses")
-Signed-off-by: Daniel Golle <daniel@makrotopia.org>
----
-Tool use: the cause analysis and the patch were produced with an AI
-coding assistant (Claude Code). One session traced the failing SPI NOR
-reads on the Orange Pi 4 Pro to swiotlb bouncing; this one was asked to
-let the driver declare its address width. The widths are taken from the
-high address field masks in the driver. Compile-tested for arm64
-(defconfig, W=1). Tested on the Orange Pi 4 Pro (A733, 4 GiB of RAM,
-1 GiB of it above 4 GiB) on 6.18.68: full-chip SPI NOR reads with
-512 KiB and 1 MiB buffers, which failed with -EIO before, now complete
-and match.
----
- drivers/dma/sun6i-dma.c | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
+Sashiko is right. This patch has reached net-next now through the various merges
+that are ongoing, and I can see in my CI setup that Marvell Armada 385 (Turris Omnia) and
+Marvell Armada 3720 (Espressobin) devices now fail to boot, stuck at "Starting Kernel...". 
 
-diff --git a/drivers/dma/sun6i-dma.c b/drivers/dma/sun6i-dma.c
-index 3b849833e08f4..c274de5c7c9aa 100644
---- a/drivers/dma/sun6i-dma.c
-+++ b/drivers/dma/sun6i-dma.c
-@@ -1386,6 +1386,14 @@ static const struct of_device_id sun6i_dma_match[] = {
- };
- MODULE_DEVICE_TABLE(of, sun6i_dma_match);
- 
-+static u64 sun6i_dma_addr_mask(const struct sun6i_dma_config *cfg)
-+{
-+	unsigned int src_bits = hweight32(cfg->src_high_addr_mask);
-+	unsigned int dst_bits = hweight32(cfg->dst_high_addr_mask);
-+
-+	return DMA_BIT_MASK(32 + min(src_bits, dst_bits));
-+}
-+
- static int sun6i_dma_probe(struct platform_device *pdev)
- {
- 	struct device_node *np = pdev->dev.of_node;
-@@ -1441,6 +1449,12 @@ static int sun6i_dma_probe(struct platform_device *pdev)
- 
- 	dma_set_max_seg_size(&pdev->dev, SZ_32M - 1);
- 
-+	ret = dma_set_mask(&pdev->dev, sun6i_dma_addr_mask(sdc->cfg));
-+	if (ret) {
-+		dev_err(&pdev->dev, "Failed to set DMA mask\n");
-+		return ret;
-+	}
-+
- 	dma_cap_set(DMA_PRIVATE, sdc->slave.cap_mask);
- 	dma_cap_set(DMA_MEMCPY, sdc->slave.cap_mask);
- 	dma_cap_set(DMA_SLAVE, sdc->slave.cap_mask);
+I've bisected the issue down to this exact patch, and sashiko saw it before me :)
 
-base-commit: 82b2a2eebcde98efd5791b269cb9b037b57da4f9
--- 
-2.56.1
+The patch seems correct, the problem is that the Marvell DMA driver does some selftests
+at startup before registration.
+
+I'll try to send a fix in the coming days,
+
+Maxime
