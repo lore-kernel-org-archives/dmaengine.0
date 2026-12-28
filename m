@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798492360;
-	b=v8Nk0m3rNimCstPkA0Zk5asDqG9WAN2S4+PGLJpyGdB0W3F/qax7uX4NaegSwQxmpoRJ
-	 wXwYJeh5+KOsgp+rBgUT40GD1JZMPNxGsM52q+G+Sbl4bgbhlNnYXd53QsjXAyGCV2oMa
-	 0KsqC50FWhUfhPEnI89N8SUarqTk46lyRwlo5perJHiXZ7Gypy+sFVNchqz7Dy1iCHTVl
-	 9F1RiEy6eTCYtpgeXkIcfYz174nuelWP5VRRe2yjcTXrkOnaGDP5y6zu1IEHw5wx8pu9X
-	 9oDeDHZDMRUIJIG7bOt9WSD90J7+U4Ka4lIuJPSpx8pTQOgrV5yKhSPFpthIuGRo1TQ==
+	t=1798492525;
+	b=o8HYd11Gage+N8hA2fKoJlhz5xaqjU56nFYXE6jFCwd2ESSd8Z7qNwc/xa3TENi01W7E
+	 0267esZ5UDPJ897zasRFgOsjw5Eye1vJQn6qMy+hd3oc3QsstwKqHSr5/LzVHxZ+zo5QZ
+	 nNds3uRg80jPXlWFHpuAL3elmRJemfgy/ogREGc/215qwVVb4XaCDasxzlPktpS7232Sn
+	 HL1E/ktDu++cBGTKyPYcKYJ7XL0xQm3l7XjD7Jm7ZRb5eASFhU7ucNBmnyGhSVTM85CYO
+	 9QOZc9/AVzrouYo6p+K0BLdhE66+TSJ05+xtpATXY8Mrw7UxijcI20mT2GHNm39EGow==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798492360;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798492525;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=KS7aLoboiVdkX2QL4iP0BA8SWTCZgTo/hahwKdkJpJ0=;
-	b=0kChAE7NyUtJY6qbifCMPvoavZtfbWeZj8LgYBMbO/S94Q9vwldjMavInZkOPs1/RIKR
-	 LxzHwdHVvz8/K8gn0JiGm0ybG6avZSiDLzPD3rQT9zS0aIY+wq+Zqqfm/1ldDNhPxMxhq
-	 4BjHGS9hG7ASZ320Ikf1fPhMKq9h5acmdWyzaMZGUsVI1sE4HS+AZQLjjAV6ZeOZnK3az
-	 0h/JlUNIZfFflQ1JFBQz8VEM+a4y+snAlHB/g1fgBMisC7NQMhjKJmwOurWGuriEcYDK0
-	 TWYv8z7X8UzXmnjfkdd47ogf9TGvGY9G6o0hQwsxpRwGm1eHTcZ8Pq8zSaikxfteWuA==
+	bh=UWPz6JHz8XrqM6oO2ZQ4TScywJTsYBOC0icYoKisubQ=;
+	b=sJzOsvm5nJ41QnpGdJt7MBtS77ShFV75NMQwBZZ9KETgtcxmd8uC1Wi8jIZ973HsZO0S
+	 kOXCNgqFRJgXazBN7BGZLGIkDG+JUN2jdLl72/VhTiudF3b0rRPpII1jAuAdfT5TQizuD
+	 KbZz3LBZROcO0K8z54l9m6HvnasNlrMaXz0frVjkRMeG9JcbnumfoxCyjsnM/QGGrqm9r
+	 1/7jK9dfTEGRyTT9Kcg6XsQ7+XCUECrzPN5FWSle19qzVvttYvA0LSa1o8h+v1N25DYNo
+	 ffOpzBEFutPdLD3QzDF3CmxadTbtK1GJOZOt+qd/6pYnnwBJ4Pi+EHjw2LSvqS8LE9Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VgPiRoB0;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UdDqU8sS;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0493F606A31F;
-	Mon, 28 Dec 2026 21:12:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8FF5D606A31F;
+	Mon, 28 Dec 2026 21:15:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VgPiRoB0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A6C811F000DA;
-	Mon, 28 Dec 2026 21:12:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UdDqU8sS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D9D441F000D9;
+	Mon, 28 Dec 2026 21:15:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798492359;
-	bh=KS7aLoboiVdkX2QL4iP0BA8SWTCZgTo/hahwKdkJpJ0=;
+	s=k20260515; t=1798492525;
+	bh=UWPz6JHz8XrqM6oO2ZQ4TScywJTsYBOC0icYoKisubQ=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=VgPiRoB0d4fYA0fWjNA1UrwX1gcq5BVsyS6dHa1dajEZHLfMGcUNpjPeDdyU9lKQq
-	 x86JaS6SW1bAnT1kYA4c6qeeGTLXFDz3IDykmOghB6oXWphHOUKNhKSsTHpQ3HLXRF
-	 /7X1+CEEOezXHh8dXOtSVWM4rwIc4+HaRsT98u8p9oTmXcrctPmiq+nFUjMXihw8FG
-	 C3tgjHnjBgp4jgwjYqPLZvLWT8yTjgBOLpamWE9nxPK2eB/nAzTTA0G+i3281Hyasb
-	 D84HSKnHDHlfXgJeu41HoA7i2+uj9Y9R64K5ChlOktu5FivRQ1vC5L7CmE+OC7h6RI
-	 2rtJzKfK3NiZw==
-Message-ID: <sashiko-outbox-290888@kernel.org>
+	b=UdDqU8sSO37CRT9Nz5ZEJpM0sZinSDGn5po/3+jmqg7JM27wCUGICwor/XUQ4Fnj7
+	 iD5XoF9l8v/216PSiSYn8TJOzA422muX57OxlBdcj82b5pQOWOuM9iYaknR9Y2YyUV
+	 Ltx/nfJnUgumXm3EhgibGVTbZdhGcR1aaT+KuLGvNch6rO/SBDrm9Owdg/gr67jvO3
+	 wX5Ci6G+nDJ28yn7reje4eUMKm7BnaY8NJua9MC4liIvLrka1zstmgJeieVmJndsZ6
+	 WwH2TWWo1738fBwfRMC/vT5jSe0v1oq7r9MEf8bc3CzZeE6WhByDSB36AgXhjE349n
+	 evEBJFYdOKXUw==
+Message-ID: <sashiko-outbox-290892@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v6 1/8] dmaengine: virt-dma: share callback-safe
- descriptor retirement
+Subject: Re: [PATCH v6 8/8] dmaengine: sun4i: limit IRQ redispatch to
+ channels needing service
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "James Hilliard" <james.hilliard1@gmail.com>
 Cc: dmaengine@vger.kernel.org, linux-sunxi@lists.linux.dev, vkoul@kernel.org, Frank.Li@kernel.org
-In-Reply-To: <20261228-submit-sun4i-dma-callback-lifetime-v1-v6-1-1d58e487b30a@gmail.com>
+In-Reply-To: <20261228-submit-sun4i-dma-callback-lifetime-v1-v6-8-1d58e487b30a@gmail.com>
 References: <20261228-submit-sun4i-dma-callback-lifetime-v1-v6-0-1d58e487b30a@gmail.com>
- <20261228-submit-sun4i-dma-callback-lifetime-v1-v6-1-1d58e487b30a@gmail.com>
+ <20261228-submit-sun4i-dma-callback-lifetime-v1-v6-8-1d58e487b30a@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: dmaengine@vger.kernel.org
@@ -61,70 +61,54 @@ List-Unsubscribe: <mailto:dmaengine+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:dmaengine+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 28 Dec 2026 21:12:39 +0000
+Date: Mon, 28 Dec 2026 21:15:24 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Low] dmaengine: virt-dma: inconsistent list_move_tail precondition
-  and single-desc limit
+- [Low] dmaengine: sun4i: missing Fixes trailer for termination
+  waiter-stall fix
 --
 
-commit a185b66bc497da1898eadf8432cde5ba609ff707
+commit 49ab75c8509151673b05e859a6509d948bb6e841
 Author: James Hilliard <james.hilliard1@gmail.com>
 
-dmaengine: virt-dma: share callback-safe descriptor retirement
-
-This commit adds vchan_terminate_engine_owned_descriptors() to clear a
-pending cyclic callback, collect submitted, issued, and completed
-descriptors for immediate freeing, and move an active retained
-descriptor onto desc_terminated until vchan_synchronize() drains
-callbacks.
-
-> diff --git a/drivers/dma/virt-dma.h b/drivers/dma/virt-dma.h
-> index abf2ae737c30c..5d47c330633b1 100644
-> --- a/drivers/dma/virt-dma.h
-> +++ b/drivers/dma/virt-dma.h
-> @@ -163,6 +163,34 @@ static inline void vchan_terminate_vdesc(struct virt=
-_dma_desc *vd)
->  		vc->cyclic =3D NULL;
->  }
-> =20
-> +/**
-> + * vchan_terminate_engine_owned_descriptors - retire work until callback=
-s drain
-[ ... ]
-> +static inline void vchan_terminate_engine_owned_descriptors(struct virt_=
-dma_chan *vc,
-> +		struct virt_dma_desc *retained, struct list_head *head)
-> +{
-> +	lockdep_assert_held(&vc->lock);
-> +
-> +	vc->cyclic =3D NULL;
-> +	list_splice_tail_init(&vc->desc_submitted, head);
-> +	list_splice_tail_init(&vc->desc_issued, head);
-> +	list_splice_tail_init(&vc->desc_completed, head);
-> +	if (retained)
-> +		list_move_tail(&retained->node, &vc->desc_terminated);
-> +}
+> dmaengine: sun4i: limit IRQ redispatch to channels needing service
+>
+> When a transfer is terminated while another virtual channel waits
+> for its physical channel, the waiter can remain stalled: termination
+> releases the slot but no completion interrupt follows to dispatch it.
+> Capture waiters when retiring the channel and retry them after dropping
+> the terminating channel lock. Exclude the terminated owner, whose
+> queued work has been discarded. Recheck each waiter under its own
+> virtual channel lock; failed claims queue again.
+>
+> After a non-cyclic transfer ends, the interrupt handler takes all 78
+> virtual channel locks to find work. With one completion and no other
+> work this costs 79 virtual channel lock acquisitions, including the
+> one to handle the interrupt itself.
+>
+> Record failed physical channel claims under the device lock. When the
+> IRQ handler releases a batch, take the waiters and add the owners of
+> the completed channels. These owners still need to finish their cookies
+> or start their next segments. Visit the resulting bitmap in the same
+> order as the old scan. A single completion with no waiters now takes
+> just two virtual channel locks.
+>
+> Take the bitmap under the same lock as allocation so a failed claim
+> cannot race with the IRQ snapshot. A waiter may have been terminated
+> or started before retry, so recheck its work under the virtual channel
+> lock before dispatching.
+>
+> Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
 
 [Severity: Low]
-Is list_move_tail() on retained->node a safe precondition for a shared
-virt-dma helper?
+This fixes a pre-existing stall where sun4i_dma_terminate_all() releases
+a physical channel without dispatching waiting virtual channels.  Should
+this include:
 
-vchan_terminate_vdesc() right above uses list_add_tail() on a detached
-node, so drivers such as bcm2835_dma_start_desc() detach active
-descriptors with list_del().  Passing one here hits poisoned list
-pointers in list_move_tail().
-
-A single retained pointer also cannot cover drivers that retain more
-than one descriptor on desc_terminated, such as
-xilinx_dpdma_synchronize().
-
-Letting callers retain descriptors with vchan_terminate_vdesc() (after
-list_del() if still linked) and having this helper only clear vc->cyclic
-and splice desc_submitted, desc_issued, and desc_completed would avoid
-both issues.
+  Fixes: b096c1377d1e ("dmaengine: sun4i: Add support for the DMA engine on=
+ sun[457]i SoCs")
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261228-submit-sun=
-4i-dma-callback-lifetime-v1-v6-0-1d58e487b30a@gmail.com?part=3D1
+4i-dma-callback-lifetime-v1-v6-0-1d58e487b30a@gmail.com?part=3D8
