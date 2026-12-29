@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798556795;
-	b=yK3f54kt1Q3yrUkEnlArfVUavwZXQ7m98rmUdNkR5wzwo/2xU4N3ayBkhVB9VXw4TlI0
-	 5+52kQg29banx2t1haCuR7tqLK967GQAh1YUN//7JerS/ZMsTmhXfid6KREsRcN48p4Nc
-	 NfvwgcD3f7Q6kszYyds/id+OAMIgQJciMhs8VbGjjQdJvvTBnM3GOxmf8IbR9PfzBa3b8
-	 3F1AfiN9uDYYaXxJhj5vFWM0HH1Q2NuDPI25eXgnILEVYJmFVZoaYJ5Vvr7Smv6qxAeil
-	 /twXEyitskJEJt2fOhKf2mQ/G74xWc9lMkAj1MEiHgtojBCigG8sQ7x7mWTRC/LMhNA==
+	t=1798556797;
+	b=oipQdg/IxxKYximU008ed4pUJ9iyij4m+VV1fgxssq3s7764jkzucd8d1ps5IKai9vL+
+	 rm/pVswpgEpVnDXMf2imre8+oudjwdr8C6t+AWPaOKmHU70xe37fxvSjIjQr8dbly5m+K
+	 NMNqXRYBHCjBG5uU7wSIpWtNUmh52nbC9OjNAPVaGM+en0yYy8QkYa7XL7NjyqI1HyToV
+	 DK9qBh+Agitg2GIUVdOVCjzFIHvvENvg75vuLM8l10kDJVVDeXIftCS2ZaF18M8sYurHf
+	 /Mz00+znjcrAyY1MdOxroBoxH7QiigFybS4VSxlvTILgZiwY9XSIdfSkg5XmYCf+EHw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798556795;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798556797;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=S1UVVFKn5GYH3nAXpZHfxv4vd5mDT6xnYkL7lYrY9+U=;
-	b=Yy+7WMC0W/iBg/5s5Z91AdLofXc0fDCGtiyjHRYqA5zr5YnWklmqCcK5qAPPJu7advxd
-	 9egnFezng+ajTLoSnRxC2G/SttWCC3uwJ6xhAi1Ir/23KyMSJB2hevlYTvUrLrXPdSKSS
-	 6kFdt7tf3IhUUaYcQbOdr/eO0cshyrL2WcOkJ4Oy7qw7gYxNOyNK+Xd/HonQeiocUQ20G
-	 nL7/HMGhkxVs5pure5SBjNBhqThjkt+ZOxqEKGRztfeBB3ptSHaRh+CL/+akVIC3Qpda9
-	 LsN6xZO7tLrWQvoH+GmCzmoMMrPQfJZbqak/PEucfR7nTq1M6Gf8XM0r3WPZbPm11oQ==
+	bh=lNX1et0YEokZ60YNsTzXIbf68YEM/Ca6bDbsL/8tkRs=;
+	b=tCL4/Z0ekuVpHYCd0iwiLBVHFR2j/QEfxWKFjhFyfzsQQ7wr6OSrTFUb8xrXsAEu3Iru
+	 7cxu1WI2nt1f91lHBmdo9WLB/jR8/nUuBWwn4k9e7SkWdXrLfAKqplPJTpdFq2Sh/Ekfc
+	 dAnSmkGyzxzZNjSXaWbZyi8pObC15OjSdM3chGh7blK0eT7WX1NcdJ/dP0s6PXH2ojd4h
+	 /rsI0QgX6POt3VC2trD0yprlaMWNe7xvYycH/YpYWAdLPFb0l+Q2q4hs0bhDn2+JGXMmx
+	 d0Eh+YcCvmN/+oyslK06cw6A16DpUGBIN81BMrku6Ly7It3z3f5ypdPt7uOf/lW7xvg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dclcNNuY;
-	arc=none smtp.remote-ip=209.85.216.50
-Received: from mail-pj1-f50.google.com (mail-pj1-f50.google.com [209.85.216.50])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XalUg2hu;
+	arc=none smtp.remote-ip=209.85.215.172
+Received: from mail-pg1-f172.google.com (mail-pg1-f172.google.com [209.85.215.172])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B35B3606A687
-	for <dmaengine@vger.kernel.org>; Tue, 29 Dec 2026 15:06:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B35B3606A687
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 269E2606A691
+	for <dmaengine@vger.kernel.org>; Tue, 29 Dec 2026 15:06:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 269E2606A691
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dclcNNuY
-Received: by mail-pj1-f50.google.com with SMTP id 98e67ed59e1d1-3bb81a06d39so2974577a91.2
-        for <dmaengine@vger.kernel.org>; Tue, 29 Dec 2026 07:06:34 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XalUg2hu
+Received: by mail-pg1-f172.google.com with SMTP id 41be03b00d2f7-ce4b5e2cbadso28299a12.1
+        for <dmaengine@vger.kernel.org>; Tue, 29 Dec 2026 07:06:36 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798556794; x=1799161594; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798556796; x=1799161596; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=S1UVVFKn5GYH3nAXpZHfxv4vd5mDT6xnYkL7lYrY9+U=;
-        b=dclcNNuYAucB+PRY8IfdUC7B2HQOPWx3ZnIe66yghImXoiCUO6qTd1O+xIrZe3xb73
-         nNubxKyQItPf9FB2POEOtomojZuID5I6GLrtxysJTw0YH8N4xI5n0IM/b43+cHbSf/J5
-         f6uByTwrgWUPyrRuJILbY9KWALIhPbo4unGxycBVvPE897tmOKkY62WH7/SQjHIHvflg
-         wfS6SQa+6ViNVK6FTYmm3KjOQpSYofBBtdpgj0oItSiWQphyQRgVkeYa8Y3/GtUWTbfa
-         ETBnSo7aA2qIPEXKyj3JWStysszVdTGYhLuMqnl8yVxqTpHfw3HFOf2VlVfcgncqVOd6
-         I8Pg==
+        bh=lNX1et0YEokZ60YNsTzXIbf68YEM/Ca6bDbsL/8tkRs=;
+        b=XalUg2huaz8K0zcGymmm7EY1qOp5DLeRlSaSf4+BAwDloljHgCFA2pR7RX2ymaMvcg
+         /+iV8/MMOkoxHL0WiifMsOYRIou16t4RO7RHEYIeM/kZ/qmiOWHB3nM3SqC17zlRGWvI
+         84f1uz2ohFBdF22+4EqSyEBYIDhmf+GpOAn3Ngn970JumgC/PsQmu8aTErCBVI3Iro2X
+         ilFAqHElNP1z7fxQvc09UvbsNpSbZuRLcPiLJQ1jimYlzup3Rr3+f//zOyX5hnn56wne
+         FEk++ZcsKaZ13oqWyKZVw1Ek0Ixffyq/fnDiTylA8wu+68zvEFpWIv7/bOecZXMqdFSe
+         uGOw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798556794; x=1799161594;
+        d=1e100.net; s=20260707; t=1798556796; x=1799161596;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=S1UVVFKn5GYH3nAXpZHfxv4vd5mDT6xnYkL7lYrY9+U=;
-        b=wk2o8hN2X7OxdoOzwohwHHdgVnr9218AP11TBfBXd1DBBT92UUHvFJlQ8YQXJ154e+
-         DfO4ppHUS57rzaKYQo6kVFmE/OXSqQ4x7RmooFiPrMDPc0CNq9eQ3mvT2V6Q7/NYTnxz
-         4wJYnPxL4ciB6FaamMzCyStyEG/5u5CX9xGBU4EbUr6S9cOmVkVHUquW1YZtcdERSAOd
-         E5BZgTIK3A4nE9e2Sqj3Znq3oZ0SJi4FrNm9GRrbeUM1bdegNeQLUqr6A4wff5c4Q+ic
-         GYIYUcOrcTB9hTBA0m9ldFSpiKfdJYN6EE7w3NXbNgTnmtZ868To+EerQ1hrd4GneUOS
-         rDhg==
-X-Forwarded-Encrypted: i=1; AL+hErHNxidVQRuFlcArcyE5eGu+dUO2mpJVUKT/wE7eyAfyIIX/AqpNnm9/58d5zhj7j9oiFG9pWKBqZXQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGuY1+hX3Q0FZKuTY1fiYTdiTun9HE4Pf49zT/CfDMT7IG8aC+p
-	OiO9HQehYvQovo8U9XcU7iJs3vU/QHocz9o55LH94xfjh6t3YEIsvjys
-X-Gm-Gg: AZFdTZdxTrZUXRoyYJHnjW5ZcK5LuCXq0nUaoKSrZfOp3lH/1q3AJCe6dr2cekYckuA
-	haRtC7YS3qATmddG2++G1rEPddQuAORa0okjmPkSu5dCPRGLKOjkMrRZ7PLGVk3XHUtL+RTw5n1
-	f/OzuE+u9Qxy+J/lGlcjTo7ZklUA78LUGSo1uYnGX3Ga+3JpYafSBmX3bH36tbarZVolbARE5+S
-	XTeRrR4gjAE81LUQX64SrRsgS8fQjQ/uu0Yr8f00RU6G42eXJ55GdZ9eLezVV3wRiMf5Osk8dD5
-	93IHpvEvCAQl2vu8OSnDsYR/owcySgnlON9gPsHbq/Vuf7eHC64EPLuF6atca7LH050KydqAE7U
-	Rvv15Lj2rlv474o5UjGrOQccAlNszg1eg5nKivBV17f1vbsdE3JnmvVIqQKBsnbrva0SsodFts1
-	izfm28Jx52t+r32lnUTyMbXoSV0SvbjGY2X3ajiIcfUdrck53nq+5urJrxVSj9/3uRHjYvOHX3S
-	lXO2XQzbLzeyoNsa+eQpKpLPcd0ip9dRu+ep+Lpgqd3+nA2nf4ga2/jht1vOivN2itXdZ910xZ2
-	x8JrWPMxPv/4hSory6LaVSkJPtggoLufl17OPqFyzTHg59jeHog=
-X-Received: by 2002:a17:90b:52d0:b0:3b9:bdb4:8164 with SMTP id 98e67ed59e1d1-3bbbbbce456mr17208530a91.64.1798556794031;
-        Tue, 29 Dec 2026 07:06:34 -0800 (PST)
+        bh=lNX1et0YEokZ60YNsTzXIbf68YEM/Ca6bDbsL/8tkRs=;
+        b=w3wByB1k3SPeGwkc/vW66cuEW094+Ng8DDlMA0NpU1Sbep9Zxnv93ZthPmtz3yb92l
+         6zREsuqhFdxs0UnNiYzu2GaYe896gPfCaotNWX+NfoyuQB0ghdiev1xJbv25IGjCY+we
+         SumKLasqrr1pAtR8bANUpQHjOYk20wHnWVvdNnVpsVlUN5mrq74A75bsC3USXCWlPRMr
+         JVCK2eOtGtattCsSKCIIuyoD2nH49RZXoOXlYoEiQPh7zSKAGyHFpJWTjvaxTiV2/3Wt
+         zgMOSFZeUJoyFrMui+AKiy2FT3umD3Q/iF2v439awbx6P+1Lsu6/ze5u7JHLcU7k2Xjh
+         mLfQ==
+X-Forwarded-Encrypted: i=1; AL+hErFIxWSJjKE/zhlh3hFfbxY+ewzmDDpReNIYs/cRkGklJ1D3L6+NB+gomcwJ+a7if0X5nPPhmAEQYpY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGcS6YZ4H4GrznC7TIUxeAi8KkNqUfIOHJhs9C51f0tIuZA+v7S
+	oBzzHzcQJaJPEuL/VFHqSu1RlHQ1eWV07AEB93FPGZqFTJReOWRXffV7
+X-Gm-Gg: AZFdTZeZBDjOETiB28KVMUwNJliJ8s22P92YkG09VN/gvJm7d6XD08/2rVsQGDMGjGX
+	9qVuM6GJdejz9/X/DgUMousV/K53Ym/peu89MWIGIdXtwj06u6DZZMw1KPYggCfQetePg/1gW5P
+	Tf7jDiBfjHtu6iRXa6o8wZahs2HBAmPxW919Y9HHzGZ7P3ZlbFCmOijVzxWOEcJm5LDRJzB6SqN
+	elUJcshauSKa/ae4gakP9Yg8L7Rga9ege9/kWFwF5WnC29lBx3LuszV1WDNlTeqegsZ91k7jSel
+	7Nmlq7OhSYWKUHs/MlGNInWbqGuamguE7DuMe1GB8+eviI2uW6MYoaJHs0/oxbgeHJfusTrU6TT
+	Bgs6X+84KYjh+FLy0RM8VsAjUd2+i1yYw8lUeHdW3LWd8/a4bfQJ+Oy6dNN6GMtMYZY4CITaCkB
+	CZL7/QHByBSMjl99ZOFyLwPg7b1FcJyDHAP+gWLRsLquwO0IU3u6d5NYmHMdrNhgp/1TL4pn3l5
+	LnAurXI5T16C+OLgHT7ty+B90T0dc0QWsj1KVeTkrY5GZpCMl0Yl1xwkn744QjO7ZSBDPB3OmZO
+	5LCaZBzy7wEyfpkjxvz/4ApxzFjJ0QKht6QTCf+UO6Bv7cwZrGw=
+X-Received: by 2002:a17:90b:3c0f:b0:3b5:81bd:3050 with SMTP id 98e67ed59e1d1-3bbbb8db112mr15843486a91.47.1798556796443;
+        Tue, 29 Dec 2026 07:06:36 -0800 (PST)
 Received: from cryptic.lan ([2001:569:5a81:cc00:d75:7e8c:4d66:f804])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb9190443dsm46017319a91.3.2026.12.29.07.06.33
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bb9190443dsm46017319a91.3.2026.12.29.07.06.35
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 29 Dec 2026 07:06:33 -0800 (PST)
+        Tue, 29 Dec 2026 07:06:36 -0800 (PST)
 From: Allen Pais <allen.lkml@gmail.com>
 To: Vinod Koul <vkoul@kernel.org>
 Cc: Allen Pais <allen.lkml@gmail.com>,
@@ -85,10 +85,11 @@ Cc: Allen Pais <allen.lkml@gmail.com>,
 	Arnd Bergmann <arnd@arndb.de>,
 	dmaengine@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
+	Logan Gunthorpe <logang@deltatee.com>,
 	Frank Li <Frank.Li@kernel.org>
-Subject: [PATCH v6 25/29] dmaengine: mv_xor_v2: use channel BH helpers
-Date: Tue, 29 Dec 2026 07:03:57 -0800
-Message-ID: <8c9f41783011458f0198d3024b038ba65aa02cd8.1798555165.git.allen.lkml@gmail.com>
+Subject: [PATCH v6 26/29] dmaengine: plx_dma: use channel BH helpers
+Date: Tue, 29 Dec 2026 07:03:58 -0800
+Message-ID: <46c3d3b646a4cc3e36d9614287d1842ccdb4ddb1.1798555165.git.allen.lkml@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <cover.1798555165.git.allen.lkml@gmail.com>
 References: <cover.1798555165.git.allen.lkml@gmail.com>
@@ -103,89 +104,67 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Replace the device tasklet with the per-channel BH helper so descriptor
-callbacks run through dmaengine_*_bh.
+Replace the device tasklet with the per-channel BH helper so completion
+callbacks run via dmaengine_*_bh.
 
 Signed-off-by: Allen Pais <allen.lkml@gmail.com>
+Reviewed-by: Logan Gunthorpe <logang@deltatee.com>
 Reviewed-by: Frank Li <Frank.Li@nxp.com>
 ---
- drivers/dma/mv_xor_v2.c | 20 +++++++++-----------
- 1 file changed, 9 insertions(+), 11 deletions(-)
+ drivers/dma/plx_dma.c | 11 +++++------
+ 1 file changed, 5 insertions(+), 6 deletions(-)
 
-diff --git a/drivers/dma/mv_xor_v2.c b/drivers/dma/mv_xor_v2.c
-index cad4d4fb51ac3..14d563ec6bf0e 100644
---- a/drivers/dma/mv_xor_v2.c
-+++ b/drivers/dma/mv_xor_v2.c
-@@ -139,7 +139,6 @@ struct mv_xor_v2_descriptor {
-  * @reg_clk: reference to the 'reg' clock
-  * @dma_base: memory mapped DMA register base
-  * @glob_base: memory mapped global register base
-- * @irq_tasklet: tasklet used for IRQ handling call-backs
-  * @free_sw_desc: linked list of free SW descriptors
-  * @dmadev: dma device
-  * @dmachan: dma channel
-@@ -158,7 +157,6 @@ struct mv_xor_v2_device {
- 	void __iomem *glob_base;
- 	struct clk *clk;
- 	struct clk *reg_clk;
--	struct tasklet_struct irq_tasklet;
- 	struct list_head free_sw_desc;
- 	struct dma_device dmadev;
- 	struct dma_chan	dmachan;
-@@ -290,8 +288,8 @@ static irqreturn_t mv_xor_v2_interrupt_handler(int irq, void *data)
- 	if (!ndescs)
+diff --git a/drivers/dma/plx_dma.c b/drivers/dma/plx_dma.c
+index 09dc44dc8f61a..138e6ec2aaed4 100644
+--- a/drivers/dma/plx_dma.c
++++ b/drivers/dma/plx_dma.c
+@@ -106,7 +106,6 @@ struct plx_dma_dev {
+ 	struct pci_dev __rcu *pdev;
+ 	int irq;
+ 	void __iomem *bar;
+-	struct tasklet_struct desc_task;
+ 
+ 	/* serializes descriptor completion and callback invocation */
+ 	spinlock_t complete_lock;
+@@ -271,9 +270,9 @@ static void plx_dma_stop(struct plx_dma_dev *plxdev)
+ 	rcu_read_unlock();
+ }
+ 
+-static void plx_dma_desc_task(struct tasklet_struct *t)
++static void plx_dma_desc_task(struct dma_chan *chan)
+ {
+-	struct plx_dma_dev *plxdev = from_tasklet(plxdev, t, desc_task);
++	struct plx_dma_dev *plxdev = chan_to_plx_dma_dev(chan);
+ 
+ 	plx_dma_process_desc(plxdev);
+ }
+@@ -404,7 +403,7 @@ static irqreturn_t plx_dma_isr(int irq, void *devid)
  		return IRQ_NONE;
  
--	/* schedule a tasklet to handle descriptors callbacks */
--	tasklet_schedule(&xor_dev->irq_tasklet);
-+	/* schedule a bottom half to handle descriptors callbacks */
-+	dmaengine_schedule_bh(&xor_dev->dmachan);
+ 	if (status & PLX_REG_INTR_STATUS_DESC_DONE && plxdev->ring_active)
+-		tasklet_schedule(&plxdev->desc_task);
++		dmaengine_schedule_bh(&plxdev->dma_chan);
  
- 	return IRQ_HANDLED;
- }
-@@ -346,8 +344,8 @@ mv_xor_v2_prep_sw_desc(struct mv_xor_v2_device *xor_dev)
+ 	writew(status, plxdev->bar + PLX_REG_INTR_STATUS);
  
- 	if (list_empty(&xor_dev->free_sw_desc)) {
- 		spin_unlock_bh(&xor_dev->lock);
--		/* schedule tasklet to free some descriptors */
--		tasklet_schedule(&xor_dev->irq_tasklet);
-+		/* schedule bottom half to free some descriptors */
-+		dmaengine_schedule_bh(&xor_dev->dmachan);
- 		return NULL;
- 	}
+@@ -516,7 +515,7 @@ static void plx_dma_free_chan_resources(struct dma_chan *chan)
+ 	if (irq > 0)
+ 		synchronize_irq(irq);
  
-@@ -553,10 +551,10 @@ int mv_xor_v2_get_pending_params(struct mv_xor_v2_device *xor_dev,
- /*
-  * handle the descriptors after HW process
-  */
--static void mv_xor_v2_tasklet(struct tasklet_struct *t)
-+static void mv_xor_v2_tasklet(struct dma_chan *chan)
- {
--	struct mv_xor_v2_device *xor_dev = from_tasklet(xor_dev, t,
--							irq_tasklet);
-+	struct mv_xor_v2_device *xor_dev =
-+		container_of(chan, struct mv_xor_v2_device, dmachan);
- 	int pending_ptr, num_of_pending, i;
- 	struct mv_xor_v2_sw_desc *next_pending_sw_desc = NULL;
+-	tasklet_kill(&plxdev->desc_task);
++	dmaengine_kill_bh(&plxdev->dma_chan);
  
-@@ -760,7 +758,7 @@ static int mv_xor_v2_probe(struct platform_device *pdev)
- 	if (ret)
- 		goto free_msi_irqs;
+ 	plx_dma_abort_desc(plxdev);
  
--	tasklet_setup(&xor_dev->irq_tasklet, mv_xor_v2_tasklet);
-+	dmaengine_init_bh(&xor_dev->dmachan, mv_xor_v2_tasklet);
+@@ -548,7 +547,7 @@ static int plx_dma_create(struct pci_dev *pdev)
  
- 	xor_dev->desc_size = mv_xor_v2_set_desc_size(xor_dev);
+ 	spin_lock_init(&plxdev->complete_lock);
+ 	spin_lock_init(&plxdev->ring_lock);
+-	tasklet_setup(&plxdev->desc_task, plx_dma_desc_task);
++	dmaengine_init_bh(&plxdev->dma_chan, plx_dma_desc_task);
  
-@@ -869,7 +867,7 @@ static void mv_xor_v2_remove(struct platform_device *pdev)
- 
- 	platform_device_msi_free_irqs_all(&pdev->dev);
- 
--	tasklet_kill(&xor_dev->irq_tasklet);
-+	dmaengine_kill_bh(&xor_dev->dmachan);
- }
- 
- #ifdef CONFIG_OF
+ 	RCU_INIT_POINTER(plxdev->pdev, pdev);
+ 	plxdev->bar = pcim_iomap_table(pdev)[0];
 -- 
 2.43.0
 
