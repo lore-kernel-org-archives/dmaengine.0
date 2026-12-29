@@ -1,57 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.3
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798492525;
-	b=o8HYd11Gage+N8hA2fKoJlhz5xaqjU56nFYXE6jFCwd2ESSd8Z7qNwc/xa3TENi01W7E
-	 0267esZ5UDPJ897zasRFgOsjw5Eye1vJQn6qMy+hd3oc3QsstwKqHSr5/LzVHxZ+zo5QZ
-	 nNds3uRg80jPXlWFHpuAL3elmRJemfgy/ogREGc/215qwVVb4XaCDasxzlPktpS7232Sn
-	 HL1E/ktDu++cBGTKyPYcKYJ7XL0xQm3l7XjD7Jm7ZRb5eASFhU7ucNBmnyGhSVTM85CYO
-	 9QOZc9/AVzrouYo6p+K0BLdhE66+TSJ05+xtpATXY8Mrw7UxijcI20mT2GHNm39EGow==
+	t=1798526998;
+	b=isrhmL2erYj3a+8vvxs6qbgb+Qf7dolSg6TY2ZN6/cPbPMtpc6r8+lvpOIN4mQUf7yvR
+	 qu/BuzjMG+YUhIGFr09LQvXSDpqRBUMbYouY65tkGPmFfv/U8l/xP/RjilsYzZ0yBrTx2
+	 aOd8iUce0vmyyYuloH3k6lm3Pp5ykU7la6noIhmulmtsf6+u+L7krhWR0QmLpEy+jHSnt
+	 o1a1j7MwbcyN0QMUBGYo2FSkHAQIh6eoUpE6T7e3jFlOBRbuMjp7RYHlJoc6zbXIPamaV
+	 LWTFnIndhs+I+BTSXG43bADFGYNfmwbc56BQCrEzPyWmXxXEeU39sxpXecZj5hqg/SA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798492525;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=UWPz6JHz8XrqM6oO2ZQ4TScywJTsYBOC0icYoKisubQ=;
-	b=sJzOsvm5nJ41QnpGdJt7MBtS77ShFV75NMQwBZZ9KETgtcxmd8uC1Wi8jIZ973HsZO0S
-	 kOXCNgqFRJgXazBN7BGZLGIkDG+JUN2jdLl72/VhTiudF3b0rRPpII1jAuAdfT5TQizuD
-	 KbZz3LBZROcO0K8z54l9m6HvnasNlrMaXz0frVjkRMeG9JcbnumfoxCyjsnM/QGGrqm9r
-	 1/7jK9dfTEGRyTT9Kcg6XsQ7+XCUECrzPN5FWSle19qzVvttYvA0LSa1o8h+v1N25DYNo
-	 ffOpzBEFutPdLD3QzDF3CmxadTbtK1GJOZOt+qd/6pYnnwBJ4Pi+EHjw2LSvqS8LE9Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798526998;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=mQ7sh0bjr6vjFdjuUwqQhrF1wHs2MwmKrqhHJNhoKsQ=;
+	b=NDvRL8bPXX2HOQCa77QvXoXCPODB6zFV7iftGCfCAhrgdhW4obcR8Qg02+8lsy8eWytH
+	 GsZwHrgo3Rm/MjCR69QTuIX23QesWHyC34gavniJcyrzFUk041EhpzPywQ6jDV0t2+MXD
+	 AKQ1/NSS8dLRntPdVbQ6/f5ZgbaiBG6jSp5/5T4kfySkFqOq6MDDtlFp2JGY6XMS5ideU
+	 MPC00YfnM86AJMkh4hFvuogYg++2e0cp9uIpQEBwSLjruTQSrbfzjJ/nv48bFRcE3J88T
+	 8ltp4uuF9+pUxU+OePBQFUL/S9ilp8ywP1AJ8sm1Mq0HsPp1JsG5j0PZ+B7DSQlVmZw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UdDqU8sS;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Pj++LjSC;
+	arc=none smtp.remote-ip=117.135.210.3
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.3])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8FF5D606A31F;
-	Mon, 28 Dec 2026 21:15:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0300606A31F;
+	Tue, 29 Dec 2026 06:49:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F0300606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UdDqU8sS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D9D441F000D9;
-	Mon, 28 Dec 2026 21:15:24 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798492525;
-	bh=UWPz6JHz8XrqM6oO2ZQ4TScywJTsYBOC0icYoKisubQ=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=UdDqU8sSO37CRT9Nz5ZEJpM0sZinSDGn5po/3+jmqg7JM27wCUGICwor/XUQ4Fnj7
-	 iD5XoF9l8v/216PSiSYn8TJOzA422muX57OxlBdcj82b5pQOWOuM9iYaknR9Y2YyUV
-	 Ltx/nfJnUgumXm3EhgibGVTbZdhGcR1aaT+KuLGvNch6rO/SBDrm9Owdg/gr67jvO3
-	 wX5Ci6G+nDJ28yn7reje4eUMKm7BnaY8NJua9MC4liIvLrka1zstmgJeieVmJndsZ6
-	 WwH2TWWo1738fBwfRMC/vT5jSe0v1oq7r9MEf8bc3CzZeE6WhByDSB36AgXhjE349n
-	 evEBJFYdOKXUw==
-Message-ID: <sashiko-outbox-290892@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v6 8/8] dmaengine: sun4i: limit IRQ redispatch to
- channels needing service
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "James Hilliard" <james.hilliard1@gmail.com>
-Cc: dmaengine@vger.kernel.org, linux-sunxi@lists.linux.dev, vkoul@kernel.org, Frank.Li@kernel.org
-In-Reply-To: <20261228-submit-sun4i-dma-callback-lifetime-v1-v6-8-1d58e487b30a@gmail.com>
-References: <20261228-submit-sun4i-dma-callback-lifetime-v1-v6-0-1d58e487b30a@gmail.com>
- <20261228-submit-sun4i-dma-callback-lifetime-v1-v6-8-1d58e487b30a@gmail.com>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Pj++LjSC
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=mQ
+	7sh0bjr6vjFdjuUwqQhrF1wHs2MwmKrqhHJNhoKsQ=; b=Pj++LjSCM8uOkelXmJ
+	jwosqATfXa2SKOZvDhENnHC1lAC8/EkpyJAADA8NTn/qo0ggKB7PsoHLKW40/9Cp
+	pWLuddN/k9wzBAutkHSZePpNYbrNdTEwXE390d9vC21SmqT8n5rUYs5t6PXzcmme
+	ypl1s0bMfliLdoc9wfg4MDYN8=
+Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
+	by gzga-smtp-mtada-g1-1 (Coremail) with SMTP id _____wDnr_wBWDNrqUIFRg--.22225S2;
+	Tue, 29 Dec 2026 14:49:38 +0800 (CST)
+From: Ziheng Wei <zihengw03@163.com>
+To: Vinod Koul <vkoul@kernel.org>,
+	Frank Li <Frank.Li@kernel.org>
+Cc: dmaengine@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] dmaengine: ioatdma: unwind PQ16 prep on SED allocation failure
+Date: Tue, 29 Dec 2026 14:49:37 +0800
+Message-ID: <20261229064937.2210959-1-zihengw03@163.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: dmaengine@vger.kernel.org
 List-Id: <dmaengine.vger.kernel.org>
 List-Post: <mailto:dmaengine@vger.kernel.org>
@@ -61,54 +61,97 @@ List-Unsubscribe: <mailto:dmaengine+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:dmaengine+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Mon, 28 Dec 2026 21:15:24 +0000
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wDnr_wBWDNrqUIFRg--.22225S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxCF1DKF1xXr1kKw45Cr1kAFb_yoW5ur1DpF
+	WUZrW5CryUtr1UXFyDX3ZayFyrJ3WrGFW7KFWfW34a9w4Yqrsa9F4xta1FvF15tFy5AF1I
+	gFn0qF90kF48CF7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07Um-ewUUUUU=
+X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7QK9DmszWAKx2gAA31
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] dmaengine: sun4i: missing Fixes trailer for termination
-  waiter-stall fix
---
+__ioat_prep_pq16_lock() takes ioat_chan->prep_lock through
+ioat_check_space_lock(). If ioat3_alloc_sed() then fails in the
+descriptor loop, the function returns NULL without freeing SEDs
+already attached to earlier ring entries and without releasing
+prep_lock.
 
-commit 49ab75c8509151673b05e859a6509d948bb6e841
-Author: James Hilliard <james.hilliard1@gmail.com>
+The channel stays locked, so retrying prep and
+dma_async_issue_pending() deadlock (async_tx retries PQ prep
+after a NULL return and calls issue_pending). ioat_chan->head
+is still unchanged because submit never ran.
 
-> dmaengine: sun4i: limit IRQ redispatch to channels needing service
->
-> When a transfer is terminated while another virtual channel waits
-> for its physical channel, the waiter can remain stalled: termination
-> releases the slot but no completion interrupt follows to dispatch it.
-> Capture waiters when retiring the channel and retry them after dropping
-> the terminating channel lock. Exclude the terminated owner, whose
-> queued work has been discarded. Recheck each waiter under its own
-> virtual channel lock; failed claims queue again.
->
-> After a non-cyclic transfer ends, the interrupt handler takes all 78
-> virtual channel locks to find work. With one completion and no other
-> work this costs 79 virtual channel lock acquisitions, including the
-> one to handle the interrupt itself.
->
-> Record failed physical channel claims under the device lock. When the
-> IRQ handler releases a batch, take the waiters and add the owners of
-> the completed channels. These owners still need to finish their cookies
-> or start their next segments. Visit the resulting bitmap in the same
-> order as the old scan. A single completion with no waiters now takes
-> just two virtual channel locks.
->
-> Take the bitmap under the same lock as allocation so a failed claim
-> cannot race with the IRQ snapshot. A waiter may have been terminated
-> or started before retry, so recheck its work under the virtual channel
-> lock before dispatching.
->
-> Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
+On SED allocation failure, free and clear the SEDs for
+descriptors 0..i-1, then drop prep_lock before returning NULL.
 
-[Severity: Low]
-This fixes a pre-existing stall where sun4i_dma_terminate_all() releases
-a physical channel without dispatching waiting virtual channels.  Should
-this include:
+Found by LLM-assisted static analysis.
+Compile-tested with W=1 on x86_64. QEMU A/B tested with KASAN
+and lockdep using an extracted-helper module with mocked
+ioat3_alloc_sed() and ioat_free_sed() forcing failure on the
+second PQ16 descriptor (no real dma_pool or IOAT hardware): the
+unpatched path left prep_lock held and leaked the first SED;
+the patched path unlocked, freed and NULLed desc->sed, and
+produced no KASAN, WARN, or lockdep report. Not tested on real
+hardware.
 
-  Fixes: b096c1377d1e ("dmaengine: sun4i: Add support for the DMA engine on=
- sun[457]i SoCs")
+Fixes: 7727eaa4490b ("ioatdma: Adding support for 16 src PQ ops and super extended descriptors")
+Cc: stable@vger.kernel.org
+Signed-off-by: Ziheng Wei <zihengw03@163.com>
+---
+ drivers/dma/ioat/dma.c  |  2 +-
+ drivers/dma/ioat/dma.h  |  1 +
+ drivers/dma/ioat/prep.c | 11 +++++++++++
+ 3 files changed, 13 insertions(+), 1 deletion(-)
 
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261228-submit-sun=
-4i-dma-callback-lifetime-v1-v6-0-1d58e487b30a@gmail.com?part=3D8
+diff --git a/drivers/dma/ioat/dma.c b/drivers/dma/ioat/dma.c
+index ee93b02..f0789fa 100644
+--- a/drivers/dma/ioat/dma.c
++++ b/drivers/dma/ioat/dma.c
+@@ -516,7 +516,7 @@ static bool desc_has_ext(struct ioat_ring_ent *desc)
+ 	return false;
+ }
+ 
+-static void
++void
+ ioat_free_sed(struct ioatdma_device *ioat_dma, struct ioat_sed_ent *sed)
+ {
+ 	if (!sed)
+diff --git a/drivers/dma/ioat/dma.h b/drivers/dma/ioat/dma.h
+index e8a880f..b4305a3 100644
+--- a/drivers/dma/ioat/dma.h
++++ b/drivers/dma/ioat/dma.h
+@@ -381,6 +381,7 @@ struct ioat_ring_ent **
+ ioat_alloc_ring(struct dma_chan *c, int order, gfp_t flags);
+ void ioat_start_null_desc(struct ioatdma_chan *ioat_chan);
+ void ioat_free_ring_ent(struct ioat_ring_ent *desc, struct dma_chan *chan);
++void ioat_free_sed(struct ioatdma_device *ioat_dma, struct ioat_sed_ent *sed);
+ int ioat_reset_hw(struct ioatdma_chan *ioat_chan);
+ enum dma_status
+ ioat_tx_status(struct dma_chan *c, dma_cookie_t cookie,
+diff --git a/drivers/dma/ioat/prep.c b/drivers/dma/ioat/prep.c
+index 033d9f2..09b7dd4 100644
+--- a/drivers/dma/ioat/prep.c
++++ b/drivers/dma/ioat/prep.c
+@@ -504,8 +504,19 @@ __ioat_prep_pq16_lock(struct dma_chan *c, enum sum_check_flags *result,
+ 
+ 		desc->sed = ioat3_alloc_sed(ioat_dma, (src_cnt-2) >> 3);
+ 		if (!desc->sed) {
++			int j;
++
+ 			dev_err(to_dev(ioat_chan),
+ 				"%s: no free sed entries\n", __func__);
++			/* Descriptors 0..i-1 already hold SEDs; head is unchanged. */
++			for (j = 0; j < i; j++) {
++				struct ioat_ring_ent *ent;
++
++				ent = ioat_get_ring_ent(ioat_chan, idx + j);
++				ioat_free_sed(ioat_dma, ent->sed);
++				ent->sed = NULL;
++			}
++			spin_unlock_bh(&ioat_chan->prep_lock);
+ 			return NULL;
+ 		}
+ 
+base-commit: 97d73c8251226cf27cc6656b4c542869bb8c69fa
+-- 
+2.43.0
+
