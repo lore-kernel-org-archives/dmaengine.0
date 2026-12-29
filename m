@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798557631;
-	b=wMOi1XRsFPpjq/D3nCaTlA2oS9/EO1ic+ozNWSNJqixIPyzIWxox1tsk1mXg+P3BrGh9
-	 OMls+Kf9Gy8GIjJemjUAkB5WoxZBx5pda5JbQisQVmY0moRAeNkoSCSW9MMOkpleDwVEa
-	 GdknXBUD7lz5Jl1XEFxB8JO4Z5YU5EYt3bEGxtFeZrICjQ0d0tlbr770ZVaR7SObACJdw
-	 0/e6a897xzW14/zQqyA9Va6gqwKCKNsuEPoDMmEffJk0ZpD/dGDJnMZcDi9nn7hz24gCh
-	 HOUjo+ZJLDB5tPOSDqK0VCf6pmpMOWv9trDvDTpPi+XmLFo8u+5U8HPnOWHUFhJNZfQ==
+	t=1798557679;
+	b=5AlpPh6EqsEe/Q6l1n0gABu4Ls2jxdMUFKlAinOF38ZqVqTdNmmkbnPoqpYYFSumoYP9
+	 XaWQnei97c9ac4N+j1iYwI/JpeW6OPVBvTU/QSxeQAz8cn/5KGa9i9lvwMp6qdkOIfUnX
+	 NisgoPSzGDYJWvG3TV0HulbDgE9dt5bOCnFzcBVrs+VgXn+DF4/P2pLMLU6F/7kJQCMEv
+	 +gUMVN5FnmuYUjwTOY7Tt1ZG3TIhZe6CtipWDckapt1jtZHz2zPuMVALmCDg4cAksH9fQ
+	 TfX+Zx89NL5Z19HxoIYnOmJ1H0e5S56gx7yqCdm42lVUNJHwKB5NioZNGqrfTZCMfAA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798557631;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798557679;
 	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
 	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
 	 MIME-Version:Date;
-	bh=WZUN+89MRHMZTGBr+B9Cd6pRPsGhtHndwotTnBITwsA=;
-	b=UxP2oQ5ss/KzH5dySdrfCv82pBfTLW1alBweFG22/PIEtz2nQEahrEVB17riS/PNvrGw
-	 UwGEqGsD+L0hhhUhpFHPOR7sabZGHrrTcaUoAm21nSXoWD4t92gu4MyCL/A4sszY20XUk
-	 KBuExGgI+sGxtOATxzcBdej0hCk05Q5uT3sGYTXdotNK3k7cMC7l5WRzDtZjjeLmBuSGI
-	 MR1fyPRHS/gerJ27Z8/+UuAh4uiRZN4ScuL5imCz5RdKCqZQVYfwojUQBsmkqfH8YDTZ3
-	 aQsrUSvnJooLWWqbJzJvrBmL/C/4dFuNqywWgox9boaOndZs6cIln/dD0u2eLXF8qbw==
+	bh=/AjLOup7jlvIYYPQ+uFsQ2jQBnSwRF+ubqEMjPdvMBk=;
+	b=RSqNJjwSOiH+sSIRbrOFkvPUHdKhxjfCm/m7daXmXEuGtuub2yi3LyYMPJoDok2U1G7N
+	 X3+1csZ9uuuYN9V3lajMtYYW4xaMljC0n7Fnp3SxH8oiry80//vthGO/A2cAIPB9fyEL5
+	 uaDXgBtcOGZTLdSgujjdzNbt3RzqMiJXBtKfhWKW2qQpqB+2nFRZCkB21Bc7q+xhMsuBX
+	 doR8KpdIGBrJYAQ1DS78xd5l64juVeut1FRRcbsskS8RrRVVpF3vaupGxQ08EZ+ePx82N
+	 8INhOevdJKIYQJF2D1G/b9xREkntpXcnfCNtjCTW5EJcs6EfYNgG7zLXBqLcqI6dtVg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KpS1E4I4;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EKhk7IRK;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 650FF606A31F
-	for <dmaengine@vger.kernel.org>; Tue, 29 Dec 2026 15:20:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1EA94606A31F
+	for <dmaengine@vger.kernel.org>; Tue, 29 Dec 2026 15:21:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KpS1E4I4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CA68D1F000D9;
-	Tue, 29 Dec 2026 15:20:30 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EKhk7IRK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C844D1F000D9;
+	Tue, 29 Dec 2026 15:21:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798557631;
-	bh=WZUN+89MRHMZTGBr+B9Cd6pRPsGhtHndwotTnBITwsA=;
+	s=k20260515; t=1798557679;
+	bh=/AjLOup7jlvIYYPQ+uFsQ2jQBnSwRF+ubqEMjPdvMBk=;
 	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=KpS1E4I4gI5OfqiA1I8IwCdAA+3IxbBcvsj0PtNuyWB/A4GHHIwP+Cl2zJXXpk/v5
-	 6maPTs1dNAvwgpyaM2JcOili4AF0DoEvdc8RltSb5kck4vhtg91g3jTcXv6zXfpgTe
-	 n9g0us+tepGQ0vddcB1lQBr6Xs4EfCW9nQvD4NBYQx199iTL11JPv6vym2wfjgeqPn
-	 2wzxxWkKj0kEDTqCZX9vC5dS3eU5h9mi7yNhzqTXk6zjNw/t3JNZCVDGg6YZ2ocpjv
-	 Q8fyp7JjHxeZnrrNOX73UN+gsJrsgPgoPTP3qtzt1LUvfXiUdL2UUsckWStHUZYBoC
-	 39+NQlBwtlXew==
-Message-ID: <sashiko-outbox-291711@kernel.org>
+	b=EKhk7IRKkmibQOCCxBH8LFiPu7l9VUlj5nrZLiYLe+0qTEQlxTvdeV0AUjw2IJ/yF
+	 +4C36U7CFdiX/Da4eSXXOYYRSaGdwXU82U0DTELMRskvg0Ya6I8A2B3S3WFVL5LD6n
+	 tPL0utOkCdOpIzRbKGu8ujjGsddPnA9lfqE+UVSPar8pDEX/KT5w0urmgJN98wPkNG
+	 FxgEdJkn8bQAfdLDRo0q5SJq+F1aUg0Az1PnfdAhUOlhGjwXhif11faicE9DB1CHch
+	 c2XW4j8TaQwSLAydFmv2LfoNPArtbRReFOAgO4JeEj+Shwu9Ak8AIWeu4afIw/kqjW
+	 clEZwqr1+iFWg==
+Message-ID: <sashiko-outbox-291714@kernel.org>
 From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v6 06/29] dmaengine: ep93xx: hook callbacks via
+Subject: Re: [PATCH v6 16/29] dmaengine: pch_dma: convert tasklet to
  dmaengine BH
 Reply-To: sashiko-reviews@lists.linux.dev
 To: "Allen Pais" <allen.lkml@gmail.com>
 Cc: dmaengine@vger.kernel.org, vkoul@kernel.org, Frank.Li@kernel.org
-In-Reply-To: <2fb49bd0c3a5f1b86987e40833412e862abfd7b0.1798555165.git.allen.lkml@gmail.com>
+In-Reply-To: <77c36b70e93a6fcda476df770fc6703c7312fee8.1798555165.git.allen.lkml@gmail.com>
 References: <cover.1798555165.git.allen.lkml@gmail.com>
- <2fb49bd0c3a5f1b86987e40833412e862abfd7b0.1798555165.git.allen.lkml@gmail.com>
+ <77c36b70e93a6fcda476df770fc6703c7312fee8.1798555165.git.allen.lkml@gmail.com>
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: dmaengine@vger.kernel.org
@@ -61,48 +61,50 @@ List-Unsubscribe: <mailto:dmaengine+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:dmaengine+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 29 Dec 2026 15:20:30 +0000
+Date: Tue, 29 Dec 2026 15:21:18 +0000
 
 Thank you for your contribution! Sashiko AI review found 1 potential
 issue to consider:
-- [Medium] dmaengine: ep93xx: unpaired dmaengine_init_bh() contradicts
-  commit message
+- [Low] dmaengine: pch_dma: open-coded container_of() in pdc_tasklet()
 --
 
-commit 0cc7b0008fdc60ec086abeb56bb38afcffdb20d7
+commit 49edd76d4e340afedabb1529c264264e0f1897f6
 Author: Allen Pais <allen.lkml@gmail.com>
 
-dmaengine: ep93xx: hook callbacks via dmaengine BH
+dmaengine: pch_dma: convert tasklet to dmaengine BH
 
-This commit replaces the per-channel tasklet in the ep93xx DMA driver with
-the shared dmaengine BH helper.
+This commit replaces the per-channel tasklet in pch_dma with the shared
+dmaengine BH helper and moves interrupt status acknowledgement ahead of
+scheduling the channel BHs.
 
-> diff --git a/drivers/dma/ep93xx_dma.c b/drivers/dma/ep93xx_dma.c
-> index cbfe74fc8d71e..89439a58cf104 100644
-> --- a/drivers/dma/ep93xx_dma.c
-> +++ b/drivers/dma/ep93xx_dma.c
+> diff --git a/drivers/dma/pch_dma.c b/drivers/dma/pch_dma.c
+> index 88baf7ffec375..16e0276fdc93e 100644
+> --- a/drivers/dma/pch_dma.c
+> +++ b/drivers/dma/pch_dma.c
 
 [ ... ]
 
-> @@ -1415,7 +1413,7 @@ static struct ep93xx_dma_engine *ep93xx_dma_of_prob=
-e(struct platform_device *pde
->  		INIT_LIST_HEAD(&edmac->active);
->  		INIT_LIST_HEAD(&edmac->queue);
->  		INIT_LIST_HEAD(&edmac->free_list);
-> -		tasklet_setup(&edmac->tasklet, ep93xx_dma_tasklet);
-> +		dmaengine_init_bh(&edmac->chan, ep93xx_dma_tasklet);
+> @@ -660,9 +659,10 @@ static int pd_device_terminate_all(struct dma_chan *=
+chan)
+>  	return 0;
+>  }
+> =20
+> -static void pdc_tasklet(struct tasklet_struct *t)
+> +static void pdc_tasklet(struct dma_chan *c)
+>  {
+> -	struct pch_dma_chan *pd_chan =3D from_tasklet(pd_chan, t, tasklet);
+> +	struct pch_dma_chan *pd_chan =3D container_of(c, struct pch_dma_chan,
+> +						    chan);
 
-[Severity: Medium]
-Does this leave dmaengine_init_bh() without a matching dmaengine_kill_bh()?
+[Severity: Low]
+Could this use the existing to_pd_chan(c) helper instead of open-coding
+container_of()?  The rest of the driver already uses to_pd_chan() for
+converting struct dma_chan to struct pch_dma_chan.
 
-The commit message states that dmaengine owns the teardown mechanism, but
-the dmaengine core never calls dmaengine_kill_bh() automatically on channel
-release or device unregistration.
-
-The kernel-doc for dmaengine_init_bh() in drivers/dma/dmaengine.c requires
-callers to call dmaengine_kill_bh() before the channel is freed, and
-ep93xx_dma.c adds no such call.
+Similarly, pch_dma_remove() converts chan with to_pd_chan() only to pass
+&pd_chan->chan to dmaengine_kill_bh(), where chan can be passed directly
+and pd_chan dropped.
 
 --=20
 Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/cover.1798555165.gi=
-t.allen.lkml@gmail.com?part=3D6
+t.allen.lkml@gmail.com?part=3D16
