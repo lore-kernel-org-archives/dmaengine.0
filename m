@@ -1,56 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798577136;
-	b=GNOzc9O1cZoyfcMvh67Ip09BmxdGl9j0qByjO+VSrEAJrf2RTOUfjPIo6Kw/I/7b19CP
-	 v2VKcPemiC+IQwXbuzUcP8xEf6ImilpxtpQ16vTI60I9PxmyFNO1pf66SktvJWcdGHiai
-	 ezqCRax39U6aKjQySomPXIeAr6NFl3/7LOwmYIsYX24HiBXLt4+lscYoh4ZaSjwE9SxLb
-	 /meZA8Ef53LDEX051RBauba48eo4BmUCDvixIY4dr2Le9XGyvPN/CLWChMD0Hb9iVOsFx
-	 lctknZD8TD2qU/A562obCmj9CVe+As4RzyB0intlBl5ysNhNs33fHR698HjUq4Z8xug==
+	t=1798606554;
+	b=Uwvl6SYgIDDRoA24l4h2h3LV26yOM6nBQVq9aHcVBB8UqB+JecP7lwgyVnHF1tu9pFBa
+	 vwcCxSxU8ffiuoF06+MJRNXY6vwnKGlVREEFy0cfWOcjv6RNlZezPkafckSbKzSb6HV3+
+	 B4jrKbAMbGhPlxWfQTrA7As4UFBO5ru/hq0tVB74VKDS6+5agODZU+CF0Wq1L9UoBhwo7
+	 Fl3mogXIlCNZih1KoELZOfP6qLwJGrpWSbZT9Vw5mOEpuZeusOcJWGGo07dYWyLXBf+2A
+	 2BF6AXHG7t1VhH+whGD0a0x6o31BM7c0lJjy/3rs+nNl5sacIIznpGIpq0zyAfcD7FA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798577136;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:Date;
-	bh=idy7RSoVtxMe6vRMf3SD4NM9LAtoypwiemOFeaCkSn0=;
-	b=r6kkhY1NEBk6n11RZF+lXlu2fQ+H6Hr3Pdd+wHEszxy0CkCztFLd3/NEGfRBAzOrW/fA
-	 8TbsurpZtCRYwV0/HtTAfNvhrBddBlm/yugfxqisW6wGDJcojrI92eFdvcw7vJ1426UgA
-	 o9/iecyFHf/S3R4o5a7OpL17bGLaSuUD8g8BOXdFAWCQKLk2bbpdrH4rP1L7+7u8+7yMm
-	 ioFuElj+1UCqgOLXuFulEVzLgxnhiUkczpS0mPeAF4LA9nsrFAIPvJeWWO7B22OZxuLUA
-	 bqkxW/bIgdTvFOfK+ur2tsWiIK2FsSBMFL0L1qQHCoS8FwBc9jJwAihDy0kBivOAxNQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1798606554;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=Q+Ud4RUQ8yjIYWhuM9DRm87/JK7JlsBYuM8pNHlTiWI=;
+	b=h2ivZfWMfkBfeSYfHnHqgV7p+/2aWBq0r9YSfz6x4f4SmIILSu3FDIKygd1R5OhB5Tan
+	 FVrvkufOoc4Oua3V5TCHX1q8+qzAMmSy1ivjeNdzvDkyl3MBdd+YvJVRT6sSkzvsZ3gcv
+	 6pquaANKV4COrGhv9ZB/UKdmMvtm6stlF/juaV+daP09YnjotAoDxsBnMUhQtH/5gQMBt
+	 b0k9fe2sqh7/KuE2foz+yYpt7eFK9bAIj4DhAdBY/yDVAiBouhz4EMnF+efnt5KkLfT9h
+	 RXpha6s8RSkZnQ4EbU2fof4DnrUv1uuCU1FEEVHGK6CoPrk6M2RtDP4PeO+ypgbbCGw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hUGKE6g6;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jqBWldE+;
+	arc=none smtp.remote-ip=209.85.216.46
+Received: from mail-pj1-f46.google.com (mail-pj1-f46.google.com [209.85.216.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6322F606A31F
-	for <dmaengine@vger.kernel.org>; Tue, 29 Dec 2026 20:45:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8CC4606A31F
+	for <dmaengine@vger.kernel.org>; Wed, 30 Dec 2026 04:55:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C8CC4606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hUGKE6g6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CDD761F000DA;
-	Tue, 29 Dec 2026 20:45:35 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798577136;
-	bh=idy7RSoVtxMe6vRMf3SD4NM9LAtoypwiemOFeaCkSn0=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=hUGKE6g6305tz4iR4f3OuCqDqRJa1NJ3mYWOAowy2j6yx0VLsj88x4LAl0uIL1Yqo
-	 SdcbaVuiEt47SRFwgCN8PMLxD9ZWLsK4IB3sFaSJK/wt8C+qHDLKwAZYKup0rkOxM0
-	 ONCFSkeqe9mLYCE9dlG3wYNHRD0xZ1tWtODZAssLUT6WUH45eJ9FsofzksQ8wF61o0
-	 qjasIE7WUGQoTxbmU32ddJxMSpg4uDAnwRTGl8X+/2sAyhY2BGKu/8ybBBAWKOy8JM
-	 MlJWw2b+x+1mbs0ZZ3bS+ZR3lF/b6JmbhZfURhJsz3U2VosydCCuwvoRIfzf/nmkGc
-	 mWpKT4Z24C4Jg==
-Message-ID: <sashiko-outbox-292078@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] dmaengine: idxd: avoid device_lock deadlock in
- idxd_device_flr()
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Pei Wang" <wang-p23@mails.tsinghua.edu.cn>
-Cc: dmaengine@vger.kernel.org, vkoul@kernel.org, Frank.Li@kernel.org
-In-Reply-To: <20261229203217.96097-1-wang-p23@mails.tsinghua.edu.cn>
-References: <20261229203217.96097-1-wang-p23@mails.tsinghua.edu.cn>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jqBWldE+
+Received: by mail-pj1-f46.google.com with SMTP id 98e67ed59e1d1-3bb815fec7bso2930923a91.2
+        for <dmaengine@vger.kernel.org>; Tue, 29 Dec 2026 20:55:53 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798606553; x=1799211353; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Q+Ud4RUQ8yjIYWhuM9DRm87/JK7JlsBYuM8pNHlTiWI=;
+        b=jqBWldE+aYQW0oCWmPmkKQXhXVjJsqVyi6/kGqWxCkLuJ2VhXyKWNoHjzcUWd2DMht
+         vzvww/uVPNrIt6py+nKNfM6scIY8Yb+CijQ3PkuP8Y5wVA2yhyUOUwGbGsfdAOE02dIw
+         lGJAF7ER3Zuk8ojMOKi/jwctTfIi/9I7XAVfSuAJPgITrBBVbGhXaHER3ZfbvR7EPNTR
+         kbjUH8sNhNrXurEG8ZY88Ea7Dq7K6AdwAjpWVQezOZ9r8iE5sN+RjWtw0J44lXJCiCDK
+         8LwjS7tG4+Pe6ic7FubypsflkibDgdY/74Hhp2PFPN+68ztR8LwhBIQmiF4xjd0gM+iY
+         NH4g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798606553; x=1799211353;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Q+Ud4RUQ8yjIYWhuM9DRm87/JK7JlsBYuM8pNHlTiWI=;
+        b=X8Swl549s3duqyRszeX///mxC2OPXihJqv02eW2M6H6JDBHZpRztA1A2MVlONT3yYD
+         rj0UGsjFBqVJkP4wAAu859QUTwF7n8pysGhJsKG9HNCGsNM4hv5SPev3gRDRQ3M9nTnH
+         hV5FN90Ay6jaogI8b9885XTJjpsEiszH2ughFRcXBQHxt9e8/3wE4dGs56kZ7Gypj/Df
+         n+/Lo0oVEiFc0zWyoDs9tiAX6JNQZ3OpYIUICs4do8EO5ZOuVxHkNiggxhMvSXvP4YF2
+         92jRnAx2SGR+4b0yiR2IjVafR9tcjcyGTWCMKKwvAPF6NHL0pqomWGSuoawaKtfunwU6
+         PPiw==
+X-Forwarded-Encrypted: i=1; AL+hErFvq97SSvI2OjvJ2TGoPkBD3Jsrhna3r9IbQ/ERfYx1QurIHJ+Vo+sxzaxYoCZFurSVxgDFpU6u75E=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFT6jvTiSOtOahIUymh0v4zx2r1InsyRx/8tEhOXHsr58RV/bym
+	td/6RsaUA3pyYt/90A98W38tMduDArvr5pqUrvpBAujxuHgrN7tjGazP
+X-Gm-Gg: AZFdTZe7K5vOQcwwZ9D6nL0P2u+oEeyCPKfUM2BcL7QvA9uLgDqklx/ltF+1PY3cdMO
+	gMcBO/CT6H2ZWAgx/mBxsAU59bNbi9ICE7qabzd6yymAcFlUboGm1Qwolvf97hWZ/A3Ps0dGXZN
+	tuW7VkVX1iXR661rKZgWFuHrCfKXcIhSO0GoAoGOyzZP4J3NMco/I09Q5DKRonQKj2aVpz8MgU5
+	9nDT/UXpoH0bFwRia0BtiJjfIzgpWu02/b59grCslCsH/W2o5XFehJcNWheuO6F4yxVGxFZWSbo
+	HSvL7zn1uozOTsxGhExRkNfzi9QEhQjN28/TFQbMatuVbJDrlaQ9GlUjTM/aaDK99Ij4gVj+Oje
+	uXFiP8ZngMRMYLzoBrArNO/EaXxGht8Olx1MZF+6ctkQojBViZWcJKx7y7njcaHM7B+jQnfFATZ
+	hdC9cL7HOOBwfEZx8mCq5neDLqQvjNSC6n3l98YIVKUWav5wzu+i8B8+Uzd46Z0DWBsfUz1H5Di
+	Ab7ctjc9NeHFXrk/qoSKCElsSK0rwGfJXkEzukfxkCxTnS7q1Hd2YBzuhWV3J9eQBeXmxbR0FLx
+	S19RDi82OAimQ+s/4d5T8StuHb47XWawjnmevxZj9xM8Djz9465QzNParIYGnduCu7NJ+BggYLa
+	i
+X-Received: by 2002:a17:90b:4a50:b0:3b9:5c7c:d492 with SMTP id 98e67ed59e1d1-3bbbb7c28d2mr20908855a91.49.1798606552993;
+        Tue, 29 Dec 2026 20:55:52 -0800 (PST)
+Received: from cqian-s3.. ([175.159.214.250])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9edd7ac03sm29612425a91.1.2026.12.29.20.55.51
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 29 Dec 2026 20:55:52 -0800 (PST)
+From: Ginger Li <ginger.jzllee@gmail.com>
+To: Jacky Huang <ychuang3@nuvoton.com>,
+	Shan-Chun Hung <schung@nuvoton.com>
+Cc: linux-arm-kernel@lists.infradead.org,
+	dmaengine@vger.kernel.org
+Subject: [PATCH] dmaengine: arm-dma350: Look up the descriptor under vc.lock in d350_irq
+Date: Wed, 30 Dec 2026 12:55:48 +0800
+Message-Id: <20261230045548.449338-1-ginger.jzllee@gmail.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: dmaengine@vger.kernel.org
 List-Id: <dmaengine.vger.kernel.org>
 List-Post: <mailto:dmaengine@vger.kernel.org>
@@ -60,213 +96,70 @@ List-Unsubscribe: <mailto:dmaengine+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:dmaengine+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 29 Dec 2026 20:45:35 +0000
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issues to consider:
-- [Medium] dmaengine: idxd: data race clobbering IDXD_FLAG_SHUTTING_DOWN
-  in flags
-- [Medium] dmaengine: idxd: unbounded 10 ms retry polling loop in
-  idxd_device_flr()
-- [Low] dmaengine: idxd: use disable_delayed_work_sync() instead of
-  bespoke flag
-- [Low] dmaengine: idxd: idxd_try_reset_function() duplicates PCI reset
-  bridge locking
+d350_irq() takes the address of dch->desc->vd before it takes vc.lock,
+while d350_terminate_all() moves the descriptor to desc_terminated and
+clears dch->desc under the lock:
+
+  CPU0						CPU1
+  d350_irq()                d350_terminate_all()
+  vd = &dch->desc->vd
+							spin_lock_irqsave(&dch->vc.lock, flags);
+							vchan_terminate_vdesc(&dch->desc->vd)
+							 -> first list_add of the descriptor
+							dch->desc = NULL
+							spin_unlock_irqrestore(&dch->vc.lock, flags);
+  spin_lock(&dch->vc.lock)
+  vchan_cookie_complete(vd)
+	-> second list_add of the descriptor
+
+Take the lock first. If there is no descriptor any more, only clear the
+status.
+
+Found by an experimental static analyzer for concurrency bugs. The patch
+is manually written, with partial textual assistance from Claude. The
+bug was examined through source-code inspection.
+
+Fixes: 5d099706449d ("dmaengine: Add Arm DMA-350 driver")
+Signed-off-by: Ginger Li <ginger.jzllee@gmail.com>
+---
+ drivers/dma/arm-dma350.c | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/dma/arm-dma350.c b/drivers/dma/arm-dma350.c
+--- a/drivers/dma/arm-dma350.c
++++ b/drivers/dma/arm-dma350.c
+@@ -470,13 +470,21 @@ static irqreturn_t d350_irq(int irq, void *data)
+ {
+ 	struct d350_chan *dch = data;
+ 	struct device *dev = dch->vc.chan.device->dev;
+-	struct virt_dma_desc *vd = &dch->desc->vd;
++	struct virt_dma_desc *vd;
+ 	u32 ch_status;
+
+ 	ch_status = readl(dch->base + CH_STATUS);
+ 	if (!ch_status)
+ 		return IRQ_NONE;
+
++	spin_lock(&dch->vc.lock);
++	if (!dch->desc) {	/* d350_terminate_all() was faster */
++		writel_relaxed(ch_status, dch->base + CH_STATUS);
++		spin_unlock(&dch->vc.lock);
++		return IRQ_HANDLED;
++	}
++
++	vd = &dch->desc->vd;
+ 	if (ch_status & CH_STAT_INTR_ERR) {
+ 		u32 errinfo = readl_relaxed(dch->base + CH_ERRINFO);
+
+@@ -493,7 +501,6 @@ static irqreturn_t d350_irq(int irq, void *data)
+ 	}
+ 	writel_relaxed(ch_status, dch->base + CH_STATUS);
+
+-	spin_lock(&dch->vc.lock);
+ 	vchan_cookie_complete(vd);
+ 	if (ch_status & CH_STAT_INTR_DONE) {
+ 		dch->status = DMA_COMPLETE;
 --
-
-commit f9df91d6555fe87c134a68cf491e68d4bf652e5d
-Author: Pei Wang <wang-p23@mails.tsinghua.edu.cn>
-
-dmaengine: idxd: avoid device_lock deadlock in idxd_device_flr()
-
-This commit moves IDXD FLR recovery onto a dedicated delayed_work item
-(idxd->flr_work), adds a non-blocking idxd_try_reset_function() helper that
-retries on -EAGAIN, and uses a new IDXD_FLAG_SHUTTING_DOWN flag with
-cancel_delayed_work_sync() during teardown.
-
-> diff --git a/drivers/dma/idxd/init.c b/drivers/dma/idxd/init.c
-> index 4b827a3297564..6edba57fe7d1c 100644
-> --- a/drivers/dma/idxd/init.c
-> +++ b/drivers/dma/idxd/init.c
-
-[ ... ]
-
-> @@ -753,8 +754,10 @@ static int idxd_probe(struct idxd_device *idxd)
-> =20
->  static void idxd_cleanup(struct idxd_device *idxd)
->  {
-> +	set_bit(IDXD_FLAG_SHUTTING_DOWN, &idxd->flags);
->  	perfmon_pmu_remove(idxd);
->  	idxd_cleanup_interrupts(idxd);
-> +	cancel_delayed_work_sync(&idxd->flr_work);
->  	idxd_cleanup_internals(idxd);
->  	if (device_pasid_enabled(idxd))
->  		idxd_disable_system_pasid(idxd);
-
-[Severity: Medium]
-Can concurrent calls to idxd_cmd_exec() clobber IDXD_FLAG_SHUTTING_DOWN in
-idxd->flags?
-
-idxd_cmd_exec() updates IDXD_FLAG_CMD_RUNNING using non-atomic __set_bit()
-and __clear_bit() under idxd->cmd_lock, while idxd_cleanup() and
-idxd_shutdown() call set_bit(IDXD_FLAG_SHUTTING_DOWN, &idxd->flags) without
-holding idxd->cmd_lock.  During teardown, work items such as
-idxd_device_reinit() can still run on idxd->wq and call idxd_cmd_exec():
-
-CPU0                                CPU1
-idxd_device_reinit()
-  idxd_cmd_exec()
-    load idxd->flags (SHUTTING_DOWN=3D0)
-                                    idxd_shutdown()
-                                      set_bit(IDXD_FLAG_SHUTTING_DOWN, ...)
-    __clear_bit(CMD_RUNNING, ...)
-      store idxd->flags (SHUTTING_DOWN=3D0)  <-- lost update
-                                      cancel_delayed_work_sync(...)
-<halt irq>
-  idxd_halt()
-    queue_delayed_work(..., &idxd->flr_work, 0)  <-- re-queued after cancel
-
-Once IDXD_FLAG_SHUTTING_DOWN is erased, a halt interrupt arriving before
-idxd_mask_error_interrupts() or free_irq() can re-queue idxd->flr_work after
-cancel_delayed_work_sync() returns, racing with idxd_remove() destroying
-idxd->wq and freeing idxd (use-after-free).  Converting __set_bit() and
-__clear_bit() in idxd_cmd_exec() to atomic set_bit() and clear_bit(), or
-removing the flag via disable_delayed_work_sync(), avoids this data race.
-
-> @@ -1253,6 +1256,7 @@ static void idxd_shutdown(struct pci_dev *pdev)
->  	struct idxd_irq_entry *irq_entry;
->  	int rc;
-> =20
-> +	set_bit(IDXD_FLAG_SHUTTING_DOWN, &idxd->flags);
->  	rc =3D idxd_device_disable(idxd);
->  	if (rc)
->  		dev_err(&pdev->dev, "Disabling device failed\n");
-> @@ -1260,6 +1264,7 @@ static void idxd_shutdown(struct pci_dev *pdev)
->  	irq_entry =3D &idxd->ie;
->  	synchronize_irq(irq_entry->vector);
->  	idxd_mask_error_interrupts(idxd);
-> +	cancel_delayed_work_sync(&idxd->flr_work);
->  	flush_workqueue(idxd->wq);
->  }
-
-[Severity: Low]
-Could disable_delayed_work_sync(&idxd->flr_work) replace
-IDXD_FLAG_SHUTTING_DOWN and cancel_delayed_work_sync() here and in
-idxd_cleanup()?
-
-disable_delayed_work_sync() atomically disables the work item before draini=
-ng
-any in-flight run, so subsequent queue_delayed_work() calls from idxd_halt()
-and the -EAGAIN retry path in idxd_device_flr() fail automatically.  Because
-both idxd_shutdown() and idxd_cleanup() run under device_lock(&pdev->dev) a=
-nd
-never reuse the device afterward, this eliminates IDXD_FLAG_SHUTTING_DOWN a=
-nd
-its three checks.
-
-> diff --git a/drivers/dma/idxd/irq.c b/drivers/dma/idxd/irq.c
-> index 6a25e1fd0e62c..23f6122a2d426 100644
-> --- a/drivers/dma/idxd/irq.c
-> +++ b/drivers/dma/idxd/irq.c
-> @@ -383,16 +383,66 @@ static void process_evl_entries(struct idxd_device =
-*idxd)
->  	mutex_unlock(&evl->lock);
->  }
-> =20
-> -static void idxd_device_flr(struct work_struct *work)
-> +#define IDXD_FLR_RETRY_DELAY msecs_to_jiffies(10)
-> +
-> +static int idxd_try_reset_function(struct pci_dev *pdev)
->  {
-> -	struct idxd_device *idxd =3D container_of(work, struct idxd_device, wor=
-k);
-> +	struct pci_dev *bridge;
-> +	int rc;
-> +
-> +	bridge =3D (!(pdev->dev_flags & PCI_DEV_FLAGS_NO_BUS_RESET) &&
-> +		  !pdev->is_virtfn) ? pci_upstream_bridge(pdev) : NULL;
-> +	if (!bridge)
-> +		return pci_try_reset_function(pdev);
-> +
-> +	if (!device_trylock(&bridge->dev))
-> +		return -EAGAIN;
-> +	if (!device_trylock(&pdev->dev)) {
-> +		device_unlock(&bridge->dev);
-> +		return -EAGAIN;
-> +	}
-> +	if (!pci_cfg_access_trylock(bridge)) {
-> +		device_unlock(&pdev->dev);
-> +		device_unlock(&bridge->dev);
-> +		return -EAGAIN;
-> +	}
-> +	if (!pci_cfg_access_trylock(pdev)) {
-> +		pci_cfg_access_unlock(bridge);
-> +		device_unlock(&pdev->dev);
-> +		device_unlock(&bridge->dev);
-> +		return -EAGAIN;
-> +	}
-> +
-> +	rc =3D pci_reset_function_locked(pdev);
-> +
-> +	pci_cfg_access_unlock(pdev);
-> +	pci_cfg_access_unlock(bridge);
-> +	device_unlock(&pdev->dev);
-> +	device_unlock(&bridge->dev);
-> +	return rc;
-> +}
-
-[Severity: Low]
-Should this bridge trylocking live in pci_try_reset_function() in
-drivers/pci/pci.c instead of duplicating PCI core reset locking here?
-
-Inspecting pdev->dev_flags and pdev->is_virtfn directly open-codes
-pci_reset_function_needs_bridge_lock(), and replicating the four-lock
-sequence in drivers/dma/idxd prevents checking pci_reset_supported() before
-trylocking.  On a device without reset support, lock contention returns
--EAGAIN and reschedules flr_work instead of returning -ENOTTY immediately,
-and future PCI core bridge-locking changes would silently diverge here.
-
-> +void idxd_device_flr(struct work_struct *work)
-> +{
-> +	struct idxd_device *idxd =3D container_of(work, struct idxd_device,
-> +						flr_work.work);
->  	int rc;
-> =20
-> +	if (test_bit(IDXD_FLAG_SHUTTING_DOWN, &idxd->flags))
-> +		return;
-> +
->  	/*
->  	 * IDXD device requires a Function Level Reset (FLR).
-> -	 * pci_reset_function() will reset the device with FLR.
-> +	 * Use idxd_try_reset_function() so teardown holding device_lock() does
-> +	 * not deadlock while transient runtime contention retries the FLR.
->  	 */
-> -	rc =3D pci_reset_function(idxd->pdev);
-> +	rc =3D idxd_try_reset_function(idxd->pdev);
-> +	if (rc =3D=3D -EAGAIN) {
-> +		if (!test_bit(IDXD_FLAG_SHUTTING_DOWN, &idxd->flags))
-> +			queue_delayed_work(idxd->wq, &idxd->flr_work,
-> +					   IDXD_FLR_RETRY_DELAY);
-> +		return;
-> +	}
->  	if (rc)
->  		dev_err(&idxd->pdev->dev, "FLR failed\n");
->  }
-
-[Severity: Medium]
-Will retrying every 10 ms on -EAGAIN without backoff or a retry cap poll
-indefinitely when bridge or device locks stay contended?
-
-device_lock(&bridge->dev) or device_lock(&pdev->dev) can be held for long
-periods, such as across idxd_unregister_devices() and device_unregister() in
-idxd_remove() before idxd_shutdown() runs, or during a long driver unbind.
-Unlike the previous blocking pci_reset_function() call, this fixed 10 ms lo=
-op
-causes continuous 100 Hz timer and workqueue wakeups, bounces lock
-cachelines, and can starve FLR because trylocks never enter the mutex
-waitqueue.  Adding exponential backoff and a bounded retry limit with an
-error message on timeout would avoid unbounded polling.
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261229203217.9609=
-7-1-wang-p23@mails.tsinghua.edu.cn?part=3D1
+2.46.0
