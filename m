@@ -1,90 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798618880;
-	b=LirDQOUkNOA2CQwTtewrrreAyqAnOgX6nKtJvBQi2NgsjnCGvSXsYeotkqQnE/puaPJe
-	 cHxTHTIkfOpQm/kJtB7fZ+HfNIsESeQhrjpgkqilIwt1nrglrdJYWWYVdnkvgDgP+kTpQ
-	 jK/JWcmh+tg4An4xRCtJtwuOe8j6EvVwdubyMzvtf4XUMOhmWIuYqhrwN8VZ8A1XN4bzU
-	 lYjkr1O0M+4xPhaYwlpTE0u4BpeDRvHnTIJUzOPd54qkoXBBaoumpIvUNlBLS9HqIpK0l
-	 j452f9N0Cy7oiYZop9rk3DVx+LgAAj6b/xhhTxe70fD/4jsouxdAOLJEMo+QAbqKtzA==
+	t=1798648159;
+	b=kohRdVyfqE0o1o7Bp1LS5ikSqeoG2CFh05nTqDarFfiw1p0S5DJeKE+4mN4vCdRVQb8q
+	 ELYu+DobVOQK1PmzW/H0/bxUrHEqTmjI6BTtx4r5sVeIMv9UMucWZyxVQCIj1jQCF+oln
+	 HLG7a4c+30tLAIyrkIg75ZWpkpAOnTZEpfc8Q8OgqwUXC7cj44fz4K8Zg9eCPh81DCUrG
+	 beo3muVFP7+ZhUzuJwSCMryFRNBMkZe4R6h3ZTawJuDmLZ01Nw+O/HRm0kYdZW6WIwy4Y
+	 407ZiZKMSiHc3PnG0Run2eWdMSh8t8CguIhVcpx7ceRP42zXPn0uAxIDRMutVVnqWSw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798618880;
+	a=rsa-sha256; c=relaxed/relaxed; t=1798648159;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=Kg8opq5ZpT357imEkCLM+Sy0wOJlXeJ/FMqyqg2R8+E=;
-	b=eS5G+qPMQO3BHqQnBdRjBsttHxmo9vUrUI5xe4Nqfw0DdwSo60K3O4vq/Vv15tSUbeL/
-	 45bBuYCthkRuQ2WZ+8Z7PRUdWHC8Ygun3wUwd5j8BNdKm8SxrPiMQ+VkcosuIxQuCIebf
-	 NVDDYbyPf8qJrCm0huliil3dnw8eJ1t1U+xN3X+6BF3hYQoW0jffmMQKAwb18e8kFV+lt
-	 ic2fvvJhfzG8ZgrLvyGx2GAVEMmkUw3MMzK3ziyvzWDfQTwQOM7nLjxYyUT8y6OIoX58O
-	 ilTAOCt/BwWG3iQdQR3b32dXNMRtvnhbLuX3sRZsnT70JMMqPrxVYG7u3BAJ8CilJyw==
+	bh=Mls8KLky14nwCJNRuMYmDdl13eEagUEVZGVZKmaUwMI=;
+	b=Dd7ou8nuvPRSVeXg2a43mMpiqi3Ybsyyzy7TCVnYR8orzXh2pajDIZjb9RpBAMLzrCDb
+	 hioyANsrSzEYcBwJUZXr2Du0LJP52SxufvpnwZfMx9EyhiWS9s69i37gZVwKpJY2vsDWG
+	 DmjVFatL/+8WsRBGI5K/80yRn230kK6i/2YVxKlG9TC+wO5b0ZG3G7MUoKwXRp4gTyTxS
+	 jdnvbSTQNL2PjibncTb90pKN35eKV5yCAVsY1Rtp019Vdahd98EBUsRYNaN4lOThxFdTp
+	 RfMUrryf2eZE2X0g0P/w+oFd075pNpRbKmUTVCPbqVMiT8s0ciF3ZFmP/nyRfjggG8Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LNMahj2M;
-	arc=none smtp.remote-ip=209.85.214.173
-Received: from mail-pl1-f173.google.com (mail-pl1-f173.google.com [209.85.214.173])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LWhMN5Y+;
+	arc=none smtp.remote-ip=209.85.216.50
+Received: from mail-pj1-f50.google.com (mail-pj1-f50.google.com [209.85.216.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC392606A31F
-	for <dmaengine@vger.kernel.org>; Wed, 30 Dec 2026 08:21:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AC392606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69078606A31F
+	for <dmaengine@vger.kernel.org>; Wed, 30 Dec 2026 16:29:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 69078606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LNMahj2M
-Received: by mail-pl1-f173.google.com with SMTP id d9443c01a7336-2f47a86637fso35730945ad.1
-        for <dmaengine@vger.kernel.org>; Wed, 30 Dec 2026 00:21:19 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LWhMN5Y+
+Received: by mail-pj1-f50.google.com with SMTP id 98e67ed59e1d1-3b9b4c43f12so3333258a91.1
+        for <dmaengine@vger.kernel.org>; Wed, 30 Dec 2026 08:29:19 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798618879; x=1799223679; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1798648159; x=1799252959; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Kg8opq5ZpT357imEkCLM+Sy0wOJlXeJ/FMqyqg2R8+E=;
-        b=LNMahj2MZtHlcZmKobZmqm08Pt0bSry2xlXQGVrOgJK8TwcirKq+ooq3S9+D6KjJBZ
-         bejUbXTavCIgt2ZFb6Fz/vZSG8I92RYoA3LdswqnPDVNa2KDRpbqeZkjTE4JQLuMYHPr
-         vFJ84BqA96wX8Mmwua2peGVa7F5idnNseUXyzwIfLkP8p5fnC4DBbMGACiLz73plUCtK
-         9DyDZaOvbO0i/iK9Ms8zzTZpZqeck1MP9FvXKcYK49luVlWL3ECqTBBNJB37aw761D6O
-         rf3f3pNX3+rGpPisX9KV+NyDPHuiau/rwkFZXAHoVOPYqswP7dYWxbu7qpnKLpZWI0jz
-         kVDA==
+        bh=Mls8KLky14nwCJNRuMYmDdl13eEagUEVZGVZKmaUwMI=;
+        b=LWhMN5Y+yIiY68AkF3UCo4Lzq3IPUZmXdUs1WcT4GK5o/fDkXwlOTMurmcRj2vyh7A
+         /Pa5o0XNyGm5TbJ17DYroiHQBc5f4sn8QLIQAwPAuEH6pm7Evh8YbQZuH1JU9LjaUQuI
+         lVhVebcHl4XI2PVIBq3x/GX85j1yeMWKI+y4LM+F2VLqtVt7vPaJsFr1rECtM9iR2UI4
+         xUrtLEnjvILwHa6it4BnVCguRAWpG9sPzwXmvWwQbGD1H2AfQFNP8XMaHP8cTWzpx2xt
+         glq3dkkc5Gdi87TE9586NXnOFJNqCbc1B6rW7iAZMTNOzHflRxCx4QpVlxv6xex0LrNX
+         xnPw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798618879; x=1799223679;
+        d=1e100.net; s=20260707; t=1798648159; x=1799252959;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Kg8opq5ZpT357imEkCLM+Sy0wOJlXeJ/FMqyqg2R8+E=;
-        b=iMSS8Q0GuLz8d657D+P3bAcNAwKO69pwIyfrCtvDAwWBH5YO1fZNv1TOUKKgEDi51P
-         Y6iVmc7y2oFdPNhhma7i1YXug9ifhYVEIZYqTp/fqXz3ZQ11ucKTicXNVy8FKP4qiYoC
-         cMfLOmUu2vfnel/Fv9RqYDSqSJBbYGGpzV+l8HDE9nppEmowOw5sWjmfsa9U8d5pw+lF
-         oXOlDu7zlCAvjLYDNufF4bEkzBv7xU8PM7hAw3nAfr0CZjdBXQs021H8ATrHnj4sGzJC
-         tmjakheWLrYTDCDBcpMKxnTHp+799WEL8mmoFrAo/rZiczqvEOKqapsJHe+H78eiyuDE
-         a9iQ==
-X-Forwarded-Encrypted: i=1; AL+hErF9PNfJG7re5K3hqmUWzREHy1s5XfEQYqTcJ0SZmTS/iImJ52x4QeRYu565gSFpevATXF/vS8UVQQw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHWRIvuoyEZ4pVzBxssOazb26cGndJlFzeamxcWj4Gfw8gVMRqV
-	pyWlaohuBUwaPKTTS/K3YtuvGPa/aqf6zDC+zkY1/IVoeQFWs1+WKA09
-X-Gm-Gg: AZFdTZcuyBxhCd3iqlqjy1M6fax1hMJIJgpkdEAB2HaEsZjZyrfzokj3Gd4gJh1AO2s
-	mT4qmqjcmFGCuPMhmvNj3XG2PWG5T654Nydr+v+AIVQmbTZ71Sa9pyR7haa6ReqA78ROs4ZjPNe
-	WaXSB3QXE9ubzCkzL0t/y6jawe0zajWeiLmdWm6wb8fK67KxIYYJevcPh52rQdU/SXkNSc9Zw4f
-	72zuHqjt1oLsPpWQB9ovT7ukLAEZoHLSheTrbTfpMsBNoSYwE1VkE2a4Sl8cbkqac+TxvKXV647
-	dMcJwghAJXw0S0lOBcFXCmINe0UgfNIB7SbOH4xBJAhvy9hhxI5+uwKnyfXJ0ZclxtIKtMSoBId
-	7y0TPyjcorKo/yf2Bf3G3CgbUsfPgMwT43aeTovANze9UULEdhXYR/u8oxU1XEw24vFUiR3BTbm
-	0l6/REU1BlJvNEC0Ybexzxfgr8dgM4xVywEmUUuh0Uo0FdYPKjVdgCZesAnJ3MUnNbEbqSxGbAI
-	aaeK7bT6Ql3Mel4QTLX25CVRh21Bw63cl4qJTiQAgR9UqMo3XXY2wPW1kgCOUB4hbeAwk+bfzjd
-	lf5RaXZmPZtl0axU9AMHVfjF1vHnQM854WBgKhitf1jntRGLdqvdFHA=
-X-Received: by 2002:a17:903:46c8:b0:2f5:3f6f:128 with SMTP id d9443c01a7336-2f7722fcdcfmr179581455ad.13.1798618878657;
-        Wed, 30 Dec 2026 00:21:18 -0800 (PST)
+        bh=Mls8KLky14nwCJNRuMYmDdl13eEagUEVZGVZKmaUwMI=;
+        b=qEqjbg7tyrfeccLl/NkauU+OTH7JgqdEdneDfZmjCMmUIXIngIh1I1sT/aljpx7qUm
+         keptQsslw6/b6Xy9kauUyEWGvYpG0IzUZed93kE4WL5CvkkbVsLI9Ab0Bock2bD2xcGx
+         jqqBn18V+ZqC03FnDrBPZUKVzcFrpxvvMy5/9RSEOwFyftjTcEz5ouyzHJt524CQl47R
+         V1C+rtRn4XRLl9GDPgYFXPs20MG0smKTOtrUITsubDzInJITxhb7viDoEKDds6vHF+vj
+         MqnZ5af9aHaK/yV+v8lcdk4Y8NrDWqq/zVwa1omb37d4d0tXXGsb9XCF0ngrctYk3c7Q
+         EkMg==
+X-Forwarded-Encrypted: i=1; AL+hErH2i9Kux9fP6U9zxgxNsv9VzLlgr4/8yaD/Yogf4Zn42w4j055YXefgVMRe82QyCzlXgIPUsS3j1Vg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEEp4p5HZ9Lxw7Sv0B+jpyWEDXnzu8sDGCLPlinh7Kulrootuem
+	LsyESWtluCk53MH8uX4hnxwARxi5B5RGDndPC5lB+msL82aJCQyuc1YG
+X-Gm-Gg: AZFdTZfZyt0v7lSmt5HiQyQ4wiOP9L6xUzK/DPSWR7Xn38vx0FHfkVR5+fCHRZiE1X5
+	m/KJdaOV0KBAUsuw8Zbaxz0BHn35kTVJP2WSIJWdpO2BD7LIO8mjVeymoXXBe+PnpkvuCA204Np
+	hr4MaMZlQtiTflfa83kBiqr9ZYf5/sL4nHxjDvBMYcUspn0gByXAuzgAFMYrS1zT/K/2R1fgvP3
+	X4LRHLoW7I7imott6WrzOfIHlsOu9Dm5LZneyFrvUX/mN2AkgKmYRJYcSnfrxttXti0wraO923x
+	T4h/xhKq7C8SiPBxqbxLN7j4kZxBSzJYrScnVvfhvyy66poauCXDCFACtuyFqWfdkC+GH6r7YiQ
+	lSZLCB9lEGOEBl6sS4n9PZYQaAa1eWuP6nQw2bVwPLtPsR9odEi2PQsJ+e37eQaem+7/4LiQvAX
+	arp+Pha0JS3Y9yiTgj9BEy9fEOSbRrQUxn4jkxjNWqQnyk+hLcNzK3p1ojnQPzENv5rK4Kyl/VE
+	vRvstvMB7OShDTnLSLo7CGHX5zXO/YFl68FHk4B/zkvawQql8vmcZqKbFJIHR/SmYR7a6iIE8xG
+	axpw55iqQHhYDtQtkKu1jjAkM3lOHkhOuSVfeKAskRF1VhgHgDzu6Uo=
+X-Received: by 2002:a17:90b:4ccb:b0:3bb:7763:d245 with SMTP id 98e67ed59e1d1-3bbbaed31b6mr20856694a91.5.1798648158613;
+        Wed, 30 Dec 2026 08:29:18 -0800 (PST)
 Received: from cqian-s3.. ([175.159.214.250])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f840ffc8aasm41352695ad.58.2026.12.30.00.21.17
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3bcb71eab5csm4872394a91.0.2026.12.30.08.29.16
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 00:21:18 -0800 (PST)
+        Wed, 30 Dec 2026 08:29:18 -0800 (PST)
 From: Ginger Li <ginger.jzllee@gmail.com>
-To: Paul Walmsley <pjw@kernel.org>,
-	Samuel Holland <samuel.holland@sifive.com>
-Cc: linux-riscv@lists.infradead.org,
+To: Vinicius Costa Gomes <vinicius.gomes@intel.com>
+Cc: Dave Jiang <dave.jiang@intel.com>,
 	dmaengine@vger.kernel.org
-Subject: [PATCH] dmaengine: sf-pdma: Fix terminating a transfer while it completes
-Date: Wed, 30 Dec 2026 16:21:14 +0800
-Message-Id: <20261230082114.554267-1-ginger.jzllee@gmail.com>
+Subject: [PATCH] dmaengine: idxd: Clear wq->wq under the event log lock on unbind
+Date: Thu, 31 Dec 2026 00:29:13 +0800
+Message-Id: <20261230162913.628674-1-ginger.jzllee@gmail.com>
 X-Mailer: git-send-email 2.34.1
 X-Mailing-List: dmaengine@vger.kernel.org
 List-Id: <dmaengine.vger.kernel.org>
@@ -97,60 +96,55 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-sf_pdma_terminate_all() frees chan->desc and clears it under
-vchan.lock, yet sf_pdma_errbh_tasklet() reads the field without
-holding the vchan.lock. This can lead to potential UAF issues.
+idxd_user_drv_remove() destroys the workqueue under wq_lock, yet
+idxd_cdev_evl_drain_pasid() holds evl->lock instead to drain the workqueue:
 
-  CPU0						CPU1
-  sf_pdma_errbh_tasklet()   sf_pdma_terminate_all()
-  desc = chan->desc
-								spin_lock(&chan->vchan.lock);
-								kfree(chan->desc)
-								chan->desc = NULL
-								spin_unlock(&chan->vchan.lock);
-  spin_lock(&chan->lock);
-  use desc->async_tx
-  	-> use after free
-  spin_unlock(&chan->lock);
+  CPU0 idxd_cdev_evl_drain_pasid()  CPU1 idxd_user_drv_remove()
+  mutex_lock(&evl->lock)            mutex_lock(&wq->wq_lock)
+  if (wq->wq)
+                                    destroy_workqueue(wq->wq)
+                                    wq->wq = NULL
+    drain_workqueue(wq->wq)
+	 -> null pointer deref
 
-Check chan->desc under the vchan->lock in sf_pdma_errbh_tasklet, and
-copy the callback before the lock gets dropped.
+Let idxd_user_drv_remove() clear the pointer under evl->lock before
+the workqueue is destroyed. Nothing takes wq_lock while holding
+evl->lock, so taking evl->lock inside wq_lock should be safe.
 
-Found by an experimental static analyzer for concurrency bugs. The patch
-is manually written, with partial textual assistance from Claude. The
-bug was examined through source-code inspection.
+Found by an experimental static analyzer for concurrency bugs. The
+bug was further examined through source-code inspection.
 
-Fixes: 6973886ad58e ("dmaengine: sf-pdma: add platform DMA support for HiFive Unleashed A00")
+Fixes: c40bd7d9737b ("dmaengine: idxd: process user page faults for completion record")
 Signed-off-by: Ginger Li <ginger.jzllee@gmail.com>
 ---
-diff --git a/drivers/dma/sf-pdma/sf-pdma.c b/drivers/dma/sf-pdma/sf-pdma.c
-index f8ab79923e44..7eeacee06a4e 100644
---- a/drivers/dma/sf-pdma/sf-pdma.c
-+++ b/drivers/dma/sf-pdma/sf-pdma.c
-@@ -321,14 +321,22 @@ static void sf_pdma_donebh_tasklet(struct tasklet_struct *t)
- static void sf_pdma_errbh_tasklet(struct tasklet_struct *t)
- {
-        struct sf_pdma_chan *chan = from_tasklet(chan, t, err_tasklet);
--       struct sf_pdma_desc *desc = chan->desc;
-+       struct dmaengine_desc_callback cb;
-        unsigned long flags;
+ drivers/dma/idxd/cdev.c | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
 
-+       spin_lock_irqsave(&chan->vchan.lock, flags);
-+       if (!chan->desc) {
-+               spin_unlock_irqrestore(&chan->vchan.lock, flags);
-+               return;
-+       }
-+       dmaengine_desc_get_callback(chan->desc->async_tx, &cb);
-+       spin_unlock_irqrestore(&chan->vchan.lock, flags);
+diff --git a/drivers/dma/idxd/cdev.c b/drivers/dma/idxd/cdev.c
+--- a/drivers/dma/idxd/cdev.c
++++ b/drivers/dma/idxd/cdev.c
+@@ -664,13 +664,22 @@ static int idxd_user_drv_probe(struct idxd_dev *idxd_dev)
+ static void idxd_user_drv_remove(struct idxd_dev *idxd_dev)
+ {
+        struct idxd_wq *wq = idxd_dev_to_wq(idxd_dev);
++       struct idxd_evl *evl = wq->idxd->evl;
++       struct workqueue_struct *fault_wq;
+
+        mutex_lock(&wq->wq_lock);
+        idxd_wq_del_cdev(wq);
+        idxd_drv_disable_wq(wq);
+        wq->type = IDXD_WQT_NONE;
+-       destroy_workqueue(wq->wq);
 +
-        spin_lock_irqsave(&chan->lock, flags);
-        if (chan->retries <= 0) {
-                /* fail to recover */
-                spin_unlock_irqrestore(&chan->lock, flags);
--               dmaengine_desc_get_callback_invoke(desc->async_tx, NULL);
-+               dmaengine_desc_callback_invoke(&cb, NULL);
-        } else {
-                /* retry */
-                chan->retries--;
++       /* The event log code uses wq->wq under evl->lock */
++       if (evl)
++               mutex_lock(&evl->lock);
++       fault_wq = wq->wq;
+        wq->wq = NULL;
++       if (evl)
++               mutex_unlock(&evl->lock);
++       destroy_workqueue(fault_wq);
+        mutex_unlock(&wq->wq_lock);
+ }
 --
 2.46.0
