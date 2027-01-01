@@ -1,34 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1798782388;
-	b=UO5ckfoOsbDa+MFcSiLbgl9b34u4fXorOCh6ZGm6mdViAvXbTyVEPw/o4yvhbCFS06OI
-	 SuRXqXsyqHh0Lchk6A2dRxTyM0QTACAGxCtwPcyjeRAQp/cIg1k2acJbJokj8K5dFV8uS
-	 EWTzAxTStKQ5nqo61+02Q+VU+tC12WIeHuUqHAtz5qHDJI4ZHWItFbOLVEFVYnO3rOuBY
-	 GXKO2ojwQ3u2bYa3KGnFBohBvL1VEozDRrL4PZ9iOZ7/p5K1rS5oe2F1vP38MnAbx5EqO
-	 PuUEBnoI5FQrMfOOsIwx862M2XIp63XxZORvIM2nhMHttrftZNsxZH1ggbDw5QzDh7w==
+	t=1798790327;
+	b=b40ISlioFOS2VtVHpl92OfvkSbuJsb37dZpbAMYzYOTtso47oDP8S1xmXtLg66V5s94K
+	 bYjLo4zFC9mxHnJOtI8ge5Fe8iy5H8dDMZ7J5wZJSwe89BKaA1X+yfljjb6F6YcXRHv6r
+	 U1gxcwOGLXLJVSCjD3h6lP+FgFuYmqiEACu6RfgEIj7kKIGIWGdZ7N+lz3LtoNz6VfJI4
+	 MVl2P1Aw0usosFHE05ZguXyRwBUWDZ34KVgk0WpYfisq779J49jHUhfuynWDNYVRRBkjU
+	 nta6Lt4Hb1fPn0EUUitLvaj7kH8p91gUrR2tcNkBg5MuKRaHI88KR+bx6l5rZQ+ccng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1798782388;
-	h=Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:Content-Language:From:In-Reply-To:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1798790327;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=dXF5JkBuEIG4/YnIui4EnpwRzFXijlbiHsFAHbEyYDg=;
-	b=J5mWwhXRIatpAwLzIMblkBqcPQiRHiwmftlga2kBOmbazD1Kq/d44wKmAGtLAvB+2kiM
-	 C10CRbzmjdsL59DYYDwo+q1eiHQ0itYFU7WFJWw4KKGPkRNgafSkqICjwv0wJ0yUADijp
-	 9p6l2n3KMneHFo32tf5BdJyvDKy9XNsq5vz3j7v68Im/S/Pufs+xRXWLLJF6Pbzal7tvk
-	 6QgIqozFkaE1aKDG+zHcbXTJ9u4mv8gpa2nLD1CfEilOB0SZTwkxQSnCcrXS2MT8zX32V
-	 WiAVLSLyEvfJVWMIJZC06W1DXunagot2gSa4VUc36RDkQzyA8d1RIPzJjaMvF4noMuQ==
+	bh=isgG2TxbwLZ3FiybEqfgzduGll9Hox/hl8DfbbYzfcw=;
+	b=LaXx6Vo48FCO/AhBZZ7pecN9YiPk3lEbCe1sFrs+5oacUUMVdUtOKyB/hqkDinLjpTKe
+	 irGCCsRKq9BW2VrYptl8e8Z6oRG8oGvUNb6t4uLXh+x77FFfQbsvWUVvTwk7E66dPTN5w
+	 1NQLtKJh2AzyWRGst3EvzUnytBFIpnYZD/ig0zTC+YetexsZW15I2QT2Lf/8/Txtajg7B
+	 I+sRP/DFXVRYSW1hrLseMR5/ISfaXM6BcxszXbf279R8key8tX/LSKmB/WQaLu+PY5u/O
+	 wsjtUg8D2RyeWS0kvznhQKuWOQ5JQhQXMEsRyGreOJcQkLiPF19suLfsmM1vvYLB4nA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Gea9bzMX;
+	arc=none smtp.remote-ip=209.85.208.170
+Received: from mail-lj1-f170.google.com (mail-lj1-f170.google.com [209.85.208.170])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6EB3A606A31F;
-	Fri,  1 Jan 2027 05:46:28 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 15EBC1F000C4;
-	Fri,  1 Jan 2027 05:46:25 +0000 (UTC)
-Message-ID: <9479ee04-9c5e-4e2e-aebd-94c6f9907517@linux-m68k.org>
-Date: Fri, 1 Jan 2027 15:46:23 +1000
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9C81606A31F
+	for <dmaengine@vger.kernel.org>; Fri,  1 Jan 2027 07:58:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B9C81606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Gea9bzMX
+Received: by mail-lj1-f170.google.com with SMTP id 38308e7fff4ca-3bf6c16c956so68505831fa.2
+        for <dmaengine@vger.kernel.org>; Thu, 31 Dec 2026 23:58:46 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1798790325; x=1799395125; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=isgG2TxbwLZ3FiybEqfgzduGll9Hox/hl8DfbbYzfcw=;
+        b=Gea9bzMXT9fp8TrTEayicKCdKbxCW9sVphKQNZHQjmodZqShA7HGNBO53nFHFvGUFX
+         HvGjE9a7uttipjs5n0qSmUzmZJPI5OcywlMKPNqBYI+0KILb9Nm3a4K3IvUHOmOEUEHz
+         PkUFN3m3Iit8VgpbA8Ic9FrOePrpkKyIZAhggIyMuZTgbEgkBd93rxhdEro9WCwEBl3x
+         o4FtFxIk2xqUt1KGUFry5MXow7hc8VtFQiDSUSK6OQVjzTeEUFMp5bRO/0HTcEvoReTn
+         Gj23rRzNLBes2CY6wR7E5+QmX5xpwoqzK/o90xoX6lQLcwgsfeckBP+uMEx6O99IzzGr
+         R39Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1798790325; x=1799395125;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=isgG2TxbwLZ3FiybEqfgzduGll9Hox/hl8DfbbYzfcw=;
+        b=RbbNhVrxFsJSUk83LDlKLjAd7h+dA0QHN55M2838345Nr6waY0ley11jT3e6SHHGWj
+         J42X++5al895r0DQ/pJNOz4MtbjExePl//Cde8LJghMo8gq9xVPiTVbTpQq/WF73FQxd
+         mEjvN4yxdeX5OCKoSwV0E82ma/YJwMonDljr2OugMouD2fQ5IiAlEmYG8ccKebMH3FM1
+         /Ih5QrjChXNIF3VSCE2kcP9wA5ROyVhb1s1MPnLT4wcRmPcZIPsq7EWSXNaLljGSLQL0
+         UDG99lpWnwkjfQDtoF7z1MKh4Auiajk2QPnR1Qncw/OUzYdMlNyZxAPvSpuIDlyNdk60
+         o/Fw==
+X-Forwarded-Encrypted: i=1; AL+hErEfe6Sl03FVIepRliIpLYg1/72s5YOeGu54G/JRiRPGlav/5BNyL+IqHOFt3CEzneu3qgTMUsAo6do=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGfqQa2qHlFBUELyKWVWfgHAfBlt5mxARjzNpMZbvN8Y0WqDANl
+	o4/B1Ftyvryd+mDlluGWXf6VMNo1yRaTJjO6n8mEBBhnbBnyiep4aOeV
+X-Gm-Gg: AZFdTZeLkUvT9+8IdT/jZjZNBzD6MAeKTSr4A75E3BXVrxxtW/Zmvjj23BXAA9ewhg/
+	Cplba17lY4Yce2XM9VmKBfwcXBn+WWmeDQQwqBQomXZnjvC3ulJP3bMDy4FXNw3ljhydOi1pwmc
+	/mecQmC6LVwhnVs/A+L1DcZe68GlX6S5vCnBY/abKIaSq4z8hJILsmn3xo/eWzlxCcj6ZfwUXjj
+	Ph2lztrooN9IW0Q39lYJ091CdbhZLGL2yCu1uw91/2mXmmc1wB2HZnhZiY27ZlWe82gs0TSSQ8w
+	XiEinP87SfIG4xzKNAopJHPSDFbgfTbtJ1RlbKEQDA9nQ5dYLyAVpEF1QRhUDxHJJuhSYVxOBuU
+	vfEJG+OSlhR1cxfGmYmBasgG3Y1XwWUrFvUJstPAE9gE21YpRb/19IK/YSrY04vioMgVbpI8Pbu
+	oT7OlEV8aLogjpVQEPOcIaRguRYO6JE2T5O3NSGcTYgsXQYjMN28UdbuQsZzG8ARRZ9xxu6XQEc
+	f10WbX51YPJ2qFIZVGeM6JFT2Xseu5nuAhNE1sJC0Vlpz6057ClY0AFDrV7pQYoK0FT6Siaqtfz
+	+RxhLv0GK0xI7iaOq6GGF9PUd+x284Y0M8yeHwuo0V5gczuspJGPRDfGsm3rnw3gcpu+dP7K
+X-Received: by 2002:a05:6512:1251:b0:5c5:cf39:44d4 with SMTP id 2adb3069b0e04-5c5cf488806mr5537593e87.17.1798790324886;
+        Thu, 31 Dec 2026 23:58:44 -0800 (PST)
+Received: from [127.0.1.1] ([5.195.0.145])
+        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3c7ea2cdb19sm43817291fa.23.2026.12.31.23.58.43
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 31 Dec 2026 23:58:44 -0800 (PST)
+From: Jiawen Liu <liu1298662399@gmail.com>
+To: Vinod Koul <vkoul@kernel.org>
+Cc: Vignesh Raghavendra <vigneshr@ti.com>,
+	Frank Li <Frank.Li@kernel.org>,
+	dmaengine@vger.kernel.org
+Subject: [PATCH] dmaengine: ti: k3-udma: Propagate RX flow configuration errors
+Date: Fri,  1 Jan 2027 11:45:56 +0400
+Message-Id: <20270101074556.254-1-liu1298662399@gmail.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: dmaengine@vger.kernel.org
 List-Id: <dmaengine.vger.kernel.org>
 List-Post: <mailto:dmaengine@vger.kernel.org>
@@ -38,99 +96,37 @@ List-Unsubscribe: <mailto:dmaengine+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:dmaengine+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 00/11] m68k: mcf54415: fix ColdFire edma-related issues
-To: Angelo Dureghello <angelo@kernel-space.org>,
- Geert Uytterhoeven <geert@linux-m68k.org>, Vinod Koul <vkoul@kernel.org>,
- Frank Li <Frank.Li@kernel.org>, Frank Li <Frank.Li@nxp.com>
-Cc: linux-m68k@lists.linux-m68k.org, linux-kernel@vger.kernel.org,
- dmaengine@vger.kernel.org, imx@lists.linux.dev,
- Sashiko AI Review <sashiko-bot@kernel.org>
-References: <20261208-wip-ks-stmark2-dma-fix-v2-0-0256b3500e53@kernel-space.org>
-Content-Language: en-US
-From: Greg Ungerer <gerg@linux-m68k.org>
-In-Reply-To: <20261208-wip-ks-stmark2-dma-fix-v2-0-0256b3500e53@kernel-space.org>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-Hi Angelo,
+udma_tisci_rx_channel_config() logs a failed TI-SCI rx_flow_cfg() call
+but returns success. The caller then skips cleanup and can use the RX
+channel despite the failed setup request. The J7200 MCU CPSW uses these
+MCU UDMA RX flows.
 
-On 9/12/26 06:35, Angelo Dureghello wrote:
-> Fix a group of Freescale ColdFire edma-related issues.
-> 
-> This patchset has been driven from the following error:
-> 
-> [ 5.520000] fsl-dspi fsl-dspi.0: DMA tx timeout
-> [ 5.520000] fsl-dspi fsl-dspi.0: DMA transfer failed
-> 
-> A sequence of issues was causing it:
-> - ColdFire mcf54415 dma support has been disabled since couldn't work
->   properly, due to the default ACR registers setup to have a fully
->   cacheable (non-coherent) DDR memory,
-> - as a consequence, fsl-dspi and other drivers using mcf-edma driver are
->   not working anymore (error above, and other similar),
-> - additionally, some other issues preventing edma driver to work has
->   been fixed (some reported by Sashiko, except for the last patch of the
->   serie).
->  
-> Together, some minor adjustments in the architecture (m68k) area has been
-> done for the proper "edma fix" purpose. 
-> 
-> Important note:
-> this patchset has been developed over (and depends from) the patch:
-> Greg Ungerer <gerg@linux-m68k.org>
-> m68k: coldfire: fix non-standard readX()/writeX() functions
-> 
-> Link: https://lore.kernel.org/all/20260907134037.1855408-4-gerg@linux-m68k.org/
-> Signed-off-by: Angelo Dureghello <angelo@kernel-space.org>
-> 
-> ---
-> Changes in v2:
-> - Split clock enable and id_table setup in 2 commits (now 7 and 8/11).
-> - Improve commit description in patch 10/11.
-> - Link to v1: https://patch.msgid.link/20261201-wip-ks-stmark2-dma-fix-v1-0-99748ff19937@kernel-space.org
+Return the flow configuration error so the caller takes its existing
+resource cleanup path.
 
-The ColdFire architecture parts (patches 1 through 6) look good to me,
-I see no issues. I am happy to apply those to m68knommu/for-next when
-this merge window closes.
+AI helped review and draft the changes. QEMU/KUnit injected a TI-SCI
+callback error into the helper.
 
-I am not so sure what route the dma specific changes take though.
+Fixes: 25dcb5dd7b7c ("dmaengine: ti: New driver for K3 UDMA")
+Signed-off-by: Jiawen Liu <liu1298662399@gmail.com>
+---
+Validation: ARM64 object and J7200 common processor DTB; QEMU/KUnit
+synthetic TI-SCI callback error. No J7200 firmware/hardware test.
 
-Regards
-Greg
-
-
-> ---
-> Angelo Dureghello (11):
->       m68k: add DMA global pool config
->       m68k: add DMA global pool setup
->       m68k: mcf54415: add defines for DMA global pool
->       m68k: mcf54415: add DMA global pool initialization
->       m68K: mcf54415: rename mcf edma clock name
->       m68k: mcf54415: align device name with clock name
->       dmaengine: mcf-edma: add platform device id_table
->       dmaengine: mcf-edma: enable module clock
->       dmaengine: mcf-edma: fix wrong BIT() usage on u64
->       dmaengine: mcf-edma: fix wrong error handling
->       dmaengine: fsl-edma: fix missing big-endian swap
-> 
->  arch/m68k/Kconfig.cpu            | 14 ++++++++++++++
->  arch/m68k/coldfire/Makefile      |  2 ++
->  arch/m68k/coldfire/device.c      |  2 +-
->  arch/m68k/coldfire/dma.c         | 30 ++++++++++++++++++++++++++++++
->  arch/m68k/coldfire/head.S        |  5 +++++
->  arch/m68k/coldfire/m5441x.c      | 11 +++++++++--
->  arch/m68k/include/asm/m54xxacr.h | 21 +++++++++++++++++----
->  arch/m68k/mm/kmap.c              |  5 +++++
->  drivers/dma/fsl-edma-common.h    |  6 +++---
->  drivers/dma/mcf-edma-main.c      | 39 ++++++++++++++++++++++-----------------
->  10 files changed, 108 insertions(+), 27 deletions(-)
-> ---
-> base-commit: 36d2d9084e75ecb2a4412766151856fab7a7686d
-> change-id: 20261201-wip-ks-stmark2-dma-fix-24a5931bf6d2
-> 
-> Best regards,
-> --  
-> Angelo Dureghello <angelo@kernel-space.org>
-> 
+diff --git a/drivers/dma/ti/k3-udma.c b/drivers/dma/ti/k3-udma.c
+index 75bd1977fb42..f547abb8b7c0 100644
+--- a/drivers/dma/ti/k3-udma.c
++++ b/drivers/dma/ti/k3-udma.c
+@@ -2111,7 +2111,7 @@ static int udma_tisci_rx_channel_config(struct udma_chan *uc)
+ 	if (ret)
+ 		dev_err(ud->dev, "flow%d config failed: %d\n", rchan->id, ret);
+ 
+-	return 0;
++	return ret;
+ }
+ 
+ static int bcdma_tisci_rx_channel_config(struct udma_chan *uc)
 
